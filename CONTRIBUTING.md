@@ -1,6 +1,6 @@
 # Como contribuir
 
-Tibia 7.4 - A classic rpg version reúne código C++, scripts Lua e componentes complementares do cliente e do portal. Comece pela [documentação](docs/INDEX.md) e pelo [guia de compilação](docs/building.md).
+Tibia 7.4 - A classic rpg version reúne código C++, scripts Lua e os módulos do cliente. Comece pela [documentação](docs/INDEX.md) e pelo [guia de compilação](docs/building.md).
 
 ## Relatar um problema
 
@@ -29,8 +29,8 @@ Use uma instalação isolada para alterações que dependam do mundo, do banco o
 
 ## Verificações
 
-Os workflows em [`.github/workflows/`](.github/workflows/) descrevem as verificações disponíveis de C++, Lua, Python, PHP e launcher. Escolha as que correspondem à mudança.
+Os workflows em [`.github/workflows/`](.github/workflows/) descrevem as verificações disponíveis de C++, Lua e Python. Escolha as que correspondem à mudança.
 
 Para documentação, confira os links relativos e execute `git diff --check`. O [guia dos testes](tests/README.md) mostra como rodar cada suíte. Para alterações no servidor, as opções de testes em [`CMakeLists.txt`](CMakeLists.txt) permitem compilar suítes isoladas; indique no pull request quais foram executadas.
 
-Os módulos em [`client/`](client/) precisam ser integrados a um cliente completo para validação da interface. Os componentes do portal também têm dependências externas, descritas no [guia de cliente e site](docs/client-and-web.md).
+Os módulos em [`client/`](client/) precisam ser integrados a um cliente completo para validação da interface.

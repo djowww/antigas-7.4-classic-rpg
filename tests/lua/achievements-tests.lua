@@ -87,6 +87,11 @@ local rat = {isCreature=function() return true end, isPlayer=function() return f
 for _ = 1, 100 do AntigasAchievements.onKill(player, rat) end
 assert(player:getStorageValue(AntigasAchievements.STORAGE.MONSTER_KILLS) == 100)
 assert(player:getStorageValue(AntigasAchievements.STORAGE.ATTACK_PERCENT) == 1)
+-- A monster the town guards hit was lured into town: it is not a kill.
+CityGuards = {wasStruck = function(target) return target == rat end}
+AntigasAchievements.onKill(player, rat)
+assert(player:getStorageValue(AntigasAchievements.STORAGE.MONSTER_KILLS) == 100, 'a monster struck by the town guards does not count')
+CityGuards = nil
 
 local opponent = {isCreature=function() return true end, isPlayer=function() return true end, getId=function() return 2000 end}
 AntigasAchievements.onKill(player, opponent)
@@ -105,6 +110,14 @@ local alt = {isCreature=function() return true end, isPlayer=function() return t
 	getId=function() return 3001 end, getGuid=function() return 3001 end, getIp=function() return 16777343 end}
 for _ = 1, 5 do AntigasAchievements.onKill(farmer, alt) end
 assert(farmer:getStorageValue(AntigasAchievements.STORAGE.PVP_KILLS) == -1, 'a kill on the same IP does not count')
+-- A second account whose client was closed stays in the game during a fight
+-- and answers 0 for its IP: the IP it was last seen with still applies.
+local closed = {isCreature=function() return true end, isPlayer=function() return true end,
+	getId=function() return 3003 end, getGuid=function() return 3003 end, getIp=function() return 16777343 end}
+AntigasAchievements.onKill(farmer, closed)
+closed.getIp = function() return 0 end
+AntigasAchievements.onKill(farmer, closed)
+assert(farmer:getStorageValue(AntigasAchievements.STORAGE.PVP_KILLS) == -1, 'closing the client of the victim does not pass the same-IP rule')
 local stranger = {isCreature=function() return true end, isPlayer=function() return true end,
 	getId=function() return 3002 end, getGuid=function() return 3002 end, getIp=function() return 33554442 end}
 for _ = 1, 5 do AntigasAchievements.onKill(farmer, stranger) end
@@ -191,6 +204,12 @@ local messageCount = #legacy.messages
 AntigasAchievements.applySpeed(legacy)
 assert(#legacy.messages == messageCount, 'legacy migrations only award each milestone once')
 assert(#legacy.sent == 5, 'a login without new rewards does not send redundant snapshots')
+-- The old counter keeps counting kills the achievement refuses (same IP, same
+-- victim again): a relog must not hand them back.
+legacy.storage[3000] = 100
+AntigasAchievements.applySpeed(legacy)
+assert(legacy:getStorageValue(AntigasAchievements.STORAGE.PVP_KILLS) == 10, 'the legacy counter is only seeded once')
+assert(legacy:getStorageValue(AntigasAchievements.STORAGE.PVP_DAMAGE_PERCENT) == 2)
 
 -- Reading a high-level character never completes anything; a claim (or the
 -- login) completes every milestone it already reached, once, in one snapshot.

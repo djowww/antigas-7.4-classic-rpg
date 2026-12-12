@@ -1541,14 +1541,14 @@ function online()
       end
     end
   end
-  scheduleEvent(function() consoleTabBar:selectTab(defaultTab) end, 500)
+  scheduleEvent(function() if consoleTabBar and defaultTab then consoleTabBar:selectTab(defaultTab) end end, 500)
   scheduleEvent(function() ignoredChannels = {} end, 3000)
 end
 
 function offline()
   if g_game.getClientVersion() < 862 then
     local gameRootPanel = modules.game_interface.getRootPanel()
-    g_keyboard.unbindKeyDown('Ctrl+T', gameRootPanel)
+    g_keyboard.unbindKeyDown('Ctrl+Alt+R', gameRootPanel)
   end
   clear()
 end

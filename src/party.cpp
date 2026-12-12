@@ -23,10 +23,12 @@
 #include "game.h"
 #include "configmanager.h"
 #include "events.h"
+#include "chat.h"
 
 extern Game g_game;
 extern ConfigManager g_config;
 extern Events* g_events;
+extern Chat* g_chat;
 
 Party::Party(Player* leader) : leader(leader)
 {
@@ -40,6 +42,10 @@ void Party::disband()
 	}
 	Player* currentLeader = leader;
 	leader = nullptr;
+
+	// The party channel is keyed by this object: drop it (and its listeners) while
+	// the leader still points here, or a later party reusing the address inherits them.
+	g_chat->deleteChannel(*currentLeader, CHANNEL_PARTY);
 
 	currentLeader->setParty(nullptr);
 	currentLeader->sendClosePrivate(CHANNEL_PARTY);
@@ -107,8 +113,9 @@ bool Party::leaveParty(Player* player)
 		memberList.erase(it);
 	}
 
-	player->setParty(nullptr);
+	// Leave the party channel first: it can only be found while the player is in the party.
 	player->sendClosePrivate(CHANNEL_PARTY);
+	player->setParty(nullptr);
 	g_game.updatePlayerShield(player);
 
 	for (Player* member : memberList) {

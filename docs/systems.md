@@ -6,7 +6,7 @@ Este guia apresenta o comportamento dos sistemas customizados de Tibia 7.4 - A c
 
 O Market permite criar ofertas de compra e venda em **Gold** ou **Antigas Coins**. Uma oferta reserva os itens ou a moeda necessários e pode ser negociada parcialmente. Cancelamentos e negociações geram entregas pendentes, recolhidas pelo personagem na interface do Market.
 
-O histórico registra compras, vendas e cancelamentos junto às operações do sistema. A coleta parcial preserva o saldo pendente; a coleta completa registra a entrega como recolhida. Gold é enviado ao banco do personagem; itens e Antigas Coins são entregues ao depot da sua cidade.
+O histórico registra compras, vendas e cancelamentos junto às operações do sistema. A coleta parcial preserva o saldo pendente; a coleta completa registra a entrega como recolhida. Não há banco, como no 7.4: as ofertas são pagas com as moedas carregadas na mochila, e Gold (em crystal, platinum e gold coins), itens e Antigas Coins são entregues ao depot da cidade do personagem. O Market só responde dentro de protection zone.
 
 O catálogo oferece filtro de itens próprios e os melhores preços das ofertas ativas por moeda. Esses valores representam as ofertas disponíveis, sem misturar Gold e Antigas Coins nem garantir que uma negociação será concluída naquele preço.
 
@@ -98,6 +98,6 @@ O launcher oficial participa com o **Guardian**. Antes de abrir o jogo ele confe
 
 As [fórmulas de combate](combat-formulas.md) descrevem os cálculos do núcleo e seus pontos de integração. Scripts de magias e definições de monstros podem estabelecer valores específicos.
 
-Os sistemas Tusker (NPCs, tarefas e comando `!tasks`), bounty hunter (`!hunt`), coleta automática customizada de frascos vazios (`!vial`) e chance legada de dano crítico foram retirados. O uso normal de frascos e os diálogos dos NPCs para comprar, usar ou vender vials permanecem disponíveis.
+Os sistemas Tusker (NPCs, tarefas e comando `!tasks`), o bounty hunter antigo por comando (`!hunt`; a aba Bounty Hunter do mural de tasks é outro sistema), coleta automática customizada de frascos vazios (`!vial`) e chance legada de dano crítico foram retirados. O uso normal de frascos e os diálogos dos NPCs para comprar, usar ou vender vials permanecem disponíveis.
 
 [`src/tasks.cpp`](../src/tasks.cpp) implementa a infraestrutura interna de filas do servidor e não depende do sistema de tarefas dos NPCs.

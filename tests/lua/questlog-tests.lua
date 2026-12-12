@@ -61,7 +61,7 @@ for _,quest in ipairs(dofile('data/custom/questlog/catalog.lua')) do
     for _,rule in ipairs(quest.steps) do c.storage[rule.key]=math.max(c.storage[rule.key] or 0,rule.target) end
 end
 local full=request(c,{action='list'})
-assert(full.total==233 and full.pages==7)
+assert(full.total==227 and full.pages==7)
 local seen,count={},0
 for page=1,full.pages do
     for _,entry in ipairs(request(c,{action='list',page=page}).entries) do
@@ -90,4 +90,4 @@ assert(#b.sent-before==4,'Bounded per-character burst')
 request(a,{action='list'},false)
 now=now+200; request(b,{action='list'})
 assert(a.storage[203]==0 and a.storage[293]==18 and not next(b.storage),'No progress or reward mutations')
-print('PASS: discovered-only journal, hidden quests/steps/rewards/counts, early NPC discovery, access scrolls, resets, 233-entry pagination, isolation, validation and rate limits')
+print('PASS: discovered-only journal, hidden quests/steps/rewards/counts, early NPC discovery, access scrolls, resets, 227-entry pagination, isolation, validation and rate limits')

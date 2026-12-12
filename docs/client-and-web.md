@@ -30,20 +30,25 @@ Gere de novo sempre que `data/world/map.otbm` mudar. O pacote local inclui o arq
 | --- | --- |
 | Seta para cima | Escadas, rampas, escadas de mão e pontos de corda que sobem |
 | Seta para baixo | Buracos, escadas e grades que descem |
-| Bolsa | NPCs que negociam runas, wands ou blank runes |
+| Bolsa | NPCs que vendem runas, wands, mana fluid ou life fluid |
 | Espada | NPCs que negociam armas, armaduras ou escudos |
 | Lança | NPCs que negociam arcos, flechas, bolts ou lanças |
-| Cifrão | NPCs com serviço de banco |
+| Cifrão | Troca de moedas, joias e gemas |
+| Boca | NPCs que vendem comida |
+| Check | NPCs que vendem ferramentas (corda, pá, tocha...) |
+| Estrela | Outras lojas (móveis, flores, música...) |
+| Bandeira | Barcos, balsas e tapetes |
+| Cadeado | Depots |
 | Cruz | Templo de cada cidade |
-| Exclamação | Baús de quest |
+| Exclamação | Baús de quest que ainda têm recompensa |
 
-As posições saem dos dados do servidor (mapa, scripts de troca de andar, arquivos dos NPCs e `items.otb`/`items.xml`):
+As posições saem dos dados do servidor (mapa, scripts de troca de andar, `spawns.xml`, arquivos dos NPCs e `items.otb`/`items.xml`):
 
 ```sh
 python3 tools/generate/generate-minimap-markers.py
 ```
 
-Gere de novo quando o mapa ou os NPCs mudarem. O cliente lê o arquivo em [uiminimap.lua](../client/modules/gamelib/ui/uiminimap.lua) e cria só as marcações próximas da câmera, no andar atual. As setas aparecem a partir do zoom normal; lojas, bancos, templos e quests continuam visíveis com o mapa mais afastado. Elas não são gravadas nas configurações do jogador, então as marcações criadas por ele continuam funcionando como antes, e o menu do botão direito no minimapa tem a opção de esconder ou mostrar as marcações prontas. Ao montar a distribuição de produção, copie o arquivo para a pasta `data/` do cliente junto com o `minimap.otmm`.
+Gere de novo quando o mapa ou os NPCs mudarem. O cliente lê o arquivo em [uiminimap.lua](../client/modules/gamelib/ui/uiminimap.lua) e cria só as marcações próximas da câmera, no andar atual. As setas aparecem a partir do zoom normal; lojas, depots, barcos, templos e quests continuam visíveis com o mapa mais afastado. Elas não são gravadas nas configurações do jogador, então as marcações criadas por ele continuam funcionando como antes, e o menu do botão direito no minimapa tem a opção de esconder ou mostrar as marcações prontas. Ao montar a distribuição de produção, copie o arquivo para a pasta `data/` do cliente junto com o `minimap.otmm`.
 
 ## Ajudante de tela cheia sem borda
 

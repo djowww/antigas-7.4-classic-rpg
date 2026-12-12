@@ -374,6 +374,10 @@ function refreshNetPlaque()
 end
 
 function updateFps()
+  -- show() calls this on every login: without this each relog left one more
+  -- 500 ms chain running for the rest of the session
+  removeEvent(fpsUpdateEvent)
+  fpsUpdateEvent = nil
   if not gameRootPanel then return end
   fpsUpdateEvent = scheduleEvent(updateFps, 500)
   refreshNetPlaque()

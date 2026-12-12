@@ -53,6 +53,11 @@ std::condition_variable g_loaderSignal;
 std::unique_lock<std::mutex> g_loaderUniqueLock(g_loaderLock);
 
 namespace {
+constexpr uint64_t QUEUE_ALERT_DISPATCHER_QUEUED = 1000;
+constexpr uint64_t QUEUE_ALERT_SCHEDULER_CANCELLED = 10000;
+constexpr uint64_t QUEUE_ALERT_DATABASE_QUEUED = 100;
+constexpr uint64_t QUEUE_ALERT_DATABASE_AGE_MS = 5000;
+
 void scheduleQueueMetricsLog();
 
 void logQueueMetrics()
@@ -60,6 +65,17 @@ void logQueueMetrics()
 	const QueueMetricsSnapshot dispatcher = g_dispatcher.getQueueMetrics();
 	const SchedulerQueueMetricsSnapshot scheduler = g_scheduler.getQueueMetrics();
 	const DatabaseQueueMetricsSnapshot database = g_databaseTasks.getQueueMetrics();
+
+	// Only print when something looks wrong; a healthy server stays quiet.
+	const bool needsAttention = dispatcher.counterAnomaly || scheduler.retained.counterAnomaly || database.queue.counterAnomaly
+		|| dispatcher.queuedCount >= QUEUE_ALERT_DISPATCHER_QUEUED
+		|| scheduler.cancelledRetainedCount >= QUEUE_ALERT_SCHEDULER_CANCELLED
+		|| database.queue.queuedCount >= QUEUE_ALERT_DATABASE_QUEUED
+		|| database.oldestQueuedAgeMs >= QUEUE_ALERT_DATABASE_AGE_MS;
+	if (!needsAttention) {
+		scheduleQueueMetricsLog();
+		return;
+	}
 
 	std::ostringstream log;
 	log << "[QueueMetrics] dispatcher queued=" << dispatcher.queuedCount

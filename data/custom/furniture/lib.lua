@@ -526,7 +526,7 @@ function F.onExtendedOpcode(player, opcode, buffer)
 		return
 	end
 	local now = os.time()
-	local id = player:getId()
+	local id = player:getGuid() -- not the creature id: that one is new every login and the table would only grow
 	if (F.lastRequest[id] or 0) + F.INTERVAL > now then
 		if buffer ~= "sync" then
 			player:sendCancelMessage("Please wait a moment before you wrap another piece of furniture.")

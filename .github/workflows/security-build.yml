@@ -124,7 +124,7 @@ jobs:
           retention-days: 7
 
   content-tests:
-    name: PHP, Lua and Python regression checks
+    name: Lua and Python regression checks
     runs-on: ubuntu-24.04
     steps:
       - name: Check out source
@@ -213,9 +213,10 @@ jobs:
 
       - name: Run gameplay system regression tests
         run: |
-          for suite in achievements bestiary camp-training city-lights daily-rewards global-boost killdeathcount loot-channel market-rate-limit online-bonus questlog task-board; do
+          for suite in achievements bestiary camp-training city-lights client-lifecycle daily-rewards deeds global-boost hunt-rules killdeathcount loot-channel market-rate-limit online-bonus quest-chest-once questlog task-board; do
             luajit "tests/lua/${suite}-tests.lua"
           done
+          luajit tests/lua/classic-decorative-chests.lua
 
       - name: Run safe Python regression tests
         env:

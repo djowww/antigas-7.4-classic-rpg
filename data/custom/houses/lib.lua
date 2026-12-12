@@ -16,7 +16,7 @@ H.CHUNK = 8000
 H.BUY_DISTANCE = 5
 H.INTERVAL = 1
 H.SYNC_INTERVAL = 10 -- the full list is ~70 KB: a client asking every second floods the server
-H.lastSync = H.lastSync or {} -- creature id (new every login) -> time of the last full list
+H.lastSync = H.lastSync or {} -- guid -> {id = creature id (new every login), at = time of the last full list}
 H.lastRequest = H.lastRequest or {}
 H.ownerNames = H.ownerNames or {} -- guid -> name
 H.guildhalls = H.guildhalls or nil
@@ -164,8 +164,38 @@ function H.sync(player)
 	end
 end
 
+-- The door of a free house tells its price. house.cpp writes the old price
+-- there (5 months of rent) whenever a house loses its owner: put the price of
+-- H.price, the one the house is really sold for.
+function H.describeDoors(house)
+	if house:getOwnerGuid() > 0 then
+		return
+	end
+	local text = string.format("It belongs to house '%s'. Nobody owns this house. It costs %d gold coins.", house:getName(), H.price(house))
+	for _, door in ipairs(house:getDoors() or {}) do
+		door:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, text)
+	end
+end
+
+-- Runs once the server is up, after the rent of the boot (house.cpp payHouses).
+-- The rent taken from a depot and the items of a lost house are written to the
+-- owner at once, but the new paid date, the warnings and the emptied house only
+-- with the next house save: a crash in between charged the rent again on the
+-- next boot, or left the items in the depot and in the house. Save them now.
+function H.afterStartup()
+	for _, house in ipairs(Game.getHouses()) do
+		H.describeDoors(house)
+	end
+	saveHouses()
+end
+
+function H.onStartup()
+	addEvent(H.afterStartup, 0)
+end
+
 -- Tells every online player that a house changed owner.
 function H.broadcast(house)
+	H.describeDoors(house)
 	local guid = house:getOwnerGuid()
 	if guid > 0 and not H.ownerNames[guid] then
 		-- Player(number) is the creature id, not the guid: look in the online list.
@@ -182,6 +212,45 @@ function H.broadcast(house)
 	local text = "U|" .. house:getId() .. "|" .. (guid > 0 and 1 or 0) .. "|" .. clean(H.ownerName(house))
 	for _, player in ipairs(Game.getPlayers()) do
 		H.send(player, text)
+	end
+end
+
+-- !sellhouse: the house changes hands inside a trade (house.cpp executeTransfer).
+-- The items of the old owner go to his depot and both players are saved when the
+-- trade ends, but the emptied house only with the next house save: a crash in
+-- between left the items in the depot of the seller and in the house of the
+-- buyer. Once the trade is over: save the houses and tell the clients.
+H.TRANSFER_DOCUMENT = 2819
+
+local function isTransferDocument(item)
+	if not item or item:getId() ~= H.TRANSFER_DOCUMENT then
+		return false
+	end
+	local text = item:getAttribute(ITEM_ATTRIBUTE_DESCRIPTION)
+	return type(text) == "string" and text:find("house transfer document", 1, true) ~= nil
+end
+
+function H.afterTransfer(houseId, sellerGuid)
+	local house = House(houseId)
+	if not house or house:getOwnerGuid() == sellerGuid then
+		return -- the trade did not go through
+	end
+	saveHouses()
+	H.broadcast(house)
+	local buyerGuid = house:getOwnerGuid()
+	for _, online in ipairs(Game.getPlayers()) do
+		local guid = online:getGuid()
+		if guid == sellerGuid or guid == buyerGuid then
+			H.send(online, "M|" .. H.mine(online))
+		end
+	end
+end
+
+function H.onTradeAccept(player, target, item, targetItem)
+	local seller = isTransferDocument(item) and player or isTransferDocument(targetItem) and target or nil
+	local house = seller and seller:getHouse()
+	if house then
+		addEvent(H.afterTransfer, 0, house:getId(), seller:getGuid())
 	end
 end
 
@@ -286,10 +355,12 @@ function H.onExtendedOpcode(player, opcode, buffer)
 	end
 	local action = parts[1]
 	if action == "sync" then
-		if H.lastSync[player:getId()] and now - H.lastSync[player:getId()] < H.SYNC_INTERVAL then
+		-- kept per character, not per login: the table does not grow with every login
+		local last = H.lastSync[guid]
+		if last and last.id == player:getId() and now - last.at < H.SYNC_INTERVAL then
 			return
 		end
-		H.lastSync[player:getId()] = now
+		H.lastSync[guid] = {id = player:getId(), at = now}
 		H.sync(player)
 	elseif action == "buy" then
 		local id, x, y, z = tonumber(parts[2]), tonumber(parts[3]), tonumber(parts[4]), tonumber(parts[5])

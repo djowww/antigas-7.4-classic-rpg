@@ -29,8 +29,10 @@ ExplorationChests = {
 		{name = "Ankrahmun", spots = {Position(33058, 32851, 7), Position(33256, 32808, 7), Position(33234, 32789, 7)}},
 		{name = "Port Hope", spots = {Position(32623, 32902, 7), Position(32627, 32625, 7), Position(32629, 32868, 7), Position(32560, 32679, 7)}},
 	},
-	placed = {}, -- region index -> position of this boot's chest
-	pending = {}, -- player guid -> region index of the window last opened
+	-- Kept when "/reload global" runs this file again: the chests stay on the map,
+	-- and with an empty list every claim answered "too far away" until the restart.
+	placed = ExplorationChests and ExplorationChests.placed or {}, -- region index -> position of this boot's chest
+	pending = ExplorationChests and ExplorationChests.pending or {}, -- player guid -> region index of the window last opened
 }
 
 local E = ExplorationChests
@@ -194,6 +196,9 @@ function E.claim(player, index, choiceName)
 		message = string.format("You found the treasure of %s: +0.3%% max health and +0.3 health every 10 seconds, forever.", region.name)
 	end
 	E.apply(player)
+	-- Saved at once: after a crash the chest would be unclaimed again, and gold
+	-- already handed to a character that logged out would be paid a second time.
+	player:save()
 	if RegenStatus and RegenStatus.send then RegenStatus.send(player) end
 	local explored = E.counts(player)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("%s Regions explored: %d of %d.", message, explored, #E.regions))

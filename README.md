@@ -24,7 +24,7 @@ The launcher downloads the client, checks the signatures and keeps everything up
 
 **Systems of its own.** The look is classic, but the server has systems that did not exist back then:
 
-- **Task board and Bounty Hunter:** a board in every depot draws 3 hunting tasks for your level range; gold goes to the bank and the third task of the day gives a ring or amulet. The Bounty Hunter tab lists the wanted player killers and the gold on each head.
+- **Task board and Bounty Hunter:** a board in every depot draws 3 hunting tasks for your level range; gold goes to your backpack (what does not fit goes to the depot) and the third task of the day gives a ring or amulet. The Bounty Hunter tab lists the wanted player killers and the gold on each head.
 - **Daily rewards:** a second board in every depot with three seals a day (visit, hunt, finish a task). Seven days with all three seals open the weekly chest.
 - **City guards:** guards attack monsters that are lured into town. A monster hit by a guard drops no loot and does not count for tasks.
 - **Tournament Camp:** a camp north of Thais with archery targets, training dummies and straw mats. Dummies show a damage test window; a mat logs you out to train a skill offline.

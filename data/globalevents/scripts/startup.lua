@@ -3,6 +3,10 @@ function onStartup()
 	if Furniture then
 		Furniture.onStartup()
 	end
+	-- Door texts of the free houses and the house save after the rent of the boot.
+	if HouseMenu then
+		HouseMenu.onStartup()
+	end
 
 	math.randomseed(os.mtime())
 	

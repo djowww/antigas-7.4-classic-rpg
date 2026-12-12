@@ -716,6 +716,7 @@ end
 function offline()
   inventoryRarityRequests = {}
   containerRarityRequests = {}
+  pendingInventoryRarityPushes = {}
   clearInventoryRaritySlots()
   conditionStates, conditionSkull = 0, 0
   renderConditions()

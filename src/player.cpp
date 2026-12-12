@@ -1206,10 +1206,16 @@ void Player::onRemoveCreature(Creature* creature, bool isLogout)
 				saved = true;
 				break;
 			}
+			std::cout << "[Warning - Player::onRemoveCreature] Logout save of " << getName() << " (guid " << guid << ") failed, try " << (tries + 1) << " of 3." << std::endl;
+			if (tries == 0) {
+				// The save is one whole transaction, so it can be repeated on a fresh session.
+				// Without this the reconnect cooldown made the other tries fail at once.
+				Database::getInstance()->retryConnectionNow();
+			}
 		}
 
 		if (!saved) {
-			std::cout << "Error while saving player: " << getName() << std::endl;
+			std::cout << "Error while saving player: " << getName() << " (guid " << guid << "). Progress since the last save is lost." << std::endl;
 		}
 	}
 }
@@ -1836,9 +1842,7 @@ void Player::death(Creature* lastHitCreature)
 
 		sumMana += manaSpent;
 
-		const unsigned deathLossPercent = getLegacyDeathPercent();
-
-		lostMana = LegacyDeath::loss(sumMana, deathLossPercent);
+		lostMana = getLegacyDeathLoss(sumMana);
 
 		while (lostMana > manaSpent && magLevel > 0) {
 			lostMana -= manaSpent;
@@ -1864,7 +1868,7 @@ void Player::death(Creature* lastHitCreature)
 
 			sumSkillTries += skills[i].tries;
 
-			uint64_t lostSkillTries = LegacyDeath::loss(sumSkillTries, deathLossPercent);
+			uint64_t lostSkillTries = getLegacyDeathLoss(sumSkillTries);
 			while (lostSkillTries > skills[i].tries) {
 				lostSkillTries -= skills[i].tries;
 
@@ -1884,7 +1888,7 @@ void Player::death(Creature* lastHitCreature)
 		}
 
 		//Level loss
-		uint64_t expLoss = LegacyDeath::loss(experience, deathLossPercent);
+		uint64_t expLoss = getLegacyDeathLoss(experience);
 		g_events->eventPlayerOnLoseExperience(this, expLoss);
 
 		if (expLoss != 0) {
@@ -3751,17 +3755,20 @@ bool Player::isPromoted() const
 	return promotedVocation == VOCATION_NONE && vocation->getId() != promotedVocation;
 }
 
-unsigned Player::getLegacyDeathPercent() const
+int32_t Player::getLegacyDeathAchievementPercent() const
 {
- const int32_t blessingCount = static_cast<int32_t>(std::bitset<5>(blessings).count());
-
- // Restored configuration and achievement paths: deathLosePercent overrides the
- // legacy table when set, and storage 17806 still scales the final percentage.
+ // Storage 17806 (achievements) scales the final loss: N means "N% less loss".
  int32_t achievementReduction = 0;
  getStorageValue(17806, achievementReduction);
  achievementReduction = std::max<int32_t>(0, std::min<int32_t>(100, achievementReduction));
- const int32_t achievementPercent = 100 - achievementReduction;
+ return 100 - achievementReduction;
+}
 
+unsigned Player::getLegacyDeathBasePercent() const
+{
+ const int32_t blessingCount = static_cast<int32_t>(std::bitset<5>(blessings).count());
+
+ // Restored configuration path: deathLosePercent overrides the legacy table when set.
  const int32_t configured = g_config.isLoaded() ? g_config.getNumber(ConfigManager::DEATH_LOSE_PERCENT) : -1;
  int32_t percent;
  if (configured != -1) {
@@ -3772,13 +3779,24 @@ unsigned Player::getLegacyDeathPercent() const
   percent = static_cast<int32_t>(LegacyDeath::percent(isPremium(), isPromoted(), blessingCount));
  }
 
- percent = std::max<int32_t>(0, percent);
- return static_cast<unsigned>(percent * achievementPercent / 100);
+ return static_cast<unsigned>(std::max<int32_t>(0, percent));
+}
+
+unsigned Player::getLegacyDeathPercent() const
+{
+ return static_cast<unsigned>(getLegacyDeathBasePercent() * getLegacyDeathAchievementPercent() / 100);
+}
+
+uint64_t Player::getLegacyDeathLoss(uint64_t value) const
+{
+ // Apply the achievement scale to the loss itself: folding it into the integer
+ // percentage turned "1% less loss" into a whole point (10% -> 9%).
+ return LegacyDeath::loss(LegacyDeath::loss(value, getLegacyDeathBasePercent()), getLegacyDeathAchievementPercent());
 }
 
 double Player::getLostPercent() const
 {
- return getLegacyDeathPercent() / 100.0;
+ return getLegacyDeathBasePercent() * getLegacyDeathAchievementPercent() / 10000.0;
 }
 
 void Player::learnInstantSpell(const std::string& spellName)
@@ -4070,6 +4088,10 @@ void Player::setGuild(Guild* guild)
 	if (guild) {
 		const GuildRank* rank = guild->getRankByLevel(1);
 		if (!rank) {
+			// still leave the old guild, or it keeps this player in its online list forever
+			if (oldGuild) {
+				oldGuild->removeMember(this);
+			}
 			return;
 		}
 

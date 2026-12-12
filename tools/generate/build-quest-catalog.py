@@ -103,9 +103,10 @@ def reward(item):
 
 
 # Chests whose only rewards were items of later Tibia versions (Explorer Society
-# and Port Hope quest items, the Svargrond arena weapons in Edron). The items are
+# and Port Hope quest items, the Svargrond arena weapons in Edron, the backpack
+# of holding of chest 2004). The items are
 # retired, so the chests are ordinary empty chests and not quests.
-RETIRED_CHEST_KEYS = {292, 294, 295, 298, 319, 324, 328, 331, 2006}
+RETIRED_CHEST_KEYS = {292, 294, 295, 298, 319, 324, 328, 331, 2004, 2006}
 
 
 def build(data):

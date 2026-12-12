@@ -7741,7 +7741,7 @@ int LuaScriptInterface::luaPlayerGetMurderTimestamps(lua_State * L)
 	if (player) {
 		lua_createtable(L, player->murderTimeStamps.size(), 0);
 
-		uint32_t i = 1;
+		uint32_t i = 0;
 		for (time_t currentMurderTimestamp : player->murderTimeStamps) {
 			lua_pushnumber(L, static_cast<int64_t>(currentMurderTimestamp));
 			lua_rawseti(L, -2, ++i);
@@ -11792,7 +11792,8 @@ int LuaScriptInterface::luaMonsterTypeGetLoot(lua_State* L)
 		return 1;
 	}
 
-	static const std::function<void(const std::vector<LootBlock>&)> parseLoot = [&](const std::vector<LootBlock>& lootList) {
+	// L is passed in: a static lambda capturing it by reference kept the first call's (dead) stack slot.
+	static const std::function<void(lua_State*, const std::vector<LootBlock>&)> parseLoot = [](lua_State* L, const std::vector<LootBlock>& lootList) {
 		lua_createtable(L, lootList.size(), 0);
 
 		int index = 0;
@@ -11806,13 +11807,13 @@ int LuaScriptInterface::luaMonsterTypeGetLoot(lua_State* L)
 			setField(L, "actionId", lootBlock.actionId);
 			setField(L, "text", lootBlock.text);
 
-			parseLoot(lootBlock.childLoot);
+			parseLoot(L, lootBlock.childLoot);
 			lua_setfield(L, -2, "childLoot");
 
 			lua_rawseti(L, -2, ++index);
 		}
 	};
-	parseLoot(monsterType->info.lootItems);
+	parseLoot(L, monsterType->info.lootItems);
 	return 1;
 }
 

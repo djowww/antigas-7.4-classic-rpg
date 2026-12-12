@@ -53,8 +53,11 @@ bool Database::ensureConnection()
 	// an ambiguous write is never replayed behind a transaction's back.
 	unsigned int timeout = 1;
 	mysql_options(handle, MYSQL_OPT_CONNECT_TIMEOUT, &timeout);
-	mysql_options(handle, MYSQL_OPT_READ_TIMEOUT, &timeout);
-	mysql_options(handle, MYSQL_OPT_WRITE_TIMEOUT, &timeout);
+	// A statement that needs more than a second (busy disk, backup running) used to
+	// drop the session and lose a logout save. Wait longer for an answer than for a connect.
+	unsigned int ioTimeout = 5;
+	mysql_options(handle, MYSQL_OPT_READ_TIMEOUT, &ioTimeout);
+	mysql_options(handle, MYSQL_OPT_WRITE_TIMEOUT, &ioTimeout);
 	if (!mysql_real_connect(handle, g_config.getString(ConfigManager::MYSQL_HOST).c_str(), g_config.getString(ConfigManager::MYSQL_USER).c_str(), g_config.getString(ConfigManager::MYSQL_PASS).c_str(), g_config.getString(ConfigManager::MYSQL_DB).c_str(), g_config.getNumber(ConfigManager::SQL_PORT), g_config.getString(ConfigManager::MYSQL_SOCK).c_str(), 0)) {
 		std::cout << "[Database] Connection unavailable; cooling down before recovery." << std::endl;
 		connectionFailed();
@@ -79,11 +82,19 @@ void Database::connectionFailed()
 	retryAfter = std::chrono::steady_clock::now() + std::chrono::seconds(2);
 }
 
+void Database::retryConnectionNow()
+{
+	std::lock_guard<std::recursive_mutex> lock(databaseLock);
+	// Only a caller that restarts its whole transaction may skip the cooldown.
+	if (!transactionOpen && !connected) retryAfter = std::chrono::steady_clock::now();
+}
+
 void Database::queryFailed()
 {
 	if (transactionOpen) transactionFailed = true;
 	unsigned int error = handle ? mysql_errno(handle) : CR_CONNECTION_ERROR;
-	std::cout << "[Database] Query failed (code " << error << "); not replayed." << std::endl;
+	const char* message = handle ? mysql_error(handle) : "";
+	std::cout << "[Database] Query failed (code " << error << ": " << message << "); not replayed." << std::endl;
 	if (databaseRecovery::isConnectionFailure(error)) connectionFailed();
 }
 

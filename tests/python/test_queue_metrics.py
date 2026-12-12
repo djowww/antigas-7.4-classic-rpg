@@ -66,6 +66,10 @@ class QueueMetricsWiringTests(unittest.TestCase):
         self.assertIn("scheduleQueueMetricsLog();", source)
         self.assertIn("g_scheduler.addEvent(createSchedulerTask(60000", source)
         self.assertIn("counter_anomaly=", source)
+        log_fn = source[source.index("void logQueueMetrics()") : source.index("void scheduleQueueMetricsLog()\n{")]
+        self.assertLess(log_fn.index("if (!needsAttention)"), log_fn.index("std::cout << log.str()"))
+        for name in ("QUEUE_ALERT_DISPATCHER_QUEUED", "QUEUE_ALERT_SCHEDULER_CANCELLED", "QUEUE_ALERT_DATABASE_QUEUED", "QUEUE_ALERT_DATABASE_AGE_MS"):
+            self.assertIn(name, log_fn)
         self.assertNotIn("query.str()", source)
         header = (SRC / "queuemetrics.h").read_text(encoding="utf-8-sig")
         self.assertIn("trackedPayloadBytes", header)

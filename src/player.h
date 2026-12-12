@@ -611,6 +611,9 @@ class Player final : public Creature, public Cylinder
 		bool hasLegacyAttacked(const Player* target, bool includeFormer) const;
 		uint32_t legacyPartyLeader(bool includeLeaving) const;
 		unsigned getLegacyDeathPercent() const;
+		unsigned getLegacyDeathBasePercent() const;
+		int32_t getLegacyDeathAchievementPercent() const;
+		uint64_t getLegacyDeathLoss(uint64_t value) const;
 		void addUnjustifiedDead(const Player* attacked);
 		void sendCreatureSkull(const Creature* creature) const {
 			if (client) {
@@ -1212,7 +1215,7 @@ class Player final : public Creature, public Cylinder
 		static uint16_t getDropLootPercent();
 		double getLostPercent() const;
 		uint64_t getLostExperience() const final {
-			return skillLoss ? LegacyDeath::loss(experience, getLegacyDeathPercent()) : 0;
+			return skillLoss ? getLegacyDeathLoss(experience) : 0;
 		}
 		uint32_t getDamageImmunities() const final {
 			return damageImmunities;

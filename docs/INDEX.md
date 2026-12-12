@@ -25,8 +25,8 @@ Scripts em [`tools/`](../tools/), executados a partir da raiz do repositório:
 
 - [`generate-game-wiki.py`](../tools/generate/generate-game-wiki.py): gera os dados da Game Wiki do cliente a partir de spawns, monstros, itens e NPCs. Rode depois de mudar qualquer um deles.
 - [`generate-minimap.py`](../tools/generate/generate-minimap.py): gera o minimapa completo (`client/data/minimap.otmm`) a partir do mapa do servidor e do `Tibia.dat` do cliente.
-- [`generate-minimap-markers.py`](../tools/generate/generate-minimap-markers.py): gera as marcações prontas do minimapa (escadas, lojas, bancos, templos).
-- [`build-quest-catalog.py`](../tools/generate/build-quest-catalog.py): gera o catálogo somente leitura do diário de quests.
+- [`generate-minimap-markers.py`](../tools/generate/generate-minimap-markers.py): gera as marcações prontas do minimapa (escadas, lojas, troca de moedas, barcos, depots, templos e baús de quest).
+- [`build-quest-catalog.py`](../tools/generate/build-quest-catalog.py): gera o catálogo somente leitura do diário de quests a partir de um JSON de auditoria do mapa (baús, cidades e ids de movimento), passado como argumento; a ferramenta que produz esse JSON não está no repositório.
 - [`itemdata.py`](../tools/generate/itemdata.py): lê `items.otb` e `items.xml` para os scripts de wiki e minimapa.
 - [`generate-retired-items.py`](../tools/generate/generate-retired-items.py): gera os ids estáveis dos itens aposentados a partir de `data/items/retired-items.json`.
 - [`check_lua_lint.py`](../tools/lint/check_lua_lint.py) e [`check_script_lint.py`](../tools/lint/check_script_lint.py): lint de Lua, shell scripts e workflows, comparado com as baselines em `tests/`.

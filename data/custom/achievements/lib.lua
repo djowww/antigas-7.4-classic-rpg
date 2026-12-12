@@ -15,6 +15,7 @@ AntigasAchievements = {
 		SPEED = 17807,
 		UNREAD = 17808,
 		ACCOUNT_XP_REMAINDER = 17809,
+		LEGACY_SEEDED = 17810,
 		LEVEL_REWARD_BASE = 17820,
 		SKILL_REWARD_BASE = 17840
 	},
@@ -51,6 +52,21 @@ local progressSnapshotId = 0
 local counterOrder = {'steps', 'monsterKills', 'deaths', 'pvpKills'}
 local pvpRecent = {} -- [killer guid] = {[victim guid] = time of the last counted kill}
 local huntingUntil = {} -- [player guid] = os.time() until which steps count
+-- [player guid] = IP of the login. A character whose client was closed stays in
+-- the game while in a fight and answers 0 for its IP: without this, closing the
+-- client of a second account before killing it passed the same-IP rule.
+local loginIp = {}
+
+local function knownIp(player)
+	local ip = player.getIp and player:getIp() or 0
+	local guid = player.getGuid and player:getGuid()
+	if not guid then return ip end
+	if ip ~= 0 then
+		loginIp[guid] = ip
+		return ip
+	end
+	return loginIp[guid] or 0
+end
 -- Clients that show rooms II and III (they ask with deeds = true). Older
 -- clients refuse a catalog of more than 60 entries, so they never get them.
 A.deedClients = A.deedClients or {}
@@ -324,7 +340,7 @@ function A.onKill(killer, target)
 	local changed = false
 	if target:isPlayer() then
 		if killer:getId() == target:getId() then return true end
-		local killerIp, targetIp = killer.getIp and killer:getIp() or 0, target.getIp and target:getIp() or 0
+		local killerIp, targetIp = knownIp(killer), knownIp(target)
 		if killerIp ~= 0 and killerIp == targetIp then return true end
 		local now, victims = os.time(), pvpRecent[killer:getGuid()]
 		local targetGuid = target.getGuid and target:getGuid() or target:getId()
@@ -336,9 +352,14 @@ function A.onKill(killer, target)
 	elseif target:isMonster() then
 		-- Summons never count (a monster that calls them is an endless source).
 		if not target:getMaster() then
-			local kills = storage(killer, A.STORAGE.MONSTER_KILLS)
-			changed = addCounterReward(killer, 'monsterKills', kills + 1, kills)
-			if AntigasDeeds then AntigasDeeds.onKill(killer, target) end
+			-- A beast the town guards hit was lured into town: like its loot and
+			-- the task board, it does not count as a kill.
+			local lured = CityGuards ~= nil and CityGuards.wasStruck(target)
+			if not lured then
+				local kills = storage(killer, A.STORAGE.MONSTER_KILLS)
+				changed = addCounterReward(killer, 'monsterKills', kills + 1, kills)
+			end
+			if AntigasDeeds then AntigasDeeds.onKill(killer, target, lured) end
 		end
 	end
 	if changed then A.sendProgress(killer) end
@@ -388,14 +409,21 @@ end
 function A.applySpeed(player)
 	-- The previous kill/death counter already persisted PvP credits and deaths.
 	-- Seed those two achievements once so existing characters keep their history.
-	local legacyPvPKills = storage(player, 3000)
-	local legacyDeaths = storage(player, 3001)
+	-- Once only: the old counter (killdeathcount.lua) still counts every kill,
+	-- also the ones the achievement refuses (same IP, same victim again within a
+	-- day). Seeding at every login gave those back after a relog.
 	local changed = false
-	if legacyPvPKills > storage(player, AntigasAchievements.STORAGE.PVP_KILLS) then
-		changed = addCounterReward(player, 'pvpKills', legacyPvPKills) or changed
-	end
-	if legacyDeaths > storage(player, AntigasAchievements.STORAGE.DEATHS) then
-		changed = addCounterReward(player, 'deaths', legacyDeaths) or changed
+	knownIp(player)
+	if storage(player, A.STORAGE.LEGACY_SEEDED) == 0 then
+		player:setStorageValue(A.STORAGE.LEGACY_SEEDED, 1)
+		local legacyPvPKills = storage(player, 3000)
+		local legacyDeaths = storage(player, 3001)
+		if legacyPvPKills > storage(player, AntigasAchievements.STORAGE.PVP_KILLS) then
+			changed = addCounterReward(player, 'pvpKills', legacyPvPKills) or changed
+		end
+		if legacyDeaths > storage(player, AntigasAchievements.STORAGE.DEATHS) then
+			changed = addCounterReward(player, 'deaths', legacyDeaths) or changed
+		end
 	end
 	-- Speed of the steps, recomputed with the current cap (+1 per tier).
 	local speed = stepsSpeed(storage(player, AntigasAchievements.STORAGE.STEPS))
@@ -413,5 +441,6 @@ function A.onLogout(player)
 	if AntigasDeeds then AntigasDeeds.onLogout(player) end
 	huntingUntil[player:getGuid()] = nil
 	A.deedClients[player:getGuid()] = nil
+	loginIp[player:getGuid()] = nil
 	return true
 end

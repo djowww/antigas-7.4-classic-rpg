@@ -6,6 +6,7 @@
 	<event class="Player" method="onLookInTrade" enabled="1" />
 	<event class="Player" method="onMoveItem" enabled="1" />
 	<event class="Player" method="onMoveCreature" enabled="1" />
+	<event class="Player" method="onTradeAccept" enabled="1" />
 	<event class="Player" method="onReportBug" enabled="1" />
 	<event class="Player" method="onTurn" enabled="1" />
 	<event class="Player" method="onGainExperience" enabled="1" />

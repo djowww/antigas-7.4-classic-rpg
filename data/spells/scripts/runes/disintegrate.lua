@@ -21,14 +21,18 @@ function onCastSpell(creature, variant)
     if tile then
         local items = tile:getItems()
         if items then
-            for i, item in ipairs(items) do
-                if item:getType():isMovable() and item:getActionId() == 0 and not table.contains(dead_human, item:getId()) then
-                    item:remove()
-                end
-
+            -- A field blocks the rune: look for it first, or the items above it
+            -- would be destroyed without spending a charge.
+            for _, item in ipairs(items) do
                 if table.contains(fields_blocked, item:getId()) then
                     position:sendMagicEffect(CONST_ME_POFF)
                     return false
+                end
+            end
+
+            for i, item in ipairs(items) do
+                if item:getType():isMovable() and item:getActionId() == 0 and not table.contains(dead_human, item:getId()) then
+                    item:remove()
                 end
 
                 if i == removalLimit then

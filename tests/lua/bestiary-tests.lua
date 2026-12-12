@@ -45,6 +45,12 @@ onKill(first, monster('Rat', second))
 assert(first.storage[key] == 1, 'Player summons must not grant progress')
 onKill(first, monster('Rat', monster('Demon')))
 assert(first.storage[key] == 1, 'Summons of monsters must not grant progress')
+-- A monster the town guards hit was lured into town: no kill, like its loot and task.
+local lured = monster('Rat')
+CityGuards = {wasStruck = function(target) return target == lured end}
+onKill(first, lured)
+assert(first.storage[key] == 1, 'A monster struck by the town guards must not grant progress')
+CityGuards = nil
 for i = 1, 1100 do onKill(first, monster('Rat')) end
 assert(first.storage[key] == 1000 and #first.sent == 1000, 'Counter must stop at the cap')
 assert(first:getStorageValue(AntigasBestiary.COMPLETION_STORAGE) == 1, 'Completing a bestiary must award one bonus stack')

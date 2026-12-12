@@ -86,7 +86,13 @@ bool WaitingList::clientLogin(const Player* player)
 	if (it != waitList.end()) {
 		if ((g_game.getPlayersOnline() + slot) <= maxPlayers) {
 			//should be able to login now
-			waitList.erase(it);
+			// findClient also returns entries of priorityWaitList (every
+			// player, with free premium): erase from the list that owns it.
+			if (slot <= priorityWaitList.size()) {
+				priorityWaitList.erase(it);
+			} else {
+				waitList.erase(it);
+			}
 			return true;
 		}
 

@@ -28,6 +28,9 @@ local function load()
 	end
 end
 
+-- Fractions left over per character and gain, in hundredths of a unit (G.extra).
+local carry = {}
+
 -- Percentage currently active for a kind (0 when there is no boost).
 function G.percent(kind)
 	if not G.cache then
@@ -39,6 +42,7 @@ function G.percent(kind)
 	end
 	if os.time() >= boost.untilTime then
 		G.cache[kind] = nil
+		carry = {}
 		return 0
 	end
 	return boost.percent
@@ -60,11 +64,27 @@ function G.set(kind, percent, untilTime)
 	return true
 end
 
--- Extra amount for a gain, with the fraction rounded to the nearest unit.
-function G.extra(kind, amount)
+-- Extra amount for a gain. Without a player the fraction is rounded to the
+-- nearest unit (experience). With a player it is carried over to the next gain
+-- (slot tells the gains apart): skill tries come one at a time, and rounding
+-- each of them gave nothing below +50% and double the rate from +50% on.
+function G.extra(kind, amount, player, slot)
 	local percent = G.percent(kind)
 	if percent <= 0 or amount <= 0 then
 		return 0
 	end
-	return math.floor(amount * percent / 100 + 0.5)
+	if not player then
+		return math.floor(amount * percent / 100 + 0.5)
+	end
+	local guid = player:getGuid()
+	local list = carry[guid]
+	if not list then
+		list = {}
+		carry[guid] = list
+	end
+	slot = slot or kind
+	local numerator = amount * percent + (list[slot] or 0)
+	local extra = math.floor(numerator / 100)
+	list[slot] = numerator - extra * 100
+	return extra
 end

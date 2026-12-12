@@ -962,6 +962,8 @@ local function onBestiaryOpcode(protocol, opcode, buffer)
 	else
 		return
 	end
+	-- One 'update' arrives per kill: a closed window is refreshed by show().
+	if payload.action == 'update' and wikiWindow and not wikiWindow:isVisible() then return end
 	updateVisibleProgress()
 end
 
@@ -1084,6 +1086,7 @@ function show()
 	renameInventoryButton()
 	build()
 	refreshMonsterList(false)
+	updateMonsterDetail()
 	if activeTab == 'houses' then refreshHouseList(false) end
 	-- A new login with the Hunting Guide already open: setTab is not called again.
 	if activeTab == 'hunting' and not huntFromCharacter then

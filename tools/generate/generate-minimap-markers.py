@@ -29,6 +29,7 @@ the marks a player creates stay in that player's own settings.
 """
 import argparse
 import importlib.util
+import json
 import re
 import struct
 import xml.etree.ElementTree as ET
@@ -262,6 +263,8 @@ def map_marks(root, up, down, lockers_ids=frozenset()):
     spec.loader.exec_module(minimap)
     map_path = root / "data/world/map.otbm"
     marks, temples, lockers = [], {}, []
+    retired_path = root / "data/items/retired-items.json"
+    retired = {entry["id"] for entry in json.loads(retired_path.read_text(encoding="utf-8"))["ids"]} if retired_path.exists() else set()
     # First pass for what read_map does not report: item attributes and towns.
     raw = map_path.read_bytes()
     stack, pos = [], 4
@@ -283,8 +286,14 @@ def map_marks(root, up, down, lockers_ids=frozenset()):
             props = bytes(node["props"])
             if node["kind"] in (5, 14):
                 pass
-            elif node["kind"] == OTBM_ITEM and node["where"] and chest_quest(props) is not None:
-                marks.append((node["where"], ICON_QUEST, "Quest"))
+            elif node["kind"] == OTBM_ITEM:
+                # The reward of a chest is a child node, closed before the chest itself.
+                if stack and stack[-1]["kind"] == OTBM_ITEM:
+                    stack[-1].setdefault("rewards", []).append(struct.unpack_from("<H", props)[0])
+                # A chest left with no reward, or only retired ones, is an ordinary
+                # empty chest for the server (actions/scripts/others/chests.lua).
+                if node["where"] and chest_quest(props) is not None and set(node.get("rewards", ())) - retired:
+                    marks.append((node["where"], ICON_QUEST, "Quest"))
             elif node["kind"] == OTBM_TOWN:
                 size = struct.unpack_from("<H", props, 4)[0]
                 town = props[6:6 + size].decode("latin-1")

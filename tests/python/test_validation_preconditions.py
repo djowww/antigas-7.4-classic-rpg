@@ -11,12 +11,14 @@ ROOT = Path(__file__).resolve().parents[2]
 class ValidationPreconditionTests(unittest.TestCase):
     def test_assert_using_validation_scripts_refuse_optimized_python(self):
         harness = "import runpy, sys; runpy.run_path(sys.argv[1])"
+        checked = 0
         for path in sorted((ROOT / "tests" / "python").glob("*.py")):
             if path.name.startswith("test_"):
                 continue
             tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
             if not any(isinstance(node, ast.Assert) for node in ast.walk(tree)):
                 continue
+            checked += 1
             with self.subTest(script=path.name):
                 result = subprocess.run(
                     [sys.executable, "-O", "-c", harness, str(path)],
@@ -30,6 +32,9 @@ class ValidationPreconditionTests(unittest.TestCase):
                     "Python optimization (-O) disables validation assertions",
                     result.stdout + result.stderr,
                 )
+        if not checked:
+            # The assert-based validation scripts left with site/ and launcher/.
+            self.skipTest("no assert-based validation script in tests/python")
 
 
 if __name__ == "__main__":

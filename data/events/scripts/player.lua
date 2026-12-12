@@ -124,6 +124,14 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 	return true
 end
 
+-- Only tells the house menu that a house document (!sellhouse) is changing hands.
+function Player:onTradeAccept(target, item, targetItem)
+	if HouseMenu then
+		HouseMenu.onTradeAccept(self, target, item, targetItem)
+	end
+	return true
+end
+
 function Player:onMoveCreature(creature, fromPosition, toPosition)
 	if creature and creature:getId() == self:getId() then
 		local position = self:getPosition()
@@ -213,7 +221,7 @@ function Player:onGainSkillTries(skill, tries)
   return 0
  end
  -- The online bonus and a /globalboost also apply to skill and magic level training.
- local boost = GlobalBoost and GlobalBoost.extra(skill == SKILL_MAGLEVEL and "magic" or "skill", tries) or 0
+ local boost = GlobalBoost and GlobalBoost.extra(skill == SKILL_MAGLEVEL and "magic" or "skill", tries, self, skill) or 0
  return tries + self:applyOnlineStayBonus(tries, ONLINE_STAY_BONUS_SKILL_REMAINDER_BASE + skill) + boost
 end
 

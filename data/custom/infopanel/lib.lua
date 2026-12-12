@@ -12,6 +12,7 @@ I.OPCODE = 139
 I.EMOTE_STORAGE = 30019
 I.MAX_DEATHS = 25
 I.lastRequest = I.lastRequest or {}
+local lastCleanup = 0
 
 local function period(minutes)
 	if minutes >= 300 and minutes < 420 then
@@ -125,6 +126,13 @@ function I.onExtendedOpcode(player, opcode, buffer)
 		return
 	end
 	I.lastRequest[guid] = now
+	-- One entry per character that ever asked: drop the old ones now and then.
+	if now - lastCleanup >= 60 then
+		lastCleanup = now
+		for id, time in pairs(I.lastRequest) do
+			if time < now - 120 then I.lastRequest[id] = nil end
+		end
+	end
 	if action == "info" then
 		send(player, I.info(player))
 	elseif action == "emote" then

@@ -363,7 +363,7 @@ function onExtendedJSONOpcode(protocol, code, json_data)
   end
   if type(status) == 'table' then
     points = tonumber(status.points) or points
-    if type(status.buyUrl) == 'string' and status.buyUrl:sub(1, 4):lower() == 'http' then
+    if type(status.buyUrl) == 'string' and status.buyUrl:sub(1, 8):lower() == 'https://' then
       buyUrl = status.buyUrl
     else
       buyUrl = nil

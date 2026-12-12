@@ -33,6 +33,22 @@ local before = queries
 GlobalBoost.percent('exp')
 assert(queries == before, 'loaded once, then cached')
 
+-- Skill tries come one at a time: the fraction is carried per character and
+-- skill instead of being rounded on every hit (30% gave 0, 50% gave double).
+local trainee = {getGuid = function() return 7 end}
+local other = {getGuid = function() return 8 end}
+for _, case in ipairs({{30, 300}, {50, 500}, {125, 1250}, {1, 10}}) do
+  assert(GlobalBoost.set('skill', case[1], now + 3600))
+  local total = 0
+  for _ = 1, 1000 do total = total + GlobalBoost.extra('skill', 1, trainee, 2) end
+  assert(total == case[2], case[1] .. '% of 1000 single tries gave ' .. total)
+end
+assert(GlobalBoost.set('skill', 30, now + 3600))
+assert(GlobalBoost.extra('skill', 3, trainee, 2) == 0 and GlobalBoost.extra('skill', 3, other, 2) == 0, 'carried per character')
+assert(GlobalBoost.extra('skill', 3, trainee, 4) == 0 and GlobalBoost.extra('skill', 1, trainee, 2) == 1, 'carried per skill')
+
 now = now + 3600
 assert(GlobalBoost.percent('exp') == 0, 'boost ends on time')
+assert(rawget(_G, 'carry') == nil, 'the carried fractions are not a global')
+assert(GlobalBoost.set('skill', 30, now + 3600) and GlobalBoost.extra('skill', 3, trainee, 2) == 0, 'an ended boost drops the carried fractions')
 print('global-boost-tests: ok')

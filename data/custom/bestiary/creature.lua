@@ -38,6 +38,11 @@ function onKill(killer, target)
 	if target:getMaster() then
 		return true
 	end
+	-- A beast the town guards hit was lured into town: no loot, no task and no
+	-- Bestiary kill either (the guards do most of the work on any monster).
+	if CityGuards and CityGuards.wasStruck(target) then
+		return true
+	end
 
 	local entry = killKey(target:getName())
 	if not entry then

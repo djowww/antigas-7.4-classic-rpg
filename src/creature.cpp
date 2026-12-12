@@ -540,7 +540,7 @@ void Creature::onCreatureMove(Creature* creature, const Tile* newTile, const Pos
 					//shift y west
 					int32_t starty = 0;
 					int32_t endy = mapWalkHeight - 1;
-					int32_t dy = Position::getDistanceY(oldPos, newPos);
+					int32_t dy = Position::getOffsetY(oldPos, newPos); // signed: the row refreshed above must not be shifted
 
 					if (dy < 0) {
 						endy += dy;
@@ -563,7 +563,7 @@ void Creature::onCreatureMove(Creature* creature, const Tile* newTile, const Pos
 					//shift y east
 					int32_t starty = 0;
 					int32_t endy = mapWalkHeight - 1;
-					int32_t dy = Position::getDistanceY(oldPos, newPos);
+					int32_t dy = Position::getOffsetY(oldPos, newPos); // signed: the row refreshed above must not be shifted
 
 					if (dy < 0) {
 						endy += dy;

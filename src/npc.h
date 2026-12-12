@@ -128,6 +128,7 @@ class Npc final : public Creature
 
 		void setIdle(bool idle);
 		void updateIdleStatus();
+		bool isInEventRange(const Position& playerPos) const;
 
 		bool canWalkTo(const Position& fromPos, Direction dir) const;
 		bool getRandomStep(Direction& dir) const;

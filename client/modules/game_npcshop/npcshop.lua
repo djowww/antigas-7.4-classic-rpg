@@ -47,8 +47,10 @@ local function setOfferItem(widget, offer, count)
   widget:setItemId(offer.itemId)
   if offer.subType > 0 then
     widget:setItemSubType(offer.subType)
-  elseif count and count > 1 then
-    widget:setItemCount(count)
+  else
+    -- the scene widget is reused: setItemId keeps the count of the previous
+    -- offer, so a quantity of 1 must be written too
+    widget:setItemCount(count and count > 1 and count or 1)
   end
 end
 

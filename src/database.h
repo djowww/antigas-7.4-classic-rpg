@@ -124,6 +124,12 @@ class Database
 
 		bool isStrictTransaction() const { return strictTransaction; }
 
+		/**
+		 * Lets the next query reconnect without waiting for the cooldown.
+		 * For callers that retry a complete, idempotent transaction (logout save).
+		 */
+		void retryConnectionNow();
+
 	protected:
 		/**
 		 * Transaction related methods.

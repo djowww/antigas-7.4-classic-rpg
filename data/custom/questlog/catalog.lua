@@ -433,38 +433,6 @@ return json.decode([=[
     "complete": []
   },
   {
-    "id": "chest-10000",
-    "name": "Amulet Of Loss - Carlin [10000]",
-    "region": "Near Carlin",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "amulet of loss",
-    "steps": [
-      {
-        "key": 10000,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-10002",
-    "name": "Amulet Of Loss - Carlin [10002]",
-    "region": "Near Carlin",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "amulet of loss",
-    "steps": [
-      {
-        "key": 10002,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
     "id": "chest-2005",
     "name": "Amulet Of Loss - Edron",
     "region": "Near Edron",
@@ -618,22 +586,6 @@ return json.decode([=[
     "steps": [
       {
         "key": 23,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-2004",
-    "name": "Backpack Of Holding - Thais",
-    "region": "Near Thais",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "backpack of holding",
-    "steps": [
-      {
-        "key": 2004,
         "target": 1,
         "name": "Completion registered by the server"
       }
@@ -1857,22 +1809,6 @@ return json.decode([=[
     "complete": []
   },
   {
-    "id": "chest-9999",
-    "name": "Fire Sword - Carlin",
-    "region": "Near Carlin",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate. These alternatives share one completion record; they are not separate rewards to claim.",
-    "rewards": "fire sword / knight axe / skull staff",
-    "steps": [
-      {
-        "key": 9999,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
     "id": "chest-32",
     "name": "Fishing Rod - Rookgaard",
     "region": "Near Rookgaard",
@@ -1882,22 +1818,6 @@ return json.decode([=[
     "steps": [
       {
         "key": 32,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-10003",
-    "name": "Flamming Bow - Carlin",
-    "region": "Near Carlin",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate. These alternatives share one completion record; they are not separate rewards to claim.",
-    "rewards": "flamming bow / heroic axe / mystic blade / cranial basher",
-    "steps": [
-      {
-        "key": 10003,
         "target": 1,
         "name": "Completion registered by the server"
       }
@@ -2682,22 +2602,6 @@ return json.decode([=[
     "steps": [
       {
         "key": 79,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-10001",
-    "name": "Power Bolt - Carlin",
-    "region": "Near Carlin",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "backpack (100 x power bolt, 100 x power bolt)",
-    "steps": [
-      {
-        "key": 10001,
         "target": 1,
         "name": "Completion registered by the server"
       }

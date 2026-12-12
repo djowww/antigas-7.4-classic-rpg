@@ -1033,8 +1033,10 @@ void Game::playerMoveItem(Player* player, const Position& fromPos,
 	if (toMailbox) {
 		// Without a valid label the item would just lie on the mailbox, block it
 		// for everyone and vanish on restart: keep it with the sender instead.
+		// The same goes for a mailbox with something lying on it: the tile only
+		// delivers when the parcel is the single item on top (Tile::postAddNotification).
 		const Mailbox* mailbox = toTile->getMailbox();
-		if (mailbox && !mailbox->canDeliver(item)) {
+		if (mailbox && (!mailbox->canDeliver(item) || toTile->getDownItemCount() > 0)) {
 			player->sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
 			return;
 		}
@@ -2840,8 +2842,20 @@ void Game::playerAcceptTrade(uint32_t playerId)
 		// with the item while the other is only saved later, and a hard crash in
 		// between leaves the item with both of them.
 		if (isSuccess) {
-			IOLoginData::savePlayer(player);
-			IOLoginData::savePlayer(tradePartner);
+			// Both in one transaction: a hard kill between two separate saves
+			// left one side at the new state and the other at the old one.
+			DBTransaction transaction;
+			bool saved = transaction.begin(true) && IOLoginData::savePlayer(player, false) && IOLoginData::savePlayer(tradePartner, false);
+			if (saved) {
+				saved = transaction.commit();
+			} else {
+				transaction.rollback();
+			}
+
+			if (!saved && !transaction.isUncertain()) {
+				IOLoginData::savePlayer(player);
+				IOLoginData::savePlayer(tradePartner);
+			}
 		}
 	}
 }
@@ -4594,7 +4608,7 @@ void Game::playerInviteToParty(uint32_t playerId, uint32_t invitedId)
 	}
 
 	Player* invitedPlayer = getPlayerByID(invitedId);
-	if (!invitedPlayer || invitedPlayer->isInviting(player)) {
+	if (!invitedPlayer || invitedPlayer == player || invitedPlayer->isInviting(player)) {
 		return;
 	}
 

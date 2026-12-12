@@ -69,10 +69,15 @@ int main()
         writeFile(scratch / "data/talkactions/talkactions.xml",
             "<talkactions><talkaction words=\"!share\" script=\"experienceshare.lua\" permission=\"public\" />"
             "<talkaction words=\"!protectedfixture\" script=\"protectedfixture.lua\" permission=\"access\" /></talkactions>\n");
-        std::ifstream shareScript((original / "data/talkactions/scripts/experienceshare.lua").string(), std::ios::binary);
-        require(shareScript.good(), "production share command script must be readable");
+        // The production "!share" script was retired (party menu, packet 0xA8).
+        // A public fixture command toggles shared experience through the same
+        // real Lua party API, so the muted-command rule is still exercised.
         writeFile(scratch / "data/talkactions/scripts/experienceshare.lua",
-            std::string(std::istreambuf_iterator<char>(shareScript), std::istreambuf_iterator<char>()));
+            "function onSay(player, words, param)\n"
+            "  local party = player:getParty()\n"
+            "  if not party or party:getLeader() ~= player then return false end\n"
+            "  party:setSharedExperience(not party:isSharedExperienceActive())\n"
+            "  return false\nend\n");
         writeFile(scratch / "data/talkactions/scripts/protectedfixture.lua",
             "function onSay(player, words, param, type)\n"
             "  player:setStorageValue(900778, 1)\n"
@@ -88,7 +93,7 @@ int main()
         g_events = &events;
         g_creatureEvents = &creatureEvents;
         require(spells.loadFromXml(), "real spell registration must load fixture");
-        require(talkActions.loadFromXml(), "real command registration must load the production share script");
+        require(talkActions.loadFromXml(), "real command registration must load the public share fixture");
         Group ordinary = {};
         Player player(nullptr);
         player.setGroup(&ordinary);
@@ -128,7 +133,7 @@ int main()
             "a muted character must not execute a spell callback through speech");
         g_game.playerSay(player.getID(), 0, TALKTYPE_SAY, "", "!share");
         require(party.isSharedExperienceActive(),
-            "muted leader must still enable shared experience exactly once through the real public share command");
+            "muted leader must still enable shared experience exactly once through a real public command");
         g_game.playerSay(player.getID(), 0, TALKTYPE_SAY, "", "!share");
         require(!party.isSharedExperienceActive(),
             "a second muted share command must disable shared experience exactly once");

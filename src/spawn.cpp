@@ -347,8 +347,16 @@ void Spawn::removeMonster(Monster* monster)
 {
 	for (auto it = spawnedMap.begin(), end = spawnedMap.end(); it != end; ++it) {
 		if (it->second == monster) {
+			// The monster left its spawn alive (it was convinced): its place counts the
+			// respawn time from now. Nothing else starts the check, since it never dies
+			// as a monster of this spawn, and the place stayed empty until the restart.
+			if (it->first != 0) {
+				spawnMap[it->first].lastSpawn = OTSYS_TIME();
+			}
+
 			monster->decrementReferenceCounter();
 			spawnedMap.erase(it);
+			startSpawnCheck();
 			break;
 		}
 	}

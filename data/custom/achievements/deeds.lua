@@ -480,10 +480,11 @@ local function baseVocation(player)
 	return id > 4 and id - 4 or id
 end
 
--- Party with the four vocations, shared experience on, every member on its own connection.
+-- Party with the four vocations, every member on its own connection. Tibia 7.4
+-- has no shared experience, so the party itself is all that is asked.
 local function fullParty(player)
 	local party = player:getParty()
-	if not party or not party:isSharedExperienceActive() then return nil end
+	if not party then return nil end
 	local members = party:getMembers() or {}
 	members[#members + 1] = party:getLeader()
 	local vocations, ips, count = {}, {}, 0
@@ -502,10 +503,11 @@ end
 
 local partyCredited, partyCreditedCount = {}, 0
 
-function D.onKill(player, target)
+-- lured: the town guards hit the monster (no kill counters; a raid still counts).
+function D.onKill(player, target, lured)
 	if not target:isMonster() or target:getMaster() then return end
 	if CampTraining and CampTraining.isDummy(target) then return end
-	if isHuntNight and isHuntNight() then D.add(player, 'nightHunter') end
+	if not lured and isHuntNight and isHuntNight() then D.add(player, 'nightHunter') end
 	local raidName = target.getRaidName and target:getRaidName() or ''
 	if raidName ~= '' then
 		local bit = raidBit(raidName)
@@ -514,7 +516,7 @@ function D.onKill(player, target)
 		end
 	end
 	-- The last hit and the most damage both call onKill: a monster counts once.
-	local members = not partyCredited[target:getId()] and fullParty(player)
+	local members = not lured and not partyCredited[target:getId()] and fullParty(player)
 	if members then
 		partyCredited[target:getId()] = true
 		partyCreditedCount = partyCreditedCount + 1

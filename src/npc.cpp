@@ -240,9 +240,30 @@ void Npc::onCreatureMove(Creature* creature, const Tile* newTile, const Position
 		}
 	}
 
+	if (creature == this && !spectators.empty()) {
+		// The NPC walked: a player it stepped away from can leave the event range
+		// without a move of his own. Only the pointers found in the live list are read.
+		SpectatorVec list;
+		g_game.map.getSpectators(list, getPosition(), true, true);
+		for (auto it = spectators.begin(); it != spectators.end();) {
+			Player* spectator = *it;
+			auto found = list.find(spectator);
+			if (found == list.end() || !isInEventRange(spectator->getPosition())) {
+				it = spectators.erase(it);
+			} else {
+				++it;
+			}
+		}
+		updateIdleStatus();
+	}
+
 	if (creature != this) {
 		if (player) {
-			if (player->canSee(position)) {
+			// The NPC only hears about what happens within the map event range of the
+			// player (Map::getSpectators). A client with a wide viewport still sees the
+			// NPC one step past it: nothing would take the player out of the list again
+			// and the NPC stayed awake (walking, ambient talk) with nobody around.
+			if (isInEventRange(player->getPosition()) && player->canSee(position)) {
 				spectators.insert(player);
 			} else {
 				spectators.erase(player);
@@ -251,6 +272,14 @@ void Npc::onCreatureMove(Creature* creature, const Tile* newTile, const Position
 			updateIdleStatus();
 		}
 	}
+}
+
+bool Npc::isInEventRange(const Position& playerPos) const
+{
+	// Same window as Map::getSpectatorsInternal around the player's position.
+	const int32_t offsetZ = Position::getOffsetZ(playerPos, position);
+	return std::abs(Position::getOffsetX(position, playerPos) - offsetZ) <= Map::maxViewportX &&
+	       std::abs(Position::getOffsetY(position, playerPos) - offsetZ) <= Map::maxViewportY;
 }
 
 void Npc::onCreatureSay(Creature* creature, SpeakClasses type, const std::string& text)

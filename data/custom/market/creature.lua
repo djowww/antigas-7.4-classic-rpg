@@ -274,7 +274,7 @@ local function sendHistory(player,data)
 end
 
 local function context(player)
- local ctx={player=player,bank=player:getBankBalance(),removed={},added={}}
+ local ctx={player=player,bank=player:getBankBalance(),removed={},added={},topped={}}
  function ctx:fail(text) self.error=text;return false end
  function ctx:take(entry,n)
   local copy=entry.stackable and Game.createItem(entry.id,n) or entry.item:clone()
@@ -343,10 +343,32 @@ local function context(player)
   local stackable=ItemType(id):isStackable()
   local depotLimit=self.player:getGroup():getMaxDepotItems()
   if depotLimit==0 then depotLimit=self.player:isPremium() and 2000 or 1000 end
+  -- Fills the open piles of the same item at the top of the depot first, so a
+  -- delivery does not take a new slot each time ("Your depot is full" too early).
+  local function topUp(pileId,amount)
+   local placed=0
+   for slot=0,depot:getSize()-1 do
+    if placed>=amount then break end
+    local pile=depot:getItem(slot)
+    if pile and pile:getId()==pileId and pile:getActionId()==0 then
+     local have=pile:getCount()
+     if have<100 then
+      local k=math.min(100-have,amount-placed)
+      if pile:transform(pileId,have+k) then
+       self.topped[#self.topped+1]={item=pile,id=pileId,count=have}
+       placed=placed+k
+      end
+     end
+    end
+   end
+   return placed
+  end
   if id==GOLD then
    -- Gold arrives as crystal, platinum and gold coins (biggest first).
    for _,denom in ipairs({{CRYSTAL,10000},{PLATINUM,100},{GOLD,1}}) do
     local n=math.floor((count-delivered)/denom[2])
+    local filled=topUp(denom[1],n)
+    delivered=delivered+filled*denom[2];n=n-filled
     while n>0 and #self.added<100 do
      if depot:getItemHoldingCount()>=depotLimit then return delivered end
      local k=math.min(100,n)
@@ -359,6 +381,7 @@ local function context(player)
    end
    return delivered
   end
+  if stackable then delivered=topUp(id,count) end
   while delivered<count and #self.added<100 do
    -- addItemEx has no actor, so enforce the player's total depot limit here.
    if depot:getItemHoldingCount()>=depotLimit then break end
@@ -373,6 +396,7 @@ local function context(player)
  end
  function ctx:undo()
   for i=#self.added,1,-1 do if not self.added[i]:remove() then return false end end
+  for i=#self.topped,1,-1 do local t=self.topped[i] if not t.item:transform(t.id,t.count) then return false end end
   self.player:setBankBalance(self.bank)
   for i=#self.removed,1,-1 do
    local e=self.removed[i]

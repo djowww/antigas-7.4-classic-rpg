@@ -4,6 +4,26 @@ As mudanças de cada dia de trabalho, da mais recente para a mais antiga. As not
 
 ## No servidor oficial
 
+### 2026-12-12
+
+- **Casas:** vender a casa pelo !sellhouse e o aluguel cobrado na subida do servidor agora são gravados na hora; uma queda logo depois duplicava os itens da casa ou cobrava o aluguel de novo. A porta de uma casa livre mostra o preço certo (400 gp por sqm).
+- **Trocas e correio:** a troca entre jogadores grava os dois lados juntos, e um parcel não fica mais na rua quando há um item em cima da caixa de correio.
+- **Save do personagem:** um banco de dados lento por mais de 1 s fazia o save do logout se perder em silêncio; agora o servidor espera mais, tenta de novo e registra o erro.
+- **Morte:** a conquista de 1% a menos de perda descontava 10% (perdia 9% em vez de 9,9%).
+- **Achievements:** kill PvP recusado (mesmo IP ou mesma vítima no dia) não volta mais ao relogar, e fechar o cliente da segunda conta não fura a regra de mesmo IP. Monstro golpeado pelos guardas da cidade não conta para Bestiary, kills, Night Hunter nem Shared Spoils. Shared Spoils não exige mais experiência compartilhada: basta a party com as quatro vocações.
+- **Market:** o Collect completa as pilhas que já estão no depot antes de ocupar um espaço novo.
+- **Monstros e NPCs:** monstro de spawn convencido volta a renascer no lugar; a perseguição dos monstros em passos diagonais foi corrigida; NPC não fica mais andando e falando sozinho depois que um jogador de tela larga se afasta.
+- **Mapa e itens:** a Desert Dungeon Quest não fecha mais a passagem até o restart; corda, pá, picareta e foice não dão mais erro no Use simples; a Disintegrate não destrói itens em cima de um campo sem gastar carga; o baú de exploração é salvo na hora.
+- **Party:** quem sai não continua lendo o canal da party, e ninguém convida a si mesmo.
+- **/globalboost de skill:** a porcentagem vale de verdade (antes, abaixo de 50% não dava nada e acima dobrava).
+- **Cliente (v130):** a placa de FPS e ping não acumula mais um timer por login, o item da loja do NPC mostra a quantidade certa, o minimapa não marca mais baús de quest vazios e o link de pontos da Store só abre em https.
+- **Quest Log:** o baú de quest que só guardava um item aposentado saiu do Quest Log, como os outros 11.
+
+### 2026-12-11
+
+- **Casas por tamanho:** a casa custa 400 gp por sqm e a compra já vale como a primeira semana de aluguel.
+- **Veneno, fogo e energia:** a cura dessas condições funciona na hora mesmo com o personagem em exhaust.
+
 ### 2026-12-10
 
 - **Pastas organizadas (devs):** os sistemas próprios saíram das subpastas `custom/` de actions, creaturescripts, globalevents, talkactions, movements, chatchannels e lib e foram para `data/custom/<sistema>/`, uma pasta por sistema com tudo junto (`lib.lua`, `creature.lua`, `action.lua`, `globalevent.lua`, `talkaction.lua`). As pastas do TFS ficam só com os scripts da base 7.4. Nos XMLs, script com caminho começando em `data/` é lido a partir da pasta do servidor. `tools/` dividido em `generate/` e `lint/`.

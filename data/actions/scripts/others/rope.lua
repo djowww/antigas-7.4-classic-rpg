@@ -9,6 +9,10 @@ local holeSpots = {
 }
  
 function onUse(player, item, fromPosition, target, toPosition)
+    -- A plain "Use" (no crosshair) comes without a target, as a plain table.
+    if not target or type(target.isItem) ~= "function" then
+        return false
+    end
     local tile = Tile(toPosition)
     if not tile then
         return false

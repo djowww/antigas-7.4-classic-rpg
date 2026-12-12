@@ -61,7 +61,8 @@ class Guild
 
 	private:
 		std::list<Player*> membersOnline;
-		std::vector<GuildRank> ranks;
+		// list, not vector: players keep GuildRank pointers and addRank must not move them
+		std::list<GuildRank> ranks;
 		std::string name;
 		uint32_t id;
 		uint32_t memberCount = 0;
