@@ -1,0 +1,7 @@
+# written by the editor on first start (copied from rme-default.cfg) and its user data
+rme.cfg
+data/user/
+build/__pycache__/
+
+# the editor itself is committed (the root .gitignore drops *.exe)
+!Antigas Map Editor.exe

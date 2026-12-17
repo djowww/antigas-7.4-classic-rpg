@@ -17,3 +17,7 @@ Preserve os cabeçalhos de copyright e licença e os demais créditos existentes
 O snapshot do cliente contém arquivos de uma distribuição baseada em OTClient e modificações específicas deste projeto. Preserve os avisos presentes nesses arquivos e consulte os termos da base utilizada ao preparar uma distribuição completa.
 
 A presença de mapas, definições de itens, NPCs, imagens, estilos ou outros assets neste repositório não estabelece, por si só, uma licença de redistribuição para esse conteúdo. Os termos declarados nos cabeçalhos C++ não comprovam direitos sobre todos os assets ou trabalhos de terceiros. Verifique a procedência e os termos aplicáveis a cada componente antes de redistribuí-lo.
+
+## Perfil do Remere's Map Editor
+
+Os arquivos de pincéis, bordas, paredes, doodads e paletas em [tools/editors/map-editor/data](tools/editors/map-editor/data) foram gerados a partir dos dados 7.60 do **Remere's Map Editor** ([hjnilsson/rme](https://github.com/hjnilsson/rme)), distribuído sob a **GNU General Public License, versão 3**, com os ids de item traduzidos para os deste servidor. O `Antigas Map Editor.exe` é o RME 3.7 compilado com o patch [tools/editors/map-editor/build/rme-3.7-antigas.patch](tools/editors/map-editor/build/rme-3.7-antigas.patch) (mesma licença; código-fonte original na tag v3.7 do hjnilsson/rme e o script de compilação ao lado do patch).

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigas Item Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark">◆</span> Antigas Item Editor <span class="sub">items.otb + items.xml</span></div>
+  <div class="actions">
+    <button id="open-items" title="Pick the data/items folder of the server">Open data/items</button>
+    <button id="open-client" title="Pick the folder with Tibia.dat and Tibia.spr (client/data/things/772)">Open client sprites</button>
+    <label class="button ghost" title="Or pick the files one by one: items.otb, items.xml, Tibia.dat, Tibia.spr, retired-items.json">Files…<input id="file-input" type="file" multiple hidden></label>
+    <span class="sep"></span>
+    <button id="btn-problems" class="ghost">Problems <b id="problem-count">0</b></button>
+    <button id="btn-save" class="primary" disabled>Save</button>
+  </div>
+</header>
+
+<main id="app" class="empty">
+  <section id="welcome" class="welcome">
+    <h1>Edit the items of Antigas 7.4</h1>
+    <p>Map flags (<code>items.otb</code>) and game attributes (<code>items.xml</code>) of each item in one place, with the client sprite and a check that catches broken ids before the server does.</p>
+    <ol>
+      <li><b>Open data/items</b> and pick the <code>data/items</code> folder of the repository.</li>
+      <li><b>Open client sprites</b> and pick the folder with <code>Tibia.dat</code> and <code>Tibia.spr</code> (in the local package: <code>local/client/data/things/772</code>).</li>
+      <li>Edit, then <b>Save</b>. Both files are written back in the same format, so <code>git diff</code> only shows what you changed.</li>
+    </ol>
+    <p class="hint">Drop the files on this page also works. Chrome or Edge save straight into the folder; other browsers download the two files.</p>
+    <div id="drop" class="drop">Drop items.otb, items.xml, Tibia.dat, Tibia.spr here</div>
+  </section>
+
+  <aside id="list-pane" class="list-pane">
+    <div class="list-tools">
+      <input id="search" type="search" placeholder="Search id or name" autocomplete="off">
+      <select id="filter">
+        <option value="active">Items in use</option>
+        <option value="all">All, with retired</option>
+        <option value="changed">Changed</option>
+        <option value="problems">With problems</option>
+        <option value="custom">Server-only (disguise)</option>
+      </select>
+    </div>
+    <div id="list-count" class="list-count"></div>
+    <div id="list" class="list" tabindex="0"><div id="list-inner"></div></div>
+  </aside>
+
+  <section id="detail" class="detail"></section>
+
+  <aside id="problems" class="problems" hidden>
+    <div class="problems-head"><b>Problems</b><button id="close-problems" class="ghost small">Close</button></div>
+    <div id="problem-list"></div>
+  </aside>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

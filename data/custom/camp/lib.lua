@@ -352,7 +352,9 @@ function C.onLogin(player)
 end
 
 function C.onExtendedOpcode(player, opcode, buffer)
-	if opcode ~= C.OPCODE or type(buffer) ~= "string" then
+	-- "train|distance" is the longest request. A long buffer made the pattern
+	-- below backtrack for seconds and froze the whole server (60 KB: 14 s).
+	if opcode ~= C.OPCODE or type(buffer) ~= "string" or #buffer > 32 then
 		return
 	end
 	local action, key = buffer:match("^(%a+)|?(%a*)$")

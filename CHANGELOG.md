@@ -4,6 +4,13 @@ As mudanças de cada dia de trabalho, da mais recente para a mais antiga. As not
 
 ## No servidor oficial
 
+### 2026-12-17
+
+- **Editores de mapa e de itens (devs):** `tools/editors/map-editor/Antigas Map Editor.exe` é o Remere's Map Editor 3.7 pronto para o servidor: abre o `data/world/map.otbm` direto, guarda chaves, portas e baús de quest ao salvar, tem 14 abas com todos os itens do servidor, monstros e NPCs, o Item Editor (`items.otb` + `items.xml`) numa janela própria e um simulador de caminhada que segue escadas, buracos, escadas de mão, cordas e teleportes do servidor e mostra o que está quebrado. `tools/editors/item-editor` é a versão do Item Editor no navegador. Guia em `docs/dev-tools.md`.
+- **Servidor travando:** um pedido forjado do Tournament Camp congelava o servidor inteiro por vários segundos, e a lista do Market congelava tudo com muitos jogadores olhando ao mesmo tempo (testado com 150 jogadores: agora responde em 11 ms). O pedido das lojas de móveis ganhou o mesmo limite de tamanho.
+- **Loot na tela (cliente v131):** opção nova em Options > Console, "Show loot on screen", para todos os jogadores: cada loot aparece também no centro da tela, acima do personagem, com as cores de raridade (até 3 linhas, somem sozinhas). Vem desligada.
+- **Create Account no cliente (v132):** o botão Create Account da tela de login abre uma janela no próprio cliente (número da conta, senha duas vezes, nome e sexo do personagem). A conta é criada pelo cadastro do site e o login já vem preenchido.
+
 ### 2026-12-12
 
 - **Casas:** vender a casa pelo !sellhouse e o aluguel cobrado na subida do servidor agora são gravados na hora; uma queda logo depois duplicava os itens da casa ou cobrava o aluguel de novo. A porta de uma casa livre mostra o preço certo (400 gp por sqm).

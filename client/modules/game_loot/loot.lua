@@ -6,6 +6,9 @@ local fallbackTextColors = {'#86C39A', '#87AFD4', '#B59ACD', '#D9BE7B', '#D38B83
 local neutral = '#C8CED8'
 local markers, seen, seenOrder = {}, {}, {}
 local pulseEvent, helloEvent, ready, helloAttempts
+-- Optional on-screen copy of the Loot channel (Options > Console).
+local SCREEN_LINES, SCREEN_MIN_MS, SCREEN_MAX_MS = 3, 3500, 7000
+local screenPanel
 
 local function integer(value, minimum, maximum)
   return type(value) == 'number' and value == math.floor(value) and value >= minimum and value <= maximum
@@ -167,11 +170,60 @@ local function validLoot(data)
   return true
 end
 
+local function screenEnabled()
+  local options = modules.client_options
+  return options and options.getOption and options.getOption('showLootOnScreen') == true
+end
+
+local function clearScreen()
+  if screenPanel and not screenPanel:isDestroyed() then screenPanel:destroy() end
+  screenPanel = nil
+end
+
+local function getScreenPanel()
+  if screenPanel and not screenPanel:isDestroyed() then return screenPanel end
+  local interface = modules.game_interface
+  local root = interface and interface.getRootPanel and interface.getRootPanel()
+  if not root or not root:getChildById('gameMapPanel') then return nil end
+  screenPanel = g_ui.createWidget('UIWidget', root)
+  screenPanel:setId('lootScreenPanel')
+  screenPanel:setPhantom(true)
+  screenPanel:setFocusable(false)
+  screenPanel:setWidth(360)
+  screenPanel:addAnchor(AnchorHorizontalCenter, 'gameMapPanel', AnchorHorizontalCenter)
+  -- Above the character, clear of the native center messages.
+  screenPanel:addAnchor(AnchorBottom, 'gameMapPanel', AnchorVerticalCenter)
+  screenPanel:setMarginBottom(72)
+  local layout = UIVerticalLayout.create(screenPanel)
+  layout:setFitChildren(true)
+  screenPanel:setLayout(layout)
+  return screenPanel
+end
+
+local function showOnScreen(rich, plain)
+  local panel = getScreenPanel()
+  if not panel then return end
+  while panel:getChildCount() >= SCREEN_LINES do panel:getFirstChild():destroy() end
+  local label = g_ui.createWidget('UILabel', panel)
+  label:setPhantom(true)
+  label:setFont('verdana-11px-rounded')
+  label:setTextAlign(AlignCenter)
+  label:setTextWrap(true)
+  label:setTextAutoResize(true)
+  label:setMarginBottom(2)
+  label:setColoredText(rich)
+  local duration = math.min(math.max(#plain * 50, SCREEN_MIN_MS), SCREEN_MAX_MS)
+  scheduleEvent(function()
+    if not label:isDestroyed() then label:destroy() end
+  end, duration)
+end
+
 local function showLoot(data)
   local console = modules.game_console
   local tab = console.getChannelTab(CHANNEL)
+  local onScreen = #data.items > 0 and screenEnabled()
   -- The server owns this channel. If the player closed it, keep it closed.
-  if not tab then return end
+  if not tab and not onScreen then return end
   local rich, plain = {}, {}
   local function append(text, color)
     rich[#rich+1], rich[#rich+2] = text, color
@@ -187,7 +239,9 @@ local function showLoot(data)
     append(item.name, color)
   end
   if data.omitted and data.omitted > 0 then append(', ... +' .. data.omitted .. ' items', neutral) end
-  console.addTabText(table.concat(plain), {color=neutral}, tab, nil, rich)
+  local text = table.concat(plain)
+  if tab then console.addTabText(text, {color=neutral}, tab, nil, rich) end
+  if onScreen then showOnScreen(rich, text) end
 end
 
 function onOpcode(protocol, opcode, buffer)
@@ -226,6 +280,7 @@ function reset()
   if pulseEvent then removeEvent(pulseEvent); pulseEvent = nil end
   if helloEvent then removeEvent(helloEvent); helloEvent = nil end
   for _, entry in pairs(markers) do clearMark(entry) end
+  clearScreen()
   markers, seen, seenOrder, ready, helloAttempts = {}, {}, {}, false, 0
 end
 

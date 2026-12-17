@@ -522,7 +522,7 @@ function F.wrap(player, position, itemId)
 end
 
 function F.onExtendedOpcode(player, opcode, buffer)
-	if opcode ~= F.OPCODE then
+	if opcode ~= F.OPCODE or type(buffer) ~= "string" or #buffer > 64 then
 		return
 	end
 	local now = os.time()

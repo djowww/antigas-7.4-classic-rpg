@@ -1,0 +1,106 @@
+CreateAccountLabel < Label
+  color: #BFBFBF
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.top: prev.bottom
+  margin-top: 8
+  text-auto-resize: true
+
+CreateAccountEdit < TextEdit
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.top: prev.bottom
+  margin-top: 2
+  height: 18
+
+CreateAccountWindow < MainWindow
+  id: createAccountWindow
+  !text: tr('Create Account')
+  size: 260 380
+  @onEscape: CreateAccount.hide()
+  @onEnter: CreateAccount.submit()
+
+  Label
+    id: introLabel
+    !text: tr('Your account number is what you type to log in.')
+    color: #BFBFBF
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    text-wrap: true
+    text-auto-resize: true
+
+  CreateAccountLabel
+    !text: tr('Account number (6 to 9 digits):')
+
+  CreateAccountEdit
+    id: accountEdit
+    max-length: 9
+
+  CreateAccountLabel
+    !text: tr('Password (8 to 64 characters):')
+
+  PasswordTextEdit
+    id: passwordEdit
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 2
+    height: 18
+    max-length: 64
+
+  CreateAccountLabel
+    !text: tr('Repeat password:')
+
+  PasswordTextEdit
+    id: passwordConfirmEdit
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 2
+    height: 18
+    max-length: 64
+
+  CreateAccountLabel
+    !text: tr('Character name:')
+
+  CreateAccountEdit
+    id: characterEdit
+    max-length: 25
+
+  CreateAccountLabel
+    !text: tr('Sex:')
+
+  ComboBox
+    id: sexBox
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 2
+
+  Label
+    id: statusLabel
+    color: #E0B040
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 8
+    text-wrap: true
+    text-auto-resize: true
+
+  Button
+    id: cancelButton
+    !text: tr('Cancel')
+    width: 64
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    @onClick: CreateAccount.hide()
+
+  Button
+    id: createButton
+    !text: tr('Create')
+    width: 64
+    anchors.right: prev.left
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    @onClick: CreateAccount.submit()

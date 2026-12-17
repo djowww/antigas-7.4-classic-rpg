@@ -1,0 +1,502 @@
+<creatures>
+	<creature name="amazon" type="monster" looktype="137" lookhead="113" lookbody="120" looklegs="95" lookfeet="115"/>
+	<creature name="ancient scarab" type="monster" looktype="79" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="apocalypse" type="monster" looktype="35" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="archery target" type="monster" looktype="269" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="assassin" type="monster" looktype="129" lookhead="95" lookbody="95" looklegs="95" lookfeet="95"/>
+	<creature name="badger" type="monster" looktype="105" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bandit" type="monster" looktype="129" lookhead="58" lookbody="40" looklegs="24" lookfeet="95"/>
+	<creature name="banshee" type="monster" looktype="78" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bat" type="monster" looktype="122" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bazir" type="monster" looktype="35" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bear" type="monster" looktype="16" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="behemoth" type="monster" looktype="55" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="beholder" type="monster" looktype="17" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="black knight" type="monster" looktype="131" lookhead="95" lookbody="95" looklegs="95" lookfeet="95"/>
+	<creature name="black sheep" type="monster" looktype="13" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="blue djinn" type="monster" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bonebeast" type="monster" looktype="101" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bug" type="monster" looktype="45" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="blue butterfly" type="monster" looktype="227" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="purple butterfly" type="monster" looktype="213" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="red butterfly" type="monster" looktype="228" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="carniphila" type="monster" looktype="120" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="cave rat" type="monster" looktype="56" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="centipede" type="monster" looktype="124" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="chicken" type="monster" looktype="111" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="cobra" type="monster" looktype="81" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="crab" type="monster" looktype="112" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="crocodile" type="monster" looktype="119" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="crypt shambler" type="monster" looktype="100" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="cyclops" type="monster" looktype="22" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="cyclops drone" type="monster" looktype="258" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="cyclops smith" type="monster" looktype="257" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dark monk" type="monster" looktype="225" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="deathslicer" type="monster" looktype="102" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="deer" type="monster" looktype="31" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="demodras" type="monster" looktype="204" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="demon" type="monster" looktype="35" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="demon skeleton" type="monster" looktype="37" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dharalion" type="monster" looktype="203" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dog" type="monster" looktype="32" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dragon" type="monster" looktype="34" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dragon lord" type="monster" looktype="39" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dwarf" type="monster" looktype="69" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dwarf geomancer" type="monster" looktype="66" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dwarf guard" type="monster" looktype="70" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dwarf soldier" type="monster" looktype="71" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dworc fleshhunter" type="monster" looktype="215" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dworc venomsniper" type="monster" looktype="216" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dworc voodoomaster" type="monster" looktype="214" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="efreet" type="monster" looktype="103" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="elder beholder" type="monster" looktype="108" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="elephant" type="monster" looktype="211" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="elf" type="monster" looktype="62" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="elf arcanist" type="monster" looktype="63" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="elf scout" type="monster" looktype="64" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="the evil eye" type="monster" looktype="210" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="fernfang" type="monster" looktype="206" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ferumbras" type="monster" looktype="145" lookhead="57" lookbody="113" looklegs="95" lookfeet="113"/>
+	<creature name="fire devil" type="monster" looktype="40" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="fire elemental" type="monster" looktype="49" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="flamethrower" type="monster" looktype="0" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="flamingo" type="monster" looktype="212" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="frost troll" type="monster" looktype="53" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="gamemaster" type="monster" looktype="75" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="gargoyle" type="monster" looktype="95" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="gazer" type="monster" looktype="109" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ghost" type="monster" looktype="48" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ghoul" type="monster" looktype="18" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="giant spider" type="monster" looktype="38" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="goblin" type="monster" looktype="61" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="green djinn" type="monster" looktype="51" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="grorlam" type="monster" looktype="205" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="the halloween hare" type="monster" looktype="74" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="hero" type="monster" looktype="73" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="the horned fox" type="monster" looktype="202" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="horse" type="monster" looktype="242" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="hunter" type="monster" looktype="129" lookhead="95" lookbody="116" looklegs="120" lookfeet="115"/>
+	<creature name="hyaena" type="monster" looktype="94" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="hydra" type="monster" looktype="121" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="illusion" type="monster" looktype="107" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="infernatil" type="monster" looktype="35" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="kongra" type="monster" looktype="116" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="larva" type="monster" looktype="82" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lich" type="monster" looktype="99" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lion" type="monster" looktype="41" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lizard sentinel" type="monster" looktype="114" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lizard snakecharmer" type="monster" looktype="115" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lizard templar" type="monster" looktype="113" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="magicthrower" type="monster" looktype="0" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="marid" type="monster" looktype="104" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="merlkin" type="monster" looktype="117" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="midnight panther" type="monster" looktype="240" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="mimic" type="monster" looktype="92" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="minotaur" type="monster" looktype="25" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="minotaur archer" type="monster" looktype="24" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="minotaur guard" type="monster" looktype="29" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="minotaur mage" type="monster" looktype="23" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="monk" type="monster" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="morgaroth" type="monster" looktype="35" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="mummy" type="monster" looktype="65" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="general murius" type="monster" looktype="207" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="necromancer" type="monster" looktype="9" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="necropharus" type="monster" looktype="209" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="nightmare" type="monster" looktype="261" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="the old widow" type="monster" looktype="208" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc" type="monster" looktype="5" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc berserker" type="monster" looktype="8" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc leader" type="monster" looktype="59" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc rider" type="monster" looktype="4" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc shaman" type="monster" looktype="6" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc spearman" type="monster" looktype="50" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc warlord" type="monster" looktype="2" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orc warrior" type="monster" looktype="7" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="orshabaal" type="monster" looktype="201" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="panda" type="monster" looktype="123" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="parrot" type="monster" looktype="217" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ashmunrah" type="monster" looktype="91" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dipthrah" type="monster" looktype="87" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="mahrdis" type="monster" looktype="86" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="morguthis" type="monster" looktype="84" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="omruc" type="monster" looktype="90" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="rahemos" type="monster" looktype="88" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="thalas" type="monster" looktype="89" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="vashresamun" type="monster" looktype="85" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="pig" type="monster" looktype="60" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="plaguethrower" type="monster" looktype="0" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="poison spider" type="monster" looktype="36" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="polar bear" type="monster" looktype="42" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="priestess" type="monster" looktype="58" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="rabbit" type="monster" looktype="74" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="rat" type="monster" looktype="21" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="rotworm" type="monster" looktype="26" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="scarab" type="monster" looktype="83" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="scorpion" type="monster" looktype="43" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="serpent spawn" type="monster" looktype="220" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="sheep" type="monster" looktype="14" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="shredderthrower" type="monster" looktype="0" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="sibang" type="monster" looktype="118" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="skeleton" type="monster" looktype="33" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="skunk" type="monster" looktype="106" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="slime" type="monster" looktype="19" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="smuggler" type="monster" looktype="134" lookhead="95" lookbody="0" looklegs="113" lookfeet="115"/>
+	<creature name="snake" type="monster" looktype="28" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="sparring dummy" type="monster" looktype="268" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="spider" type="monster" looktype="30" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="spit nettle" type="monster" looktype="221" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="stalker" type="monster" looktype="128" lookhead="97" lookbody="116" looklegs="95" lookfeet="95"/>
+	<creature name="stone golem" type="monster" looktype="67" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="swamp troll" type="monster" looktype="76" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="tarantula" type="monster" looktype="219" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="target dummy" type="monster" looktype="267" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="terror bird" type="monster" looktype="218" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="tiger" type="monster" looktype="125" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="troll" type="monster" looktype="15" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="valkyrie" type="monster" looktype="139" lookhead="113" lookbody="38" looklegs="76" lookfeet="96"/>
+	<creature name="vampire" type="monster" looktype="68" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="warlock" type="monster" looktype="130" lookhead="0" lookbody="52" looklegs="128" lookfeet="95"/>
+	<creature name="war wolf" type="monster" looktype="3" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="wasp" type="monster" looktype="44" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="wild warrior" type="monster" looktype="131" lookhead="38" lookbody="38" looklegs="38" lookfeet="38"/>
+	<creature name="winter wolf" type="monster" looktype="52" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="witch" type="monster" looktype="54" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="wolf" type="monster" looktype="27" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="yeti" type="monster" looktype="110" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="adrenius" type="npc" looktype="9" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ahmet" type="npc" looktype="130" lookhead="38" lookbody="40" looklegs="39" lookfeet="114"/>
+	<creature name="albert" type="npc" looktype="130" lookhead="78" lookbody="0" looklegs="49" lookfeet="95"/>
+	<creature name="aldee" type="npc" looktype="128" lookhead="97" lookbody="77" looklegs="87" lookfeet="115"/>
+	<creature name="aldo" type="npc" looktype="128" lookhead="40" lookbody="37" looklegs="116" lookfeet="76"/>
+	<creature name="alesar" type="npc" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="alexander" type="npc" looktype="130" lookhead="96" lookbody="63" looklegs="71" lookfeet="97"/>
+	<creature name="alia" type="npc" looktype="138" lookhead="96" lookbody="95" looklegs="0" lookfeet="95"/>
+	<creature name="allen" type="npc" looktype="128" lookhead="76" lookbody="43" looklegs="38" lookfeet="76"/>
+	<creature name="alwin" type="npc" looktype="131" lookhead="113" lookbody="113" looklegs="113" lookfeet="115"/>
+	<creature name="amanda" type="npc" looktype="138" lookhead="96" lookbody="95" looklegs="0" lookfeet="95"/>
+	<creature name="amber" type="npc" looktype="137" lookhead="59" lookbody="113" looklegs="132" lookfeet="76"/>
+	<creature name="anerui" type="npc" looktype="63" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="aneus" type="npc" looktype="129" lookhead="0" lookbody="50" looklegs="58" lookfeet="116"/>
+	<creature name="angelina" type="npc" looktype="136" lookhead="57" lookbody="79" looklegs="98" lookfeet="95"/>
+	<creature name="angus" type="npc" looktype="133" lookhead="57" lookbody="113" looklegs="95" lookfeet="113"/>
+	<creature name="apparition" type="npc" looktype="48" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="arito" type="npc" looktype="132" lookhead="59" lookbody="74" looklegs="62" lookfeet="115"/>
+	<creature name="arkhothep" type="npc" looktype="91" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="arnold" type="npc" looktype="131" lookhead="113" lookbody="113" looklegs="113" lookfeet="115"/>
+	<creature name="aruda" type="npc" looktype="140" lookhead="77" lookbody="83" looklegs="79" lookfeet="95"/>
+	<creature name="ashtamor" type="npc" looktype="130" lookhead="19" lookbody="114" looklegs="76" lookfeet="114"/>
+	<creature name="asima" type="npc" looktype="138" lookhead="97" lookbody="70" looklegs="94" lookfeet="76"/>
+	<creature name="asrak" type="npc" looktype="29" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="avar" type="npc" looktype="73" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="azil" type="npc" looktype="129" lookhead="95" lookbody="10" looklegs="12" lookfeet="119"/>
+	<creature name="baaleal" type="npc" looktype="51" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bambi" type="npc" looktype="139" lookhead="96" lookbody="19" looklegs="68" lookfeet="95"/>
+	<creature name="bansheequeen" type="npc" looktype="78" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="barbara" type="npc" looktype="139" lookhead="78" lookbody="52" looklegs="64" lookfeet="115"/>
+	<creature name="bashira" type="npc" looktype="144" lookhead="78" lookbody="62" looklegs="97" lookfeet="76"/>
+	<creature name="basilisk" type="npc" looktype="28" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="baxter" type="npc" looktype="131" lookhead="96" lookbody="29" looklegs="29" lookfeet="115"/>
+	<creature name="beatrice" type="npc" looktype="136" lookhead="96" lookbody="102" looklegs="69" lookfeet="95"/>
+	<creature name="benjamin" type="npc" looktype="128" lookhead="116" lookbody="79" looklegs="117" lookfeet="76"/>
+	<creature name="bezil" type="npc" looktype="160" lookhead="116" lookbody="79" looklegs="117" lookfeet="57"/>
+	<creature name="bigben" type="npc" looktype="22" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="billy" type="npc" looktype="128" lookhead="58" lookbody="63" looklegs="58" lookfeet="115"/>
+	<creature name="blindorc" type="npc" looktype="5" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="blindprophet" type="npc" looktype="117" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="blood" type="npc" looktype="131" lookhead="76" lookbody="38" looklegs="38" lookfeet="76"/>
+	<creature name="blossom" type="npc" looktype="139" lookhead="96" lookbody="19" looklegs="63" lookfeet="95"/>
+	<creature name="bonifacius" type="npc" looktype="128" lookhead="59" lookbody="82" looklegs="58" lookfeet="95"/>
+	<creature name="boozer" type="npc" looktype="128" lookhead="76" lookbody="20" looklegs="116" lookfeet="76"/>
+	<creature name="boques" type="npc" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="borkas" type="npc" looktype="128" lookhead="77" lookbody="43" looklegs="38" lookfeet="76"/>
+	<creature name="bozo" type="npc" looktype="128" lookhead="86" lookbody="93" looklegs="82" lookfeet="79"/>
+	<creature name="brasith" type="npc" looktype="144" lookhead="60" lookbody="94" looklegs="58" lookfeet="76"/>
+	<creature name="brengus" type="npc" looktype="132" lookhead="79" lookbody="57" looklegs="57" lookfeet="95"/>
+	<creature name="brewster" type="npc" looktype="133" lookhead="57" lookbody="115" looklegs="115" lookfeet="95"/>
+	<creature name="briasol" type="npc" looktype="144" lookhead="3" lookbody="86" looklegs="87" lookfeet="76"/>
+	<creature name="brodrosch" type="npc" looktype="66" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="bruno" type="npc" looktype="128" lookhead="113" lookbody="10" looklegs="95" lookfeet="95"/>
+	<creature name="budrik" type="npc" looktype="160" lookhead="94" lookbody="76" looklegs="58" lookfeet="95"/>
+	<creature name="bunny" type="npc" looktype="139" lookhead="96" lookbody="3" looklegs="79" lookfeet="115"/>
+	<creature name="busty" type="npc" looktype="139" lookhead="96" lookbody="19" looklegs="66" lookfeet="95"/>
+	<creature name="campherald" type="npc" looktype="130" lookhead="79" lookbody="105" looklegs="105" lookfeet="95"/>
+	<creature name="captain1" type="npc" looktype="129" lookhead="19" lookbody="69" looklegs="107" lookfeet="50"/>
+	<creature name="captain2" type="npc" looktype="129" lookhead="96" lookbody="113" looklegs="95" lookfeet="115"/>
+	<creature name="captain3" type="npc" looktype="129" lookhead="60" lookbody="113" looklegs="95" lookfeet="115"/>
+	<creature name="captain4" type="npc" looktype="129" lookhead="19" lookbody="113" looklegs="95" lookfeet="115"/>
+	<creature name="captain5" type="npc" looktype="129" lookhead="19" lookbody="113" looklegs="95" lookfeet="115"/>
+	<creature name="captain6" type="npc" looktype="128" lookhead="79" lookbody="10" looklegs="127" lookfeet="127"/>
+	<creature name="captain7" type="npc" looktype="134" lookhead="95" lookbody="10" looklegs="56" lookfeet="77"/>
+	<creature name="carina" type="npc" looktype="138" lookhead="97" lookbody="70" looklegs="94" lookfeet="76"/>
+	<creature name="charles" type="npc" looktype="134" lookhead="57" lookbody="29" looklegs="95" lookfeet="98"/>
+	<creature name="chatterbone" type="npc" looktype="18" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="chemar" type="npc" looktype="130" lookhead="95" lookbody="3" looklegs="14" lookfeet="76"/>
+	<creature name="chephan" type="npc" looktype="128" lookhead="2" lookbody="26" looklegs="115" lookfeet="76"/>
+	<creature name="chester" type="npc" looktype="131" lookhead="10" lookbody="28" looklegs="47" lookfeet="95"/>
+	<creature name="christoph" type="npc" looktype="131" lookhead="113" lookbody="113" looklegs="113" lookfeet="115"/>
+	<creature name="chrystal" type="npc" looktype="136" lookhead="116" lookbody="79" looklegs="117" lookfeet="76"/>
+	<creature name="cipfried" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="cityguard" type="npc" looktype="131" lookhead="76" lookbody="38" looklegs="76" lookfeet="95"/>
+	<creature name="clark" type="npc" looktype="129" lookhead="19" lookbody="79" looklegs="98" lookfeet="95"/>
+	<creature name="clyde" type="npc" looktype="128" lookhead="98" lookbody="40" looklegs="48" lookfeet="95"/>
+	<creature name="cornelia" type="npc" looktype="139" lookhead="95" lookbody="57" looklegs="102" lookfeet="115"/>
+	<creature name="costello" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="crone" type="npc" looktype="78" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dabui" type="npc" looktype="129" lookhead="95" lookbody="10" looklegs="26" lookfeet="76"/>
+	<creature name="dagomir" type="npc" looktype="130" lookhead="0" lookbody="2" looklegs="41" lookfeet="76"/>
+	<creature name="dallheim" type="npc" looktype="131" lookhead="76" lookbody="38" looklegs="76" lookfeet="95"/>
+	<creature name="dane" type="npc" looktype="136" lookhead="79" lookbody="58" looklegs="86" lookfeet="96"/>
+	<creature name="daniel" type="npc" looktype="73" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dario" type="npc" looktype="144" lookhead="3" lookbody="58" looklegs="41" lookfeet="115"/>
+	<creature name="demongrd" type="npc" looktype="131" lookhead="113" lookbody="113" looklegs="94" lookfeet="113"/>
+	<creature name="demonskeleton" type="npc" looktype="37" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dermot" type="npc" looktype="129" lookhead="76" lookbody="49" looklegs="19" lookfeet="95"/>
+	<creature name="digger" type="npc" looktype="9" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dixi" type="npc" looktype="136" lookhead="96" lookbody="99" looklegs="76" lookfeet="115"/>
+	<creature name="djema" type="npc" looktype="136" lookhead="77" lookbody="9" looklegs="86" lookfeet="131"/>
+	<creature name="don" type="npc" looktype="128" lookhead="41" lookbody="94" looklegs="79" lookfeet="76"/>
+	<creature name="dove" type="npc" looktype="136" lookhead="59" lookbody="86" looklegs="106" lookfeet="115"/>
+	<creature name="duria" type="npc" looktype="70" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="dustrunner" type="npc" looktype="32" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ebenizer" type="npc" looktype="128" lookhead="59" lookbody="95" looklegs="87" lookfeet="76"/>
+	<creature name="edala" type="npc" looktype="63" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="eddy" type="npc" looktype="128" lookhead="60" lookbody="64" looklegs="0" lookfeet="95"/>
+	<creature name="edoch" type="npc" looktype="129" lookhead="95" lookbody="0" looklegs="40" lookfeet="116"/>
+	<creature name="edowir" type="npc" looktype="130" lookhead="0" lookbody="58" looklegs="96" lookfeet="95"/>
+	<creature name="edvard" type="npc" looktype="128" lookhead="59" lookbody="115" looklegs="96" lookfeet="95"/>
+	<creature name="elane" type="npc" looktype="137" lookhead="113" lookbody="63" looklegs="120" lookfeet="119"/>
+	<creature name="elathriel" type="npc" looktype="64" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="elfguard" type="npc" looktype="63" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="elvith" type="npc" looktype="144" lookhead="76" lookbody="3" looklegs="0" lookfeet="76"/>
+	<creature name="eremo" type="npc" looktype="130" lookhead="0" lookbody="109" looklegs="128" lookfeet="95"/>
+	<creature name="eroth" type="npc" looktype="63" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="etzel" type="npc" looktype="66" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="eva" type="npc" looktype="136" lookhead="96" lookbody="60" looklegs="95" lookfeet="0"/>
+	<creature name="fahradin" type="npc" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="falk" type="npc" looktype="131" lookhead="76" lookbody="11" looklegs="11" lookfeet="76"/>
+	<creature name="faluae" type="npc" looktype="62" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="feizuhl" type="npc" looktype="133" lookhead="98" lookbody="116" looklegs="43" lookfeet="95"/>
+	<creature name="fenbala" type="npc" looktype="139" lookhead="77" lookbody="52" looklegs="64" lookfeet="115"/>
+	<creature name="fenech" type="npc" looktype="132" lookhead="76" lookbody="40" looklegs="49" lookfeet="117"/>
+	<creature name="ferks" type="npc" looktype="128" lookhead="78" lookbody="52" looklegs="118" lookfeet="115"/>
+	<creature name="ferryman1" type="npc" looktype="129" lookhead="114" lookbody="113" looklegs="68" lookfeet="67"/>
+	<creature name="ferryman2" type="npc" looktype="129" lookhead="79" lookbody="113" looklegs="68" lookfeet="67"/>
+	<creature name="ferryman3" type="npc" looktype="129" lookhead="77" lookbody="113" looklegs="68" lookfeet="67"/>
+	<creature name="ferryman4" type="npc" looktype="129" lookhead="19" lookbody="113" looklegs="68" lookfeet="67"/>
+	<creature name="ferrymanjack" type="npc" looktype="132" lookhead="19" lookbody="70" looklegs="95" lookfeet="115"/>
+	<creature name="frans" type="npc" lookitem="3114"/>
+	<creature name="frodo" type="npc" looktype="128" lookhead="58" lookbody="68" looklegs="109" lookfeet="131"/>
+	<creature name="gabel" type="npc" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="gail" type="npc" looktype="140" lookhead="77" lookbody="64" looklegs="52" lookfeet="95"/>
+	<creature name="galuna" type="npc" looktype="137" lookhead="40" lookbody="96" looklegs="95" lookfeet="96"/>
+	<creature name="gamel" type="npc" looktype="129" lookhead="79" lookbody="132" looklegs="115" lookfeet="116"/>
+	<creature name="gamon" type="npc" looktype="128" lookhead="97" lookbody="58" looklegs="105" lookfeet="120"/>
+	<creature name="gatekeeper" type="npc" lookitem="2031"/>
+	<creature name="gorn" type="npc" looktype="129" lookhead="58" lookbody="68" looklegs="101" lookfeet="95"/>
+	<creature name="graubart" type="npc" looktype="128" lookhead="98" lookbody="87" looklegs="12" lookfeet="114"/>
+	<creature name="gregor" type="npc" looktype="131" lookhead="38" lookbody="38" looklegs="38" lookfeet="38"/>
+	<creature name="grof" type="npc" looktype="131" lookhead="19" lookbody="19" looklegs="19" lookfeet="19"/>
+	<creature name="gundralph" type="npc" looktype="9" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="gurbasch" type="npc" looktype="66" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="habdel" type="npc" looktype="129" lookhead="95" lookbody="2" looklegs="0" lookfeet="97"/>
+	<creature name="hagor" type="npc" looktype="129" lookhead="19" lookbody="58" looklegs="105" lookfeet="94"/>
+	<creature name="hairycles" type="npc" looktype="117" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="halif" type="npc" looktype="128" lookhead="95" lookbody="2" looklegs="10" lookfeet="131"/>
+	<creature name="hanna" type="npc" looktype="136" lookhead="113" lookbody="65" looklegs="0" lookfeet="96"/>
+	<creature name="hardek" type="npc" looktype="129" lookhead="96" lookbody="86" looklegs="63" lookfeet="115"/>
+	<creature name="haroun" type="npc" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="harsky" type="npc" looktype="131" lookhead="79" lookbody="79" looklegs="79" lookfeet="79"/>
+	<creature name="helor" type="npc" looktype="134" lookhead="57" lookbody="79" looklegs="95" lookfeet="98"/>
+	<creature name="hl" type="npc" looktype="131" lookhead="12" lookbody="76" looklegs="0" lookfeet="95"/>
+	<creature name="hofech" type="npc" looktype="128" lookhead="95" lookbody="2" looklegs="2" lookfeet="57"/>
+	<creature name="hoggle" type="npc" looktype="128" lookhead="20" lookbody="46" looklegs="88" lookfeet="94"/>
+	<creature name="hugo" type="npc" looktype="130" lookhead="14" lookbody="81" looklegs="80" lookfeet="93"/>
+	<creature name="humgolf" type="npc" looktype="69" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="humphrey" type="npc" looktype="133" lookhead="0" lookbody="96" looklegs="101" lookfeet="76"/>
+	<creature name="hyacinth" type="npc" looktype="130" lookhead="11" lookbody="123" looklegs="123" lookfeet="94"/>
+	<creature name="imalas" type="npc" looktype="128" lookhead="115" lookbody="10" looklegs="39" lookfeet="114"/>
+	<creature name="imbul" type="npc" looktype="128" lookhead="95" lookbody="2" looklegs="63" lookfeet="115"/>
+	<creature name="irea" type="npc" looktype="64" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ironeye" type="npc" looktype="73" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ishebad" type="npc" looktype="65" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ishina" type="npc" looktype="138" lookhead="95" lookbody="9" looklegs="87" lookfeet="95"/>
+	<creature name="isimov" type="npc" looktype="160" lookhead="115" lookbody="0" looklegs="19" lookfeet="95"/>
+	<creature name="iwan" type="npc" looktype="128" lookhead="0" lookbody="112" looklegs="88" lookfeet="113"/>
+	<creature name="iwar" type="npc" looktype="160" lookhead="58" lookbody="108" looklegs="63" lookfeet="76"/>
+	<creature name="jakahr" type="npc" looktype="133" lookhead="95" lookbody="37" looklegs="32" lookfeet="40"/>
+	<creature name="james" type="npc" looktype="128" lookhead="115" lookbody="41" looklegs="45" lookfeet="118"/>
+	<creature name="jeanclaude" type="npc" looktype="131" lookhead="113" lookbody="113" looklegs="113" lookfeet="115"/>
+	<creature name="jezzara" type="npc" looktype="138" lookhead="3" lookbody="43" looklegs="91" lookfeet="97"/>
+	<creature name="jimbin" type="npc" looktype="160" lookhead="97" lookbody="69" looklegs="58" lookfeet="76"/>
+	<creature name="julian" type="npc" looktype="128" lookhead="55" lookbody="30" looklegs="23" lookfeet="115"/>
+	<creature name="karl" type="npc" looktype="128" lookhead="58" lookbody="68" looklegs="109" lookfeet="131"/>
+	<creature name="kasmir" type="npc" looktype="130" lookhead="76" lookbody="0" looklegs="38" lookfeet="95"/>
+	<creature name="kawill" type="npc" looktype="66" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="kazzan" type="npc" looktype="130" lookhead="95" lookbody="13" looklegs="15" lookfeet="76"/>
+	<creature name="kevin" type="npc" looktype="128" lookhead="76" lookbody="43" looklegs="38" lookfeet="76"/>
+	<creature name="king" type="npc" looktype="130" lookhead="21" lookbody="87" looklegs="107" lookfeet="95"/>
+	<creature name="kroox" type="npc" looktype="160" lookhead="0" lookbody="100" looklegs="105" lookfeet="76"/>
+	<creature name="kruzak" type="npc" looktype="66" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="kulag" type="npc" looktype="131" lookhead="19" lookbody="19" looklegs="19" lookfeet="19"/>
+	<creature name="lea" type="npc" looktype="138" lookhead="59" lookbody="95" looklegs="94" lookfeet="113"/>
+	<creature name="lector" type="npc" looktype="128" lookhead="79" lookbody="38" looklegs="0" lookfeet="124"/>
+	<creature name="leedelle" type="npc" looktype="136" lookhead="78" lookbody="76" looklegs="72" lookfeet="96"/>
+	<creature name="leeland" type="npc" looktype="130" lookhead="19" lookbody="36" looklegs="96" lookfeet="76"/>
+	<creature name="legola" type="npc" looktype="137" lookhead="72" lookbody="105" looklegs="105" lookfeet="95"/>
+	<creature name="liane" type="npc" looktype="136" lookhead="77" lookbody="60" looklegs="79" lookfeet="114"/>
+	<creature name="lightfoot" type="npc" looktype="32" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lily" type="npc" looktype="138" lookhead="78" lookbody="101" looklegs="86" lookfeet="115"/>
+	<creature name="livielle" type="npc" looktype="138" lookhead="114" lookbody="94" looklegs="132" lookfeet="132"/>
+	<creature name="lokur" type="npc" looktype="160" lookhead="57" lookbody="79" looklegs="98" lookfeet="95"/>
+	<creature name="lorbas" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lorek" type="npc" looktype="132" lookhead="19" lookbody="10" looklegs="38" lookfeet="95"/>
+	<creature name="loria" type="npc" looktype="138" lookhead="96" lookbody="118" looklegs="82" lookfeet="95"/>
+	<creature name="loui" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="lubo" type="npc" looktype="129" lookhead="38" lookbody="39" looklegs="96" lookfeet="114"/>
+	<creature name="lugri" type="npc" looktype="9" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="luna" type="npc" looktype="137" lookhead="0" lookbody="118" looklegs="100" lookfeet="115"/>
+	<creature name="lungelen" type="npc" looktype="138" lookhead="77" lookbody="19" looklegs="95" lookfeet="115"/>
+	<creature name="lynda" type="npc" looktype="138" lookhead="79" lookbody="83" looklegs="86" lookfeet="114"/>
+	<creature name="maealil" type="npc" looktype="63" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="malor" type="npc" looktype="51" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="maria" type="npc" looktype="136" lookhead="77" lookbody="79" looklegs="61" lookfeet="131"/>
+	<creature name="marlene" type="npc" looktype="136" lookhead="96" lookbody="111" looklegs="16" lookfeet="96"/>
+	<creature name="marvik" type="npc" looktype="130" lookhead="0" lookbody="101" looklegs="121" lookfeet="95"/>
+	<creature name="maryza" type="npc" looktype="160" lookhead="60" lookbody="110" looklegs="58" lookfeet="76"/>
+	<creature name="mehkesh" type="npc" looktype="130" lookhead="19" lookbody="92" looklegs="113" lookfeet="40"/>
+	<creature name="melchior" type="npc" looktype="130" lookhead="0" lookbody="25" looklegs="59" lookfeet="115"/>
+	<creature name="memech" type="npc" looktype="131" lookhead="21" lookbody="21" looklegs="40" lookfeet="116"/>
+	<creature name="mirabell" type="npc" looktype="136" lookhead="96" lookbody="12" looklegs="87" lookfeet="77"/>
+	<creature name="miraia" type="npc" looktype="136" lookhead="95" lookbody="0" looklegs="7" lookfeet="115"/>
+	<creature name="mortimer" type="npc" looktype="133" lookhead="57" lookbody="113" looklegs="95" lookfeet="113"/>
+	<creature name="morun" type="npc" looktype="129" lookhead="95" lookbody="5" looklegs="26" lookfeet="76"/>
+	<creature name="mugluf" type="npc" looktype="128" lookhead="95" lookbody="0" looklegs="0" lookfeet="96"/>
+	<creature name="muriel" type="npc" looktype="130" lookhead="115" lookbody="94" looklegs="97" lookfeet="57"/>
+	<creature name="muzir" type="npc" looktype="128" lookhead="95" lookbody="4" looklegs="11" lookfeet="76"/>
+	<creature name="myra" type="npc" looktype="140" lookhead="115" lookbody="0" looklegs="19" lookfeet="95"/>
+	<creature name="nahbob" type="npc" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="nelliem" type="npc" looktype="160" lookhead="115" lookbody="100" looklegs="105" lookfeet="76"/>
+	<creature name="nemal" type="npc" looktype="129" lookhead="57" lookbody="97" looklegs="45" lookfeet="115"/>
+	<creature name="nezil" type="npc" looktype="160" lookhead="115" lookbody="78" looklegs="116" lookfeet="57"/>
+	<creature name="noodles" type="npc" looktype="32" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="norbert" type="npc" looktype="128" lookhead="6" lookbody="79" looklegs="93" lookfeet="14"/>
+	<creature name="norf" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="norma" type="npc" looktype="136" lookhead="78" lookbody="76" looklegs="72" lookfeet="96"/>
+	<creature name="nydala" type="npc" looktype="136" lookhead="76" lookbody="86" looklegs="86" lookfeet="96"/>
+	<creature name="obi" type="npc" looktype="128" lookhead="39" lookbody="63" looklegs="96" lookfeet="38"/>
+	<creature name="odemara" type="npc" looktype="138" lookhead="22" lookbody="99" looklegs="5" lookfeet="76"/>
+	<creature name="oldadall" type="npc" looktype="130" lookhead="95" lookbody="26" looklegs="115" lookfeet="76"/>
+	<creature name="olddragon" type="npc" looktype="39" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="oldrak" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="olrik" type="npc" looktype="128" lookhead="115" lookbody="79" looklegs="117" lookfeet="76"/>
+	<creature name="omur" type="npc" looktype="128" lookhead="95" lookbody="0" looklegs="6" lookfeet="116"/>
+	<creature name="oracle" type="npc" lookitem="2031"/>
+	<creature name="ormuhn" type="npc" looktype="18" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="oswald" type="npc" looktype="128" lookhead="115" lookbody="0" looklegs="67" lookfeet="114"/>
+	<creature name="padreia" type="npc" looktype="138" lookhead="0" lookbody="87" looklegs="85" lookfeet="95"/>
+	<creature name="partos" type="npc" looktype="128" lookhead="116" lookbody="56" looklegs="95" lookfeet="122"/>
+	<creature name="pemaret" type="npc" looktype="128" lookhead="79" lookbody="10" looklegs="127" lookfeet="127"/>
+	<creature name="penny" type="npc" looktype="137" lookhead="96" lookbody="79" looklegs="95" lookfeet="96"/>
+	<creature name="perac" type="npc" looktype="129" lookhead="78" lookbody="52" looklegs="68" lookfeet="114"/>
+	<creature name="perod" type="npc" looktype="128" lookhead="58" lookbody="68" looklegs="12" lookfeet="114"/>
+	<creature name="phillip" type="npc" looktype="128" lookhead="116" lookbody="54" looklegs="68" lookfeet="76"/>
+	<creature name="pino" type="npc" looktype="128" lookhead="115" lookbody="0" looklegs="67" lookfeet="114"/>
+	<creature name="prisoner" type="npc" looktype="130" lookhead="81" lookbody="40" looklegs="55" lookfeet="94"/>
+	<creature name="puffels" type="npc" looktype="21" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="pydar" type="npc" looktype="160" lookhead="95" lookbody="94" looklegs="132" lookfeet="118"/>
+	<creature name="queen" type="npc" looktype="138" lookhead="96" lookbody="94" looklegs="79" lookfeet="115"/>
+	<creature name="quentin" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="quero" type="npc" looktype="128" lookhead="55" lookbody="30" looklegs="23" lookfeet="115"/>
+	<creature name="rachel" type="npc" looktype="136" lookhead="58" lookbody="84" looklegs="86" lookfeet="114"/>
+	<creature name="rahkem" type="npc" looktype="130" lookhead="0" lookbody="77" looklegs="87" lookfeet="116"/>
+	<creature name="rashid" type="npc" looktype="128" lookhead="99" lookbody="102" looklegs="122" lookfeet="115"/>
+	<creature name="ratamari" type="npc" looktype="21" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ray" type="npc" looktype="128" lookhead="10" lookbody="96" looklegs="106" lookfeet="115"/>
+	<creature name="razan" type="npc" looktype="129" lookhead="95" lookbody="19" looklegs="10" lookfeet="58"/>
+	<creature name="riddler" type="npc" looktype="48" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="robin" type="npc" looktype="129" lookhead="77" lookbody="118" looklegs="118" lookfeet="115"/>
+	<creature name="roderick" type="npc" looktype="130" lookhead="38" lookbody="129" looklegs="129" lookfeet="19"/>
+	<creature name="rodney" type="npc" looktype="128" lookhead="95" lookbody="100" looklegs="116" lookfeet="76"/>
+	<creature name="rokyn" type="npc" looktype="160" lookhead="58" lookbody="87" looklegs="57" lookfeet="95"/>
+	<creature name="romella" type="npc" looktype="139" lookhead="79" lookbody="39" looklegs="77" lookfeet="115"/>
+	<creature name="rose" type="npc" looktype="136" lookhead="79" lookbody="77" looklegs="112" lookfeet="116"/>
+	<creature name="rowenna" type="npc" looktype="139" lookhead="132" lookbody="38" looklegs="76" lookfeet="38"/>
+	<creature name="rudolph" type="npc" looktype="128" lookhead="41" lookbody="29" looklegs="78" lookfeet="76"/>
+	<creature name="sam" type="npc" looktype="131" lookhead="57" lookbody="112" looklegs="48" lookfeet="95"/>
+	<creature name="sandra" type="npc" looktype="137" lookhead="115" lookbody="63" looklegs="95" lookfeet="38"/>
+	<creature name="sarina" type="npc" looktype="136" lookhead="41" lookbody="72" looklegs="95" lookfeet="96"/>
+	<creature name="scott" type="npc" looktype="131" lookhead="75" lookbody="38" looklegs="77" lookfeet="96"/>
+	<creature name="seymour" type="npc" looktype="128" lookhead="115" lookbody="69" looklegs="87" lookfeet="116"/>
+	<creature name="shalmar" type="npc" looktype="130" lookhead="95" lookbody="8" looklegs="65" lookfeet="0"/>
+	<creature name="shanar" type="npc" looktype="144" lookhead="0" lookbody="93" looklegs="105" lookfeet="76"/>
+	<creature name="shauna" type="npc" looktype="139" lookhead="78" lookbody="95" looklegs="38" lookfeet="58"/>
+	<creature name="sherry" type="npc" looktype="136" lookhead="78" lookbody="94" looklegs="38" lookfeet="58"/>
+	<creature name="shiantis" type="npc" looktype="136" lookhead="0" lookbody="36" looklegs="13" lookfeet="76"/>
+	<creature name="shiriel" type="npc" looktype="144" lookhead="2" lookbody="103" looklegs="0" lookfeet="95"/>
+	<creature name="shirith" type="npc" looktype="144" lookhead="59" lookbody="97" looklegs="58" lookfeet="76"/>
+	<creature name="sigurd" type="npc" looktype="69" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="simon" type="npc" looktype="128" lookhead="116" lookbody="123" looklegs="32" lookfeet="40"/>
+	<creature name="skjaar" type="npc" looktype="9" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="smiley" type="npc" looktype="37" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="snakeeye" type="npc" looktype="73" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="soullost" type="npc" looktype="48" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="soultainted" type="npc" looktype="48" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="soultortured" type="npc" looktype="48" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="spooky" type="npc" looktype="136" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="stranger" type="npc" looktype="128" lookhead="76" lookbody="43" looklegs="38" lookfeet="76"/>
+	<creature name="stutch" type="npc" looktype="131" lookhead="79" lookbody="79" looklegs="79" lookfeet="79"/>
+	<creature name="suzy" type="npc" looktype="136" lookhead="78" lookbody="10" looklegs="96" lookfeet="95"/>
+	<creature name="sylvester" type="npc" looktype="131" lookhead="113" lookbody="113" looklegs="113" lookfeet="115"/>
+	<creature name="talesia" type="npc" looktype="138" lookhead="114" lookbody="78" looklegs="77" lookfeet="116"/>
+	<creature name="talphion" type="npc" looktype="160" lookhead="11" lookbody="86" looklegs="87" lookfeet="106"/>
+	<creature name="tandros" type="npc" looktype="132" lookhead="78" lookbody="79" looklegs="113" lookfeet="95"/>
+	<creature name="tesha" type="npc" looktype="140" lookhead="77" lookbody="32" looklegs="81" lookfeet="93"/>
+	<creature name="tezila" type="npc" looktype="160" lookhead="3" lookbody="92" looklegs="110" lookfeet="115"/>
+	<creature name="thanita" type="npc" looktype="139" lookhead="78" lookbody="52" looklegs="64" lookfeet="52"/>
+	<creature name="thomas" type="npc" looktype="128" lookhead="116" lookbody="11" looklegs="101" lookfeet="76"/>
+	<creature name="tibra" type="npc" looktype="138" lookhead="60" lookbody="92" looklegs="90" lookfeet="95"/>
+	<creature name="tim" type="npc" looktype="131" lookhead="19" lookbody="19" looklegs="19" lookfeet="19"/>
+	<creature name="timur" type="npc" looktype="128" lookhead="0" lookbody="116" looklegs="102" lookfeet="95"/>
+	<creature name="todd" type="npc" looktype="128" lookhead="115" lookbody="0" looklegs="67" lookfeet="114"/>
+	<creature name="tokel" type="npc" looktype="128" lookhead="78" lookbody="96" looklegs="30" lookfeet="114"/>
+	<creature name="tom" type="npc" looktype="129" lookhead="113" lookbody="115" looklegs="58" lookfeet="115"/>
+	<creature name="topsy" type="npc" looktype="139" lookhead="78" lookbody="52" looklegs="64" lookfeet="115"/>
+	<creature name="tothdral" type="npc" looktype="65" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="trimegis" type="npc" looktype="130" lookhead="57" lookbody="109" looklegs="94" lookfeet="0"/>
+	<creature name="trisha" type="npc" looktype="139" lookhead="94" lookbody="67" looklegs="38" lookfeet="95"/>
+	<creature name="tulf" type="npc" looktype="71" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="turvy" type="npc" looktype="139" lookhead="78" lookbody="52" looklegs="64" lookfeet="115"/>
+	<creature name="ubaid" type="npc" looktype="51" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="ukea" type="npc" looktype="144" lookhead="78" lookbody="58" looklegs="64" lookfeet="58"/>
+	<creature name="ulrik" type="npc" looktype="131" lookhead="60" lookbody="70" looklegs="97" lookfeet="95"/>
+	<creature name="umar" type="npc" looktype="80" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="urkalio" type="npc" looktype="128" lookhead="39" lookbody="40" looklegs="118" lookfeet="76"/>
+	<creature name="ursula" type="npc" looktype="54" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="uso" type="npc" looktype="160" lookhead="79" lookbody="39" looklegs="77" lookfeet="115"/>
+	<creature name="ustan" type="npc" looktype="132" lookhead="0" lookbody="24" looklegs="13" lookfeet="76"/>
+	<creature name="uzgod" type="npc" looktype="160" lookhead="77" lookbody="79" looklegs="56" lookfeet="115"/>
+	<creature name="uzon" type="npc" looktype="130" lookhead="95" lookbody="5" looklegs="18" lookfeet="76"/>
+	<creature name="velvet" type="npc" looktype="136" lookhead="59" lookbody="96" looklegs="115" lookfeet="95"/>
+	<creature name="vera" type="npc" looktype="136" lookhead="59" lookbody="96" looklegs="115" lookfeet="95"/>
+	<creature name="vladruc" type="npc" looktype="68" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="wally" type="npc" looktype="129" lookhead="96" lookbody="113" looklegs="95" lookfeet="115"/>
+	<creature name="walter" type="npc" looktype="131" lookhead="19" lookbody="19" looklegs="19" lookfeet="19"/>
+	<creature name="warbert" type="npc" looktype="131" lookhead="113" lookbody="113" looklegs="113" lookfeet="115"/>
+	<creature name="willard" type="npc" looktype="131" lookhead="58" lookbody="104" looklegs="19" lookfeet="116"/>
+	<creature name="william" type="npc" looktype="128" lookhead="115" lookbody="0" looklegs="67" lookfeet="114"/>
+	<creature name="willie" type="npc" looktype="128" lookhead="58" lookbody="63" looklegs="58" lookfeet="115"/>
+	<creature name="windtrouser" type="npc" looktype="129" lookhead="76" lookbody="97" looklegs="105" lookfeet="76"/>
+	<creature name="wyat" type="npc" looktype="129" lookhead="98" lookbody="96" looklegs="95" lookfeet="116"/>
+	<creature name="wyda" type="npc" looktype="54" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="xed" type="npc" looktype="129" lookhead="78" lookbody="36" looklegs="57" lookfeet="97"/>
+	<creature name="xodet" type="npc" looktype="130" lookhead="19" lookbody="86" looklegs="87" lookfeet="95"/>
+	<creature name="yaman" type="npc" looktype="51" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="yanni" type="npc" looktype="131" lookhead="22" lookbody="22" looklegs="22" lookfeet="57"/>
+	<creature name="yberius" type="npc" looktype="57" lookhead="0" lookbody="0" looklegs="0" lookfeet="0"/>
+	<creature name="yoem" type="npc" looktype="128" lookhead="41" lookbody="112" looklegs="105" lookfeet="96"/>
+	<creature name="yulas" type="npc" looktype="128" lookhead="58" lookbody="43" looklegs="38" lookfeet="76"/>
+	<creature name="zaidal" type="npc" looktype="128" lookhead="76" lookbody="43" looklegs="77" lookfeet="76"/>
+	<creature name="zebron" type="npc" looktype="128" lookhead="95" lookbody="15" looklegs="109" lookfeet="76"/>
+	<creature name="zerbrus" type="npc" looktype="131" lookhead="76" lookbody="38" looklegs="76" lookfeet="95"/>
+	<creature name="zoltan" type="npc" looktype="130" lookhead="95" lookbody="94" looklegs="95" lookfeet="57"/>
+</creatures>

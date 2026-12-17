@@ -1,0 +1,17 @@
+<client_config>
+	<!--
+		Antigas 7.4 only. The map header says OTB 3.3 (id 3), the client is 7.55-format
+		Tibia.dat/Tibia.spr with the 7.6 signatures, item ids = client ids.
+	-->
+	<otbs>
+		<otb client="Antigas" version="3" id="3"/>
+	</otbs>
+
+	<clients>
+		<client name="Antigas 7.4" otb="Antigas" default="true" visible="true" data_directory="antigas">
+			<otbm version="2"/>
+			<extensions from="Antigas 7.4" to="Antigas 7.4"/>
+			<data format="7.55" dat="0x439D5A33" spr="0x439852BE"/>
+		</client>
+	</clients>
+</client_config>

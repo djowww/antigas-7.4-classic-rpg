@@ -5,6 +5,7 @@ Os testes ficam separados por linguagem. Rode tudo a partir da raiz do repositó
 | Pasta | Conteúdo | Como rodar |
 | --- | --- | --- |
 | `cpp/` | Testes do núcleo C++, ligados ao CMake pelas opções `TFS_BUILD_*_TESTS`. | `cmake -S . -B build -DTFS_BUILD_RARITY_TESTS=ON` (e outras opções) e depois `ctest --test-dir build` |
+| `js/` | Biblioteca do Item Editor (`tools/editors/item-editor`) com os arquivos reais de `data/items`. | `node tests/js/item-editor-tests.js` |
 | `lua/` | Scripts do servidor e módulos do cliente com objetos simulados. | `luajit tests/lua/<nome>-tests.lua` |
 | `python/` | Verificações de código, dados, workflows e do README. | `PYTHONPATH=tests/python python3 -m unittest discover -s tests/python -p "test_*.py"` |
 

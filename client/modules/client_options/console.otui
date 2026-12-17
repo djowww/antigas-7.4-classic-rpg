@@ -1,0 +1,89 @@
+Panel
+  OptionCheckBox
+    id: showInfoMessagesInConsole
+    !text: tr('Show info messages in console')
+
+  OptionsBroder
+    anchors.top: showInfoMessagesInConsole.top
+    anchors.left: showInfoMessagesInConsole.left
+    anchors.right: showInfoMessagesInConsole.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: showEventMessagesInConsole
+    !text: tr('Show event messages in console')
+
+  OptionsBroder
+    anchors.top: showEventMessagesInConsole.top
+    anchors.left: showEventMessagesInConsole.left
+    anchors.right: showEventMessagesInConsole.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: showStatusMessagesInConsole
+    !text: tr('Show status messages in console')
+
+  OptionsBroder
+    anchors.top: showStatusMessagesInConsole.top
+    anchors.left: showStatusMessagesInConsole.left
+    anchors.right: showStatusMessagesInConsole.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: showTimestampsInConsole
+    !text: tr('Show timestamps in console')
+
+  OptionsBroder
+    anchors.top: showTimestampsInConsole.top
+    anchors.left: showTimestampsInConsole.left
+    anchors.right: showTimestampsInConsole.right
+    margin-top: -5
+    margin-left: -7
+
+
+
+
+
+
+
+
+
+
+
+
+  OptionCheckBox
+    id: showPrivateMessagesInConsole
+    !text: tr('Show private messages in console')
+
+  OptionsBroder
+    anchors.top: showPrivateMessagesInConsole.top
+    anchors.left: showPrivateMessagesInConsole.left
+    anchors.right: showPrivateMessagesInConsole.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: showPrivateMessagesOnScreen
+    !text: tr('Show private messages on screen')
+
+  OptionsBroder
+    anchors.top: showPrivateMessagesOnScreen.top
+    anchors.left: showPrivateMessagesOnScreen.left
+    anchors.right: showPrivateMessagesOnScreen.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: showLootOnScreen
+    !text: tr('Show loot on screen')
+    !tooltip: tr('Also shows each Loot channel message in the middle of the game screen.')
+
+  OptionsBroder
+    anchors.top: showLootOnScreen.top
+    anchors.left: showLootOnScreen.left
+    anchors.right: showLootOnScreen.right
+    margin-top: -5
+    margin-left: -7

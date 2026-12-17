@@ -302,8 +302,20 @@ function EnterGame.init()
 end
 
 function EnterGame.goWebsite()
-	g_platform.openUrl(""..Services.createAccountWebsite.."")
-return true
+  if CreateAccount and CreateAccount.isAvailable() then
+    CreateAccount.show()
+    return true
+  end
+  if Services.createAccountWebsite and Services.createAccountWebsite ~= "" then
+    g_platform.openUrl(Services.createAccountWebsite)
+  end
+  return true
+end
+
+function EnterGame.fillAccount(account, password)
+  if not enterGame then return end
+  enterGame:getChildById('accountNameTextEdit'):setText(account)
+  enterGame:getChildById('accountPasswordTextEdit'):setText(password)
 end
 
 function EnterGame.firstShow()

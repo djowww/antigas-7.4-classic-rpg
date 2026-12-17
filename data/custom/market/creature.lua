@@ -187,17 +187,6 @@ local function balances(player,summary)
  return {bank=0,wallet=(summary[GOLD..":-1"] or 0)
   +100*(summary[PLATINUM..":-1"] or 0)+10000*(summary[CRYSTAL..":-1"] or 0),antigas=summary[ANTIGAS..":-1"] or 0}
 end
-local function sendBalances(player)
- local _,summary=inventory(player)
- if not summary then error("Market inventory scan limit exceeded") end
- local data=balances(player,summary)
- local r=checkedQuery('SELECT COUNT(*) AS n,COALESCE(SUM(IF(kind=0,item_count,0)),0) AS items,COALESCE(SUM(IF(kind=1 AND currency_id=3031,currency_amount,0)),0) AS gold,COALESCE(SUM(IF(kind=1 AND currency_id=5130,currency_amount,0)),0) AS antigas FROM market_claims WHERE player_guid='..player:getGuid()..' AND ((kind=0 AND item_id NOT IN ('..retiredList()..')) OR (kind=1 AND currency_id NOT IN ('..retiredList()..')))')
- if r then
-  data.pending={count=result.getDataInt(r,'n'),items=result.getDataInt(r,'items'),gold=result.getDataInt(r,'gold'),antigas=result.getDataInt(r,'antigas')}
-  result.free(r)
- end
- send(player,"balances",data)
-end
 local function rows(sql,fields)
  local r=checkedQuery(sql)
  local out={}
@@ -210,6 +199,40 @@ local function rows(sql,fields)
   result.free(r)
  end
  return out
+end
+-- The retired and blocked lists hold hundreds of ids: sent in every read they
+-- cost the database more than the read itself (the server froze with many
+-- players browsing). Only ids that really appear in the table matter, and no
+-- new row can bring one (offers take only permitted items, and nothing writes
+-- a retired id), so each table is checked once per boot.
+local presentCache={}
+local function present(key,sql,list)
+ if presentCache[key] then return presentCache[key] end
+ local hidden={}
+ for id in list():gmatch('%d+') do hidden[tonumber(id)]=true end
+ local ids={}
+ for _,row in ipairs(rows(sql,{id='n'})) do if hidden[row.id] then ids[#ids+1]=row.id end end
+ presentCache[key]=#ids>0 and table.concat(ids,',') or '0'
+ return presentCache[key]
+end
+local function hiddenIn(key)
+ if key=='offerItems' then return present(key,'SELECT DISTINCT item_id AS id FROM market_offers WHERE status=1',retiredList)
+ elseif key=='offerCurrencies' then return present(key,'SELECT DISTINCT currency_id AS id FROM market_offers WHERE status=1',retiredList)
+ elseif key=='offerBlocked' then return present(key,'SELECT DISTINCT item_id AS id FROM market_offers WHERE status=1',blockedList)
+ elseif key=='claims' then return present(key,'SELECT DISTINCT item_id AS id FROM market_claims UNION SELECT DISTINCT currency_id FROM market_claims',retiredList)
+ elseif key=='history' then return present(key,'SELECT DISTINCT item_id AS id FROM market_history UNION SELECT DISTINCT currency_id FROM market_history',retiredList)
+ end
+end
+local function sendBalances(player)
+ local _,summary=inventory(player)
+ if not summary then error("Market inventory scan limit exceeded") end
+ local data=balances(player,summary)
+ local r=checkedQuery('SELECT COUNT(*) AS n,COALESCE(SUM(IF(kind=0,item_count,0)),0) AS items,COALESCE(SUM(IF(kind=1 AND currency_id=3031,currency_amount,0)),0) AS gold,COALESCE(SUM(IF(kind=1 AND currency_id=5130,currency_amount,0)),0) AS antigas FROM market_claims WHERE player_guid='..player:getGuid()..' AND ((kind=0 AND item_id NOT IN ('..hiddenIn('claims')..')) OR (kind=1 AND currency_id NOT IN ('..hiddenIn('claims')..')))')
+ if r then
+  data.pending={count=result.getDataInt(r,'n'),items=result.getDataInt(r,'items'),gold=result.getDataInt(r,'gold'),antigas=result.getDataInt(r,'antigas')}
+  result.free(r)
+ end
+ send(player,"balances",data)
 end
 local function changed(sql)
  if not db.query(sql) then return false end
@@ -240,16 +263,16 @@ local function sendCatalog(player,data)
  if #items>0 then
   local ids,byId={},{}
   for _,item in ipairs(items) do ids[#ids+1]=item.id;byId[item.id]=item;item.prices={} end
-  local prices=rows('SELECT item_id AS id,currency_id AS currency,MIN(IF(side=0,unit_price,NULL)) AS sell,MAX(IF(side=1,unit_price,NULL)) AS buy FROM market_offers WHERE status=1 AND remaining>0 AND item_id IN ('..table.concat(ids,',')..') AND currency_id NOT IN ('..retiredList()..') GROUP BY item_id,currency_id',{id='n',currency='n',sell='n',buy='n'})
+  local prices=rows('SELECT item_id AS id,currency_id AS currency,MIN(IF(side=0,unit_price,NULL)) AS sell,MAX(IF(side=1,unit_price,NULL)) AS buy FROM market_offers WHERE status=1 AND remaining>0 AND item_id IN ('..table.concat(ids,',')..') AND currency_id NOT IN ('..hiddenIn('offerCurrencies')..') GROUP BY item_id,currency_id',{id='n',currency='n',sell='n',buy='n'})
   for _,p in ipairs(prices) do byId[p.id].prices[tostring(p.currency)]={sell=p.sell,buy=p.buy} end
  end
  send(player,"catalog",{items=items,page=page,hasNext=matched>page*PAGE_SIZE,total=matched})
 end
 local offerFields={id="n",owner="n",ownerName="s",side="n",itemId="n",subtype="n",name="s",category="s",amount="n",price="n",currency="n"}
 local function sendOffers(player,data,mine)
- local clauses={"o.status=1",'o.item_id NOT IN ('..retiredList()..')','o.currency_id NOT IN ('..retiredList()..')'}
+ local clauses={"o.status=1",'o.item_id NOT IN ('..hiddenIn('offerItems')..')','o.currency_id NOT IN ('..hiddenIn('offerCurrencies')..')'}
  if mine then clauses[#clauses+1]="o.owner_guid="..player:getGuid() end
- if not mine then clauses[#clauses+1]='o.item_id NOT IN ('..blockedList()..')' end
+ if not mine then clauses[#clauses+1]='o.item_id NOT IN ('..hiddenIn('offerBlocked')..')' end
  local cat=validCategories[data.category] and data.category or "all"
  if cat~="all" then clauses[#clauses+1]="o.category="..db.escapeString(cat) end
  local currency=integer(data.currency,0,6000)
@@ -267,7 +290,7 @@ end
 
 local function sendHistory(player,data)
  local page=pageOf(data)
- local entries=rows('SELECT h.id,h.event_type AS event,h.item_id AS itemId,h.item_name AS name,h.quantity,h.unit_price AS price,h.currency_id AS currency,h.total,h.destination,DATE_FORMAT(h.created_at,\'%Y-%m-%d %H:%i UTC\') AS date,COALESCE(c.item_count+c.currency_amount,0) AS pending FROM market_history h LEFT JOIN market_claims c ON c.id=h.claim_id AND c.player_guid=h.player_guid WHERE h.player_guid='..player:getGuid()..' AND h.item_id NOT IN ('..retiredList()..') AND h.currency_id NOT IN ('..retiredList()..') ORDER BY h.id DESC LIMIT '..(PAGE_SIZE+1)..' OFFSET '..((page-1)*PAGE_SIZE),{id='n',event='s',itemId='n',name='s',quantity='n',price='n',currency='n',total='n',destination='s',date='s',pending='n'})
+ local entries=rows('SELECT h.id,h.event_type AS event,h.item_id AS itemId,h.item_name AS name,h.quantity,h.unit_price AS price,h.currency_id AS currency,h.total,h.destination,DATE_FORMAT(h.created_at,\'%Y-%m-%d %H:%i UTC\') AS date,COALESCE(c.item_count+c.currency_amount,0) AS pending FROM market_history h LEFT JOIN market_claims c ON c.id=h.claim_id AND c.player_guid=h.player_guid WHERE h.player_guid='..player:getGuid()..' AND h.item_id NOT IN ('..hiddenIn('history')..') AND h.currency_id NOT IN ('..hiddenIn('history')..') ORDER BY h.id DESC LIMIT '..(PAGE_SIZE+1)..' OFFSET '..((page-1)*PAGE_SIZE),{id='n',event='s',itemId='n',name='s',quantity='n',price='n',currency='n',total='n',destination='s',date='s',pending='n'})
  local hasNext=#entries>PAGE_SIZE
  if hasNext then table.remove(entries) end
  send(player,'history',{entries=entries,page=page,hasNext=hasNext})

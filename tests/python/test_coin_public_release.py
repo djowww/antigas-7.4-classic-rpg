@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 # Client source version and the update package named in client/LEIA-ME.txt (they can differ).
-RELEASE_VERSION = 130
-CLIENT_VERSION = 130
+RELEASE_VERSION = 132
+CLIENT_VERSION = 132
 
 
 class CoinPublicReleaseTests(unittest.TestCase):

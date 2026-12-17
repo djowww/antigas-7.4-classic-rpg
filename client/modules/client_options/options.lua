@@ -17,6 +17,7 @@ local defaultOptions = {
 	showLevelsInConsole = true,
 	showPrivateMessagesInConsole = true,
 	showPrivateMessagesOnScreen = true,
+	showLootOnScreen = false,
 	rightPanels = 1,
 	leftPanels = 0,
 	containerPanel = 8,

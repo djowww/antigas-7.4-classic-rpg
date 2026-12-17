@@ -21,6 +21,8 @@ Guias para conhecer o projeto, compilar o servidor e entender seus sistemas.
 
 ## Ferramentas
 
+- [Editores de mapa e de itens (RME com o perfil do Antigas e Item Editor)](dev-tools.md)
+
 Scripts em [`tools/`](../tools/), executados a partir da raiz do repositório:
 
 - [`generate-game-wiki.py`](../tools/generate/generate-game-wiki.py): gera os dados da Game Wiki do cliente a partir de spawns, monstros, itens e NPCs. Rode depois de mudar qualquer um deles.
