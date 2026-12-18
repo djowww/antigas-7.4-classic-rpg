@@ -371,6 +371,10 @@ function T.complete(player, index)
 	T.state(player, false)
 end
 
+-- The kill event runs for the last hit and again for the most damage: one
+-- monster is one task kill, for the first of them who has it as the task.
+local creditedTarget = 0
+
 function T.onKill(player, target)
 	local index = stored(player, S.ACTIVE)
 	local monster = T.monsters[index]
@@ -381,6 +385,10 @@ function T.onKill(player, target)
 	if CityGuards and CityGuards.wasStruck(target) then
 		return
 	end
+	if target:getId() == creditedTarget then
+		return
+	end
+	creditedTarget = target:getId()
 	local kills = stored(player, S.KILLS) + 1
 	if kills >= monster.kills then
 		T.complete(player, index)

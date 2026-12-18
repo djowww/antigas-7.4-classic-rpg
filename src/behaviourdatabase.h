@@ -339,6 +339,8 @@ class BehaviourDatabase
 		bool chargedForItems = false; // this rule took the price (DeleteMoney) before creating the items
 		uint64_t refundedGold = 0; // gold of this rule already given back (one price for all its Creates)
 		uint32_t createsInRule = 0; // Create actions of the rule being run
+		uint64_t ruleChange = 0; // change this rule's price gave back (a bigger coin was broken)
+		uint64_t pendingRefund = 0; // gold of bought items without room, given at the end of the rule
 		uint64_t pendingSaleMoney = 0;
 		uint64_t lastSalePaid = 0; // gold really paid by the last sale (dynamic price)
 

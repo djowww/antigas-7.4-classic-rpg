@@ -68,6 +68,5 @@ Thumbs.db
 /site/
 /launcher/
 /tools/ReleaseSigner/
-/tests/php/
-/tests/launcher/
-/tests/python/test_coin_page_cache.py
+/tests/
+/tools/generate/

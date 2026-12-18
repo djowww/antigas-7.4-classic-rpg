@@ -99,7 +99,6 @@ class Npc final : public Creature
 		}
 
 		void turnToCreature(Creature* creature);
-		void setCreatureFocus(Creature* creature);
 
 		static uint32_t npcAutoID;
 

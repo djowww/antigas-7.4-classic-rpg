@@ -58,6 +58,15 @@ function E.goldFor(player)
 	return math.floor(player:getExperience() * E.GOLD_PER_MILLE / 1000)
 end
 
+-- Share of the character's maximum for the chests taken, never less than +1
+-- per chest: a low level character would otherwise round down to +0.
+function E.extra(maximum, chests, perMille)
+	if chests <= 0 then
+		return 0
+	end
+	return math.max(chests, math.floor(maximum * chests * perMille / 1000 + 0.5))
+end
+
 -- Rebuilds the bonus conditions from the stored choices. Max health/mana are
 -- a share of the character's own maximum, so it runs again on level up.
 function E.apply(player)
@@ -68,8 +77,8 @@ function E.apply(player)
 		return
 	end
 
-	local extraHealth = math.floor(player:getMaxHealth() * life * E.LIFE_PER_MILLE / 1000 + 0.5)
-	local extraMana = math.floor(player:getMaxMana() * mana * E.MANA_PER_MILLE / 1000 + 0.5)
+	local extraHealth = E.extra(player:getMaxHealth(), life, E.LIFE_PER_MILLE)
+	local extraMana = E.extra(player:getMaxMana(), mana, E.MANA_PER_MILLE)
 	if extraHealth > 0 or extraMana > 0 then
 		local attributes = Condition(CONDITION_ATTRIBUTES, CONDITIONID_COMBAT)
 		attributes:setParameter(CONDITION_PARAM_SUBID, E.ATTRIBUTES_SUBID)
@@ -157,8 +166,8 @@ function E.onUse(player, item)
 		name = region.name,
 		experience = player:getExperience(),
 		gold = E.goldFor(player),
-		mana = math.floor(maxMana * E.MANA_PER_MILLE / 1000 + 0.5),
-		health = math.floor(maxHealth * E.LIFE_PER_MILLE / 1000 + 0.5),
+		mana = E.extra(maxMana, 1, E.MANA_PER_MILLE),
+		health = E.extra(maxHealth, 1, E.LIFE_PER_MILLE),
 		explored = explored,
 		total = #E.regions,
 	})

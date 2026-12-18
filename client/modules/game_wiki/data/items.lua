@@ -106,11 +106,6 @@ return {
 			{"sells", "Xed", "Venore", 2, 1},
 			{"sells", "Timur", "Thais", 3, 1},
 		}},
-	{id = 3161, name = "Avalanche Rune Rune", cat = "Runes", lines = {
-			{"Charges", "2"},
-			{"Magic level", "9"},
-			{"Weight", "1.20 oz"},
-		}, drops = {}, npc = {}},
 	{id = 3274, name = "Axe", cat = "Weapons", lines = {
 			{"Type", "Axe, one-handed"},
 			{"Attack", "12"},
@@ -202,6 +197,30 @@ return {
 			{"Type", "Armor"},
 			{"Weight", "25.00 oz"},
 		}, drops = {}, npc = {}},
+	{id = 2795, name = "Bamboo Drawer Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bamboo drawer.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 20, 1},
+		}},
+	{id = 2788, name = "Bamboo Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bamboo table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 25, 1},
+		}},
+	{id = 5094, name = "Bamboo Wardrobe Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bamboo wardrobe.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 45, 1},
+			{"sells", "Edvard", "Edron", 45, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 45, 1},
+			{"sells", "Gamon", "Thais", 45, 1},
+			{"sells", "Hofech", "Darashia", 45, 1},
+			{"sells", "Iwar", "Kazordoon", 45, 1},
+			{"sells", "Nydala", "Carlin", 45, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 45, 1},
+			{"sells", "Vera", "Carlin", 45, 1},
+			{"sells", "Yoem", "Edron", 45, 1},
+		}},
 	{id = 3587, name = "Banana", cat = "Food", lines = {
 			{"Nutrition", "8"},
 			{"Weight", "1.80 oz"},
@@ -226,6 +245,21 @@ return {
 		}, drops = {}, npc = {
 			{"sells", "Willard", "Edron", 590, 1},
 			{"buys", "Willard", "Edron", 185, 1},
+		}},
+	{id = 2793, name = "Barrel Kit", cat = "Other", desc = "Use it inside your own house to unwrap the barrel.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Borkas", "Venore", 12, 1},
+			{"sells", "Eddy", "Thais", 12, 1},
+			{"sells", "Edvard", "Edron", 12, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 12, 1},
+			{"sells", "Gamon", "Thais", 12, 1},
+			{"sells", "Hofech", "Darashia", 12, 1},
+			{"sells", "Iwar", "Kazordoon", 12, 1},
+			{"sells", "Nydala", "Carlin", 12, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 12, 1},
+			{"sells", "Vera", "Carlin", 12, 1},
+			{"sells", "Yoem", "Edron", 12, 1},
 		}},
 	{id = 2855, name = "Basket", cat = "Containers", lines = {
 			{"Slots", "5"},
@@ -310,6 +344,20 @@ return {
 			{"buys", "Cornelia", "Carlin", 60, 1},
 			{"buys", "Kroox", "Kazordoon", 60, 1},
 		}},
+	{id = 5086, name = "Bed Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bed.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 80, 1},
+			{"sells", "Edvard", "Edron", 80, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 80, 1},
+			{"sells", "Gamon", "Thais", 80, 1},
+			{"sells", "Hofech", "Darashia", 80, 1},
+			{"sells", "Iwar", "Kazordoon", 80, 1},
+			{"sells", "Nydala", "Carlin", 80, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 80, 1},
+			{"sells", "Vera", "Carlin", 80, 1},
+			{"sells", "Yoem", "Edron", 80, 1},
+		}},
 	{id = 3418, name = "Beholder Shield", cat = "Shields", lines = {
 			{"Defense", "28"},
 			{"Weight", "47.00 oz"},
@@ -317,6 +365,20 @@ return {
 			{"Beholder", 1},
 			{"Elder Beholder", 1},
 		}, npc = {}},
+	{id = 5096, name = "Bench Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bench.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 20, 1},
+			{"sells", "Edvard", "Edron", 20, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 20, 1},
+			{"sells", "Gamon", "Thais", 20, 1},
+			{"sells", "Hofech", "Darashia", 20, 1},
+			{"sells", "Iwar", "Kazordoon", 20, 1},
+			{"sells", "Nydala", "Carlin", 20, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 20, 1},
+			{"sells", "Vera", "Carlin", 20, 1},
+			{"sells", "Yoem", "Edron", 20, 1},
+		}},
 	{id = 3116, name = "Big Bone", cat = "Other", lines = {
 			{"Weight", "19.00 oz"},
 		}, drops = {
@@ -324,6 +386,36 @@ return {
 			{"Bonebeast", 3},
 			{"Dworc Voodoomaster", 3},
 		}, npc = {}},
+	{id = 2785, name = "Big Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the big table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 30, 1},
+			{"sells", "Edvard", "Edron", 30, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 30, 1},
+			{"sells", "Gamon", "Thais", 30, 1},
+			{"sells", "Hofech", "Darashia", 30, 1},
+			{"sells", "Iwar", "Kazordoon", 30, 1},
+			{"sells", "Nydala", "Carlin", 30, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 30, 1},
+			{"sells", "Vera", "Carlin", 30, 1},
+			{"sells", "Yoem", "Edron", 30, 1},
+			{"sells", "Yulas", "Venore", 30, 1},
+		}},
+	{id = 2796, name = "Birdcage Kit", cat = "Other", desc = "Use it inside your own house to unwrap the birdcage.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Shiantis", "Venore", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 3027, name = "Black Pearl", cat = "Other", lines = {
 			{"Weight", "0.20 oz"},
 		}, drops = {
@@ -357,6 +449,20 @@ return {
 			{"Priestess", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 800, 1},
+		}},
+	{id = 5111, name = "Blackboard Kit", cat = "Other", desc = "Use it inside your own house to unwrap the blackboard.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 40, 1},
+			{"sells", "Edvard", "Edron", 40, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 40, 1},
+			{"sells", "Gamon", "Thais", 40, 1},
+			{"sells", "Hofech", "Darashia", 40, 1},
+			{"sells", "Iwar", "Kazordoon", 40, 1},
+			{"sells", "Nydala", "Carlin", 40, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 40, 1},
+			{"sells", "Vera", "Carlin", 40, 1},
+			{"sells", "Yoem", "Edron", 40, 1},
 		}},
 	{id = 3147, name = "Blank Rune", cat = "Runes", lines = {
 			{"Weight", "1.20 oz"},
@@ -516,6 +622,20 @@ return {
 			{"sells", "Perod", "Port Hope", 15, 1},
 			{"sells", "Shiantis", "Venore", 15, 1},
 			{"sells", "Thomas", "Edron", 15, 1},
+		}},
+	{id = 5092, name = "Bookcase Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bookcase.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
 		}},
 	{id = 3079, name = "Boots of Haste", cat = "Armor", lines = {
 			{"Type", "Boots"},
@@ -759,6 +879,20 @@ return {
 		}, npc = {
 			{"sells", "Nelliem", "Venore", 12, 1},
 		}},
+	{id = 5286, name = "Brown Bear Rug Kit", cat = "Other", desc = "Use it inside your own house to unwrap the brown bear rug.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 3602, name = "Brown Bread", cat = "Food", lines = {
 			{"Nutrition", "8"},
 			{"Weight", "4.00 oz"},
@@ -815,6 +949,16 @@ return {
 			{"sells", "Nezil", "Kazordoon", 8, 1},
 			{"sells", "Sarina", "Carlin", 8, 1},
 			{"sells", "Shiantis", "Venore", 8, 1},
+			{"sells", "Eddy", "Thais", 30, 1},
+			{"sells", "Edvard", "Edron", 30, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 30, 1},
+			{"sells", "Gamon", "Thais", 30, 1},
+			{"sells", "Hofech", "Darashia", 30, 1},
+			{"sells", "Iwar", "Kazordoon", 30, 1},
+			{"sells", "Nydala", "Carlin", 30, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 30, 1},
+			{"sells", "Vera", "Carlin", 30, 1},
+			{"sells", "Yoem", "Edron", 30, 1},
 		}},
 	{id = 2917, name = "Candlestick", cat = "Other", lines = {
 			{"Weight", "3.00 oz"},
@@ -1108,6 +1252,21 @@ return {
 			{"sells", "Haroun", "Darashia", 500, 1},
 			{"buys", "Haroun", "Darashia", 100, 1},
 		}},
+	{id = 2806, name = "Coal Basin Kit", cat = "Other", desc = "Use it inside your own house to unwrap the coal basin.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 25, 1},
+			{"sells", "Edvard", "Edron", 25, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 25, 1},
+			{"sells", "Gamon", "Thais", 25, 1},
+			{"sells", "Hofech", "Darashia", 25, 1},
+			{"sells", "Iwar", "Kazordoon", 25, 1},
+			{"sells", "Nydala", "Carlin", 25, 1},
+			{"sells", "Shiantis", "Venore", 25, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 25, 1},
+			{"sells", "Vera", "Carlin", 25, 1},
+			{"sells", "Yoem", "Edron", 25, 1},
+		}},
 	{id = 3562, name = "Coat", cat = "Armor", lines = {
 			{"Type", "Armor"},
 			{"Armor", "1"},
@@ -1183,6 +1342,20 @@ return {
 			{"Orc Shaman", 3},
 		}, npc = {
 			{"sells", "Brasith", "Ab'Dendriel", 3, 1},
+		}},
+	{id = 5087, name = "Cot Kit", cat = "Other", desc = "Use it inside your own house to unwrap the cot.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 40, 1},
+			{"sells", "Edvard", "Edron", 40, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 40, 1},
+			{"sells", "Gamon", "Thais", 40, 1},
+			{"sells", "Hofech", "Darashia", 40, 1},
+			{"sells", "Iwar", "Kazordoon", 40, 1},
+			{"sells", "Nydala", "Carlin", 40, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 40, 1},
+			{"sells", "Vera", "Carlin", 40, 1},
+			{"sells", "Yoem", "Edron", 40, 1},
 		}},
 	{id = 2471, name = "Crate", cat = "Containers", lines = {
 			{"Slots", "15"},
@@ -1588,6 +1761,20 @@ return {
 			{"buys", "Norma", "Rookgaard", 3, 1},
 			{"buys", "Obi", "Rookgaard", 3, 1},
 		}},
+	{id = 5106, name = "Dragon Flag Kit", cat = "Armor", desc = "Use it inside your own house to unwrap the dragon flag.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 3583, name = "Dragon Ham", cat = "Food", desc = "It still contains a small part of the power of a dragon", lines = {
 			{"Nutrition", "60"},
 			{"Weight", "30.00 oz"},
@@ -1654,12 +1841,56 @@ return {
 			{"buys", "Hardek", "Thais", 360, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 360, 1},
 		}},
+	{id = 2789, name = "Drawers Kit", cat = "Other", desc = "Use it inside your own house to unwrap the drawers.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Borkas", "Venore", 18, 1},
+			{"sells", "Eddy", "Thais", 18, 1},
+			{"sells", "Edvard", "Edron", 18, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 18, 1},
+			{"sells", "Gamon", "Thais", 18, 1},
+			{"sells", "Hofech", "Darashia", 18, 1},
+			{"sells", "Iwar", "Kazordoon", 18, 1},
+			{"sells", "Nydala", "Carlin", 18, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 18, 1},
+			{"sells", "Vera", "Carlin", 18, 1},
+			{"sells", "Yoem", "Edron", 18, 1},
+		}},
+	{id = 2790, name = "Dresser Kit", cat = "Other", desc = "Use it inside your own house to unwrap the dresser.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Borkas", "Venore", 25, 1},
+			{"sells", "Eddy", "Thais", 25, 1},
+			{"sells", "Edvard", "Edron", 25, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 25, 1},
+			{"sells", "Gamon", "Thais", 25, 1},
+			{"sells", "Hofech", "Darashia", 25, 1},
+			{"sells", "Iwar", "Kazordoon", 25, 1},
+			{"sells", "Nydala", "Carlin", 25, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 25, 1},
+			{"sells", "Vera", "Carlin", 25, 1},
+			{"sells", "Yoem", "Edron", 25, 1},
+		}},
 	{id = 2952, name = "Drum", cat = "Other", lines = {
 			{"Weight", "32.00 oz"},
 		}, drops = {}, npc = {
 			{"sells", "Elvith", "Ab'Dendriel", 140, 1},
 			{"sells", "Julian", "Venore", 140, 1},
 			{"sells", "Quero", "Thais", 140, 1},
+		}},
+	{id = 2812, name = "Dustbin Kit", cat = "Other", desc = "Use it inside your own house to unwrap the dustbin.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 25, 1},
+			{"sells", "Edvard", "Edron", 25, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 25, 1},
+			{"sells", "Gamon", "Thais", 25, 1},
+			{"sells", "Hofech", "Darashia", 25, 1},
+			{"sells", "Iwar", "Kazordoon", 25, 1},
+			{"sells", "Nydala", "Carlin", 25, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 25, 1},
+			{"sells", "Vera", "Carlin", 25, 1},
+			{"sells", "Yoem", "Edron", 25, 1},
 		}},
 	{id = 3397, name = "Dwarven Armor", cat = "Armor", desc = "protection physical +5%", lines = {
 			{"Type", "Armor"},
@@ -1889,6 +2120,20 @@ return {
 			{"sells", "Lubo", "Thais", 175, 1},
 			{"buys", "Beatrice", "Edron", 40, 1},
 		}},
+	{id = 5107, name = "Flag of Tibia Kit", cat = "Armor", desc = "Use it inside your own house to unwrap the flag of Tibia.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 2983, name = "Flower Bowl", cat = "Other", lines = {
 			{"Weight", "11.00 oz"},
 		}, drops = {}, npc = {
@@ -1946,11 +2191,40 @@ return {
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 17000, 1},
 		}},
+	{id = 2797, name = "Globe Kit", cat = "Other", desc = "Use it inside your own house to unwrap the globe.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Shiantis", "Venore", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 3674, name = "Goat Grass", cat = "Other", lines = {
 			{"Weight", "0.80 oz"},
 		}, drops = {
 			{"Priestess", 3},
 		}, npc = {}},
+	{id = 2804, name = "Goblin Statue Kit", cat = "Other", desc = "Use it inside your own house to unwrap the goblin statue.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 2981, name = "God Flowers", cat = "Other", lines = {
 			{"Weight", "11.00 oz"},
 		}, drops = {}, npc = {
@@ -2144,6 +2418,20 @@ return {
 			{"sells", "Omur", "Darashia", 5, 1},
 			{"sells", "Jezzara", "Ankrahmun", 8, 1},
 		}},
+	{id = 5289, name = "Grass Mat Kit", cat = "Other", desc = "Use it inside your own house to unwrap the grass mat.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 10, 1},
+			{"sells", "Edvard", "Edron", 10, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 10, 1},
+			{"sells", "Gamon", "Thais", 10, 1},
+			{"sells", "Hofech", "Darashia", 10, 1},
+			{"sells", "Iwar", "Kazordoon", 10, 1},
+			{"sells", "Nydala", "Carlin", 10, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 10, 1},
+			{"sells", "Vera", "Carlin", 10, 1},
+			{"sells", "Yoem", "Edron", 10, 1},
+		}},
 	{id = 3661, name = "Grave Flower", cat = "Other", lines = {
 			{"Weight", "0.60 oz"},
 		}, drops = {
@@ -2174,6 +2462,21 @@ return {
 			{"Weight", "18.00 oz"},
 		}, drops = {}, npc = {
 			{"sells", "Bashira", "Ab'Dendriel", 20, 1},
+		}},
+	{id = 2776, name = "Green Cushioned Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the green cushioned chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Allen", "Venore", 40, 1},
+			{"sells", "Eddy", "Thais", 40, 1},
+			{"sells", "Edvard", "Edron", 40, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 40, 1},
+			{"sells", "Gamon", "Thais", 40, 1},
+			{"sells", "Hofech", "Darashia", 40, 1},
+			{"sells", "Iwar", "Kazordoon", 40, 1},
+			{"sells", "Nydala", "Carlin", 40, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 40, 1},
+			{"sells", "Vera", "Carlin", 40, 1},
+			{"sells", "Yoem", "Edron", 40, 1},
 		}},
 	{id = 3038, name = "Green Gem", cat = "Other", lines = {
 			{"Weight", "0.30 oz"},
@@ -2363,6 +2666,21 @@ return {
 			{"buys", "Turvy", "Thais", 4, 1},
 			{"buys", "Willard", "Edron", 4, 1},
 		}},
+	{id = 2808, name = "Harp Kit", cat = "Other", desc = "Use it inside your own house to unwrap the harp.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Julian", "Venore", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 3210, name = "Hat of the Mad", cat = "Armor", desc = "You have a vague feeling that it looks somewhat silly", lines = {
 			{"Type", "Helmet"},
 			{"Armor", "3"},
@@ -2429,6 +2747,9 @@ return {
 		}, drops = {}, npc = {
 			{"sells", "Nelliem", "Venore", 15, 1},
 		}},
+	{id = 5109, name = "Home Depot Kit", cat = "Armor", desc = "Use it inside your own house to unwrap the home depot.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {}},
 	{id = 2984, name = "Honey Flower", cat = "Other", lines = {
 			{"Weight", "10.00 oz"},
 		}, drops = {}, npc = {
@@ -2461,11 +2782,21 @@ return {
 		}, npc = {
 			{"sells", "Alesar", "Darashia", 5000, 1},
 		}},
-	{id = 3158, name = "Icicle Rune Rune", cat = "Runes", lines = {
-			{"Charges", "5"},
-			{"Magic level", "4"},
-			{"Weight", "1.20 oz"},
-		}, drops = {}, npc = {}},
+	{id = 2811, name = "Indoor Plant Kit", cat = "Other", desc = "Use it inside your own house to unwrap the indoor plant.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 8, 1},
+			{"sells", "Edvard", "Edron", 8, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 8, 1},
+			{"sells", "Gamon", "Thais", 8, 1},
+			{"sells", "Hofech", "Darashia", 8, 1},
+			{"sells", "Iwar", "Kazordoon", 8, 1},
+			{"sells", "Nydala", "Carlin", 8, 1},
+			{"sells", "Rose", "Venore", 8, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 8, 1},
+			{"sells", "Vera", "Carlin", 8, 1},
+			{"sells", "Yoem", "Edron", 8, 1},
+		}},
 	{id = 3509, name = "Inkwell", cat = "Other", lines = {
 			{"Weight", "2.00 oz"},
 		}, drops = {
@@ -2501,6 +2832,11 @@ return {
 			{"buys", "Hardek", "Thais", 145, 1},
 			{"buys", "Kroox", "Kazordoon", 145, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 145, 1},
+		}},
+	{id = 2781, name = "Ivory Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the ivory chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 25, 1},
 		}},
 	{id = 3561, name = "Jacket", cat = "Armor", lines = {
 			{"Type", "Armor"},
@@ -2582,6 +2918,20 @@ return {
 			{"buys", "Kroox", "Kazordoon", 375, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 375, 1},
 		}},
+	{id = 2802, name = "Knight Statue Kit", cat = "Other", desc = "Use it inside your own house to unwrap the knight statue.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 2914, name = "Lamp", cat = "Other", lines = {
 			{"Weight", "30.00 oz"},
 		}, drops = {
@@ -2590,6 +2940,20 @@ return {
 			{"Orc Berserker", 3},
 		}, npc = {
 			{"sells", "Beatrice", "Edron", 8, 1},
+		}},
+	{id = 2805, name = "Large Amphora Kit", cat = "Other", desc = "Use it inside your own house to unwrap the large amphora.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
 		}},
 	{id = 3361, name = "Leather Armor", cat = "Armor", lines = {
 			{"Type", "Armor"},
@@ -2779,6 +3143,21 @@ return {
 			{"Magic level", "0"},
 			{"Weight", "1.20 oz"},
 		}, drops = {}, npc = {}},
+	{id = 2791, name = "Locker Kit", cat = "Other", desc = "Use it inside your own house to unwrap the locker.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Borkas", "Venore", 30, 1},
+			{"sells", "Eddy", "Thais", 30, 1},
+			{"sells", "Edvard", "Edron", 30, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 30, 1},
+			{"sells", "Gamon", "Thais", 30, 1},
+			{"sells", "Hofech", "Darashia", 30, 1},
+			{"sells", "Iwar", "Kazordoon", 30, 1},
+			{"sells", "Nydala", "Carlin", 30, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 30, 1},
+			{"sells", "Vera", "Carlin", 30, 1},
+			{"sells", "Yoem", "Edron", 30, 1},
+		}},
 	{id = 3285, name = "Longsword", cat = "Weapons", lines = {
 			{"Type", "Sword, one-handed"},
 			{"Attack", "17"},
@@ -2919,6 +3298,20 @@ return {
 			{"Armor", "1"},
 			{"Weight", "7.50 oz"},
 		}, drops = {}, npc = {}},
+	{id = 5110, name = "Mailbox Kit", cat = "Other", desc = "Use it inside your own house to unwrap the mailbox.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 150, 1},
+			{"sells", "Edvard", "Edron", 150, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 150, 1},
+			{"sells", "Gamon", "Thais", 150, 1},
+			{"sells", "Hofech", "Darashia", 150, 1},
+			{"sells", "Iwar", "Kazordoon", 150, 1},
+			{"sells", "Nydala", "Carlin", 150, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 150, 1},
+			{"sells", "Vera", "Carlin", 150, 1},
+			{"sells", "Yoem", "Edron", 150, 1},
+		}},
 	{id = 2874, fluid = 10, name = "Mana Fluid", cat = "Other", lines = {
 			{"Weight", "1.80 oz"},
 		}, drops = {}, npc = {
@@ -3050,6 +3443,20 @@ return {
 		}, npc = {
 			{"buys", "Alexander", "Edron", 170, 1},
 			{"buys", "Haroun", "Darashia", 100, 1},
+		}},
+	{id = 2803, name = "Minotaur Statue Kit", cat = "Other", desc = "Use it inside your own house to unwrap the minotaur statue.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
 		}},
 	{id = 3463, name = "Mirror", cat = "Other", lines = {
 			{"Weight", "9.50 oz"},
@@ -3185,10 +3592,38 @@ return {
 			{"Orc Rider", 3},
 			{"Orc Warlord", 3},
 		}, npc = {}},
+	{id = 5285, name = "Oriental Carpet Kit", cat = "Other", desc = "Use it inside your own house to unwrap the oriental carpet.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 80, 1},
+			{"sells", "Edvard", "Edron", 80, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 80, 1},
+			{"sells", "Gamon", "Thais", 80, 1},
+			{"sells", "Hofech", "Darashia", 80, 1},
+			{"sells", "Iwar", "Kazordoon", 80, 1},
+			{"sells", "Nydala", "Carlin", 80, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 80, 1},
+			{"sells", "Vera", "Carlin", 80, 1},
+			{"sells", "Yoem", "Edron", 80, 1},
+		}},
 	{id = 3424, name = "Ornamented Shield", cat = "Shields", desc = "Many gems sparkle on the shield", lines = {
 			{"Defense", "22"},
 			{"Weight", "67.00 oz"},
 		}, drops = {}, npc = {}},
+	{id = 5095, name = "Oven Kit", cat = "Other", desc = "Use it inside your own house to unwrap the oven.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 60, 1},
+			{"sells", "Edvard", "Edron", 60, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 60, 1},
+			{"sells", "Gamon", "Thais", 60, 1},
+			{"sells", "Hofech", "Darashia", 60, 1},
+			{"sells", "Iwar", "Kazordoon", 60, 1},
+			{"sells", "Nydala", "Carlin", 60, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 60, 1},
+			{"sells", "Vera", "Carlin", 60, 1},
+			{"sells", "Yoem", "Edron", 60, 1},
+		}},
 	{id = 3472, name = "Oven Spatula", cat = "Other", lines = {
 			{"Weight", "14.00 oz"},
 		}, drops = {}, npc = {
@@ -3237,6 +3672,21 @@ return {
 		}, npc = {
 			{"sells", "Rodney", "Venore", 4, 1},
 		}},
+	{id = 2801, name = "Pendulum Clock Kit", cat = "Other", desc = "Use it inside your own house to unwrap the pendulum clock.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 75, 1},
+			{"sells", "Edvard", "Edron", 75, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 75, 1},
+			{"sells", "Gamon", "Thais", 75, 1},
+			{"sells", "Hofech", "Darashia", 75, 1},
+			{"sells", "Iwar", "Kazordoon", 75, 1},
+			{"sells", "Nydala", "Carlin", 75, 1},
+			{"sells", "Shiantis", "Venore", 75, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 75, 1},
+			{"sells", "Vera", "Carlin", 75, 1},
+			{"sells", "Yoem", "Edron", 75, 1},
+		}},
 	{id = 3334, name = "Pharaoh Sword", cat = "Weapons", lines = {
 			{"Type", "Sword, one-handed"},
 			{"Attack", "41"},
@@ -3247,6 +3697,21 @@ return {
 			{"Defense", "34"},
 			{"Weight", "35.00 oz"},
 		}, drops = {}, npc = {}},
+	{id = 2807, name = "Piano Kit", cat = "Other", desc = "Use it inside your own house to unwrap the piano.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 200, 1},
+			{"sells", "Edvard", "Edron", 200, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 200, 1},
+			{"sells", "Gamon", "Thais", 200, 1},
+			{"sells", "Hofech", "Darashia", 200, 1},
+			{"sells", "Iwar", "Kazordoon", 200, 1},
+			{"sells", "Julian", "Venore", 200, 1},
+			{"sells", "Nydala", "Carlin", 200, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 200, 1},
+			{"sells", "Vera", "Carlin", 200, 1},
+			{"sells", "Yoem", "Edron", 200, 1},
+		}},
 	{id = 3456, name = "Pick", cat = "Other", lines = {
 			{"Weight", "45.00 oz"},
 		}, drops = {
@@ -3417,6 +3882,20 @@ return {
 			{"Magic level", "5"},
 			{"Weight", "1.20 oz"},
 		}, drops = {}, npc = {}},
+	{id = 5287, name = "Polar Bear Rug Kit", cat = "Other", desc = "Use it inside your own house to unwrap the polar bear rug.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 60, 1},
+			{"sells", "Edvard", "Edron", 60, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 60, 1},
+			{"sells", "Gamon", "Thais", 60, 1},
+			{"sells", "Hofech", "Darashia", 60, 1},
+			{"sells", "Iwar", "Kazordoon", 60, 1},
+			{"sells", "Nydala", "Carlin", 60, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 60, 1},
+			{"sells", "Vera", "Carlin", 60, 1},
+			{"sells", "Yoem", "Edron", 60, 1},
+		}},
 	{id = 3576, name = "Post Officers Hat", cat = "Armor", desc = "This hat is the insignia of all tibian post officers", lines = {
 			{"Type", "Helmet"},
 			{"Armor", "1"},
@@ -3605,6 +4084,35 @@ return {
 		}, drops = {}, npc = {
 			{"sells", "Shiantis", "Venore", 20, 1},
 		}},
+	{id = 5088, name = "Red Carpet Kit", cat = "Other", desc = "Use it inside your own house to unwrap the red carpet.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 60, 1},
+			{"sells", "Edvard", "Edron", 60, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 60, 1},
+			{"sells", "Gamon", "Thais", 60, 1},
+			{"sells", "Hofech", "Darashia", 60, 1},
+			{"sells", "Iwar", "Kazordoon", 60, 1},
+			{"sells", "Nydala", "Carlin", 60, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 60, 1},
+			{"sells", "Vera", "Carlin", 60, 1},
+			{"sells", "Yoem", "Edron", 60, 1},
+		}},
+	{id = 2775, name = "Red Cushioned Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the red cushioned chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Allen", "Venore", 40, 1},
+			{"sells", "Eddy", "Thais", 40, 1},
+			{"sells", "Edvard", "Edron", 40, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 40, 1},
+			{"sells", "Gamon", "Thais", 40, 1},
+			{"sells", "Hofech", "Darashia", 40, 1},
+			{"sells", "Iwar", "Kazordoon", 40, 1},
+			{"sells", "Nydala", "Carlin", 40, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 40, 1},
+			{"sells", "Vera", "Carlin", 40, 1},
+			{"sells", "Yoem", "Edron", 40, 1},
+		}},
 	{id = 3039, name = "Red Gem", cat = "Other", lines = {
 			{"Weight", "0.30 oz"},
 		}, drops = {
@@ -3696,6 +4204,36 @@ return {
 			{"Dragon", 2},
 			{"Efreet", 1},
 		}, npc = {}},
+	{id = 2778, name = "Rocking Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the rocking chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Allen", "Venore", 25, 1},
+			{"sells", "Eddy", "Thais", 25, 1},
+			{"sells", "Edvard", "Edron", 25, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 25, 1},
+			{"sells", "Gamon", "Thais", 25, 1},
+			{"sells", "Hofech", "Darashia", 25, 1},
+			{"sells", "Iwar", "Kazordoon", 25, 1},
+			{"sells", "Nydala", "Carlin", 25, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 25, 1},
+			{"sells", "Vera", "Carlin", 25, 1},
+			{"sells", "Yoem", "Edron", 25, 1},
+		}},
+	{id = 2800, name = "Rocking Horse Kit", cat = "Other", desc = "Use it inside your own house to unwrap the rocking horse.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 30, 1},
+			{"sells", "Edvard", "Edron", 30, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 30, 1},
+			{"sells", "Gamon", "Thais", 30, 1},
+			{"sells", "Hofech", "Darashia", 30, 1},
+			{"sells", "Iwar", "Kazordoon", 30, 1},
+			{"sells", "Nydala", "Carlin", 30, 1},
+			{"sells", "Shiantis", "Venore", 30, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 30, 1},
+			{"sells", "Vera", "Carlin", 30, 1},
+			{"sells", "Yoem", "Edron", 30, 1},
+		}},
 	{id = 3601, name = "Roll", cat = "Food", lines = {
 			{"Nutrition", "3"},
 			{"Weight", "1.00 oz"},
@@ -3795,6 +4333,21 @@ return {
 			{"sells", "Velvet", "Venore", 25, 1},
 			{"sells", "Vera", "Carlin", 25, 1},
 			{"sells", "Yoem", "Edron", 25, 1},
+		}},
+	{id = 2783, name = "Round Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the round table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 25, 1},
+			{"sells", "Edvard", "Edron", 25, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 25, 1},
+			{"sells", "Gamon", "Thais", 25, 1},
+			{"sells", "Hofech", "Darashia", 25, 1},
+			{"sells", "Iwar", "Kazordoon", 25, 1},
+			{"sells", "Nydala", "Carlin", 25, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 25, 1},
+			{"sells", "Vera", "Carlin", 25, 1},
+			{"sells", "Yoem", "Edron", 25, 1},
+			{"sells", "Yulas", "Venore", 25, 1},
 		}},
 	{id = 2401, name = "Round Turquoise Pillow", cat = "Other", lines = {
 			{"Weight", "15.50 oz"},
@@ -4401,6 +4954,21 @@ return {
 			{"Gargoyle", 3},
 			{"Stone Golem", 3},
 		}, npc = {}},
+	{id = 2782, name = "Small Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the small table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 20, 1},
+			{"sells", "Edvard", "Edron", 20, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 20, 1},
+			{"sells", "Gamon", "Thais", 20, 1},
+			{"sells", "Hofech", "Darashia", 20, 1},
+			{"sells", "Iwar", "Kazordoon", 20, 1},
+			{"sells", "Nydala", "Carlin", 20, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 20, 1},
+			{"sells", "Vera", "Carlin", 20, 1},
+			{"sells", "Yoem", "Edron", 20, 1},
+			{"sells", "Yulas", "Venore", 20, 1},
+		}},
 	{id = 2391, name = "Small Turquoise Pillow", cat = "Other", lines = {
 			{"Weight", "15.00 oz"},
 		}, drops = {}, npc = {
@@ -4435,6 +5003,21 @@ return {
 			{"Range", "7"},
 			{"Weight", "0.80 oz"},
 		}, drops = {}, npc = {}},
+	{id = 2779, name = "Sofa Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the sofa chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Allen", "Venore", 55, 1},
+			{"sells", "Eddy", "Thais", 55, 1},
+			{"sells", "Edvard", "Edron", 55, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 55, 1},
+			{"sells", "Gamon", "Thais", 55, 1},
+			{"sells", "Hofech", "Darashia", 55, 1},
+			{"sells", "Iwar", "Kazordoon", 55, 1},
+			{"sells", "Nydala", "Carlin", 55, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 55, 1},
+			{"sells", "Vera", "Carlin", 55, 1},
+			{"sells", "Yoem", "Edron", 55, 1},
+		}},
 	{id = 3549, name = "Soft Boots", cat = "Armor", lines = {
 			{"Type", "Boots"},
 			{"Effect", "Faster regeneration"},
@@ -4534,6 +5117,21 @@ return {
 			{"Weight", "1.00 oz"},
 		}, drops = {}, npc = {
 			{"sells", "Chephan", "Venore", 10, 1},
+		}},
+	{id = 2784, name = "Square Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the square table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 25, 1},
+			{"sells", "Edvard", "Edron", 25, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 25, 1},
+			{"sells", "Gamon", "Thais", 25, 1},
+			{"sells", "Hofech", "Darashia", 25, 1},
+			{"sells", "Iwar", "Kazordoon", 25, 1},
+			{"sells", "Nydala", "Carlin", 25, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 25, 1},
+			{"sells", "Vera", "Carlin", 25, 1},
+			{"sells", "Yoem", "Edron", 25, 1},
+			{"sells", "Yulas", "Venore", 25, 1},
 		}},
 	{id = 3289, name = "Staff", cat = "Weapons", lines = {
 			{"Type", "Club, two-handed"},
@@ -4654,6 +5252,11 @@ return {
 			{"sells", "Haroun", "Darashia", 5000, 1},
 			{"buys", "Haroun", "Darashia", 500, 1},
 		}},
+	{id = 2786, name = "Stone Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the stone table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 30, 1},
+		}},
 	{id = 3319, name = "Stonecutter Axe", cat = "Weapons", desc = "You feel the power of this mighty axe", lines = {
 			{"Type", "Axe, one-handed"},
 			{"Attack", "50"},
@@ -4688,6 +5291,20 @@ return {
 		}, npc = {
 			{"sells", "Yaman", "Darashia", 100, 1},
 			{"buys", "Yaman", "Darashia", 30, 1},
+		}},
+	{id = 5288, name = "Straw Mat Kit", cat = "Other", desc = "Use it inside your own house to unwrap the straw mat.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 10, 1},
+			{"sells", "Edvard", "Edron", 10, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 10, 1},
+			{"sells", "Gamon", "Thais", 10, 1},
+			{"sells", "Hofech", "Darashia", 10, 1},
+			{"sells", "Iwar", "Kazordoon", 10, 1},
+			{"sells", "Nydala", "Carlin", 10, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 10, 1},
+			{"sells", "Vera", "Carlin", 10, 1},
+			{"sells", "Yoem", "Edron", 10, 1},
 		}},
 	{id = 3591, name = "Strawberry", cat = "Food", lines = {
 			{"Nutrition", "2"},
@@ -4813,6 +5430,21 @@ return {
 			{"sells", "Haroun", "Darashia", 500, 1},
 			{"buys", "Haroun", "Darashia", 100, 1},
 		}},
+	{id = 2798, name = "Table Lamp Kit", cat = "Other", desc = "Use it inside your own house to unwrap the table lamp.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 35, 1},
+			{"sells", "Edvard", "Edron", 35, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 35, 1},
+			{"sells", "Gamon", "Thais", 35, 1},
+			{"sells", "Hofech", "Darashia", 35, 1},
+			{"sells", "Iwar", "Kazordoon", 35, 1},
+			{"sells", "Nydala", "Carlin", 35, 1},
+			{"sells", "Shiantis", "Venore", 35, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 35, 1},
+			{"sells", "Vera", "Carlin", 35, 1},
+			{"sells", "Yoem", "Edron", 35, 1},
+		}},
 	{id = 3034, name = "Talon", cat = "Other", desc = "There are many rumours about these magic gems", lines = {
 			{"Weight", "0.20 oz"},
 		}, drops = {
@@ -4822,10 +5454,39 @@ return {
 		}, npc = {
 			{"buys", "Rachel", "Carlin", 320, 1},
 		}},
+	{id = 2799, name = "Telescope Kit", cat = "Other", desc = "Use it inside your own house to unwrap the telescope.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 70, 1},
+			{"sells", "Edvard", "Edron", 70, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 70, 1},
+			{"sells", "Gamon", "Thais", 70, 1},
+			{"sells", "Hofech", "Darashia", 70, 1},
+			{"sells", "Iwar", "Kazordoon", 70, 1},
+			{"sells", "Nydala", "Carlin", 70, 1},
+			{"sells", "Shiantis", "Venore", 70, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 70, 1},
+			{"sells", "Vera", "Carlin", 70, 1},
+			{"sells", "Yoem", "Edron", 70, 1},
+		}},
 	{id = 3442, name = "Tempest Shield", cat = "Shields", lines = {
 			{"Defense", "36"},
 			{"Weight", "51.00 oz"},
 		}, drops = {}, npc = {}},
+	{id = 5108, name = "Throne Kit", cat = "Armor", desc = "Use it inside your own house to unwrap the throne.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 1000, 1},
+			{"sells", "Edvard", "Edron", 1000, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 1000, 1},
+			{"sells", "Gamon", "Thais", 1000, 1},
+			{"sells", "Hofech", "Darashia", 1000, 1},
+			{"sells", "Iwar", "Kazordoon", 1000, 1},
+			{"sells", "Nydala", "Carlin", 1000, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 1000, 1},
+			{"sells", "Vera", "Carlin", 1000, 1},
+			{"sells", "Yoem", "Edron", 1000, 1},
+		}},
 	{id = 3298, name = "Throwing Knife", cat = "Distance", lines = {
 			{"Attack", "25"},
 			{"Range", "7"},
@@ -4927,10 +5588,60 @@ return {
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 8000, 1},
 		}},
+	{id = 2792, name = "Trough Kit", cat = "Other", desc = "Use it inside your own house to unwrap the trough.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Borkas", "Venore", 7, 1},
+			{"sells", "Eddy", "Thais", 7, 1},
+			{"sells", "Edvard", "Edron", 7, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 7, 1},
+			{"sells", "Gamon", "Thais", 7, 1},
+			{"sells", "Hofech", "Darashia", 7, 1},
+			{"sells", "Iwar", "Kazordoon", 7, 1},
+			{"sells", "Nydala", "Carlin", 7, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 7, 1},
+			{"sells", "Vera", "Carlin", 7, 1},
+			{"sells", "Yoem", "Edron", 7, 1},
+		}},
+	{id = 2809, name = "Trunk Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the trunk chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 20, 1},
+		}},
+	{id = 2794, name = "Trunk Kit", cat = "Other", desc = "Use it inside your own house to unwrap the trunk.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Borkas", "Venore", 10, 1},
+			{"sells", "Eddy", "Thais", 10, 1},
+			{"sells", "Edvard", "Edron", 10, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 10, 1},
+			{"sells", "Gamon", "Thais", 10, 1},
+			{"sells", "Hofech", "Darashia", 10, 1},
+			{"sells", "Iwar", "Kazordoon", 10, 1},
+			{"sells", "Nydala", "Carlin", 10, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 10, 1},
+			{"sells", "Vera", "Carlin", 10, 1},
+			{"sells", "Yoem", "Edron", 10, 1},
+		}},
+	{id = 2810, name = "Trunk Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the trunk table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 20, 1},
+		}},
 	{id = 3668, name = "Tulip", cat = "Other", lines = {
 			{"Weight", "0.50 oz"},
 		}, drops = {}, npc = {
 			{"sells", "Luna", "Edron", 9, 1},
+		}},
+	{id = 2780, name = "Tusk Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the tusk chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 25, 1},
+		}},
+	{id = 2787, name = "Tusk Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the tusk table.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Zaidal", "Port Hope", 25, 1},
 		}},
 	{id = 3130, name = "Twigs", cat = "Other", lines = {
 			{"Weight", "2.10 oz"},
@@ -5024,6 +5735,20 @@ return {
 			{"sells", "Willard", "Edron", 260, 1},
 			{"buys", "Willard", "Edron", 85, 1},
 		}},
+	{id = 5104, name = "Wall Lamp Kit", cat = "Armor", desc = "Use it inside your own house to unwrap the wall lamp.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 25, 1},
+			{"sells", "Edvard", "Edron", 25, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 25, 1},
+			{"sells", "Gamon", "Thais", 25, 1},
+			{"sells", "Hofech", "Darashia", 25, 1},
+			{"sells", "Iwar", "Kazordoon", 25, 1},
+			{"sells", "Nydala", "Carlin", 25, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 25, 1},
+			{"sells", "Vera", "Carlin", 25, 1},
+			{"sells", "Yoem", "Edron", 25, 1},
+		}},
 	{id = 2632, name = "Wall Mirror", cat = "Other", desc = "You look fine today", lines = {
 			{"Weight", "10.00 oz"},
 		}, drops = {}, npc = {
@@ -5067,6 +5792,20 @@ return {
 			{"buys", "Rowenna", "Carlin", 470, 1},
 			{"buys", "Uzgod", "Kazordoon", 470, 1},
 		}},
+	{id = 5093, name = "Wardrobe Kit", cat = "Other", desc = "Use it inside your own house to unwrap the wardrobe.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 50, 1},
+			{"sells", "Edvard", "Edron", 50, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 50, 1},
+			{"sells", "Gamon", "Thais", 50, 1},
+			{"sells", "Hofech", "Darashia", 50, 1},
+			{"sells", "Iwar", "Kazordoon", 50, 1},
+			{"sells", "Nydala", "Carlin", 50, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 50, 1},
+			{"sells", "Vera", "Carlin", 50, 1},
+			{"sells", "Yoem", "Edron", 50, 1},
+		}},
 	{id = 3296, name = "Warlord Sword", cat = "Weapons", desc = "Strong powers flow in this magic sword", lines = {
 			{"Type", "Sword, two-handed"},
 			{"Attack", "53"},
@@ -5101,6 +5840,20 @@ return {
 			{"sells", "Sarina", "Carlin", 20, 1},
 			{"sells", "Shiantis", "Venore", 20, 1},
 			{"buys", "Beatrice", "Edron", 6, 1},
+		}},
+	{id = 5105, name = "Water Cask Kit", cat = "Armor", desc = "Use it inside your own house to unwrap the water cask.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Eddy", "Thais", 40, 1},
+			{"sells", "Edvard", "Edron", 40, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 40, 1},
+			{"sells", "Gamon", "Thais", 40, 1},
+			{"sells", "Hofech", "Darashia", 40, 1},
+			{"sells", "Iwar", "Kazordoon", 40, 1},
+			{"sells", "Nydala", "Carlin", 40, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 40, 1},
+			{"sells", "Vera", "Carlin", 40, 1},
+			{"sells", "Yoem", "Edron", 40, 1},
 		}},
 	{id = 2974, name = "Water Pipe", cat = "Other", lines = {
 			{"Weight", "65.00 oz"},
@@ -5217,6 +5970,21 @@ return {
 		}, drops = {
 			{"Priestess", 2},
 		}, npc = {}},
+	{id = 2777, name = "Wooden Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the wooden chair.", lines = {
+			{"Weight", "5.00 oz"},
+		}, drops = {}, npc = {
+			{"sells", "Allen", "Venore", 15, 1},
+			{"sells", "Eddy", "Thais", 15, 1},
+			{"sells", "Edvard", "Edron", 15, 1},
+			{"sells", "Feizuhl", "Ankrahmun", 15, 1},
+			{"sells", "Gamon", "Thais", 15, 1},
+			{"sells", "Hofech", "Darashia", 15, 1},
+			{"sells", "Iwar", "Kazordoon", 15, 1},
+			{"sells", "Nydala", "Carlin", 15, 1},
+			{"sells", "Ukea", "Ab'Dendriel", 15, 1},
+			{"sells", "Vera", "Carlin", 15, 1},
+			{"sells", "Yoem", "Edron", 15, 1},
+		}},
 	{id = 2948, name = "Wooden Flute", cat = "Other", lines = {
 			{"Weight", "2.00 oz"},
 		}, drops = {

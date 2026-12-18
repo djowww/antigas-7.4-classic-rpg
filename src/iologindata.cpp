@@ -126,23 +126,6 @@ AuthenticationResult IOLoginData::gameworldAuthentication(uint32_t accountNumber
 	return authenticateGameWorld(data, accountNumber, password, characterName);
 }
 
-AccountType_t IOLoginData::getAccountType(uint32_t accountId)
-{
-	std::ostringstream query;
-	query << "SELECT `type` FROM `accounts` WHERE `id` = " << accountId;
-	DBResult_ptr result = Database::getInstance()->storeQuery(query.str());
-	if (!result) {
-		return ACCOUNT_TYPE_NORMAL;
-	}
-
-	const int64_t rawAccountType = result->getNumber<int64_t>("type");
-	if (!isValidAccountTypeValue(rawAccountType)) {
-		std::cout << "[Error - IOLoginData::getAccountType] Invalid account type for account " << accountId << std::endl;
-		return ACCOUNT_TYPE_NORMAL;
-	}
-	return static_cast<AccountType_t>(rawAccountType);
-}
-
 bool IOLoginData::setAccountType(uint32_t accountId, AccountType_t accountType)
 {
 	if (accountType < ACCOUNT_TYPE_NORMAL || accountType > ACCOUNT_TYPE_GOD) {
@@ -218,7 +201,7 @@ bool IOLoginData::loadPlayerById(Player* player, uint32_t id)
 	DBTransaction transaction;
 	if (!transaction.begin(true)) return false;
 	std::ostringstream query;
-	query << "SELECT `id`, `name`, `account_id`, `group_id`, `sex`, `vocation`, `experience`, `level`, `maglevel`, `health`, `healthmax`, `blessings`, `mana`, `manamax`, `manaspent`, `soul`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `lookmount`, `ridingmount`, `posx`, `posy`, `posz`, `cap`, `lastlogin`, `lastlogout`, `lastip`, `conditions`, `skulltime`, `skull`, `town_id`, `balance`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries` FROM `players` WHERE `id` = " << id;
+	query << "SELECT `id`, `name`, `account_id`, `group_id`, `sex`, `vocation`, `experience`, `level`, `maglevel`, `health`, `healthmax`, `blessings`, `mana`, `manamax`, `manaspent`, `soul`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `posx`, `posy`, `posz`, `cap`, `lastlogin`, `lastlogout`, `lastip`, `conditions`, `skulltime`, `skull`, `town_id`, `balance`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries` FROM `players` WHERE `id` = " << id;
 	// Wait for the previous session's transaction to settle before reading assets.
 	bool loaded = loadPlayer(player, Database::getInstance()->storeQuery(query.str() + " FOR UPDATE"));
 	return loaded && transaction.commit();
@@ -232,7 +215,7 @@ bool IOLoginData::loadPlayerByName(Player* player, const std::string& name)
 	std::string escapedName;
 	if (!db->escapeString(name, escapedName)) return false;
 	std::ostringstream query;
-	query << "SELECT `id`, `name`, `account_id`, `group_id`, `sex`, `vocation`, `experience`, `level`, `maglevel`, `health`, `healthmax`, `blessings`, `mana`, `manamax`, `manaspent`, `soul`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `lookmount`, `ridingmount`, `posx`, `posy`, `posz`, `cap`, `lastlogin`, `lastlogout`, `lastip`, `conditions`, `skulltime`, `skull`, `town_id`, `balance`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries` FROM `players` WHERE `name` = " << escapedName;
+	query << "SELECT `id`, `name`, `account_id`, `group_id`, `sex`, `vocation`, `experience`, `level`, `maglevel`, `health`, `healthmax`, `blessings`, `mana`, `manamax`, `manaspent`, `soul`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `posx`, `posy`, `posz`, `cap`, `lastlogin`, `lastlogout`, `lastip`, `conditions`, `skulltime`, `skull`, `town_id`, `balance`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries` FROM `players` WHERE `name` = " << escapedName;
 	bool loaded = loadPlayer(player, db->storeQuery(query.str() + " FOR UPDATE"));
 	return loaded && transaction.commit();
 }
@@ -302,7 +285,8 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result)
 
 	Condition* condition = Condition::createCondition(propStream);
 	while (condition) {
-		if (condition->unserialize(propStream)) {
+		// A battle sign saved by an older version is dropped (see savePlayer).
+		if (condition->unserialize(propStream) && condition->getType() != CONDITION_INFIGHT) {
 			player->storedConditionList.push_front(condition);
 		} else {
 			delete condition;
@@ -337,14 +321,6 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result)
 	player->defaultOutfit.lookLegs = result->getNumber<uint16_t>("looklegs");
 	player->defaultOutfit.lookFeet = result->getNumber<uint16_t>("lookfeet");
 	player->defaultOutfit.lookAddons = result->getNumber<uint16_t>("lookaddons");
-	player->defaultOutfit.lookMount = result->getNumber<uint16_t>("lookmount");
-	
-	Mount* mount = Mounts::getInstance().getMountByClientID(player->defaultOutfit.lookMount);
-	if(mount == nullptr || !player->hasMount(mount)){
-		player->defaultOutfit.lookMount = 0;
-	} else {
-		player->toggleMount(result->getNumber<uint16_t>("ridingmount") == 1);
-	}
 	player->currentOutfit = player->defaultOutfit;
 
 	if (g_game.getWorldType() != WORLD_TYPE_PVP_ENFORCED) {
@@ -458,8 +434,6 @@ bool IOLoginData::loadPlayer(Player* player, DBResult_ptr result)
 			}
 
 			player->guildRank = rank;
-
-			IOGuild::getWarList(guildId, player->guildWarList);
 
 			query.str(std::string());
 			query << "SELECT COUNT(*) AS `members` FROM `guild_membership` WHERE `guild_id` = " << guildId;
@@ -698,9 +672,12 @@ bool IOLoginData::savePlayer(Player* player, bool manageTransaction)
 	}
 
 	//serialize conditions
+	// The battle sign is not saved, like the protection zone lock that goes with
+	// it: a character removed during a fight (closed client, kick, server save)
+	// came back with it and could not log out.
 	PropWriteStream propWriteStream;
 	for (Condition* condition : player->conditions) {
-		if (condition->isPersistent()) {
+		if (condition->isPersistent() && condition->getType() != CONDITION_INFIGHT) {
 			condition->serialize(propWriteStream);
 			propWriteStream.write<uint8_t>(CONDITIONATTR_END);
 		}
@@ -710,7 +687,7 @@ bool IOLoginData::savePlayer(Player* player, bool manageTransaction)
 	// game. A player saved while offline (a parcel, the rent, a lost house) never
 	// does: without this the save erased food, mute and every other condition.
 	for (Condition* condition : player->storedConditionList) {
-		if (condition->isPersistent()) {
+		if (condition->isPersistent() && condition->getType() != CONDITION_INFIGHT) {
 			condition->serialize(propWriteStream);
 			propWriteStream.write<uint8_t>(CONDITIONATTR_END);
 		}
@@ -737,8 +714,6 @@ bool IOLoginData::savePlayer(Player* player, bool manageTransaction)
 	query << "`looklegs` = " << static_cast<uint32_t>(player->defaultOutfit.lookLegs) << ',';
 	query << "`looktype` = " << player->defaultOutfit.lookType << ',';
 	query << "`lookaddons` = " << static_cast<uint32_t>(player->defaultOutfit.lookAddons) << ',';
-	query << "`lookmount` = " << static_cast<uint32_t>(player->defaultOutfit.lookMount) << ',';
-	query << "`ridingmount` = " << (player->isMounted() ? 1 : 0) << ',';
 	query << "`maglevel` = " << player->magLevel << ',';
 	query << "`mana` = " << player->mana << ',';
 	query << "`manamax` = " << player->manaMax << ',';

@@ -14,10 +14,6 @@ function Tile.isPlayer(self)
 	return false
 end
 
-function Tile.isTeleport(self)
-	return false
-end
-
 function Tile.isTile(self)
 	return true
 end

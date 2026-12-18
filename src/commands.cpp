@@ -249,9 +249,6 @@ void Commands::reloadInfo(Player& player, const std::string& param)
 		g_weapons->reload();
 		g_weapons->loadDefaults();
 		player.sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "Reloaded weapons.");
-	} else if (tmpParam == "mount" || tmpParam == "mounts") {
-		g_game.mounts.reload();
-		player.sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "Reloaded mounts.");
 	} else if (tmpParam == "globalevents" || tmpParam == "globalevent") {
 		g_globalEvents->reload();
 		player.sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "Reloaded globalevents.");

@@ -408,9 +408,6 @@ bool Actions::useItemEx(Player* player, const Position& fromPos, const Position&
 Action::Action(LuaScriptInterface* interface) :
 	Event(interface), allowFarUse(false), checkFloor(true), checkLineOfSight(true) {}
 
-Action::Action(const Action* copy) :
-	Event(copy), allowFarUse(copy->allowFarUse), checkFloor(copy->checkFloor), checkLineOfSight(copy->checkLineOfSight) {}
-
 bool Action::configureEvent(const pugi::xml_node& node)
 {
 	pugi::xml_attribute allowFarUseAttr = node.attribute("allowfaruse");

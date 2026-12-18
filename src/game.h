@@ -269,7 +269,8 @@ class Game
 		// With newPlaces = false only existing piles are topped up.
 		ReturnValue internalPlayerAddBoughtItem(Player* player, Item* item, bool newPlaces = true);
 		// Empty places a bought item could take: free slots in carried bags plus empty hands.
-		uint32_t getFreeBagSlots(Player* player) const;
+		uint32_t getFreeBagSlots(Player* player, uint16_t forItemId = 0) const;
+		bool fitsEmptyBackpackSlot(const Player* player, uint16_t itemId) const;
 
 		/**
 		  * Find an item of a certain type
@@ -290,7 +291,9 @@ class Game
 		  * \param flags optional flags to modifiy the default behaviour
 		  * \returns true if the removal was successful
 		  */
-		bool removeMoney(Cylinder* cylinder, uint64_t money, uint32_t flags = 0);
+		// With change set, the change of a broken coin is added to *change instead
+		// of being handed out, so the caller can give it later.
+		bool removeMoney(Cylinder* cylinder, uint64_t money, uint32_t flags = 0, uint64_t* change = nullptr);
 
 		/**
 		  * Add item(s) with monetary value
@@ -341,7 +344,6 @@ class Game
 		void kickPlayer(uint32_t playerId, bool displayEffect);
 		void playerReportBug(uint32_t playerId, const std::string& message);
 		void playerDebugAssert(uint32_t playerId, const std::string& assertLine, const std::string& date, const std::string& description, const std::string& comment);
-        void playerAnswerModalWindow(uint32_t playerId, uint32_t modalWindowId, uint8_t button, uint8_t choice);
 		
 		bool internalStartTrade(Player* player, Player* partner, Item* tradeItem);
 		void internalCloseTrade(Player* player);
@@ -399,13 +401,11 @@ class Game
 		void playerSay(uint32_t playerId, uint16_t channelId, SpeakClasses type,
 		               const std::string& receiver, const std::string& text);
 		void playerChangeOutfit(uint32_t playerId, Outfit_t outfit);
-		void playerToggleMount(uint32_t playerId, bool mount);
 		void playerInviteToParty(uint32_t playerId, uint32_t invitedId);
 		void playerJoinParty(uint32_t playerId, uint32_t leaderId);
 		void playerRevokePartyInvitation(uint32_t playerId, uint32_t invitedId);
 		void playerPassPartyLeadership(uint32_t playerId, uint32_t newLeaderId);
 		void playerLeaveParty(uint32_t playerId);
-		void playerEnableSharedPartyExperience(uint32_t playerId, bool sharedExpActive);
 		void playerProcessRuleViolationReport(uint32_t playerId, const std::string& name);
 		void playerCloseRuleViolationReport(uint32_t playerId, const std::string& name);
 		void playerCancelRuleViolationReport(uint32_t playerId);
@@ -514,7 +514,6 @@ class Game
 		Groups groups;
 		Map map;
 		Raids raids;
-		Mounts mounts;
 
 	protected:
 		bool playerSayCommand(Player* player, const std::string& text);

@@ -36,7 +36,6 @@ class IOLoginData
 		static AuthenticationResult loginserverAuthentication(uint32_t accountNumber, const std::string& password);
 		static AuthenticationResult gameworldAuthentication(uint32_t accountNumber, const std::string& password, const std::string& characterName);
 
-		static AccountType_t getAccountType(uint32_t accountId);
 		static bool setAccountType(uint32_t accountId, AccountType_t accountType);
 		static void updateOnlineStatus(uint32_t guid, bool login);
 		static bool preloadPlayer(Player* player, const std::string& name);

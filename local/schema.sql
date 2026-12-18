@@ -42,8 +42,6 @@ CREATE TABLE `players` (
   `looklegs` int(11) NOT NULL DEFAULT 0,
   `looktype` int(11) NOT NULL DEFAULT 136,
   `lookaddons` int(11) NOT NULL DEFAULT 0,
-  `lookmount` int(11) NOT NULL DEFAULT 0,
-  `ridingmount` tinyint(1) unsigned NOT NULL DEFAULT 0,
   `maglevel` int(11) NOT NULL DEFAULT 0,
   `mana` int(11) NOT NULL DEFAULT 0,
   `manamax` int(11) NOT NULL DEFAULT 0,
@@ -66,8 +64,6 @@ CREATE TABLE `players` (
   `onlinetime` int(11) NOT NULL DEFAULT 0,
   `deletion` bigint(15) NOT NULL DEFAULT 0,
   `balance` bigint(20) unsigned NOT NULL DEFAULT 0,
-  `offlinetraining_time` smallint(5) unsigned NOT NULL DEFAULT 43200,
-  `offlinetraining_skill` int(11) NOT NULL DEFAULT -1,
   `skill_fist` int(10) unsigned NOT NULL DEFAULT 10,
   `skill_fist_tries` bigint(20) unsigned NOT NULL DEFAULT 0,
   `skill_club` int(10) unsigned NOT NULL DEFAULT 10,
@@ -86,7 +82,6 @@ CREATE TABLE `players` (
   `created` int(11) NOT NULL DEFAULT 0,
   `hidden` tinyint(1) NOT NULL DEFAULT 0,
   `comment` text NOT NULL,
-  `online_time` bigint(20) unsigned NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`),
   KEY `account_id` (`account_id`),
@@ -132,15 +127,6 @@ CREATE TABLE `account_viplist` (
   CONSTRAINT `account_viplist_ibfk_2` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
-CREATE TABLE `guild_invites` (
-  `player_id` int(11) NOT NULL DEFAULT 0,
-  `guild_id` int(11) NOT NULL DEFAULT 0,
-  PRIMARY KEY (`player_id`,`guild_id`),
-  KEY `guild_id` (`guild_id`),
-  CONSTRAINT `guild_invites_ibfk_1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `guild_invites_ibfk_2` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-
 CREATE TABLE `guild_membership` (
   `player_id` int(11) NOT NULL,
   `guild_id` int(11) NOT NULL,
@@ -164,22 +150,6 @@ CREATE TABLE `guild_ranks` (
   CONSTRAINT `guild_ranks_ibfk_1` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
-CREATE TABLE `guild_wars` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `guild1` int(11) NOT NULL DEFAULT 0,
-  `guild2` int(11) NOT NULL DEFAULT 0,
-  `name1` varchar(255) NOT NULL,
-  `name2` varchar(255) NOT NULL,
-  `status` tinyint(2) NOT NULL DEFAULT 0,
-  `started` bigint(15) NOT NULL DEFAULT 0,
-  `ended` bigint(15) NOT NULL DEFAULT 0,
-  PRIMARY KEY (`id`),
-  KEY `guild1` (`guild1`),
-  KEY `guild2` (`guild2`),
-  CONSTRAINT `guild1_ibfk_1` FOREIGN KEY (`guild1`) REFERENCES `guilds` (`id`) ON DELETE CASCADE,
-  CONSTRAINT `guild2_ibfk_1` FOREIGN KEY (`guild2`) REFERENCES `guilds` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-
 CREATE TABLE `guilds` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(255) NOT NULL,
@@ -192,19 +162,6 @@ CREATE TABLE `guilds` (
   UNIQUE KEY `name` (`name`),
   UNIQUE KEY `ownerid` (`ownerid`),
   CONSTRAINT `guilds_ibfk_1` FOREIGN KEY (`ownerid`) REFERENCES `players` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
-
-CREATE TABLE `guildwar_kills` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `killer` varchar(50) NOT NULL,
-  `target` varchar(50) NOT NULL,
-  `killerguild` int(11) NOT NULL DEFAULT 0,
-  `targetguild` int(11) NOT NULL DEFAULT 0,
-  `warid` int(11) NOT NULL DEFAULT 0,
-  `time` bigint(15) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `warid` (`warid`),
-  CONSTRAINT `guildwar_kills_ibfk_1` FOREIGN KEY (`warid`) REFERENCES `guild_wars` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
 CREATE TABLE `house_lists` (

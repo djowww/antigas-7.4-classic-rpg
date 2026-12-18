@@ -263,7 +263,7 @@ local function sendCatalog(player,data)
  if #items>0 then
   local ids,byId={},{}
   for _,item in ipairs(items) do ids[#ids+1]=item.id;byId[item.id]=item;item.prices={} end
-  local prices=rows('SELECT item_id AS id,currency_id AS currency,MIN(IF(side=0,unit_price,NULL)) AS sell,MAX(IF(side=1,unit_price,NULL)) AS buy FROM market_offers WHERE status=1 AND remaining>0 AND item_id IN ('..table.concat(ids,',')..') AND currency_id NOT IN ('..hiddenIn('offerCurrencies')..') GROUP BY item_id,currency_id',{id='n',currency='n',sell='n',buy='n'})
+  local prices=rows('SELECT item_id AS id,currency_id AS currency,MIN(IF(side=0,unit_price,NULL)) AS sell,MAX(IF(side=1,unit_price,NULL)) AS buy FROM market_offers WHERE status=1 AND remaining>0 AND owner_guid IN (SELECT id FROM players) AND item_id IN ('..table.concat(ids,',')..') AND currency_id NOT IN ('..hiddenIn('offerCurrencies')..') GROUP BY item_id,currency_id',{id='n',currency='n',sell='n',buy='n'})
   for _,p in ipairs(prices) do byId[p.id].prices[tostring(p.currency)]={sell=p.sell,buy=p.buy} end
  end
  send(player,"catalog",{items=items,page=page,hasNext=matched>page*PAGE_SIZE,total=matched})
@@ -449,6 +449,11 @@ end
 local function getOffer(id)
  return rows("SELECT id,owner_guid AS owner,side,item_id AS itemId,item_subtype AS subtype,remaining AS amount,unit_price AS price,currency_id AS currency FROM market_offers WHERE id="..id.." AND status=1 FOR UPDATE",{id="n",owner="n",side="n",itemId="n",subtype="n",amount="n",price="n",currency="n"})[1]
 end
+-- The owner of an offer may have been deleted: the list hides the offer
+-- (JOIN players), and a request by its id must not pay a character that is gone.
+local function ownerExists(guid)
+ return rows("SELECT id FROM players WHERE id="..guid,{id="n"})[1]~=nil
+end
 local function validOffer(o)
  return o and marketType(o.itemId) and marketType(o.itemId).subtype==o.subtype and (o.side==0 or o.side==1)
   and (o.currency==GOLD or o.currency==ANTIGAS) and not ItemType(o.currency):isRetired() and integer(o.amount,1,MAX_AMOUNT)
@@ -477,7 +482,7 @@ function actions.fill(ctx,data)
  local id,amount=integer(data.offerId,1,4294967295),integer(data.amount,1,MAX_AMOUNT)
  if not id or not amount then return ctx:fail("Invalid offer or quantity.") end
  local offer=getOffer(id)
- if not validOffer(offer) or offer.owner==ctx.player:getGuid() or amount>offer.amount then return ctx:fail("Offer changed, sold out or belongs to you. Refresh the list.") end
+ if not validOffer(offer) or offer.owner==ctx.player:getGuid() or amount>offer.amount or not ownerExists(offer.owner) then return ctx:fail("Offer changed, sold out or belongs to you. Refresh the list.") end
  if not permitted(marketType(offer.itemId)) then return ctx:fail('This item is no longer tradable. Its owner can cancel and collect the refund.') end
  local total=offer.price*amount
  local itemReceiver,moneyReceiver

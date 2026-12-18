@@ -18,10 +18,6 @@ function Container.isPlayer(self)
 	return false
 end
 
-function Container.isTeleport(self)
-	return false
-end
-
 function Container.isTile(self)
 	return false
 end

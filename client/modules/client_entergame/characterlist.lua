@@ -6,7 +6,6 @@ local loadBox
 local characterList
 local errorBox
 local waitingWindow
-local autoReconnectButton
 local updateWaitEvent
 local resendWaitEvent
 local loginEvent
@@ -211,7 +210,8 @@ function scheduleAutoReconnect()
 end
 
 function executeAutoReconnect()  
-  if not autoReconnectButton or not autoReconnectButton:isOn() or g_game.isOnline() then
+  -- Options > Interface > "Auto reconnect" (saiu da tela de personagens).
+  if not g_settings.getBoolean('autoReconnect', true) or g_game.isOnline() then
     return
   end
   if errorBox then
@@ -352,6 +352,10 @@ local function daylight(minute)
   return (1140 - minute) / 120
 end
 
+-- centre, horizon and radius of the arc inside clock-arc.png
+-- (CLOCK_ARC of tools/generate/generate-loading-images.py)
+local CLOCK_ARC_X, CLOCK_ARC_Y, CLOCK_ARC_RADIUS = 92, 74, 66
+
 local function phaseName(minute)
   if minute >= 300 and minute < 420 then return 'Dawn' end
   if minute >= 420 and minute < 1020 then return 'Day' end
@@ -430,8 +434,8 @@ local function relayout()
   w:getChildById('hero'):setMarginBottom(8 * zoom)
   -- smaller windows keep the card closer to the corner
   local side = W < 1500 and 40 or 72
-  w:getChildById('clockTime'):setMarginLeft(side)
-  w:getChildById('clockTime'):setMarginTop(W < 1500 and 32 or 52)
+  w:getChildById('clockArc'):setMarginLeft(side)
+  w:getChildById('clockArc'):setMarginTop(W < 1500 and 32 or 52)
   w:getChildById('portrait'):setMarginLeft(side)
   w:getChildById('portrait'):setMarginBottom(H < 900 and 56 or 86)
   placeLight(cx, cy, entering and entering.light or lightSize)
@@ -455,6 +459,14 @@ local function updateAmbient()
     w.clockMinute, w.clockTown = minute, w.town
     w:getChildById('clockTime'):setText(string.format('%02d:%02d', math.floor(minute / 60), minute % 60))
     w:getChildById('clockText'):setText(phaseName(minute) .. ' in ' .. (w.town or 'Thais'))
+    -- the sun crosses the arc from 06:00 to 18:00 and the moon the rest of the day
+    local day = minute >= 360 and minute < 1080
+    local angle = math.pi * (1 - ((minute - (day and 360 or 1080)) % 1440) / 720)
+    local body, other = w:getChildById(day and 'clockSun' or 'clockMoon'), w:getChildById(day and 'clockMoon' or 'clockSun')
+    body:setMarginLeft(math.floor(CLOCK_ARC_X + math.cos(angle) * CLOCK_ARC_RADIUS - body:getWidth() / 2 + 0.5))
+    body:setMarginTop(math.floor(CLOCK_ARC_Y - math.sin(angle) * CLOCK_ARC_RADIUS - body:getHeight() / 2 + 0.5))
+    body:show()
+    other:hide()
   end
 end
 
@@ -529,7 +541,7 @@ end
 local MIN_LOADING = 900    -- the light needs a moment to close even on a fast login
 local CLOSE_MS = 700
 local FX_FRAME = 70        -- teleport effect frame
-local CHROME = { 'buttonOk', 'prevCharacter', 'nextCharacter', 'switchCount', 'autoReconnect', 'buttonCancel' }
+local CHROME = { 'buttonOk', 'prevCharacter', 'nextCharacter', 'switchCount', 'buttonCancel' }
 
 canEnterHere = function(charInfo)
   if not charactersWindow or not charactersWindow:isVisible() or not characterList then return false end
@@ -692,7 +704,6 @@ function CharacterList.create(characters, account, otui)
 
   charactersWindow = g_ui.displayUI(otui)
   characterList = charactersWindow:recursiveGetChildById('characters')
-  autoReconnectButton = charactersWindow:recursiveGetChildById('autoReconnect')
   charactersWindow.onGeometryChange = relayout
   heroDirection = 2
   removeEvent(idleEvent)
@@ -785,12 +796,6 @@ function CharacterList.create(characters, account, otui)
   else
     accountStatusLabel:setOn(false)
   end
-
-  autoReconnectButton.onClick = function(widget)
-    local autoReconnect = not g_settings.getBoolean('autoReconnect', true)
-    autoReconnectButton:setOn(autoReconnect)
-    g_settings.set('autoReconnect', autoReconnect)
-  end
 end
 
 function CharacterList.destroy()
@@ -810,9 +815,6 @@ function CharacterList.show()
   charactersWindow:show()
   charactersWindow:raise()
   charactersWindow:focus()
-  
-  local autoReconnect = g_settings.getBoolean('autoReconnect', true)
-  autoReconnectButton:setOn(autoReconnect)
 end
 
 function CharacterList.hide(showLogin)

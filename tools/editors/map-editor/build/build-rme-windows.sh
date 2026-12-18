@@ -6,6 +6,8 @@
 #   tools/editors/map-editor/build/build-rme-windows.sh [WORK_DIR]   (default /tmp/rme-antigas)
 #
 # Result: tools/editors/map-editor/Antigas Map Editor.exe (replaces the committed one).
+# The client interface images the editor skin uses are inside the patch (source/antigas_skin_images.h);
+# to refresh them from the client: build/gen_skin_images.py <client>/data/images/ui <rme>/source/antigas_skin_images.h
 # Takes ~30-60 min the first time (wxWidgets); later runs only rebuild RME.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -22,6 +24,8 @@ fetch https://github.com/libarchive/libarchive/releases/download/v3.7.2/libarchi
 fetch https://github.com/freeglut/freeglut/releases/download/v3.4.0/freeglut-3.4.0.tar.gz
 fetch https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz
 [ -d rme ] || git clone --depth 1 --branch v3.7 https://github.com/hjnilsson/rme.git rme
+# mimalloc (MIT): fast allocator for the map tiles and items (source/antigas_alloc.cpp)
+[ -d mimalloc ] || git clone --depth 1 --branch v2.1.7 https://github.com/microsoft/mimalloc.git mimalloc
 
 cat > "$WORK/tc.cmake" <<TC
 set(CMAKE_SYSTEM_NAME Windows)
@@ -72,7 +76,8 @@ fi
 cd "$WORK/src/rme"
 git checkout -q -- . && git clean -fdq source && git apply "$HERE/rme-3.7-antigas.patch"
 OBJ="$WORK/obj"; mkdir -p "$OBJ"
-CXXFLAGS="-O2 -std=gnu++14 -w $("$P/bin/wx-config" --cxxflags gl,aui,html,adv,core,net,base) -I$P/include -DFREEGLUT_STATIC -DLIBARCHIVE_STATIC -D_WIN32_WINNT=0x0601 -DNDEBUG"
+x86_64-w64-mingw32-gcc -O2 -DNDEBUG -DMI_DEBUG=0 -I"$WORK/src/mimalloc/include" -c "$WORK/src/mimalloc/src/static.c" -o "$OBJ/mimalloc.o"
+CXXFLAGS="-I$WORK/src/mimalloc/include -O2 -std=gnu++14 -w $("$P/bin/wx-config" --cxxflags gl,aui,html,adv,core,net,base) -I$P/include -DFREEGLUT_STATIC -DLIBARCHIVE_STATIC -D_WIN32_WINNT=0x0601 -DNDEBUG"
 grep -o 'CMAKE_CURRENT_LIST_DIR}/[^ ]*\.cpp' source/CMakeLists.txt | sed 's,CMAKE_CURRENT_LIST_DIR}/,,' | grep -v iomap_otmm |
   xargs -P"$J" -I{} sh -c "x86_64-w64-mingw32-g++ $CXXFLAGS -c source/{} -o $OBJ/\$(basename {} .cpp).o"
 cp vcproj/Project/rme_icon.ico "$OBJ/"
@@ -82,6 +87,6 @@ printf 'IDI_ICON1 ICON DISCARDABLE "rme_icon.ico"\n#include "wx/msw/wx.rc"\n1 24
 (cd "$OBJ" && x86_64-w64-mingw32-windres -DwxUSE_NO_MANIFEST=1 $("$P/bin/wx-config" --rescomp | sed 's/^[^ ]*//') rme.rc -O coff -o rme_rc.o)
 x86_64-w64-mingw32-g++ -static -static-libgcc -static-libstdc++ -o "$WORK/RME_x64.exe" "$OBJ"/*.o \
   $("$P/bin/wx-config" --libs gl,aui,html,adv,core,net,base) "$P/lib/libarchive.a" "$P/lib/libzlibstatic.a" \
-  "$P/lib/libfreeglut_static.a" -lopengl32 -lglu32 -lws2_32 -lmswsock -lwinmm -lgdi32 -lbcrypt
+  "$P/lib/libfreeglut_static.a" -lopengl32 -lglu32 -lws2_32 -lmswsock -lwinmm -lgdi32 -lbcrypt -luxtheme
 x86_64-w64-mingw32-strip -o "$OUT" "$WORK/RME_x64.exe"
 sha256sum "$OUT"

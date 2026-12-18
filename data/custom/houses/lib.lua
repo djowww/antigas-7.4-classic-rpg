@@ -105,11 +105,6 @@ function H.send(player, text)
 	player:sendExtendedOpcode(H.OPCODE, text)
 end
 
-function H.myHouseId(player)
-	local house = player:getHouse()
-	return house and house:getId() or 0
-end
-
 function H.line(house)
 	local doors = {}
 	for _, door in ipairs(house:getDoors() or {}) do

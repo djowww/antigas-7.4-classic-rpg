@@ -59,42 +59,16 @@ class Party
 		bool removeInvite(Player& player, bool removeFromPlayer = true);
 
 		bool isPlayerInvited(const Player* player) const;
-		void updateAllPartyIcons();
 		void broadcastPartyMessage(MessageClasses msgClass, const std::string& msg, bool sendToInvitations = false);
 		bool empty() const {
 			return memberList.empty() && inviteList.empty();
 		}
 
-		void shareExperience(uint64_t experience, Creature* source/* = nullptr*/);
-		bool setSharedExperience(Player* player, bool sharedExpActive);
-		bool isSharedExperienceActive() const {
-			return sharedExpActive;
-		}
-		bool isSharedExperienceEnabled() const {
-			return sharedExpEnabled;
-		}
-		bool canUseSharedExperience(const Player* player) const;
-		void updateSharedExperience();
-
-		void updateSharedExperienceBonus();
-
-		void updatePlayerTicks(Player* player, uint32_t points);
-		void clearPlayerPoints(Player* player);
-
 	protected:
-		bool canEnableSharedExperience();
-
-		std::map<uint32_t, int64_t> ticksMap;
-
 		PlayerVector memberList;
 		PlayerVector inviteList;
 
 		Player* leader;
-
-		double sharedExpBonus;
-
-		bool sharedExpActive = false;
-		bool sharedExpEnabled = false;
 };
 
 #endif

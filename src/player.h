@@ -24,7 +24,6 @@
 #include "container.h"
 #include "cylinder.h"
 #include "outfit.h"
-#include "mounts.h"
 #include "enums.h"
 #include "vocation.h"
 #include "protocolgame.h"
@@ -208,8 +207,6 @@ class Player final : public Creature, public Cylinder
 			guildNick = nick;
 		}
 
-		bool isInWar(const Player* player) const;
-		bool isInWarList(uint32_t guild_id) const;
 		
 		void setLastWalkthroughAttempt(int64_t walkthroughAttempt) {
 			lastWalkthroughAttempt = walkthroughAttempt;
@@ -389,10 +386,6 @@ class Player final : public Creature, public Cylinder
 		void setTown(Town* town) {
 			this->town = town;
 		}
-		
-		void clearModalWindows();
-		bool hasModalWindowOpen(uint32_t modalWindowId) const;
-		void onModalWindowHandled(uint32_t modalWindowId);
 
 		bool isPushable() const final;
 		uint32_t isMuted() const;
@@ -558,7 +551,6 @@ class Player final : public Creature, public Cylinder
 
 		Item* getWeapon(slots_t slot, bool ignoreAmmo) const;
 		Item* getWeapon(bool ignoreAmmo = false) const;
-		WeaponType_t getWeaponType() const;
 		int32_t getWeaponSkill(const Item* item) const;
 		void getShieldAndWeapon(const Item*& shield, const Item*& weapon) const;
 		
@@ -586,16 +578,12 @@ class Player final : public Creature, public Cylinder
 		void onCombatRemoveCondition(Condition* condition) final;
 		void onAttackedCreature(Creature* target) final;
 		void onAttacked() final;
-		void onAttackedCreatureDrainHealth(Creature* target, int32_t points) final;
-		void onTargetCreatureGainHealth(Creature* target, int32_t points) final;
 		bool onKilledCreature(Creature* target, bool lastHit = true) final;
 		void onGainExperience(uint64_t gainExp, Creature* target) final;
-		void onGainSharedExperience(uint64_t gainExp, Creature* source);
 		void onAttackedCreatureBlockHit(BlockType_t blockType) final;
 		void onBlockHit() final;
 		void onChangeZone(ZoneType_t zone) final;
 		void onAttackedCreatureChangeZone(ZoneType_t zone) final;
-		void onIdleStatus() final;
 		void onPlacedCreature() final;
 
 		void getCreatureLight(LightInfo& light) const final;
@@ -610,7 +598,6 @@ class Player final : public Creature, public Cylinder
 		bool isAttackJustified(const Player* target) const;
 		bool hasLegacyAttacked(const Player* target, bool includeFormer) const;
 		uint32_t legacyPartyLeader(bool includeLeaving) const;
-		unsigned getLegacyDeathPercent() const;
 		unsigned getLegacyDeathBasePercent() const;
 		int32_t getLegacyDeathAchievementPercent() const;
 		uint64_t getLegacyDeathLoss(uint64_t value) const;
@@ -628,17 +615,6 @@ class Player final : public Creature, public Cylinder
 		bool removeOutfit(uint16_t lookType);
 		bool removeOutfitAddon(uint16_t lookType, uint8_t addons);
 		bool getOutfitAddons(const Outfit& outfit, uint8_t& addons) const;
-		
-		uint8_t getCurrentMount() const;
-		void setCurrentMount(uint8_t mountId);
-		bool isMounted() const {
-			return defaultOutfit.lookMount != 0;
-		}
-		bool toggleMount(bool mount);
-		bool tameMount(uint8_t mountId);
-		bool untameMount(uint8_t mountId);
-		bool hasMount(const Mount* mount) const;
-		void dismount();
 		
 		void sendFYIBox(const std::string& message) {
 			if (client) {
@@ -755,11 +731,6 @@ class Player final : public Creature, public Cylinder
 				client->sendCreatureLight(creature);
 			}
 		}
-		void sendCreatureWalkthrough(const Creature* creature, bool walkthrough) {
-			if (client) {
-				client->sendCreatureWalkthrough(creature, walkthrough);
-			}
-		}
 		void sendCreatureShield(const Creature* creature) {
 			if (client) {
 				client->sendCreatureShield(creature);
@@ -770,7 +741,6 @@ class Player final : public Creature, public Cylinder
                 client->sendAnimatedText(message, pos, color);
             }
         }
-		void sendModalWindow(const ModalWindow& modalWindow);
 
 		//container
 		void sendAddContainerItem(const Container* container, const Item* item);
@@ -974,11 +944,6 @@ class Player final : public Creature, public Cylinder
 				client->sendChannel(channelId, channelName);
 			}
 		}
-		void sendFightModes() {
-			if (client) {
-				client->sendFightModes();
-			}
-		}
 		void sendNetworkMessage(const NetworkMessage& message) {
 			if (client) {
 				client->writeToOutputBuffer(message);
@@ -1087,10 +1052,8 @@ class Player final : public Creature, public Cylinder
 		std::map<uint32_t, int32_t> storageMap;
 
 		std::vector<OutfitEntry> outfits;
-		GuildWarList guildWarList;
 
 		std::forward_list<Party*> invitePartyList;
-		std::forward_list<uint32_t> modalWindows;
 		std::forward_list<std::string> learnedInstantSpellList;
 		std::forward_list<Condition*> storedConditionList; // TODO: This variable is only temporarily used when logging in, get rid of it somehow
 
@@ -1159,7 +1122,6 @@ class Player final : public Creature, public Cylinder
 		int32_t bloodHitCount = 0;
 		int32_t shieldBlockCount = 0;
 		int32_t idleTime = 0;
-        int64_t lastToggleMount = 0;
 		uint16_t maxWriteLen = 0;
 
 
@@ -1180,7 +1142,6 @@ class Player final : public Creature, public Cylinder
 		bool ghostMode = false;
 		bool pzLocked = false;
 		int64_t protectionZoneLockUntil = 0;
-		bool wasMounted = false;
 		bool isConnecting = false;
 		bool persistenceQuarantined = false;
 		bool addAttackSkillPoint = false;
@@ -1208,7 +1169,7 @@ class Player final : public Creature, public Cylinder
 		bool isPromoted() const;
 
 		uint32_t getAttackSpeed() const {
-			return std::max(0U, vocation->getAttackSpeed() - getMountAttackSpeed());
+			return vocation->getAttackSpeed();
 		}
 
 		static uint8_t getPercentLevel(uint64_t count, uint64_t nextLevelCount);

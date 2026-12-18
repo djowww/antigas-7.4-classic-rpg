@@ -29,8 +29,6 @@ class LootTracker {
 		static std::string notification(const Container& corpse, const LootContents& contents, const std::string& monsterName, uint64_t id, const Player& player);
 		static uint64_t track(Container& corpse, const std::vector<uint32_t>& recipients, uint8_t tier);
 		static uint64_t token(const Container* corpse);
-		static bool eligible(const Container* corpse, uint32_t guid);
-		static size_t size();
 		static void forget(const Container* corpse);
 		static void publish(Container& corpse, const std::string& monsterName);
 		static void handleRequest(Player& player, const std::string& request);

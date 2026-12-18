@@ -229,7 +229,6 @@ void ProtocolGame::connect(uint32_t playerId, OperatingSystem_t operatingSystem)
 	player = foundPlayer;
 	player->incrementReferenceCounter();
 
-    player->clearModalWindows();
 	g_chat->removeUserFromAllChannels(*player);
 	player->setOperatingSystem(operatingSystem);
 	player->isConnecting = false;
@@ -324,11 +323,6 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 		return;
 	}
 
-	/*if (version < CLIENT_VERSION_MIN || version > CLIENT_VERSION_MAX) {
-		//sendUpdateRequest();
-		disconnectClient("Use the Antigas 7.4 client to log in!");
-		return;
-	}*/
 
 	if (g_game.getGameState() == GAME_STATE_STARTUP) {
 		disconnectClient("Gameworld is starting up. Please wait.");
@@ -402,14 +396,6 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 	Game::updatePremium(account);
 
 	g_dispatcher.addTask(createTask(std::bind(&ProtocolGame::login, getThis(), characterName, gameAuthentication.accountId, operatingSystem)));
-}
-
-void ProtocolGame::sendUpdateRequest()
-{
-	auto output = OutputMessagePool::getOutputMessage();
-	output->addByte(0x11);
-	send(output);
-	disconnect();
 }
 
 void ProtocolGame::disconnectClient(const std::string& message) const
@@ -510,7 +496,7 @@ void ProtocolGame::parsePacket(NetworkMessage& msg)
 		case 0xA5: parseRevokePartyInvite(msg); break;
 		case 0xA6: parsePassPartyLeadership(msg); break;
 		case 0xA7: addGameTask(&Game::playerLeaveParty, player->getID()); break;
-		case 0xA8: parseEnableSharedPartyExperience(msg); break;
+		case 0xA8: /* shared experience: Tibia 7.4 has none, older clients still send it */ break;
 		case 0xAA: addGameTask(&Game::playerCreatePrivateChannel, player->getID()); break;
 		case 0xAB: parseChannelInvite(msg); break;
 		case 0xAC: parseChannelExclude(msg); break;
@@ -520,13 +506,11 @@ void ProtocolGame::parsePacket(NetworkMessage& msg)
 		case 0xCC: parseSeekInContainer(msg); break;
 		case 0xD2: addGameTask(&Game::playerRequestOutfit, player->getID()); break;
 		case 0xD3: parseSetOutfit(msg); break;
-		case 0xD4: parseToggleMount(msg); break;
 		case 0xDC: parseAddVip(msg); break;
 		case 0xDD: parseRemoveVip(msg); break;
 		case 0xE6: parseBugReport(msg); break;
 		case 0xE7: /* violation window */ break;
 		case 0xE8: parseDebugAssert(msg); break;
-		case 0xF9: parseModalWindowAnswer(msg); break;
 		default:
 		{
 			std::uint64_t suppressedMessages = 0;
@@ -838,14 +822,8 @@ void ProtocolGame::parseSetOutfit(NetworkMessage& msg)
 	newOutfit.lookLegs = msg.getByte();
 	newOutfit.lookFeet = msg.getByte();
 	newOutfit.lookAddons = msg.getByte();
-	newOutfit.lookMount = msg.get<uint16_t>();
+	msg.skipBytes(2); // mount: the client protocol always sends it, 7.4 has no mounts
 	addGameTask(msg, &Game::playerChangeOutfit, player->getID(), newOutfit);
-}
-
-void ProtocolGame::parseToggleMount(NetworkMessage& msg)
-{
-	bool mount = msg.getByte() == 0x01;
-	addGameTask(msg, &Game::playerToggleMount, player->getID(), mount);
 }
 
 void ProtocolGame::parseUseItem(NetworkMessage& msg)
@@ -1098,24 +1076,10 @@ void ProtocolGame::parseRevokePartyInvite(NetworkMessage& msg)
 	addGameTask(msg, &Game::playerRevokePartyInvitation, player->getID(), targetId);
 }
 
-void ProtocolGame::parseEnableSharedPartyExperience(NetworkMessage& msg)
-{
-	bool sharedExpActive = msg.getByte() == 1;
-	addGameTask(msg, &Game::playerEnableSharedPartyExperience, player->getID(), sharedExpActive);
-}
-
 void ProtocolGame::parsePassPartyLeadership(NetworkMessage& msg)
 {
 	uint32_t targetId = msg.get<uint32_t>();
 	addGameTask(msg, &Game::playerPassPartyLeadership, player->getID(), targetId);
-}
-
-void ProtocolGame::parseModalWindowAnswer(NetworkMessage& msg)
-{
-	uint32_t id = msg.get<uint32_t>();
-	uint8_t button = msg.getByte();
-	uint8_t choice = msg.getByte();
-	addGameTask(msg, &Game::playerAnswerModalWindow, player->getID(), id, button, choice);
 }
 
 void ProtocolGame::parseSeekInContainer(NetworkMessage& msg)
@@ -1162,19 +1126,6 @@ void ProtocolGame::sendWorldLight(const LightInfo& lightInfo)
 {
 	NetworkMessage msg;
 	AddWorldLight(msg, lightInfo);
-	writeToOutputBuffer(msg);
-}
-
-void ProtocolGame::sendCreatureWalkthrough(const Creature* creature, bool walkthrough)
-{
-	if (!canSee(creature)) {
-		return;
-	}
-
-	NetworkMessage msg;
-	msg.addByte(0x92);
-	msg.add<uint32_t>(creature->getID());
-	msg.addByte(walkthrough ? 0x00 : 0x01);
 	writeToOutputBuffer(msg);
 }
 
@@ -1760,16 +1711,6 @@ void ProtocolGame::sendUpdateTile(const Tile* tile, const Position& pos)
 	GroundRarity::updateTile(*player, pos);
 }
 
-void ProtocolGame::sendFightModes()
-{
-	NetworkMessage msg;
-	msg.addByte(0xA7);
-	msg.addByte(player->fightMode);
-	msg.addByte(player->chaseMode);
-	msg.addByte(player->secureMode);
-	writeToOutputBuffer(msg);
-}
-
 void ProtocolGame::sendAddCreature(const Creature* creature, const Position& pos, int32_t stackpos, bool isLogin)
 {
 	if (!canSee(pos)) {
@@ -2075,12 +2016,7 @@ void ProtocolGame::sendOutfitWindow()
 	NetworkMessage msg;
 	msg.addByte(0xC8);
 
-	Outfit_t currentOutfit = player->getDefaultOutfit();
-	Mount* currentMount = Mounts::getInstance().getMountByID(player->getCurrentMount());
-	if (currentMount) {
-		currentOutfit.lookMount = currentMount->clientId;
-	}
-	AddOutfit(msg, currentOutfit);
+	AddOutfit(msg, player->getDefaultOutfit());
 	
 	std::vector<ProtocolOutfit> protocolOutfits;
 	if (player->isAccessPlayer()) {
@@ -2109,18 +2045,7 @@ void ProtocolGame::sendOutfitWindow()
 		msg.addByte(outfit.addons);
 	}
 
-	std::vector<const Mount*> mounts;
-	for (const Mount& mount : Mounts::getInstance().getMounts()) {
-		if (player->hasMount(&mount)) {
-			mounts.push_back(&mount);
-		}
-	}
-
-	msg.addByte(mounts.size());
-	for (const Mount* mount : mounts) {
-		msg.add<uint16_t>(mount->clientId);
-		msg.addString(mount->name);
-	}
+	msg.addByte(0x00); // mount list: always empty, 7.4 has no mounts
 
 	writeToOutputBuffer(msg);
 }
@@ -2171,34 +2096,6 @@ void ProtocolGame::sendAnimatedText(const std::string& message, const Position& 
     msg.addByte(color);
     msg.addString(message);
     writeToOutputBuffer(msg);
-}
-
-void ProtocolGame::sendModalWindow(const ModalWindow& modalWindow)
-{
-	NetworkMessage msg;
-	msg.addByte(0xFA);
-
-	msg.add<uint32_t>(modalWindow.id);
-	msg.addString(modalWindow.title);
-	msg.addString(modalWindow.message);
-
-	msg.addByte(modalWindow.buttons.size());
-	for (const auto& it : modalWindow.buttons) {
-		msg.addString(it.first);
-		msg.addByte(it.second);
-	}
-
-	msg.addByte(modalWindow.choices.size());
-	for (const auto& it : modalWindow.choices) {
-		msg.addString(it.first);
-		msg.addByte(it.second);
-	}
-
-	msg.addByte(modalWindow.defaultEnterButton);
-	msg.addByte(modalWindow.defaultEscapeButton);
-	msg.addByte(modalWindow.priority ? 0x01 : 0x00);
-
-	writeToOutputBuffer(msg);
 }
 
 ////////////// Add common messages
@@ -2284,8 +2181,8 @@ void ProtocolGame::AddOutfit(NetworkMessage& msg, const Outfit_t& outfit)
 	} else {
 		msg.addItemId(outfit.lookTypeEx);
 	}
-	
-	msg.add<uint16_t>(outfit.lookMount);
+
+	msg.add<uint16_t>(0x00); // mount: always 0, 7.4 has no mounts
 }
 
 void ProtocolGame::AddWorldLight(NetworkMessage& msg, const LightInfo& lightInfo)

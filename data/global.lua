@@ -63,29 +63,3 @@ function isInArray(array, value, isCaseSensitive)
     end
     return false
 end
-
-weatherConfig = {
-
-    groundEffect = 32,
-
-    fallEffect = 18,
-
-    thunderEffect = false,
-
-    minDMG = 0,
-
-    maxDMG = 0
-
-}
-
- 
-
-string.splitTrimmed = function(str, sep)
-	local res = {}
-	for v in str:gmatch("([^" .. sep .. "]+)") do
-		res[#res + 1] = v:trim()
-	end
-	return res
-end
-
--- refinamiento de espadas

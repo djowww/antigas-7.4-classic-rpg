@@ -1,12 +1,12 @@
 # Cliente
 
-O projeto se chama Tibia 7.4 - A classic rpg version, anteriormente Antigas. O cliente distribuído e os serviços existentes ainda podem apresentar o nome anterior e utilizam extensões próprias. A compatibilidade exige os módulos, opcodes e chave pública esperados pelo servidor.
+O projeto se chama Antigas - 7.4 classic rpg. O cliente distribuído utiliza extensões próprias. A compatibilidade exige os módulos, opcodes e chave pública esperados pelo servidor.
 
 ## Snapshot do cliente
 
 [client/](../client/) contém arquivos selecionados de uma distribuição personalizada baseada em OTClient: inicialização, módulos Lua, layouts OTUI e estilos. Não inclui o código C++ completo do OTClient, seu executável nem todos os assets necessários para montar o cliente do zero.
 
-O snapshot versionado agora usa o perfil local, com login em `127.0.0.1:17173`. O iniciador **Tibia74-Local.exe** (código em [local/launcher](../local/launcher/Tibia74Local.cs)) obtém o cliente completo da release e copia para ele a chave pública gerada pelo servidor local. O placeholder RSA do snapshot não é uma chave utilizável antes dessa preparação. Consulte o [guia local](../local/README.md). Para hospedar outro ambiente, ajuste os endpoints e a chave pública correspondente. O número de release do cliente é independente da versão de protocolo.
+O snapshot versionado agora usa o perfil local, com login em `127.0.0.1:17173`. O iniciador **local/Tibia74-Local.exe** (código em [local/launcher](../local/launcher/Tibia74Local.cs)) obtém o cliente completo da release e copia para ele a chave pública gerada pelo servidor local. O placeholder RSA do snapshot não é uma chave utilizável antes dessa preparação. Consulte o [guia local](../local/README.md). Para hospedar outro ambiente, ajuste os endpoints e a chave pública correspondente. O número de release do cliente é independente da versão de protocolo.
 
 Copie também `client.version` ao integrar o snapshot: o launcher consulta esse marcador antes de `APP_VERSION` em `init.lua`. O empacotador atualiza ambos e as instruções com a versão solicitada; cada execução exige uma pasta de saída nova.
 
@@ -14,13 +14,7 @@ Copie também `client.version` ao integrar o snapshot: o launcher consulta esse 
 
 [client/data/minimap.otmm](../client/data/minimap.otmm) é o minimapa do mundo inteiro, com os 16 andares já revelados. O cliente carrega `data/minimap.otmm` antes do arquivo de minimapa do próprio jogador, então todo personagem começa com o mapa aberto. As marcações feitas pelo jogador continuam salvas à parte.
 
-O arquivo é gerado a partir do mapa do servidor e do `Tibia.dat` do cliente 7.72, com as mesmas cores, bloqueios e velocidades que o cliente gravaria ao explorar cada tile:
-
-```sh
-python3 tools/generate/generate-minimap.py --dat caminho/para/data/things/772/Tibia.dat --out client/data/minimap.otmm
-```
-
-Gere de novo sempre que `data/world/map.otbm` mudar. O pacote local inclui o arquivo automaticamente; ao montar a distribuição de produção, copie-o para a pasta `data/` do cliente.
+O arquivo é gerado (por um script do mantenedor, fora do repositório) a partir do mapa do servidor e do `Tibia.dat` do cliente 7.72, com as mesmas cores, bloqueios e velocidades que o cliente gravaria ao explorar cada tile, e é refeito quando `data/world/map.otbm` muda. O pacote local inclui o arquivo automaticamente; ao montar a distribuição de produção, copie-o para a pasta `data/` do cliente.
 
 ## Marcações prontas no minimapa
 
@@ -42,17 +36,11 @@ Gere de novo sempre que `data/world/map.otbm` mudar. O pacote local inclui o arq
 | Cruz | Templo de cada cidade |
 | Exclamação | Baús de quest que ainda têm recompensa |
 
-As posições saem dos dados do servidor (mapa, scripts de troca de andar, `spawns.xml`, arquivos dos NPCs e `items.otb`/`items.xml`):
-
-```sh
-python3 tools/generate/generate-minimap-markers.py
-```
-
-Gere de novo quando o mapa ou os NPCs mudarem. O cliente lê o arquivo em [uiminimap.lua](../client/modules/gamelib/ui/uiminimap.lua) e cria só as marcações próximas da câmera, no andar atual. As setas aparecem a partir do zoom normal; lojas, depots, barcos, templos e quests continuam visíveis com o mapa mais afastado. Elas não são gravadas nas configurações do jogador, então as marcações criadas por ele continuam funcionando como antes, e o menu do botão direito no minimapa tem a opção de esconder ou mostrar as marcações prontas. Ao montar a distribuição de produção, copie o arquivo para a pasta `data/` do cliente junto com o `minimap.otmm`.
+As posições saem dos dados do servidor (mapa, scripts de troca de andar, `spawns.xml`, arquivos dos NPCs e `items.otb`/`items.xml`), por um script do mantenedor fora do repositório, refeito quando o mapa ou os NPCs mudam. O cliente lê o arquivo em [uiminimap.lua](../client/modules/gamelib/ui/uiminimap.lua) e cria só as marcações próximas da câmera, no andar atual. As setas aparecem a partir do zoom normal; lojas, depots, barcos, templos e quests continuam visíveis com o mapa mais afastado. Elas não são gravadas nas configurações do jogador, então as marcações criadas por ele continuam funcionando como antes, e o menu do botão direito no minimapa tem a opção de esconder ou mostrar as marcações prontas. Ao montar a distribuição de produção, copie o arquivo para a pasta `data/` do cliente junto com o `minimap.otmm`.
 
 ## Ajudante de tela cheia sem borda
 
-[client/window/](../client/window/) contém o código do `Antigas_window.exe`, o ajudante que o cliente abre para a tela cheia sem borda (minimizar, Alt+Tab). Ele usa só o compilador do .NET Framework 4 que já vem no Windows:
+[client/window/](../client/window/) contém o código do `Antigas_window.exe`, o ajudante que o cliente abre para a tela cheia sem borda (minimizar, Alt+Tab) e para mostrar o jogo no perfil do Discord (Rich Presence do app "Antigas", ID no módulo `client_discord`). Ele usa só o compilador do .NET Framework 4 que já vem no Windows:
 
 ```powershell
 client/window/build.ps1 -OutputExe caminho/do/cliente/Antigas_window.exe

@@ -112,8 +112,6 @@ void Game::setGameState(GameState_t newState)
 
 			loadMotdNum();
 			loadPlayersRecord();
-			
-			mounts.loadFromXml();
 
 			g_globalEvents->startup();
 			break;
@@ -1410,9 +1408,19 @@ static uint32_t carriableUnits(const Player* player, const Item* item)
 	return player->getFreeCapacity() / unitWeight;
 }
 
-uint32_t Game::getFreeBagSlots(Player* player) const
+// A bag or backpack bought with nothing in the backpack slot goes straight there.
+bool Game::fitsEmptyBackpackSlot(const Player* player, uint16_t itemId) const
 {
-	uint32_t slots = 0;
+	if (!player || itemId == 0 || itemId >= Item::items.size() || player->getInventoryItem(CONST_SLOT_BACKPACK)) {
+		return false;
+	}
+	const ItemType& it = Item::items[itemId];
+	return it.isContainer() && (it.slotPosition & SLOTP_BACKPACK) != 0;
+}
+
+uint32_t Game::getFreeBagSlots(Player* player, uint16_t forItemId /*= 0*/) const
+{
+	uint32_t slots = fitsEmptyBackpackSlot(player, forItemId) ? 1 : 0;
 	for (const Container* container : carriedContainers(player)) {
 		slots += container->capacity() - std::min<uint32_t>(container->capacity(), container->size());
 	}
@@ -1479,6 +1487,13 @@ ReturnValue Game::internalPlayerAddBoughtItem(Player* player, Item* item, bool n
 
 	if (!newPlaces) {
 		return RETURNVALUE_CONTAINERNOTENOUGHROOM;
+	}
+
+	// No backpack yet: a bought bag or backpack is worn, not squeezed into a hand.
+	if (fitsEmptyBackpackSlot(player, item->getID()) &&
+		player->queryAdd(CONST_SLOT_BACKPACK, *item, 1, 0) == RETURNVALUE_NOERROR &&
+		internalAddItem(player, item, CONST_SLOT_BACKPACK) == RETURNVALUE_NOERROR) {
+		return RETURNVALUE_NOERROR;
 	}
 
 	ReturnValue ret = RETURNVALUE_CONTAINERNOTENOUGHROOM;
@@ -1556,7 +1571,7 @@ Item* Game::findItemOfType(Cylinder* cylinder, uint16_t itemId,
 	return nullptr;
 }
 
-bool Game::removeMoney(Cylinder* cylinder, uint64_t money, uint32_t flags /*= 0*/)
+bool Game::removeMoney(Cylinder* cylinder, uint64_t money, uint32_t flags /*= 0*/, uint64_t* change /*= nullptr*/)
 {
 	if (cylinder == nullptr) {
 		return false;
@@ -1626,7 +1641,12 @@ bool Game::removeMoney(Cylinder* cylinder, uint64_t money, uint32_t flags /*= 0*
 
 			// Take the coins first: the change can then use the place they leave.
 			internalRemoveItem(item, removeCount);
-			addMoney(cylinder, (worth * removeCount) - money, flags);
+			const uint64_t rest = static_cast<uint64_t>(worth) * removeCount - money;
+			if (change) {
+				*change += rest;
+			} else {
+				addMoney(cylinder, rest, flags);
+			}
 			break;
 		} else {
 			internalRemoveItem(item);
@@ -3205,16 +3225,6 @@ void Game::playerTurn(uint32_t playerId, Direction dir)
 	internalCreatureTurn(player, dir);
 }
 
-void Game::playerToggleMount(uint32_t playerId, bool mount)
-{
-	Player* player = getPlayerByID(playerId);
-	if (!player) {
-		return;
-	}
-
-	player->toggleMount(mount);
-}
-
 void Game::playerRequestOutfit(uint32_t playerId)
 {
 	if (!g_config.getBoolean(ConfigManager::ALLOW_CHANGEOUTFIT)) {
@@ -3238,36 +3248,6 @@ void Game::playerChangeOutfit(uint32_t playerId, Outfit_t outfit)
 	Player* player = getPlayerByID(playerId);
 	if (!player) {
 		return;
-	}
-	
-	const Outfit* playerOutfit = Outfits::getInstance()->getOutfitByLookType(player->getSex(), outfit.lookType);
-	if (!playerOutfit) {
-		outfit.lookMount = 0;
-	}
-
-	if (outfit.lookMount != 0) {
-		Mount* mount = Mounts::getInstance().getMountByClientID(outfit.lookMount);
-		if (!mount) {
-			return;
-		}
-
-		if (!player->hasMount(mount)) {
-			return;
-		}
-
-		if (player->isMounted()) {
-			Mount* prevMount = Mounts::getInstance().getMountByID(player->getCurrentMount());
-			if (prevMount) {
-				changeSpeed(player, mount->speed - prevMount->speed);
-			}
-
-			player->setCurrentMount(mount->id);
-		} else {
-			player->setCurrentMount(mount->id);
-			outfit.lookMount = 0;
-		}
-	} else if (player->isMounted()) {
-		player->dismount();
 	}
 
 	if (player->canWear(outfit.lookType, outfit.lookAddons)) {
@@ -3658,7 +3638,7 @@ void Game::checkCreatures(size_t index)
 
 void Game::changeSpeed(Creature* creature, int32_t varSpeedDelta)
 {
-	int32_t varSpeed = creature->getSpeed() - creature->getBaseSpeed() - creature->getMountSpeed();
+	int32_t varSpeed = creature->getSpeed() - creature->getBaseSpeed();
 	varSpeed += varSpeedDelta;
 
 	creature->setSpeed(varSpeed);
@@ -4709,27 +4689,6 @@ void Game::playerLeaveParty(uint32_t playerId)
 	party->leaveParty(player);
 }
 
-void Game::playerEnableSharedPartyExperience(uint32_t playerId, bool sharedExpActive)
-{
-	Player* player = getPlayerByID(playerId);
-	if (!player) {
-		return;
-	}
-
-	Party* party = player->getParty();
-	if (!party) {
-		return;
-	}
-
-	// The !share command said why; the menu option has to say it too.
-	if (player->hasCondition(CONDITION_INFIGHT)) {
-		player->sendCancelMessage("You are in fight. Experience sharing not changed.");
-		return;
-	}
-
-	party->setSharedExperience(player, sharedExpActive);
-}
-
 void Game::playerProcessRuleViolationReport(uint32_t playerId, const std::string& name)
 {
 	Player* player = getPlayerByID(playerId);
@@ -4986,24 +4945,6 @@ void Game::forceRemoveCondition(uint32_t creatureId, ConditionType_t type)
 	}
 
 	creature->removeCondition(type, true);
-}
-
-void Game::playerAnswerModalWindow(uint32_t playerId, uint32_t modalWindowId, uint8_t button, uint8_t choice)
-{
-	Player* player = getPlayerByID(playerId);
-	if (!player) {
-		return;
-	}
-
-	if (!player->hasModalWindowOpen(modalWindowId)) {
-		return;
-	}
-
-	player->onModalWindowHandled(modalWindowId);
-
-	for (auto creatureEvent : player->getCreatureEvents(CREATURE_EVENT_MODALWINDOW)) {
-		creatureEvent->executeModalWindow(player, modalWindowId, button, choice);
-	}
 }
 
 void Game::addPlayer(Player* player)

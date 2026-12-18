@@ -27,7 +27,6 @@
 #include "tile.h"
 #include "enums.h"
 #include "creatureevent.h"
-#include "mounts.h"
 
 typedef std::list<Condition*> ConditionList;
 typedef std::list<CreatureEvent*> CreatureEventList;
@@ -192,7 +191,7 @@ class Creature : virtual public Thing
 			return getSpeed();
 		}
 		int32_t getSpeed() const {
-			return baseSpeed + varSpeed + getMountSpeed();
+			return baseSpeed + varSpeed;
 		}
 		void setSpeed(int32_t varSpeedDelta) {
 			int32_t oldSpeed = getSpeed();
@@ -231,22 +230,9 @@ class Creature : virtual public Thing
 		}
 		void setCurrentOutfit(Outfit_t outfit) {
 			currentOutfit = outfit;
-			if(outfit.lookMount){
-				Mount* mount = Mounts::getInstance().getMountByID(outfit.lookMount);
-				if(mount){
-					mountSpeed = mount->speed;
-					mountAttackSpeed = mount->attackSpeed;
-				}
-			}
 		}
 		const Outfit_t getDefaultOutfit() const {
 			return defaultOutfit;
-		}
-		const int32_t getMountSpeed() const {
-			return (ridingMount ? mountSpeed : 0);
-		}
-		const int32_t getMountAttackSpeed() const {
-			return (ridingMount ? mountAttackSpeed : 0);
 		}
 		bool isInvisible() const;
 		ZoneType_t getZone() const {
@@ -362,7 +348,6 @@ class Creature : virtual public Thing
 		virtual uint64_t getGainedExperience(Creature* attacker) const;
 		uint64_t getLegacyExperienceShare(uint64_t reward, const Creature* attacker) const;
 		void addDamagePoints(Creature* attacker, int32_t damagePoints);
-		bool hasBeenAttacked(uint32_t attackerId);
 
 		//combat event functions
 		virtual void onAddCondition(ConditionType_t type);
@@ -532,9 +517,6 @@ class Creature : virtual public Thing
 		int32_t health = 1000;
 		int32_t healthMax = 1000;
 		
-		bool ridingMount = false;
-		int32_t mountSpeed = 0;
-		int32_t mountAttackSpeed = 0;
 
 		Outfit_t currentOutfit;
 		Outfit_t defaultOutfit;

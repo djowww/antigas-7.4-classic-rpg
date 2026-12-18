@@ -4,15 +4,12 @@ DailySealItem < UIItem
   image-source: /images/ui/item
   virtual: true
 
-  Label
-    id: amount
-    anchors.bottom: parent.bottom
-    anchors.right: parent.right
-    margin-right: 2
-    font: verdana-11px-rounded
-    color: #C0C0C0
-    text-auto-resize: true
-    phantom: true
+DailySealAmount < Label
+  height: 12
+  font: verdana-11px-rounded
+  color: #E6E6E6
+  text-align: center
+  phantom: true
 
 DailySealRow < FlatPanel
   size: 544 64
@@ -50,7 +47,7 @@ DailySealRow < FlatPanel
     anchors.top: task.bottom
     anchors.left: name.left
     margin-top: 5
-    size: 190 8
+    size: 176 8
     background-color: #B08A30
     border: 1 #1c1d1b
     background-border: 1
@@ -66,14 +63,29 @@ DailySealRow < FlatPanel
   DailySealItem
     id: item1
     anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: parent.top
     margin-left: 350
+    margin-top: 7
 
   DailySealItem
     id: item2
     anchors.left: item1.right
-    anchors.verticalCenter: parent.verticalCenter
+    anchors.top: item1.top
     margin-left: 4
+
+  DailySealAmount
+    id: amount1
+    anchors.top: item1.bottom
+    anchors.left: item1.left
+    anchors.right: item1.right
+    margin-top: 1
+
+  DailySealAmount
+    id: amount2
+    anchors.top: item2.bottom
+    anchors.left: item2.left
+    anchors.right: item2.right
+    margin-top: 1
 
   Button
     id: action

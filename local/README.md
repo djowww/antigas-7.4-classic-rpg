@@ -8,7 +8,8 @@ ou progresso do servidor público acompanha o pacote.
 1. Instale e abra o **Docker Desktop**, no modo de containers Linux. Essa é a
    dependência necessária para executar o servidor Linux e o banco no Windows.
 2. Baixe e extraia o repositório, ou o pacote completo da release local.
-3. Dê dois cliques em **Tibia74-Local.exe**. Na primeira vez, aguarde o download das
+3. Dê dois cliques em **Tibia74-Local.exe** (no repositório ele fica nesta pasta, `local/`;
+   no pacote da release, na pasta principal). Na primeira vez, aguarde o download das
    imagens e a compilação. As seguintes partidas aproveitam o cache.
 4. O cliente abre automaticamente. Entre com **conta `2`**, **senha `local123`**
    e o personagem **Local Adventurer**. Para testar como GOD, use a **conta `1`**,
@@ -18,7 +19,7 @@ O repositório baixa o cliente da release e confere seu SHA-256. O pacote comple
 já o inclui em `local/client/`. Não é preciso instalar compilador, PHP ou MySQL,
 configurar chaves RSA ou importar SQL manualmente. A primeira preparação precisa
 de internet. O cliente fornecido é Windows x64; o servidor em containers também
-pode ser iniciado em Linux com `docker compose up -d --build --wait`.
+pode ser iniciado em Linux com `docker compose up -d --build --wait` dentro desta pasta.
 
 ## Endereços e dados
 
@@ -40,7 +41,7 @@ produção. Use a conta pronta para explorar o servidor local.
 ## Se não iniciar
 
 Abra o Docker Desktop e confirme que o modo Linux está funcionando. Execute
-`docker compose logs --tail 60` na pasta do repositório para ver o diagnóstico.
+`docker compose logs --tail 60` nesta pasta (`local/`) para ver o diagnóstico.
 Se as portas 17173/17174 já estiverem ocupadas, pare a instalação que as utiliza
 antes de iniciar esta. Não é preciso desligar outros projetos Docker.
 
@@ -56,7 +57,7 @@ Não execute `docker compose down -v` se quiser conservar seus personagens.
 
 O código-fonte deste repositório não compila o executável OTClient. O cliente da
 release é um binário pré-compilado com os assets e módulos da distribuição do
-projeto. Avisos de autoria continuam em [NOTICE.md](../NOTICE.md).
+projeto. Avisos de autoria continuam em [NOTICE.md](../docs/NOTICE.md).
 
 Com uma distribuição completa disponível, `package-client.py` cria um ZIP limpo,
 excluindo configurações pessoais da raiz e o launcher de produção:

@@ -3,7 +3,8 @@
 // The client starts this helper (modules/client_window); it watches the game window and:
 //  - minimizes it when its title ends with " #min" (the in-game Minimize button);
 //  - drops "always on top" and minimizes the game when another program becomes active
-//    while the game is fullscreen (Alt+Tab, Windows key, clicking another window).
+//    while the game is fullscreen (Alt+Tab, Windows key, clicking another window);
+//  - shows the game on the player's Discord profile (DiscordPresence.cs).
 // One copy serves every open client and exits by itself after the last one closes. Build: see build.ps1 (.NET Framework csc, no dependencies).
 using System;
 using System.Collections.Generic;
@@ -80,9 +81,10 @@ static class AntigasWindow
     {
         // One helper serves every open client; it exits a few seconds after the last one closes.
         bool created;
-        using (var mutex = new Mutex(true, "AntigasWindowHelper", out created))
+        using (var mutex = new Mutex(true, "AntigasWindowHelper2", out created))
         {
             if (!created) return 0;
+            DiscordPresence.Start();
             int idle = 0;
             while (idle < 50)
             {

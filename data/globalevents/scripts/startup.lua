@@ -11,8 +11,11 @@ function onStartup()
 	math.randomseed(os.mtime())
 	
 	db.query("TRUNCATE TABLE `players_online`")
-	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")
 	db.asyncQuery("DELETE FROM `players` WHERE `deletion` != 0 AND `deletion` < " .. os.time())
+	-- Market offers and deliveries of characters that no longer exist (deleted
+	-- above or by hand): the offers close and the deliveries nobody can collect go.
+	db.asyncQuery("UPDATE `market_offers` SET `status` = 2 WHERE `status` = 1 AND `owner_guid` NOT IN (SELECT `id` FROM `players`)")
+	db.asyncQuery("DELETE FROM `market_claims` WHERE `player_guid` NOT IN (SELECT `id` FROM `players`)")
 	db.asyncQuery("DELETE FROM `ip_bans` WHERE `expires_at` != 0 AND `expires_at` <= " .. os.time())
 
 	-- Move expired bans to ban history

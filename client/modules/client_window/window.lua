@@ -21,7 +21,7 @@ end
 -- O cliente nao sabe o caminho real da propria pasta (getWorkDir devolve "/"), entao o
 -- ajudante e copiado para a pasta de dados do jogador (getWriteDir, caminho real) e aberto de la.
 -- O nome da copia leva a versao para uma copia antiga nunca ser usada no lugar da nova.
-local HELPER_COPY = 'Antigas_window_v1.exe'
+local HELPER_COPY = 'Antigas_window_v2.exe' -- v2: tambem mostra o jogo no Discord (client_discord)
 
 local function helperPath()
   if g_app.getOs and g_app.getOs() ~= 'windows' then return nil end

@@ -208,6 +208,15 @@ function show()
   modules.client_background.hide()
   gameRootPanel:show()
   gameRootPanel:focus()
+  -- chat mode: the typing cursor is in the chat from the first frame
+  local console = modules.game_console
+  if console and console.consoleTextEdit and console.isChatEnabled() then
+    local w = console.consoleTextEdit
+    while w and w ~= gameRootPanel do
+      w:focus()
+      w = w:getParent()
+    end
+  end
   gameMapPanel:followCreature(g_game.getLocalPlayer())
   -- the loading screens of the character list wait for this frame
   if CharacterList and CharacterList.onGameShown then CharacterList.onGameShown() end
@@ -298,7 +307,11 @@ function createNetPlaque()
     local old = gameRootPanel:getChildById(id)
     if old then old:hide() end
   end
-  netPlaque = g_ui.createWidget('UIWidget', gameRootPanel)
+  -- a new focusable widget takes the keyboard focus of its parent, and then
+  -- the chat only gets the typing after a click on it: add it unfocusable
+  netPlaque = g_ui.createWidget('UIWidget')
+  netPlaque:setFocusable(false)
+  gameRootPanel:addChild(netPlaque)
   netPlaque:setId('netPlaque')
   netPlaque:setPhantom(true)
   netPlaque:addAnchor(AnchorTop, 'parent', AnchorTop)
@@ -672,22 +685,6 @@ function createThingMenu(menuPosition, lookThing, useThing, creatureThing)
     if creatureThing:isLocalPlayer() then
       menu:addOption(tr('Set Outfit'), function() g_game.requestOutfit() end)
 
-      if creatureThing:isPartyMember() and creatureThing:isPartyLeader() then
-        if creatureThing:isPartySharedExperienceActive() then
-          menu:addOption(tr('Disable Shared Experience'), function() g_game.partyShareExperience(false) end)
-        else
-          menu:addOption(tr('Enable Shared Experience'), function() g_game.partyShareExperience(true) end)
-        end
-      end
-
-      if MOUNTS_ENABLED and g_game.getFeature(GamePlayerMounts) then
-        if not localPlayer:isMounted() then
-          menu:addOption(tr('Mount'), function() localPlayer:mount() end)
-        else
-          menu:addOption(tr('Dismount'), function() localPlayer:dismount() end)
-        end
-      end
-      
       if g_game.getFeature(GamePrey) and modules.game_prey then
         menu:addOption(tr('Open Prey Dialog'), function() modules.game_prey.show() end)
       end

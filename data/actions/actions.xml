@@ -446,8 +446,6 @@
 	<action itemid="5085" script="others/doors.lua" />
 	<action itemid="2180" script="others/doors.lua" />
 
-	<!-- Legacy outfit-addon item actions removed; addons are not used by this client. -->
-
 	<action itemid="3061" script="others/changecrystal.lua" />
 
 

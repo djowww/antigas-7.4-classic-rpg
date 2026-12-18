@@ -36,17 +36,6 @@ O opcode 127 envia tier e todos os status ao cliente. Atualizações de slots do
 
 O Market atual representa ofertas por tipo/quantidade e não suporta atributos da instância; portanto recusa itens raros e refinados. Vendas a NPCs também protegem raros contra consumo por ID. Entregas de quests mantêm a regra original de aceitação de itens.
 
-## Testes reproduzíveis
-
-```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DTFS_BUILD_RARITY_TESTS=ON
-cmake --build build --parallel 1
-ctest --test-dir build --output-on-failure
-```
-
-O teste C++ usa o núcleo real, `items.otb`/`items.xml`, vocações e uma definição de NPC; não inicia mundo, banco ou listeners. Abrange atributos persistidos, refino, ausência de efeitos numéricos da raridade sobre dano/resistência/evolução, chamadas Lua, loot e os caminhos de equipar/retirar/transformar anéis com efeitos nativos.
-
-As suítes [`rarity-ui-tests.lua`](../tests/lua/rarity-ui-tests.lua) e [`rarity-economy-tests.lua`](../tests/lua/rarity-economy-tests.lua) exercitam os scripts com objetos simulados.
 
 ## Compatibilidade dos dados
 

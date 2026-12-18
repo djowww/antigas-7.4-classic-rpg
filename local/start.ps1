@@ -1,8 +1,8 @@
 param([switch]$NoClient, [switch]$NoLaunch)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$root = Split-Path -Parent $PSScriptRoot
-Set-Location -LiteralPath $root
+# docker compose uses local/compose.yaml, next to this script.
+Set-Location -LiteralPath $PSScriptRoot
 function Invoke-LocalCompose {
     & docker compose @args
     if ($LASTEXITCODE -ne 0) { throw 'Docker failed. Check the message above. Saved data was not deleted.' }

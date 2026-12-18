@@ -143,17 +143,6 @@ uint64_t LootTracker::token(const Container* corpse)
 	return found == corpses().end() ? 0 : found->second.id;
 }
 
-bool LootTracker::eligible(const Container* corpse, uint32_t guid)
-{
-	const auto found = corpses().find(corpse);
-	return found != corpses().end() && std::find(found->second.recipients.begin(), found->second.recipients.end(), guid) != found->second.recipients.end();
-}
-
-size_t LootTracker::size()
-{
-	return corpses().size();
-}
-
 void LootTracker::forget(const Container* corpse)
 {
 	corpses().erase(corpse);

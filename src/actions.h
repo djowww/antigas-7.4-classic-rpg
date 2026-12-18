@@ -26,7 +26,6 @@
 class Action : public Event
 {
 	public:
-		explicit Action(const Action* copy);
 		explicit Action(LuaScriptInterface* interface);
 
 		bool configureEvent(const pugi::xml_node& node) override;

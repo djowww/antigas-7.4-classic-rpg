@@ -2,8 +2,7 @@
 
     python3 tools/editors/map-editor/build/build-rme-profile.py --rme-data <RME 3.7>/data/760 [--dat Tibia.dat]
 
-Only needed after adding monsters/NPCs or changing items.otb or items.xml
-(tests/python/test_rme_profile.py fails while the profile is out of date).
+Only needed after adding monsters/NPCs or changing items.otb or items.xml.
 <RME 3.7>/data/760 comes from the official RME 3.7 download (hjnilsson/rme).
 
 RME's 7.60 brushes, borders and walls use the old TFS server ids (gold coin 2148);

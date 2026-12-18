@@ -18,6 +18,9 @@ local defaultOptions = {
 	showPrivateMessagesInConsole = true,
 	showPrivateMessagesOnScreen = true,
 	showLootOnScreen = false,
+	showMinimapMarks = true,
+	showMinimapStairs = true,
+	autoReconnect = true,
 	rightPanels = 1,
 	leftPanels = 0,
 	containerPanel = 8,
@@ -104,6 +107,14 @@ function init()
 	-- O modo janela (botao do meio ou Ctrl+F) vale so ate fechar o jogo.
 	g_settings.set('fullscreen', true)
 	g_settings.set('borderlessVersion', 2)
+
+	-- Quem escondeu as marcas pelo menu do minimapa (chave antiga) continua sem elas.
+	if g_settings.exists('minimapGuideMarks') then
+		if not g_settings.getBoolean('minimapGuideMarks', true) then
+			g_settings.set('showMinimapMarks', false)
+		end
+		g_settings.remove('minimapGuideMarks')
+	end
 
 	-- Anda 2 passos a frente do servidor para o ping nao travar a movimentacao.
 	if g_settings.getNumber('walkPrewalkVersion') < 1 then
@@ -436,6 +447,16 @@ function setOption(key, value, force)
 	elseif key == 'classicView' or key == 'rightPanels' or key == 'leftPanels' or key == 'cacheMap' then
 		modules.game_interface.refreshViewMode()    
 	elseif key == 'actionBar1' or key == 'actionBar2' then
+	elseif key == 'showMinimapMarks' or key == 'showMinimapStairs' then
+		-- A subopcao de escadas so vale com as marcas ligadas.
+		local stairsBox = viewportPanel and viewportPanel:recursiveGetChildById('showMinimapStairs')
+		if stairsBox then
+			stairsBox:setEnabled(g_settings.getBoolean('showMinimapMarks', true))
+		end
+		local minimap = modules.game_minimap and modules.game_minimap.minimapWidget
+		if minimap and minimap.updateGuideFlags then
+			minimap:updateGuideFlags()
+		end
 	end
 end
 

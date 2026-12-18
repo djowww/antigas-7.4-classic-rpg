@@ -3,57 +3,20 @@
 	<!-- Weapons -->
 	<melee id="3284" action="removecharge" />
 
-
-
-
-
 	<!-- Throwables -->
 	<distance id="1781" breakchance="2" />
 	<distance id="2992" action="removecount" />
 	<!-- CIP-327 (2005): breaking spears and throwing stars is later than 7.4. -->
 	<distance id="3277" breakchance="0" action="move" /> <!-- Spears -->
-	 <!-- Enchanted spear -->
 	<distance id="3287" breakchance="0" /> <!-- Throwing star -->
 	<distance id="3298" action="removecount" />
 
 	<!-- Ammunition -->
-
 	<distance id="3446" action="removecount" />
 	<distance id="3447" action="removecount" />
 	<distance id="3450" action="removecount" />
 	<distance id="3448" action="removecount" script="poison_arrow.lua" />
 	<distance id="3449" action="removecount" script="explosive_arrow.lua" />
 
-	<!-- Stock rods: combat disabled for 7.4 (CIP-355, December 2005). -->
-
-
-
-
-
-
-
-
-
-
-
-	<!-- Antigas custom rod: preserve its combat behavior. -->
-
-
-	<!-- Stock wands: combat disabled for 7.4 (CIP-355, December 2005). -->
-
-
-
-
-
-
-
-
-
-
-
-	<!-- Antigas custom wands: preserve their combat behavior. -->
-
-
-
-
+	<!-- No rods or wands: they have no combat in 7.4 (CIP-355, December 2005). -->
 </weapons>

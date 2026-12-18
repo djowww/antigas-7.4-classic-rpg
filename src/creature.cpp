@@ -743,15 +743,6 @@ bool Creature::dropCorpse(Creature* lastHitCreature, Creature* mostDamageCreatur
 	return true;
 }
 
-bool Creature::hasBeenAttacked(uint32_t attackerId)
-{
-	auto it = damageMap.find(attackerId);
-	if (it == damageMap.end()) {
-		return false;
-	}
-	return (OTSYS_TIME() - it->second.ticks) <= g_config.getNumber(ConfigManager::PZ_LOCKED);
-}
-
 Item* Creature::getCorpse(Creature*, Creature*)
 {
 	const uint16_t corpseId = getLookCorpse();

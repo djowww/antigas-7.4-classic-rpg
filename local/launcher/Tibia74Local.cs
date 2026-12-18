@@ -1,5 +1,6 @@
 // Tibia74-Local.exe: sobe o servidor local (Docker) e abre o cliente.
-// Compilar com local/launcher/build.ps1 (usa o csc do .NET Framework do Windows).
+// Fica em local/, ao lado de start.ps1 e compose.yaml. Compilar com local/launcher/build.ps1
+// (usa o csc do .NET Framework do Windows).
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -26,8 +27,8 @@ static class Program
         try { Console.OutputEncoding = Encoding.UTF8; } catch { }
         Console.Title = "Tibia 7.4 Local";
         string root = AppDomain.CurrentDomain.BaseDirectory;
-        string script = Path.Combine(root, Path.Combine("local", "start.ps1"));
-        string clientDir = Path.Combine(root, Path.Combine("local", "client"));
+        string script = Path.Combine(root, "start.ps1");
+        string clientDir = Path.Combine(root, "client");
         string client = Path.Combine(clientDir, "Antigas_gl.exe");
 
         Say(ConsoleColor.Yellow, "Tibia 7.4 Local");
@@ -37,7 +38,7 @@ static class Program
         Say(ConsoleColor.Gray, "Preparando o servidor local. Na primeira vez isso leva alguns minutos e precisa de internet.");
         int code = Run("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File \"" + script + "\" -NoLaunch", root);
         if (code != 0) return Fail("O servidor local não iniciou. Veja a mensagem acima.");
-        if (!File.Exists(client)) return Fail("Cliente não encontrado em local\\client.");
+        if (!File.Exists(client)) return Fail("Cliente não encontrado na pasta client.");
 
         Say(ConsoleColor.Green, "Abrindo o jogo. Ao fechar o jogo o servidor é parado e o progresso fica salvo.");
         Process game;

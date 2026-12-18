@@ -1,4 +1,5 @@
--- Tournament Camp: a camp north of Thais with training dummies and straw mats.
+-- Tournament Camp: a camp north of Thais with training dummies and straw mats,
+-- and a training ground with the same straw mats in every other city.
 --
 -- Online, the dummies only measure damage: they give no skill, never die and
 -- report every hit to the attacker ("Damage test" in the client).
@@ -33,11 +34,11 @@ C.STORAGE = {RESERVE = 17910, SKILL = 17911, START = 17912, SESSION = 17913}
 C.ORIGIN = {x = 32347, y = 32159, z = 7} -- north west corner, west of the road to the north gate of Thais
 C.DUMMY_NAMES = {["target dummy"] = true, ["sparring dummy"] = true, ["archery target"] = true}
 C.SKILLS = {
-	{key = "sword", skill = SKILL_SWORD},
-	{key = "axe", skill = SKILL_AXE},
-	{key = "club", skill = SKILL_CLUB},
-	{key = "distance", skill = SKILL_DISTANCE},
-	{key = "magic", magic = true},
+	{key = "sword", name = "Sword Fighting", skill = SKILL_SWORD},
+	{key = "axe", name = "Axe Fighting", skill = SKILL_AXE},
+	{key = "club", name = "Club Fighting", skill = SKILL_CLUB},
+	{key = "distance", name = "Distance Fighting", skill = SKILL_DISTANCE},
+	{key = "magic", name = "Magic Level", magic = true},
 }
 
 -- Offsets from ORIGIN. `clear` lists the bushes and trees of the original map that stood in the way.
@@ -63,6 +64,29 @@ C.layout = {
 	},
 }
 
+-- Training grounds of the other cities: the ring of straw mats of the camp around a coal
+-- basin, a flag and a sign, in a spot the city already has. No dummies there: the city
+-- guards attack every monster inside a city. `origin` is the north west corner of the
+-- 5 x 3 ring; `clear` lists the plants of the original map that stood in the way.
+C.GROUND_SIGN = "Training ground. Use a straw mat, pick a skill and log out here to train while you are away."
+C.groundItems = {
+	{1, 0, 2515, mat = true}, {2, 0, 2516, mat = true}, {4, 0, 2517, mat = true}, {4, 1, 2518, mat = true},
+	{2, 2, 2515, mat = true}, {3, 2, 2516, mat = true}, {0, 1, 2517, mat = true}, {0, 2, 2518, mat = true},
+	{2, 1, 2110}, -- coal basin
+	{0, 0, 2020}, -- flag
+	{4, 2, 2015, sign = true},
+}
+C.grounds = {
+	{town = "Carlin", origin = Position(32346, 31755, 7)}, -- the walled yard north of the depot, between the four coal basins
+	{town = "Kazordoon", origin = Position(32634, 31920, 8)}, -- the hall in front of the depot
+	{town = "Ab'Dendriel", origin = Position(32682, 31666, 7), clear = {{3, 3, 3621}, {-1, 2, 3618}}}, -- the meadow north of the depot
+	{town = "Venore", origin = Position(32954, 32073, 6)}, -- the pillared hall above the temple
+	{town = "Edron", origin = Position(33176, 31788, 7)}, -- the sand yard of the castle, between its coal basins
+	{town = "Darashia", origin = Position(33191, 32445, 7)}, -- the square north west of the temple
+	{town = "Ankrahmun", origin = Position(33108, 32855, 7), clear = {{2, 2, 3648}, {-1, 0, 3639}}}, -- the oasis south west of the depot
+	{town = "Port Hope", origin = Position(32602, 32743, 7), clear = {{2, 2, 3747}, {3, 2, 3894}}}, -- the lawn between the temple and the depot
+}
+
 C.matUse = C.matUse or {} -- player id -> {position, time}
 C.dummyDamage = C.dummyDamage or {} -- dummy id -> {attacker id -> total already reported}
 
@@ -70,16 +94,41 @@ local function campPosition(dx, dy)
 	return Position(C.ORIGIN.x + dx, C.ORIGIN.y + dy, C.ORIGIN.z)
 end
 
--- Clears the spot and places the lanes, mats and props. Runs at startup.
-function C.build()
-	local L, placed = C.layout, 0
-	for _, entry in ipairs(L.clear) do
-		local tile = Tile(campPosition(entry[1], entry[2]))
+-- Places the items of `list` (offsets from `origin`) that are not there yet.
+local function placeItems(origin, list)
+	local placed = 0
+	for _, entry in ipairs(list) do
+		local position = Position(origin.x + entry[1], origin.y + entry[2], origin.z)
+		local tile = Tile(position)
+		if tile and not tile:getItemById(entry[3]) then
+			local item = Game.createItem(entry[3], 1, position)
+			if item then
+				placed = placed + 1
+				item:setActionId(entry.mat and C.ACTION_ID or C.PROP_ACTION_ID)
+				if entry.sign then
+					item:setAttribute(ITEM_ATTRIBUTE_TEXT, C.GROUND_SIGN) -- a look reads it
+				end
+			end
+		end
+	end
+	return placed
+end
+
+local function clearItems(origin, list)
+	for _, entry in ipairs(list or {}) do
+		local tile = Tile(Position(origin.x + entry[1], origin.y + entry[2], origin.z))
 		local item = tile and tile:getItemById(entry[3])
 		if item then
 			item:remove()
 		end
 	end
+end
+
+-- Clears the spots and places the lanes, mats and props of the camp and of the
+-- training ground of every city. Runs at startup.
+function C.build()
+	local L = C.layout
+	clearItems(C.ORIGIN, L.clear)
 	for _, laneX in ipairs(L.sand.x) do
 		for dy = L.sand.fromY, L.sand.toY do
 			for side = 0, 1 do
@@ -98,16 +147,10 @@ function C.build()
 			end
 		end
 	end
-	for _, entry in ipairs(L.items) do
-		local position = campPosition(entry[1], entry[2])
-		local tile = Tile(position)
-		if tile and not tile:getItemById(entry[3]) then
-			local item = Game.createItem(entry[3], 1, position)
-			if item then
-				placed = placed + 1
-				item:setActionId(entry.mat and C.ACTION_ID or C.PROP_ACTION_ID)
-			end
-		end
+	local placed = placeItems(C.ORIGIN, L.items)
+	for _, ground in ipairs(C.grounds) do
+		clearItems(ground.origin, ground.clear)
+		placed = placed + placeItems(ground.origin, C.groundItems)
 	end
 	return placed
 end
@@ -152,7 +195,30 @@ local function skillState(player, entry)
 	return player:getSkillLevel(entry.skill), player:getSkillPercent(entry.skill)
 end
 
-local SHIELD = {skill = SKILL_SHIELD}
+local SHIELD = {name = "Shielding", skill = SKILL_SHIELD}
+
+-- "5 hours", "1 hour and 30 minutes", "45 minutes".
+function C.formatDuration(seconds)
+	local hours, minutes = math.floor(seconds / 3600), math.floor(seconds % 3600 / 60)
+	local function unit(value, name)
+		return value .. " " .. name .. (value == 1 and "" or "s")
+	end
+	if hours == 0 then
+		return unit(math.max(1, minutes), "minute")
+	elseif minutes == 0 then
+		return unit(hours, "hour")
+	end
+	return unit(hours, "hour") .. " and " .. unit(minutes, "minute")
+end
+
+-- One Server Log line about a skill after an offline rest.
+function C.progressLine(name, oldLevel, newLevel, oldPercent, newPercent, seconds)
+	local during = " during " .. C.formatDuration(seconds) .. " of offline training."
+	if newLevel > oldLevel then
+		return string.format("You have advanced from %s %d to %s %d%s", name, oldLevel, name, newLevel, during)
+	end
+	return string.format("Your %s stayed at level %d (%d%% to %d%%)%s", name, newLevel, oldPercent, newPercent, during)
+end
 
 -- Tries one attack turn every ATTACK_INTERVAL seconds would give, at GAIN_PERCENT.
 function C.triesFor(seconds)
@@ -254,7 +320,7 @@ function C.startTraining(player, key)
 		return false
 	end
 	if not nearMat(player) then
-		player:sendCancelMessage("Stand next to a straw mat of the camp.")
+		player:sendCancelMessage("Stand next to a straw mat first.")
 		player:sendExtendedOpcode(C.OPCODE, "X")
 		return false
 	end
@@ -294,7 +360,8 @@ end
 
 -- ---------------------------------------------------------------- login
 
--- Pays the rest that ended with this login. Returns the report line, or nil.
+-- Pays the rest that ended with this login. Returns the report line and the
+-- Server Log lines, or nil.
 function C.finishTraining(player)
 	local index = player:getStorageValue(C.STORAGE.SKILL)
 	local start = player:getStorageValue(C.STORAGE.START)
@@ -331,12 +398,16 @@ function C.finishTraining(player)
 	end
 	local newLevel, newPercent = skillState(player, entry)
 	local shieldNewLevel, shieldNewPercent = skillState(player, SHIELD)
+	local logLines = {C.progressLine(entry.name, oldLevel, newLevel, oldPercent, newPercent, trained)}
+	if not entry.magic then
+		logLines[2] = C.progressLine(SHIELD.name, shieldOldLevel, shieldNewLevel, shieldOldPercent, shieldNewPercent, trained)
+	end
 	return table.concat({"R", trained, C.getReserve(player), entry.key, oldLevel, newLevel, oldPercent, newPercent,
-		shieldOldLevel, shieldNewLevel, shieldOldPercent, shieldNewPercent}, "|")
+		shieldOldLevel, shieldNewLevel, shieldOldPercent, shieldNewPercent}, "|"), logLines
 end
 
 function C.onLogin(player)
-	local report = C.finishTraining(player)
+	local report, logLines = C.finishTraining(player)
 	player:setStorageValue(C.STORAGE.SESSION, os.time())
 	if report then
 		local playerId = player:getId()
@@ -345,6 +416,10 @@ function C.onLogin(player)
 			local online = Player(playerId)
 			if online then
 				online:sendExtendedOpcode(C.OPCODE, report)
+				-- Also in the Server Log, so the progress stays there after the window closes.
+				for _, line in ipairs(logLines) do
+					online:sendTextMessage(MESSAGE_STATUS_DEFAULT, line)
+				end
 			end
 		end, 1500)
 	end

@@ -217,12 +217,37 @@ UIWindow
     background-color: alpha
     phantom: true
 
-  Label
-    id: clockTime
+  UIWidget
+    id: clockArc
+    size: 184 80
     anchors.top: parent.top
     anchors.left: parent.left
     margin-top: 52
     margin-left: 72
+    image-source: /images/charselect/fx/clock-arc
+    phantom: true
+
+  UIWidget
+    id: clockSun
+    size: 28 28
+    anchors.top: clockArc.top
+    anchors.left: clockArc.left
+    image-source: /images/charselect/fx/clock-sun
+    phantom: true
+
+  UIWidget
+    id: clockMoon
+    size: 28 28
+    anchors.top: clockArc.top
+    anchors.left: clockArc.left
+    image-source: /images/charselect/fx/clock-moon
+    phantom: true
+
+  Label
+    id: clockTime
+    anchors.top: clockArc.top
+    anchors.horizontalCenter: clockArc.horizontalCenter
+    margin-top: 32
     font: charselect-title
     color: #ebe5d6
     text-auto-resize: true
@@ -231,9 +256,9 @@ UIWindow
 
   Label
     id: clockText
-    anchors.top: clockTime.bottom
-    anchors.left: clockTime.left
-    margin-left: 2
+    anchors.top: clockArc.bottom
+    anchors.horizontalCenter: clockArc.horizontalCenter
+    margin-top: 4
     font: verdana-11px-rounded
     color: #ebe5d6
     text-auto-resize: true
@@ -454,15 +479,3 @@ UIWindow
     margin-right: 28
     margin-bottom: 20
     @onClick: CharacterList.logout()
-
-  CharSelectTextButton
-    id: autoReconnect
-    anchors.right: buttonCancel.left
-    anchors.verticalCenter: buttonCancel.verticalCenter
-    margin-right: 18
-
-    $!on:
-      !text: tr('Auto reconnect: Off')
-
-    $on:
-      !text: tr('Auto reconnect: On')

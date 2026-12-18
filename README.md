@@ -1,6 +1,6 @@
-![Tibia 7.4 - A classic rpg version](docs/assets/tibia74-banner.png)
+![Antigas - 7.4 classic rpg](https://tibia74.tech/readme/tibia74-banner.png)
 
-# Tibia 7.4 - A classic rpg version
+# Antigas - 7.4 classic rpg
 
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/CVneyh53mZ)
 [![Site](https://img.shields.io/badge/site-tibia74.tech-c8a040)](https://tibia74.tech/)
@@ -8,7 +8,7 @@
 
 An independent MMORPG server inspired by Tibia 7.4. This repository holds the C++ core, the Lua scripts, the project's client modules (OTClient, OpenGL only) and a localhost environment for development and testing.
 
-The server is called **Antigas**, the name you see in the launcher, in the client and on the in-game currency (Antigas Coins). *Tibia 7.4 - A classic rpg version* is the name of the project and of this repository.
+**Antigas - 7.4 classic rpg** is the name of the project and of the server. Antigas is also the name you see in the launcher, in the client and on the in-game currency (Antigas Coins).
 
 **Official site:** [tibia74.tech](https://tibia74.tech/) · **Discord:** [discord.gg/CVneyh53mZ](https://discord.gg/CVneyh53mZ)
 
@@ -49,24 +49,24 @@ Taken with the project's client on the test server (December 2026).
 
 | | |
 | --- | --- |
-| ![Borderless client with the ping and FPS plate and the three window buttons](docs/screenshots/13-borderless-client.jpg) | ![Night Watch character screen in the temple of Thais](docs/screenshots/14-night-watch-character-screen.jpg) |
-| ![Task board of Thais with three hunting tasks](docs/screenshots/16-task-board.jpg) | ![Bounty Hunter tab with the wanted player killers](docs/screenshots/17-bounty-hunter.jpg) |
-| ![Daily rewards board with the bronze, silver and gold seals](docs/screenshots/18-daily-rewards.jpg) | ![City guard attacking an orc warrior at the north gate of Thais](docs/screenshots/15-city-guards.jpg) |
-| ![Tournament Camp with training dummies and the offline training window](docs/screenshots/19-tournament-camp.jpg) | ![Trophy Hall, room II of the achievements](docs/screenshots/28-trophy-hall-room-2.jpg) |
-| ![Game Wiki: Bestiary diary with undiscovered creatures as shadows](docs/screenshots/10-wiki-bestiary.jpg) | ![Store with the offers in points](docs/screenshots/27-store.jpg) |
+| ![Borderless client with the ping and FPS plate and the three window buttons](https://tibia74.tech/readme/13-borderless-client.jpg) | ![Night Watch character screen in the temple of Thais](https://tibia74.tech/readme/14-night-watch-character-screen.jpg) |
+| ![Task board of Thais with three hunting tasks](https://tibia74.tech/readme/16-task-board.jpg) | ![Bounty Hunter tab with the wanted player killers](https://tibia74.tech/readme/17-bounty-hunter.jpg) |
+| ![Daily rewards board with the bronze, silver and gold seals](https://tibia74.tech/readme/18-daily-rewards.jpg) | ![City guard attacking an orc warrior at the north gate of Thais](https://tibia74.tech/readme/15-city-guards.jpg) |
+| ![Tournament Camp with training dummies and the offline training window](https://tibia74.tech/readme/19-tournament-camp.jpg) | ![Trophy Hall, room II of the achievements](https://tibia74.tech/readme/28-trophy-hall-room-2.jpg) |
+| ![Game Wiki: Bestiary diary with undiscovered creatures as shadows](https://tibia74.tech/readme/10-wiki-bestiary.jpg) | ![Store with the offers in points](https://tibia74.tech/readme/27-store.jpg) |
 
 <details>
 <summary>More screenshots</summary>
 
 | | |
 | --- | --- |
-| ![Game Wiki: Houses tab with map, owner, price and rent](docs/screenshots/20-wiki-houses.jpg) | ![Houses window with every house of Thais on the map](docs/screenshots/21-houses-window.jpg) |
-| ![Info window with game time, rates, frags, bounties and fatigue](docs/screenshots/22-info-window.jpg) | ![NPC shop: the purchase goes straight into the backpack](docs/screenshots/23-npc-shop-backpack.jpg) |
-| ![Rarity aura in the inventory slots](docs/screenshots/24-rarity-aura.gif) | ![NPCs talking on their own](docs/screenshots/25-npc-speech.gif) |
-| ![Day and night with the city lights](docs/screenshots/26-day-night.gif) | ![Skills window with the skill bars](docs/screenshots/06-skill-bars.gif) |
-| ![Widescreen hunt with the Loot channel colored by rarity](docs/screenshots/01-widescreen-hunt.jpg) | ![Market with buy and sell offers](docs/screenshots/05-market.jpg) |
-| ![Game Wiki: Hunting Guide with the list of hunts and the detail page](docs/screenshots/12-wiki-hunting-guide.jpg) | ![Game Wiki: Itempedia with attributes, droppers and NPCs](docs/screenshots/11-wiki-itempedia.jpg) |
-| ![Trophy Hall, room I of the achievements](docs/screenshots/02-trophy-hall.jpg) | |
+| ![Game Wiki: Houses tab with map, owner, price and rent](https://tibia74.tech/readme/20-wiki-houses.jpg) | ![Houses window with every house of Thais on the map](https://tibia74.tech/readme/21-houses-window.jpg) |
+| ![Info window with game time, rates, frags, bounties and fatigue](https://tibia74.tech/readme/22-info-window.jpg) | ![NPC shop: the purchase goes straight into the backpack](https://tibia74.tech/readme/23-npc-shop-backpack.jpg) |
+| ![Rarity aura in the inventory slots](https://tibia74.tech/readme/24-rarity-aura.gif) | ![NPCs talking on their own](https://tibia74.tech/readme/25-npc-speech.gif) |
+| ![Day and night with the city lights](https://tibia74.tech/readme/26-day-night.gif) | ![Skills window with the skill bars](https://tibia74.tech/readme/06-skill-bars.gif) |
+| ![Widescreen hunt with the Loot channel colored by rarity](https://tibia74.tech/readme/01-widescreen-hunt.jpg) | ![Market with buy and sell offers](https://tibia74.tech/readme/05-market.jpg) |
+| ![Game Wiki: Hunting Guide with the list of hunts and the detail page](https://tibia74.tech/readme/12-wiki-hunting-guide.jpg) | ![Game Wiki: Itempedia with attributes, droppers and NPCs](https://tibia74.tech/readme/11-wiki-itempedia.jpg) |
+| ![Trophy Hall, room I of the achievements](https://tibia74.tech/readme/02-trophy-hall.jpg) | |
 
 </details>
 
@@ -88,7 +88,7 @@ The full history is in the [CHANGELOG](CHANGELOG.md) (in Portuguese).
 
 ## Try it on your computer
 
-Download the [local package for Windows](https://github.com/djowww/tibia-7.4-a-classic-rpg-version/releases/tag/local-test-v3), extract it and open **Tibia74-Local.exe**, with Docker Desktop installed. The package includes the client; when you use the repository instead, the starter downloads the client and checks it by SHA-256. The starter's code is in [`local/launcher/Tibia74Local.cs`](local/launcher/Tibia74Local.cs).
+Download the [local package for Windows](https://github.com/djowww/antigas-7.4-classic-rpg/releases/tag/local-test-v3), extract it and open **Tibia74-Local.exe**, with Docker Desktop installed. The package includes the client; when you use the repository instead, open `local/Tibia74-Local.exe`, which downloads the client and checks it by SHA-256. The starter's code is in [`local/launcher/Tibia74Local.cs`](local/launcher/Tibia74Local.cs).
 
 | Account | Password | Character |
 | --- | --- | --- |
@@ -108,13 +108,10 @@ See the [local environment guide](local/README.md) for requirements, persistence
 | `src/` | C++ core: world, combat, network, persistence and Lua APIs. |
 | `data/` | Base 7.4 Lua scripts, NPCs, monsters, items, XML definitions and map. |
 | `data/custom/` | The project's own systems, one folder each (`market/`, `taskboard/`, `achievements/`...) with its `lib.lua` and the scripts the XML files register. |
-| `data/sql/` | Market schema and migrations. |
 | `client/` | Modules, layouts, images and styles of the project's client, and the borderless window helper (`client/window`). Not a full OTClient distribution. |
-| `local/` and `compose.yaml` | Localhost environment: empty database, test accounts and client starter. |
-| `tests/` | Tests by language (`cpp/`, `js/`, `lua/`, `python/`). |
-| `tools/` | `editors/`: Map Editor (Remere's Map Editor with the Antigas profile) and Item Editor, see [editors](docs/dev-tools.md). `generate/`: Game Wiki, minimap, quest catalog, client sprites and pictures. `lint/`: Lua and script lint. |
-| `docs/` | Build, systems and component guides, and the screenshots of this page. |
-| `config.example.lua` | Configuration template for your own installation. |
+| `local/` | Localhost environment with Docker: `compose.yaml`, empty database (`schema.sql`, Market tables included), test accounts, the server configuration (`config.lua`) and the client starter (`Tibia74-Local.exe`). |
+| `tools/` | `editors/`: Map Editor (Remere's Map Editor with the Antigas profile) and Item Editor, see [editors](docs/dev-tools.md). `generate/`: Game Wiki, minimap, quest catalog, client sprites and pictures. |
+| `docs/` | Build, systems and component guides, contribution guide, license notices and the screenshots of this page. |
 
 The server uses MySQL/MariaDB. The local environment includes a demo database and Docker Compose setup; the full client is distributed in the local release. The website, the production launcher and the private services of tibia74.tech (portal and payments) are not part of this repository. See [building and configuration](docs/building.md) and [client](docs/client-and-web.md).
 
@@ -129,28 +126,9 @@ cmake --build build --parallel
 
 Dependencies include Boost System/Filesystem, LuaJIT, PugiXML, GMP and the MySQL/MariaDB client library. The [build guide](docs/building.md) lists the requirements and the configuration needed to run the server.
 
-### Run the tests
-
-From the repository root:
-
-```sh
-# Python: code, data, workflows and this README
-PYTHONPATH=tests/python python3 -m unittest discover -s tests/python -p "test_*.py"
-
-# Lua: server scripts and client modules
-luajit tests/lua/achievements-tests.lua
-
-# C++: enable the suites with the TFS_BUILD_*_TESTS CMake options
-cmake -S . -B build -DTFS_BUILD_RARITY_TESTS=ON -DTFS_BUILD_CLASSIC_RULES_TESTS=ON
-cmake --build build --parallel
-ctest --test-dir build --output-on-failure
-```
-
-The [tests guide](tests/README.md) explains each folder.
-
 ## Contributing
 
-Read the [contribution guide](CONTRIBUTING.md) to propose changes and the [security policy](SECURITY.md) to report vulnerabilities. To chat, ask questions or report bugs, join the [Discord](https://discord.gg/CVneyh53mZ) or open an [issue](https://github.com/djowww/tibia-7.4-a-classic-rpg-version/issues/new/choose). More documentation in [docs/INDEX.md](docs/INDEX.md). Most guides are in Portuguese.
+Read the [contribution guide](docs/CONTRIBUTING.md) to propose changes and the [private report form](https://github.com/djowww/antigas-7.4-classic-rpg/security/advisories/new) for vulnerabilities. To chat, ask questions or report bugs, join the [Discord](https://discord.gg/CVneyh53mZ) or open an [issue](https://github.com/djowww/antigas-7.4-classic-rpg/issues/new). More documentation in [docs/INDEX.md](docs/INDEX.md). Most guides are in Portuguese.
 
 ## Credits and licenses
 
@@ -160,6 +138,6 @@ The maintenance and adaptations of this project keep the authorship of the bases
 - **Alejandro Mujica:** the core headers identify the base as **Tibia GIMUD Server**, copyright 2017, under GPL version 2 or later.
 - **The OpenTibia and OTClient communities and the contributors of the distributions used:** bases, tools and knowledge. The client contains references to OTClientV8; each component's notices stay in its files.
 - **rxi:** Lua JSON library, under the MIT license, with the original notices kept in the server and in the client.
-- **Contributors and community:** contributions, tests and reports recorded in the [commit history](https://github.com/djowww/tibia-7.4-a-classic-rpg-version/commits/main/) and the [contributor list](https://github.com/djowww/tibia-7.4-a-classic-rpg-version/graphs/contributors).
+- **Contributors and community:** contributions, tests and reports recorded in the [commit history](https://github.com/djowww/antigas-7.4-classic-rpg/commits/main/) and the [contributor list](https://github.com/djowww/antigas-7.4-classic-rpg/graphs/contributors).
 
-The server code is distributed under the [GPL version 2 or later](LICENSE). See [NOTICE.md](NOTICE.md) and each file's header for origin and terms. These notices do not give a single license to maps, graphics, music or other third-party content. The banner and the screenshots use captures of the project's own client.
+The server code is distributed under the [GPL version 2 or later](LICENSE). See [NOTICE.md](docs/NOTICE.md) and each file's header for origin and terms. These notices do not give a single license to maps, graphics, music or other third-party content. The banner and the screenshots use captures of the project's own client.

@@ -90,16 +90,6 @@ bool loadCharacterDetails(uint32_t accountId, std::map<std::string, CharacterDet
 
 }
 
-void ProtocolLogin::sendUpdateRequest()
-{
-	auto output = OutputMessagePool::getOutputMessage();
-
-	output->addByte(0x1E);
-	send(output);
-
-	disconnect();
-}
-
 void ProtocolLogin::disconnectClient(const std::string& message)
 {
 	auto output = OutputMessagePool::getOutputMessage();
@@ -250,11 +240,6 @@ void ProtocolLogin::onRecvFirstMessage(NetworkMessage& msg)
 	enableXTEAEncryption();
 	setXTEAKey(key);
 
-	/*if (version < CLIENT_VERSION_MIN || version > CLIENT_VERSION_MAX) {
-		//sendUpdateRequest();
-		disconnectClient("Use the Antigas 7.4 client to log in!");
-		return;
-	}*/
 
 	if (g_game.getGameState() == GAME_STATE_STARTUP) {
 		disconnectClient("Gameworld is starting up. Please wait.");

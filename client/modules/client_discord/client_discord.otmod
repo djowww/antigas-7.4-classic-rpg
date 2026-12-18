@@ -1,0 +1,10 @@
+Module
+  name: client_discord
+  description: Discord Rich Presence (shows Antigas on the player's Discord profile through Antigas_window.exe)
+  author: Antigas
+  sandboxed: false
+  autoload: true
+  autoload-priority: 1001
+  scripts: [ discord ]
+  @onLoad: DiscordPresence.init()
+  @onUnload: DiscordPresence.terminate()

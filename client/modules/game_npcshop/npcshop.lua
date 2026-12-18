@@ -73,6 +73,14 @@ local function freeCapacity()
   return nil
 end
 
+-- A bag or backpack bought with an empty backpack slot goes straight there.
+local function wornInBackpackSlot(itemId)
+  local player = g_game.getLocalPlayer()
+  if not player or player:getInventoryItem(InventorySlotBack) then return false end
+  local ok, thing = pcall(function() return g_things.getThingType(itemId, ThingCategoryItem) end)
+  return ok and thing and thing:isContainer() or false
+end
+
 local function isStackable(itemId)
   local ok, thing = pcall(function() return g_things.getThingType(itemId, ThingCategoryItem) end)
   return ok and thing and thing:isStackable() or false
@@ -193,9 +201,14 @@ local function updateDetail()
     note = 'Too heavy: what you cannot carry is refunded.'
   elseif mode == 'buy' and freeSlots then
     local needed = isStackable(offer.itemId) and math.ceil(units / 100) or units
-    if freeSlots < needed then
+    local free = freeSlots
+    if wornInBackpackSlot(offer.itemId) then
+      -- No backpack yet: the first one is worn and the rest go inside it.
+      free = free + 1 + ((offer.name or ''):lower():find('backpack') and 20 or 8)
+    end
+    if free < needed then
       -- The server packs the rest into new backpacks (20 slots, 20 gp each).
-      local packs = math.ceil((needed - freeSlots) / 20)
+      local packs = math.ceil((needed - free) / 20)
       note = 'Bags full: +' .. packs .. (packs == 1 and ' backpack' or ' backpacks') .. ' (' .. (packs * 20) .. ' gp).'
     end
   end

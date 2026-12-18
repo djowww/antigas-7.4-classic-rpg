@@ -1,0 +1,67 @@
+Panel
+  OptionCheckBox
+    id: classicControl
+    !text: tr('Tibia Classic control')
+    margin-top: 6
+
+  OptionsBroder
+    anchors.top: classicControl.top
+    anchors.left: classicControl.left
+    anchors.right: classicControl.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: autoChaseOverride
+    !text: tr('Auto Chase Off')
+
+  OptionsBroder
+    anchors.top: autoChaseOverride.top
+    anchors.left: autoChaseOverride.left
+    anchors.right: autoChaseOverride.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: displayNames
+    !text: tr('Show Names of Creatures')
+
+  OptionsBroder
+    anchors.top: displayNames.top
+    anchors.left: displayNames.left
+    anchors.right: displayNames.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: displayHealth
+    !text: tr('Show Creature Health Bars')
+
+  OptionsBroder
+    anchors.top: displayHealth.top
+    anchors.left: displayHealth.left
+    anchors.right: displayHealth.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: blueNpc
+    !text: tr('Display NPCs Using Light Blue Color')
+
+  OptionsBroder
+    anchors.top: blueNpc.top
+    anchors.left: blueNpc.left
+    anchors.right: blueNpc.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: displayText
+    !text: tr('Display text messages')
+
+  OptionsBroder
+    anchors.top: displayText.top
+    anchors.left: displayText.left
+    anchors.right: displayText.right
+    margin-top: -5
+    margin-left: -7

@@ -75,7 +75,6 @@ class ProtocolGame final : public Protocol
 			return std::static_pointer_cast<ProtocolGame>(shared_from_this());
 		}
 		void connect(uint32_t playerId, OperatingSystem_t operatingSystem);
-		void sendUpdateRequest();
 		void disconnectClient(const std::string& message) const;
 		void writeToOutputBuffer(const NetworkMessage& msg);
 
@@ -121,13 +120,10 @@ class ProtocolGame final : public Protocol
 		void parseJoinParty(NetworkMessage& msg);
 		void parseRevokePartyInvite(NetworkMessage& msg);
 		void parsePassPartyLeadership(NetworkMessage& msg);
-		void parseEnableSharedPartyExperience(NetworkMessage& msg);
 
 		void parseSeekInContainer(NetworkMessage& msg);
 		
-		void parseToggleMount(NetworkMessage& msg);
 		
-		void parseModalWindowAnswer(NetworkMessage& msg);
 
 		//trade methods
 		void parseRequestTrade(NetworkMessage& msg);
@@ -175,7 +171,6 @@ class ProtocolGame final : public Protocol
 		void sendTextMessage(const TextMessage& message);
 		void sendAnimatedText(const Position& pos, uint8_t color, const std::string& text);
         
-		void sendCreatureWalkthrough(const Creature* creature, bool walkthrough);
 		void sendCreatureShield(const Creature* creature);
 		void sendCreatureSkull(const Creature* creature);
 
@@ -192,7 +187,6 @@ class ProtocolGame final : public Protocol
 		void sendVIPEntries();
 		void sendAnimatedText(const std::string& message, const Position& pos, TextColor_t color);
 
-		void sendFightModes();
 
 		void sendCreatureLight(const Creature* creature);
 		void sendWorldLight(const LightInfo& lightInfo);
@@ -223,8 +217,6 @@ class ProtocolGame final : public Protocol
 		void sendRemoveContainerItem(uint8_t cid, uint16_t slot);
 		
 		//messages
-		void sendModalWindow(const ModalWindow& modalWindow);
-
 		void sendContainer(uint8_t cid, const Container* container, bool hasParent, uint16_t firstIndex);
 		void sendCloseContainer(uint8_t cid);
 

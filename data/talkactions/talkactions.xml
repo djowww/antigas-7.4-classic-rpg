@@ -57,9 +57,7 @@
 	<talkaction words="!humano" separator=" " script="data/custom/botdetector/talkaction.lua" permission="public" />
 	
 
-	<!-- test talkactions -->
+	<!-- GM tools: preview magic and distance effects -->
 	<talkaction words="!z" separator=" " script="magiceffect.lua" permission="access" usage="!z effect" help="Shows a magic effect on your position." />
 	<talkaction words="!x" separator=" " script="animationeffect.lua" permission="access" usage="!x effect" help="Shows a distance effect around you." />
-	<!-- Legacy auction has no database schema and unsafe withdrawals. Keep offline. -->
-	<!-- Legacy war command requires absent guild balance/payment columns. -->
 </talkactions>

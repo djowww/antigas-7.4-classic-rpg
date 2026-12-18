@@ -66,7 +66,7 @@ def package(source, output):
     # Medals of the reward board built by tools/generate/generate-wall-boards.py.
     for p in sorted((root / 'client/data/images/dailyrewards').glob('*.png')):
         files['data/images/dailyrewards/' + p.name] = p
-    files['NOTICE.md'] = root / 'NOTICE.md'
+    files['NOTICE.md'] = root / 'docs/NOTICE.md'
     # Root config.otml, remembered passwords, logs, updater and production launcher
     # are deliberately absent. The starter installs a fresh local public key.
     with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
@@ -74,12 +74,12 @@ def package(source, output):
             # Empty files stay uncompressed: Expand-Archive on Windows PowerShell
             # 5.1 writes the 2-byte deflate stream of an empty file as content.
             z.write(p, name, zipfile.ZIP_STORED if p.stat().st_size == 0 else None)
-        z.writestr('LEIA-ME-LOCAL.txt', 'Use Tibia74-Local.exe from the server repository.\nAccount: 2 / local123\nDev account (GOD): 1 / 1\nThis client is configured only for 127.0.0.1:17173.\n')
+        z.writestr('LEIA-ME-LOCAL.txt', 'Use local/Tibia74-Local.exe from the server repository.\nAccount: 2 / local123\nDev account (GOD): 1 / 1\nThis client is configured only for 127.0.0.1:17173.\n')
         # Last archive member: interrupted extraction cannot leave an early
         # executable mistaken for a completed bundled installation.
         z.writestr('.local-client-complete', 'local-v1\n')
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
-    return {'url': 'https://github.com/djowww/tibia-7.4-a-classic-rpg-version/releases/download/local-test-v3/' + output.name,
+    return {'url': 'https://github.com/djowww/antigas-7.4-classic-rpg/releases/download/local-test-v3/' + output.name,
             'sha256': digest, 'size': output.stat().st_size}
 
 if __name__ == '__main__':

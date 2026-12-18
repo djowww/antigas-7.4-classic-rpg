@@ -5,7 +5,10 @@
 -- creates keep working as before. Only the marks near the camera get a widget,
 -- since the file has thousands of stairs.
 local GUIDE_FILE = '/data/minimap-markers.txt'
-local GUIDE_SETTING = 'minimapGuideMarks'
+-- Options > Interface: "Show map marks" (all guide marks) and its sub-option
+-- "Show stairs and holes" (only the up/down arrows).
+local GUIDE_SETTING = 'showMinimapMarks'
+local GUIDE_STAIRS_SETTING = 'showMinimapStairs'
 local GUIDE_CELL = 64
 local GUIDE_MAX_WIDGETS = 400
 local GUIDE_STAIRS_MIN_SCALE = 1    -- arrows only when zoomed in enough to tell them apart
@@ -101,9 +104,26 @@ function UIMinimap:areGuideFlagsEnabled()
   return g_settings.getBoolean(GUIDE_SETTING, true)
 end
 
-function UIMinimap:setGuideFlagsEnabled(enabled)
-  g_settings.set(GUIDE_SETTING, enabled)
+function UIMinimap:areGuideStairsEnabled()
+  return g_settings.getBoolean(GUIDE_STAIRS_SETTING, true)
+end
+
+local function setGuideSetting(self, key, enabled)
+  -- Goes through the options module so the checkbox in Options stays in sync.
+  if modules.client_options and modules.client_options.setOption then
+    modules.client_options.setOption(key, enabled)
+  else
+    g_settings.set(key, enabled)
+  end
   self:updateGuideFlags()
+end
+
+function UIMinimap:setGuideFlagsEnabled(enabled)
+  setGuideSetting(self, GUIDE_SETTING, enabled)
+end
+
+function UIMinimap:setGuideStairsEnabled(enabled)
+  setGuideSetting(self, GUIDE_STAIRS_SETTING, enabled)
 end
 
 -- Creates the widgets of the guide marks around the camera and drops the rest.
@@ -131,7 +151,7 @@ function UIMinimap:updateGuideFlags()
       end
     end
     local floor = marks.stairs[camera.z]
-    if floor and scale >= GUIDE_STAIRS_MIN_SCALE then
+    if floor and scale >= GUIDE_STAIRS_MIN_SCALE and self:areGuideStairsEnabled() then
       for cellX = math.floor(minX / GUIDE_CELL), math.floor(maxX / GUIDE_CELL) do
         for cellY = math.floor(minY / GUIDE_CELL), math.floor(maxY / GUIDE_CELL) do
           for _,mark in ipairs(floor[cellX .. ',' .. cellY] or {}) do
@@ -363,9 +383,14 @@ function UIMinimap:onMouseRelease(pos, button)
     menu:setGameMenu(true)
     menu:addOption(tr('Create mark'), function() self:createFlagWindow(mapPos) end)
     if self:areGuideFlagsEnabled() then
-      menu:addOption(tr('Hide guide marks'), function() self:setGuideFlagsEnabled(false) end)
+      menu:addOption(tr('Hide map marks'), function() self:setGuideFlagsEnabled(false) end)
+      if self:areGuideStairsEnabled() then
+        menu:addOption(tr('Hide stairs and holes'), function() self:setGuideStairsEnabled(false) end)
+      else
+        menu:addOption(tr('Show stairs and holes'), function() self:setGuideStairsEnabled(true) end)
+      end
     else
-      menu:addOption(tr('Show guide marks'), function() self:setGuideFlagsEnabled(true) end)
+      menu:addOption(tr('Show map marks'), function() self:setGuideFlagsEnabled(true) end)
     end
     menu:display(pos)
     return true

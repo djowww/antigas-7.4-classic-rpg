@@ -96,7 +96,6 @@ class AccountAuthenticationFailureLimiter
 		                                             Clock::duration expiration = std::chrono::minutes(10),
 		                                             NowFunction now = NowFunction());
 		Delay processResult(uint32_t accountNumber, AuthenticationStatus status);
-		std::size_t size() const;
 
 	private:
 		struct Entry {

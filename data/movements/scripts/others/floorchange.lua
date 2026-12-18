@@ -85,8 +85,14 @@ function onStepIn(creature, item, position, fromPosition)
 	local entry = list[item:getId()]
 	local relPos = item:getPosition():moveRel(entry.x, entry.y, entry.z)
 	if not canLand(relPos) then
-		if fromPosition and fromPosition ~= position and Tile(fromPosition) then
+		-- Global (this script is loaded once per item id): two broken stairs side by
+		-- side would send the creature back and forth until the stack overflows.
+		FloorChangeBouncing = FloorChangeBouncing or {}
+		local cid = creature:getId()
+		if not FloorChangeBouncing[cid] and fromPosition and fromPosition ~= position and Tile(fromPosition) then
+			FloorChangeBouncing[cid] = true
 			creature:teleportTo(fromPosition, true)
+			FloorChangeBouncing[cid] = nil
 		end
 		local player = creature:getPlayer()
 		if player then

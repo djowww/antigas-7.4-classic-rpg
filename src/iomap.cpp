@@ -508,7 +508,7 @@ bool IOMap::loadMap(Map* map, const std::string& identifier)
 					return false;
 				}
 
-				map->waypoints[name] = Position(waypoint_coords.x, waypoint_coords.y, waypoint_coords.z);
+				// Waypoints are map editor markers; the server does not use them.
 
 				nodeWaypoint = f.getNextNode(nodeWaypoint, type);
 			}

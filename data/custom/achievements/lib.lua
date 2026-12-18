@@ -191,10 +191,6 @@ local function accountExperienceUnits(player)
 	return math.min(A.ACCOUNT_XP_CAP, tiers * A.ACCOUNT_XP_PER_MILESTONE)
 end
 
-function A.accountExperiencePercent(player)
-	return accountExperienceUnits(player) / 100
-end
-
 local function rewardLabel()
 	return string.format('+%g%% XP, whole account', A.ACCOUNT_XP_PER_MILESTONE / 100)
 end

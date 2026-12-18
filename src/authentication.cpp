@@ -176,12 +176,6 @@ AccountAuthenticationFailureLimiter::Delay AccountAuthenticationFailureLimiter::
 	return Delay(std::min<uint32_t>(2000, static_cast<uint32_t>(delayedFailures) * 250));
 }
 
-std::size_t AccountAuthenticationFailureLimiter::size() const
-{
-	std::lock_guard<std::mutex> lock(mutex);
-	return entries.size();
-}
-
 AccountAuthenticationFailureLimiter& getAccountAuthenticationFailureLimiter()
 {
 	static AccountAuthenticationFailureLimiter limiter;

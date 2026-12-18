@@ -41,7 +41,6 @@ class Events
 		bool eventPartyOnJoin(Party* party, Player* player);
 		bool eventPartyOnLeave(Party* party, Player* player);
 		bool eventPartyOnDisband(Party* party);
-		void eventPartyOnShareExperience(Party* party, uint64_t& exp);
 
 		// Player
 		void eventPlayerOnLook(Player* player, const Position& position, Thing* thing, uint8_t stackpos, int32_t lookDistance);
@@ -69,7 +68,6 @@ class Events
 		int32_t partyOnJoin;
 		int32_t partyOnLeave;
 		int32_t partyOnDisband;
-		int32_t partyOnShareExperience;
 
 		// Player
 		int32_t playerOnLook;

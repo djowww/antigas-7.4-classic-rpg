@@ -372,7 +372,6 @@ struct Outfit_t {
 	Outfit_t() {
 		lookType = 0;
 		lookTypeEx = 0;
-		lookMount = 0;
 		lookHead = 0;
 		lookBody = 0;
 		lookLegs = 0;
@@ -382,7 +381,6 @@ struct Outfit_t {
 
 	uint16_t lookType;
 	uint16_t lookTypeEx;
-	uint16_t lookMount;
 	uint8_t lookHead;
 	uint8_t lookBody;
 	uint8_t lookLegs;
@@ -395,18 +393,6 @@ struct LightInfo {
 	uint8_t color = 0;
 	constexpr LightInfo() = default;
 	constexpr LightInfo(uint8_t level, uint8_t color) : level(level), color(color) {}
-};
-
-struct ModalWindow
-{
-	std::list<std::pair<std::string, uint8_t>> buttons, choices;
-	std::string title, message;
-	uint32_t id;
-	uint8_t defaultEnterButton, defaultEscapeButton;
-	bool priority;
-
-	ModalWindow(uint32_t id, std::string title, std::string message)
-		: title(title), message(message), id(id), defaultEnterButton(0xFF), defaultEscapeButton(0xFF), priority(false) {}
 };
 
 struct CombatDamage

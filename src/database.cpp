@@ -195,12 +195,40 @@ DBResult_ptr Database::storeQuery(const std::string& query, bool* success, bool 
 	}
 }
 
+// Characters outside the Basic Multilingual Plane (emoji: 4 bytes in UTF-8)
+// cannot exist in the utf8mb3 tables, and comparing one with a column failed
+// the query with "Illegal mix of collations". They become '?', which matches
+// no name, so a search for one just finds nothing.
+static bool replaceFourByteCharacters(const std::string& input, std::string& output)
+{
+	const auto continuation = [&input](std::size_t i) {
+		return (static_cast<uint8_t>(input[i]) & 0xC0) == 0x80;
+	};
+	bool replaced = false;
+	for (std::size_t i = 0; i < input.size(); ++i) {
+		const auto byte = static_cast<uint8_t>(input[i]);
+		if (byte >= 0xF0 && byte <= 0xF4 && i + 3 < input.size() && continuation(i + 1) && continuation(i + 2) && continuation(i + 3)) {
+			if (!replaced) {
+				output.assign(input, 0, i);
+				replaced = true;
+			}
+			output.push_back('?');
+			i += 3;
+		} else if (replaced) {
+			output.push_back(input[i]);
+		}
+	}
+	return replaced;
+}
+
 bool Database::escapeString(const std::string& s, std::string& escaped) const
 {
 	std::lock_guard<std::recursive_mutex> lock(databaseLock);
 	std::string aliasedInput;
 	const std::string* input = &s;
-	if (&s == &escaped) {
+	if (replaceFourByteCharacters(s, aliasedInput)) {
+		input = &aliasedInput;
+	} else if (&s == &escaped) {
 		aliasedInput = s;
 		input = &aliasedInput;
 	}

@@ -32647,16 +32647,8 @@
 		<monster name="dragon lord" x="0" y="0" z="12" spawntime="60" />
 		<monster name="dragon lord" x="1" y="0" z="12" spawntime="60" />
 	</spawn>
-	<spawn centerx="33314" centery="32276" centerz="12" radius="1">
-		<monster name="mummy" x="0" y="0" z="12" spawntime="2000" />
-	</spawn>
 	<spawn centerx="32851" centery="32277" centerz="12" radius="1">
 		<monster name="black sheep" x="0" y="0" z="12" spawntime="90" />
-	</spawn>
-	<spawn centerx="33302" centery="32277" centerz="12" radius="4">
-		<monster name="minotaur mage" x="0" y="0" z="12" spawntime="600" />
-		<monster name="minotaur mage" x="-3" y="1" z="12" spawntime="600" />
-		<monster name="minotaur mage" x="3" y="1" z="12" spawntime="600" />
 	</spawn>
 	<spawn centerx="32850" centery="32280" centerz="12" radius="1">
 		<monster name="black sheep" x="0" y="0" z="12" spawntime="90" />
@@ -32669,10 +32661,6 @@
 		<monster name="ghoul" x="0" y="0" z="12" spawntime="90" />
 		<monster name="black knight" x="0" y="3" z="12" spawntime="90" />
 	</spawn>
-	<spawn centerx="33304" centery="32283" centerz="12" radius="3">
-		<monster name="minotaur mage" x="0" y="0" z="12" spawntime="600" />
-		<monster name="minotaur mage" x="-1" y="2" z="12" spawntime="600" />
-	</spawn>
 	<spawn centerx="32865" centery="32285" centerz="12" radius="4">
 		<monster name="black knight" x="2" y="-2" z="12" spawntime="90" />
 		<monster name="demon skeleton" x="0" y="0" z="12" spawntime="90" />
@@ -32683,10 +32671,6 @@
 	</spawn>
 	<spawn centerx="32868" centery="32285" centerz="12" radius="3">
 		<monster name="bonebeast" x="2" y="2" z="12" spawntime="90" />
-	</spawn>
-	<spawn centerx="33314" centery="32286" centerz="12" radius="1">
-		<monster name="minotaur guard" x="-1" y="-1" z="12" spawntime="600" />
-		<monster name="minotaur mage" x="0" y="0" z="12" spawntime="600" />
 	</spawn>
 	<spawn centerx="33219" centery="32287" centerz="12" radius="1">
 		<monster name="dragon lord" x="0" y="0" z="12" spawntime="60" />
@@ -32701,17 +32685,6 @@
 	<spawn centerx="33259" centery="32288" centerz="12" radius="1">
 		<monster name="dragon lord" x="0" y="0" z="12" spawntime="60" />
 	</spawn>
-	<spawn centerx="33309" centery="32289" centerz="12" radius="3">
-		<monster name="minotaur guard" x="-1" y="0" z="12" spawntime="600" />
-		<monster name="minotaur mage" x="0" y="0" z="12" spawntime="600" />
-		<monster name="minotaur guard" x="-2" y="1" z="12" spawntime="600" />
-		<monster name="minotaur mage" x="-2" y="2" z="12" spawntime="600" />
-	</spawn>
-	<spawn centerx="33313" centery="32289" centerz="12" radius="5">
-		<monster name="minotaur guard" x="1" y="-1" z="12" spawntime="600" />
-		<monster name="minotaur guard" x="2" y="-1" z="12" spawntime="600" />
-		<monster name="minotaur guard" x="0" y="0" z="12" spawntime="600" />
-	</spawn>
 	<spawn centerx="33228" centery="32290" centerz="12" radius="3">
 		<monster name="bat" x="0" y="-3" z="12" spawntime="60" />
 		<monster name="dragon lord" x="0" y="0" z="12" spawntime="60" />
@@ -32722,9 +32695,6 @@
 	<spawn centerx="33281" centery="32290" centerz="12" radius="4">
 		<monster name="dragon lord" x="1" y="-1" z="12" spawntime="60" />
 		<monster name="dragon lord" x="-1" y="0" z="12" spawntime="60" />
-	</spawn>
-	<spawn centerx="33307" centery="32290" centerz="12" radius="3">
-		<monster name="minotaur archer" x="-3" y="1" z="12" spawntime="600" />
 	</spawn>
 	<spawn centerx="32892" centery="32291" centerz="12" radius="5">
 		<monster name="bonebeast" x="-2" y="-2" z="12" spawntime="90" />
@@ -32742,9 +32712,6 @@
 	</spawn>
 	<spawn centerx="33252" centery="32291" centerz="12" radius="3">
 		<monster name="dragon lord" x="0" y="0" z="12" spawntime="60" />
-	</spawn>
-	<spawn centerx="33304" centery="32291" centerz="12" radius="3">
-		<monster name="minotaur archer" x="-1" y="-1" z="12" spawntime="600" />
 	</spawn>
 	<spawn centerx="32857" centery="32292" centerz="12" radius="1">
 		<monster name="bonebeast" x="0" y="0" z="12" spawntime="90" />

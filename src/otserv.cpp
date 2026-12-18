@@ -296,12 +296,6 @@ void mainLoader(int, char*[], ServiceManager* services)
 		startupErrorMessage("Unable to load outfits!");
 		return;
 	}
-	
-	std::cout << ">> Loading mounts" << std::endl;
-	if (!Mounts::getInstance().loadFromXml()) {
-		startupErrorMessage("Unable to load mounts!");
-		return;
-	}
 
 	std::cout << ">> Checking world type... " << std::flush;
 	std::string worldType = asLowerCaseString(g_config.getString(ConfigManager::WORLD_TYPE));
@@ -374,10 +368,3 @@ void mainLoader(int, char*[], ServiceManager* services)
 	g_game.setGameState(GAME_STATE_NORMAL);
 	g_loaderSignal.notify_all();
 }
-
-#ifndef _WIN32
-__attribute__ ((used)) void saveServer() {
-	if(g_game.getPlayersOnline() > 0)
-		g_game.saveGameState(true);
-}
-#endif

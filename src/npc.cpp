@@ -541,13 +541,3 @@ void Npc::turnToCreature(Creature* creature)
 	}
 	g_game.internalCreatureTurn(this, dir);
 }
-
-void Npc::setCreatureFocus(Creature* creature)
-{
-	if (creature) {
-		focusCreature = creature->getID();
-		turnToCreature(creature);
-	} else {
-		focusCreature = 0;
-	}
-}

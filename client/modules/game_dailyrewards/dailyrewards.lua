@@ -36,18 +36,21 @@ local function refreshTimer()
   end
 end
 
-local function refreshItem(widget, entry, claimed)
+local function refreshItem(widget, label, entry, claimed)
   if type(entry) ~= 'table' then
     widget:setVisible(false)
+    label:setText('')
     return
   end
   local amount = tonumber(entry.n) or 1
   widget:setVisible(true)
   widget:setItemId(tonumber(entry.id) or 0)
   widget:setItemCount(tonumber(entry.sub) or 1)
-  -- Stackable items draw their own amount; vials and runes need it written.
-  widget.amount:setText(tonumber(entry.stack) ~= 1 and amount > 1 and tostring(amount) or '')
+  -- The amount goes in the label under the slot, never on top of the picture.
+  widget:setShowCount(false)
+  label:setText(amount > 1 and tostring(amount) or '')
   widget:setOpacity(claimed and 0.45 or 1)
+  label:setOpacity(claimed and 0.45 or 1)
 end
 
 local function refresh()
@@ -68,8 +71,8 @@ local function refresh()
       row.value:setText(formatNumber(value) .. ' / ' .. formatNumber(goal))
       row.value:setColor(ready and '#5FDC5F' or '#C0C0C0')
       local items = type(seal.items) == 'table' and seal.items or {}
-      refreshItem(row.item1, items[1], claimed)
-      refreshItem(row.item2, items[2], claimed)
+      refreshItem(row.item1, row.amount1, items[1], claimed)
+      refreshItem(row.item2, row.amount2, items[2], claimed)
       row.action:setText(claimed and 'Claimed' or (ready and 'Claim' or 'Locked'))
       row.action:setEnabled(ready and not claimed)
       row.action.onClick = function() send({a = 'claim', seal = index}) end

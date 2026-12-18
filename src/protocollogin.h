@@ -44,7 +44,6 @@ class ProtocolLogin : public Protocol
 		void onRecvFirstMessage(NetworkMessage& msg);
 
 	protected:
-		void sendUpdateRequest();
 		void disconnectClient(const std::string& message);
 
 		void getCharacterList(uint32_t accountNumber, const std::string& password);

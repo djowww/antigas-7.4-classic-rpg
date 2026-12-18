@@ -21,12 +21,10 @@
 
 #include "party.h"
 #include "game.h"
-#include "configmanager.h"
 #include "events.h"
 #include "chat.h"
 
 extern Game g_game;
-extern ConfigManager g_config;
 extern Events* g_events;
 extern Chat* g_chat;
 
@@ -134,11 +132,6 @@ bool Party::leaveParty(Player* player)
 
 	player->sendTextMessage(MESSAGE_INFO_DESCR, "You have left the party.");
 
-	updateSharedExperience();
-	updateSharedExperienceBonus();
-
-	clearPlayerPoints(player);
-
 	std::ostringstream ss;
 	ss << player->getName() << " has left the party.";
 	broadcastPartyMessage(MESSAGE_INFO_DESCR, ss.str());
@@ -170,8 +163,6 @@ bool Party::passPartyLeadership(Player* player)
 	leader = player;
 
 	memberList.insert(memberList.begin(), oldLeader);
-
-	updateSharedExperience();
 
 	for (Player* member : memberList) {
 		member->sendCreatureShield(oldLeader);
@@ -234,10 +225,6 @@ bool Party::joinParty(Player& player)
 	for (Player* invitee : inviteList) {
 		player.sendCreatureShield(invitee);
 	}
-
-	// check the party eligibility for shared experience
-	updateSharedExperience();
-	updateSharedExperienceBonus();
 
 	const std::string& leaderName = leader->getName();
 	ss.str(std::string());
@@ -322,19 +309,6 @@ bool Party::isPlayerInvited(const Player* player) const
 	return std::find(inviteList.begin(), inviteList.end(), player) != inviteList.end();
 }
 
-void Party::updateAllPartyIcons()
-{
-	for (Player* member : memberList) {
-		for (Player* otherMember : memberList) {
-			member->sendCreatureShield(otherMember);
-		}
-
-		member->sendCreatureShield(leader);
-		leader->sendCreatureShield(member);
-	}
-	leader->sendCreatureShield(leader);
-}
-
 void Party::broadcastPartyMessage(MessageClasses msgClass, const std::string& msg, bool sendToInvitations /*= false*/)
 {
 	for (Player* member : memberList) {
@@ -347,141 +321,5 @@ void Party::broadcastPartyMessage(MessageClasses msgClass, const std::string& ms
 		for (Player* invitee : inviteList) {
 			invitee->sendTextMessage(msgClass, msg);
 		}
-	}
-}
-
-void Party::updateSharedExperience()
-{
-	if (sharedExpActive) {
-		bool result = canEnableSharedExperience();
-		if (result != sharedExpEnabled) {
-			sharedExpEnabled = result;
-			updateAllPartyIcons();
-		}
-	}
-}
-
-void Party::updateSharedExperienceBonus()
-{
-	std::set<uint32_t> vocationIds;
-
-	uint32_t vocationId = leader->getVocation()->getFromVocation();
-	if (vocationId != VOCATION_NONE) {
-		vocationIds.insert(vocationId);
-	}
-
-	for (const Player* member : memberList) {
-		vocationId = member->getVocation()->getFromVocation();
-		if (vocationId != VOCATION_NONE) {
-			vocationIds.insert(vocationId);
-		}
-	}
-
-	size_t size = vocationIds.size();
-    sharedExpBonus = std::max(0.2, (size * (5 * (size - 1) + 10)) / 100.);
-}
-
-bool Party::setSharedExperience(Player* player, bool sharedExpActive)
-{
-	if (!player || leader != player) {
-		return false;
-	}
-
-	if (this->sharedExpActive == sharedExpActive) {
-		return true;
-	}
-
-	this->sharedExpActive = sharedExpActive;
-
-	if (sharedExpActive) {
-		this->sharedExpEnabled = canEnableSharedExperience();
-
-		if (this->sharedExpEnabled) {
-			leader->sendTextMessage(MESSAGE_INFO_DESCR, "Shared Experience is now active.");
-		} else {
-			leader->sendTextMessage(MESSAGE_INFO_DESCR, "Shared Experience has been activated, but some members of your party are inactive.");
-		}
-	} else {
-		leader->sendTextMessage(MESSAGE_INFO_DESCR, "Shared Experience has been deactivated.");
-	}
-
-	updateAllPartyIcons();
-	return true;
-}
-
-void Party::shareExperience(uint64_t experience, Creature* source/* = nullptr*/)
-{
-	uint64_t shareExperience = static_cast<uint64_t>(std::ceil((static_cast<double>(experience) * (sharedExpBonus + 1)) / (memberList.size() + 1)));
-	for (Player* member : memberList) {
-		member->onGainSharedExperience(shareExperience, source);
-	}
-	leader->onGainSharedExperience(shareExperience, source);
-}
-
-bool Party::canUseSharedExperience(const Player* player) const
-{
-	if (memberList.empty()) {
-		return false;
-	}
-
-	uint32_t highestLevel = leader->getLevel();
-	for (Player* member : memberList) {
-		if (member->getLevel() > highestLevel) {
-			highestLevel = member->getLevel();
-		}
-	}
-
-	uint32_t minLevel = static_cast<int32_t>(std::ceil((static_cast<float>(highestLevel) * 2) / 3));
-	if (player->getLevel() < minLevel) {
-		return false;
-	}
-
-	if (!Position::areInRange<30, 30, 1>(leader->getPosition(), player->getPosition())) {
-		return false;
-	}
-
-	if (!player->hasFlag(PlayerFlag_NotGainInFight)) {
-		//check if the player has healed/attacked anything recently
-		auto it = ticksMap.find(player->getID());
-		if (it == ticksMap.end()) {
-			return false;
-		}
-
-		uint64_t timeDiff = OTSYS_TIME() - it->second;
-		if (timeDiff > static_cast<uint64_t>(g_config.getNumber(ConfigManager::PZ_LOCKED))) {
-			return false;
-		}
-	}
-	return true;
-}
-
-bool Party::canEnableSharedExperience()
-{
-	if (!canUseSharedExperience(leader)) {
-		return false;
-	}
-
-	for (Player* member : memberList) {
-		if (!canUseSharedExperience(member)) {
-			return false;
-		}
-	}
-	return true;
-}
-
-void Party::updatePlayerTicks(Player* player, uint32_t points)
-{
-	if (points != 0 && !player->hasFlag(PlayerFlag_NotGainInFight)) {
-		ticksMap[player->getID()] = OTSYS_TIME();
-		updateSharedExperience();
-	}
-}
-
-void Party::clearPlayerPoints(Player* player)
-{
-	auto it = ticksMap.find(player->getID());
-	if (it != ticksMap.end()) {
-		ticksMap.erase(it);
-		updateSharedExperience();
 	}
 }
