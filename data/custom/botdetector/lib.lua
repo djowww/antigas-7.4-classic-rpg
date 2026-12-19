@@ -15,7 +15,7 @@ BotDetector.config = {
 	rhythmMinSamples = 30,
 	rhythmMaxCv = 0.05,      -- standard deviation / mean
 	rhythmMinNear = 0.85,    -- share of intervals within 25 ms (or 3%) of the median
-	rhythmCategories = { use = "usar item", usewith = "runa/poção", attack = "atacar", say = "magia/fala", autowalk = "clique no mapa" },
+	rhythmCategories = { use = "use item", usewith = "rune/potion", attack = "attack", say = "spell/speech", autowalk = "map click" },
 
 	-- Reaction: time from losing health to the next spell, rune or potion.
 	reactionMinSamples = 15,
@@ -180,7 +180,7 @@ function BotDetector.evaluate(player, state, stats)
 				local cv = ring.sd / ring.mean
 				if cv <= cfg.rhythmMaxCv or ring.near >= cfg.rhythmMinNear then
 					rhythm = rhythm + 1
-					reasons[#reasons + 1] = string.format("ritmo perfeito em %s (%s ms ± %s, %d%% iguais, %d amostras)",
+					reasons[#reasons + 1] = string.format("perfect rhythm in %s (%s ms ± %s, %d%% equal, %d samples)",
 						label, fmt(ring.mean), fmt(ring.sd), math.floor(ring.near * 100), ring.n)
 				end
 			end
@@ -196,10 +196,10 @@ function BotDetector.evaluate(player, state, stats)
 				(reaction.sd <= cfg.reactionMaxSd and reaction.mean <= cfg.reactionMaxMean)
 			if reaction.median <= cfg.reactionMaxMedian then
 				score = score + 3
-				reasons[#reasons + 1] = string.format("cura rápida demais após dano (mediana %s ms, %d amostras)", fmt(reaction.median), reaction.n)
+				reasons[#reasons + 1] = string.format("heals too fast after damage (median %s ms, %d samples)", fmt(reaction.median), reaction.n)
 			elseif reaction.sd <= cfg.reactionMaxSd and reaction.mean <= cfg.reactionMaxMean then
 				score = score + 3
-				reasons[#reasons + 1] = string.format("cura sempre no mesmo tempo após dano (%s ms ± %s, %d amostras)", fmt(reaction.mean), fmt(reaction.sd), reaction.n)
+				reasons[#reasons + 1] = string.format("always heals at the same time after damage (%s ms ± %s, %d samples)", fmt(reaction.mean), fmt(reaction.sd), reaction.n)
 			end
 		end
 
@@ -207,7 +207,7 @@ function BotDetector.evaluate(player, state, stats)
 			local think = reaction.median - stats.ping
 			if think <= cfg.thinkMaxMedian then
 				score = score + 3
-				reasons[#reasons + 1] = string.format("reage ao dano em %s ms descontando o ping de %s ms (mediana, %d amostras)",
+				reasons[#reasons + 1] = string.format("reacts to damage in %s ms after taking off the ping of %s ms (median, %d samples)",
 					fmt(math.max(think, 0)), fmt(stats.ping), reaction.n)
 			end
 		end
@@ -215,26 +215,26 @@ function BotDetector.evaluate(player, state, stats)
 		if stats.tracked >= cfg.signatureAfter * 1000 then
 			local missing = {}
 			if (stats.newPings or 0) == 0 or (stats.fpsMax or 0) == 0 then
-				missing[#missing + 1] = "não informa ping/FPS"
+				missing[#missing + 1] = "reports no ping/FPS"
 			end
 			if (stats.extOpcodes or 0) == 0 then
-				missing[#missing + 1] = "não carrega os módulos do cliente"
+				missing[#missing + 1] = "does not load the client modules"
 			end
 			if (stats.oldSteps or 0) >= cfg.signatureMinSteps and (stats.newSteps or 0) == 0 then
-				missing[#missing + 1] = "anda com pacotes antigos"
+				missing[#missing + 1] = "walks with old packets"
 			end
 			if #missing >= 2 then
 				score = score + 3
-				reasons[#reasons + 1] = "cliente não oficial: " .. table.concat(missing, ", ")
+				reasons[#reasons + 1] = "unofficial client: " .. table.concat(missing, ", ")
 			elseif #missing == 1 then
 				score = score + 1
-				reasons[#reasons + 1] = "cliente diferente do oficial: " .. missing[1]
+				reasons[#reasons + 1] = "client differs from the official one: " .. missing[1]
 			end
 		end
 
 		if stats.bursts >= cfg.burstsLimit then
 			score = score + 1
-			reasons[#reasons + 1] = string.format("%d rajadas de mais de 12 cliques por segundo", stats.bursts)
+			reasons[#reasons + 1] = string.format("%d bursts of more than 12 clicks a second", stats.bursts)
 		end
 	end
 
@@ -243,7 +243,7 @@ function BotDetector.evaluate(player, state, stats)
 		if hunting >= cfg.huntHours * 3600 then
 			score = score + 2
 			local spot = state.spot
-			reasons[#reasons + 1] = string.format("caçando há %s sem pausa no mesmo lugar (%d,%d,%d)", hours(hunting),
+			reasons[#reasons + 1] = string.format("hunting for %s without a break in the same place (%d,%d,%d)", hours(hunting),
 				math.floor((spot.minX + spot.maxX) / 2), math.floor((spot.minY + spot.maxY) / 2), spot.z)
 		end
 	end
@@ -251,7 +251,7 @@ function BotDetector.evaluate(player, state, stats)
 	local active = t - state.activeSince
 	if t - state.lastActive < cfg.breakMinutes * 60 and active >= cfg.activeHours * 3600 then
 		score = score + 1
-		reasons[#reasons + 1] = string.format("ativo há %s sem nenhuma pausa de %d min", hours(active), cfg.breakMinutes)
+		reasons[#reasons + 1] = string.format("active for %s without a single %d min break", hours(active), cfg.breakMinutes)
 	end
 
 	if Guardian then
@@ -260,12 +260,12 @@ function BotDetector.evaluate(player, state, stats)
 
 	if state.checkFailed > 0 then
 		score = score + 3
-		reasons[#reasons + 1] = string.format("não respondeu a verificação anti-bot (%dx)", state.checkFailed)
+		reasons[#reasons + 1] = string.format("did not answer the anti-bot check (%dx)", state.checkFailed)
 	end
 
 	if state.verifiedUntil > t then
 		score = 0
-		reasons[#reasons + 1] = "verificado pela staff ou pela checagem, alerta pausado"
+		reasons[#reasons + 1] = "verified by the staff or by the check, alert paused"
 	end
 
 	return score, reasons
@@ -291,9 +291,9 @@ function BotDetector.check(player)
 		local t = now()
 		if score > state.alertedScore or t - state.alertedAt >= cfg.alertCooldown then
 			state.alertedAt, state.alertedScore = t, score
-			local text = string.format("%s parece bot (%d pontos): %s", player:getName(), score, table.concat(reasons, "; "))
+			local text = string.format("%s looks like a bot (%d points): %s", player:getName(), score, table.concat(reasons, "; "))
 			BotDetector.log(text)
-			BotDetector.notifyStaff(text .. ". Use /botinfo " .. player:getName() .. " ou /botcheck " .. player:getName() .. ".")
+			BotDetector.notifyStaff(text .. ". Use /botinfo " .. player:getName() .. " or /botcheck " .. player:getName() .. ".")
 			table.insert(BotDetector.history, { time = t, name = player:getName(), score = score, reasons = reasons })
 			while #BotDetector.history > 30 do
 				table.remove(BotDetector.history, 1)
@@ -334,9 +334,8 @@ end
 -- In-game check: a simple sum the player answers in the chat.
 local function answerText(question)
 	return string.format(
-		"Anti-bot check: how much is %s? Answer in the window within %d minutes.\n\n" ..
-		"Verificação anti-bot: quanto é %s? Responda na janela em até %d minutos.",
-		question, math.ceil(BotDetector.config.checkTimeout / 60), question, math.ceil(BotDetector.config.checkTimeout / 60))
+		"Anti-bot check: how much is %s? Answer in the window within %d minutes.",
+		question, math.ceil(BotDetector.config.checkTimeout / 60))
 end
 
 function BotDetector.sendCheck(player, staffName)
@@ -367,7 +366,7 @@ function BotDetector.sendCheck(player, staffName)
 		online:sendExtendedOpcode(BotDetector.CHECK_OPCODE, "done")
 		st.checkFailed = st.checkFailed + 1
 		st.lastCheck = "timeout"
-		local text = string.format("%s NÃO respondeu a verificação anti-bot em %d s.", st.name, BotDetector.config.checkTimeout)
+		local text = string.format("%s did NOT answer the anti-bot check within %d s.", st.name, BotDetector.config.checkTimeout)
 		BotDetector.log(text)
 		BotDetector.notifyStaff(text)
 		BotDetector.notifyChecker(online, by, text)
@@ -395,18 +394,18 @@ function BotDetector.answer(player, param)
 	local state = BotDetector.getState(player)
 	local pending = state.pendingCheck
 	if not pending then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, latin1("There is no pending check. / Não há verificação pendente."))
+		player:sendTextMessage(MESSAGE_INFO_DESCR, latin1("There is no pending check."))
 		return
 	end
 	local value = tonumber(param)
 	if value ~= pending.answer then
 		pending.wrong = (pending.wrong or 0) + 1
-		player:sendTextMessage(MESSAGE_STATUS_WARNING, "Wrong answer, try again. / Resposta errada, tente de novo.")
+		player:sendTextMessage(MESSAGE_STATUS_WARNING, "Wrong answer, try again.")
 		if pending.wrong >= 3 then
 			state.pendingCheck = nil
 			state.checkFailed = state.checkFailed + 1
 			state.lastCheck = "wrong"
-			local text = string.format("%s errou a verificação anti-bot 3 vezes.", player:getName())
+			local text = string.format("%s failed the anti-bot check 3 times.", player:getName())
 			BotDetector.log(text)
 			BotDetector.notifyStaff(text)
 			BotDetector.notifyChecker(player, pending.by, text)
@@ -416,8 +415,8 @@ function BotDetector.answer(player, param)
 	state.pendingCheck = nil
 	state.checkFailed = 0
 	state.verifiedUntil = now() + BotDetector.config.verifiedFor
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "Thank you! / Obrigado!")
-	local text = string.format("%s passou na verificação anti-bot em %d s.", player:getName(), now() - pending.sentAt)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, "Thank you!")
+	local text = string.format("%s passed the anti-bot check in %d s.", player:getName(), now() - pending.sentAt)
 	state.lastCheck = "passed"
 	BotDetector.log(text)
 	BotDetector.notifyStaff(text)
@@ -441,7 +440,7 @@ local function ringLine(label, ring)
 	if not ring.mean then
 		return string.format("%s: %d", label, ring.n)
 	end
-	return string.format("%s: %d amostras, %s ms ± %s (mediana %s, %d%% iguais)", label, ring.n,
+	return string.format("%s: %d samples, %s ms ± %s (median %s, %d%% equal)", label, ring.n,
 		fmt(ring.mean), fmt(ring.sd), fmt(ring.median), math.floor(ring.near * 100))
 end
 
@@ -454,25 +453,25 @@ function BotDetector.detailLines(state, stats)
 			rings[#rings + 1] = ringLine("  " .. key, stats[key])
 		end
 		if #rings > 0 then
-			lines[#lines + 1] = "Intervalos entre ações iguais (300 ms a 15 s):"
+			lines[#lines + 1] = "Intervals between equal actions (300 ms to 15 s):"
 			for _, line in ipairs(rings) do
 				lines[#lines + 1] = line
 			end
 		end
-		lines[#lines + 1] = ringLine("Reação após dano", stats.reaction) or "Reação após dano: sem amostras"
+		lines[#lines + 1] = ringLine("Reaction after damage", stats.reaction) or "Reaction after damage: no samples"
 		if stats.ping and stats.ping >= 0 then
-			lines[#lines + 1] = string.format("Ping informado pelo cliente: %s ms.", fmt(stats.ping))
+			lines[#lines + 1] = string.format("Ping reported by the client: %s ms.", fmt(stats.ping))
 		end
-		lines[#lines + 1] = string.format("Rajadas: %d. Pacotes de ação: %d. Última ação há %s s.", stats.bursts, stats.packets, fmt(stats.idle / 1000))
-		lines[#lines + 1] = string.format("Assinatura do cliente: %d pings do OTCv8, %d opcodes estendidos, %d passos antigos, %d passos novos.",
+		lines[#lines + 1] = string.format("Bursts: %d. Action packets: %d. Last action %s s ago.", stats.bursts, stats.packets, fmt(stats.idle / 1000))
+		lines[#lines + 1] = string.format("Client signature: %d OTCv8 pings, %d extended opcodes, %d old steps, %d new steps.",
 			stats.newPings or 0, stats.extOpcodes or 0, stats.oldSteps or 0, stats.newSteps or 0)
 	else
-		lines[#lines + 1] = "Sem dados do detector ainda."
+		lines[#lines + 1] = "No detector data yet."
 	end
 	local t = now()
-	lines[#lines + 1] = string.format("Ativo sem pausa há %s.", hours(t - state.activeSince))
+	lines[#lines + 1] = string.format("Active without a break for %s.", hours(t - state.activeSince))
 	if state.huntSince and state.lastExpAt and t - state.lastExpAt < BotDetector.config.huntBreakMinutes * 60 then
-		lines[#lines + 1] = string.format("Caçando no mesmo lugar há %s.", hours(t - state.huntSince))
+		lines[#lines + 1] = string.format("Hunting in the same place for %s.", hours(t - state.huntSince))
 	end
 	return lines
 end
@@ -480,9 +479,9 @@ end
 local function verdictOf(score)
 	local cfg = BotDetector.config
 	if score >= cfg.suspectScore then
-		return "suspeito"
+		return "suspect"
 	elseif score >= cfg.attentionScore then
-		return "atenção"
+		return "attention"
 	end
 	return "normal"
 end
@@ -491,7 +490,7 @@ function BotDetector.describe(player)
 	local state = BotDetector.getState(player)
 	local stats = getBotDetectorStats(player:getId())
 	local score, reasons = BotDetector.evaluate(player, state, stats)
-	local lines = { string.format("%s: %d pontos, %d%% de chance de bot (%s)", player:getName(), score,
+	local lines = { string.format("%s: %d points, %d%% bot chance (%s)", player:getName(), score,
 		BotDetector.percent(score, state, stats), verdictOf(score)) }
 	for _, reason in ipairs(reasons) do
 		lines[#lines + 1] = "- " .. reason
@@ -500,7 +499,7 @@ function BotDetector.describe(player)
 		lines[#lines + 1] = line
 	end
 	if state.pendingCheck then
-		lines[#lines + 1] = "Verificação pendente."
+		lines[#lines + 1] = "Check pending."
 	end
 	return table.concat(lines, "\n")
 end
@@ -544,7 +543,7 @@ function BotDetector.report(player, note)
 		level = player:getLevel(),
 		score = score,
 		percent = BotDetector.percent(score, state, stats),
-		verdict = (score <= 0 and not enough) and "sem dados" or verdictOf(score),
+		verdict = (score <= 0 and not enough) and "no data" or verdictOf(score),
 		reasons = reasons,
 		details = BotDetector.detailLines(state, stats),
 		minutes = stats and math.floor(stats.tracked / 60000) or 0,
@@ -583,14 +582,14 @@ function BotDetector.handleInspect(staff, action, name)
 	if action == "check" then
 		local state = BotDetector.getState(target)
 		if state.pendingCheck then
-			note = "Já existe uma verificação pendente."
+			note = "There is already a pending check."
 		else
 			BotDetector.sendCheck(target, staff:getName())
-			note = "Verificação enviada. O resultado aparece aqui e no chat."
+			note = "Check sent. The result shows here and in the chat."
 		end
 	elseif action == "clear" then
 		BotDetector.clear(target, staff:getName())
-		note = "Marcado como humano por 2 horas."
+		note = "Marked as human for 2 hours."
 	end
 	BotDetector.sendReport(staff, target, note)
 end

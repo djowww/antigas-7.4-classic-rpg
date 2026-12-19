@@ -1,60 +1,60 @@
-# Editores: mapa e itens
+# Editors: map and items
 
-Duas ferramentas prontas para editar o mundo do Antigas 7.4 sem montar nada à mão. As duas trabalham direto nos arquivos do repositório (`data/world/map.otbm`, `data/items/items.otb` e `data/items/items.xml`), então o resultado vai para um pull request como qualquer outra mudança.
+Two ready-to-use tools to edit the world of Antigas 7.4 without assembling anything by hand. Both work directly on the repository files (`data/world/map.otbm`, `data/items/items.otb` and `data/items/items.xml`), so the result goes into a pull request like any other change.
 
-| Ferramenta | Para quê | Onde |
+| Tool | What for | Where |
 | --- | --- | --- |
-| Map Editor (Remere's Map Editor 3.7 com patch e perfil "Antigas 7.4") | Mapa, spawns, casas, simulador de caminhada | [`tools/editors/map-editor/`](../tools/editors/map-editor/) |
-| Item Editor (janela do Map Editor e página no navegador) | Flags do `items.otb` e atributos do `items.xml`, com sprite e checagem | [`tools/editors/item-editor/`](../tools/editors/item-editor/) |
+| Map Editor (Remere's Map Editor 3.7 with a patch and the "Antigas 7.4" profile) | Map, spawns, houses, walk simulator | [`tools/editors/map-editor/`](../tools/editors/map-editor/) |
+| Item Editor (a window of the Map Editor and a browser page) | Flags of `items.otb` and attributes of `items.xml`, with sprites and checks | [`tools/editors/item-editor/`](../tools/editors/item-editor/) |
 
-As sprites vêm do `Tibia.dat`/`Tibia.spr` do cliente 7.72 do projeto, que não ficam no Git. Quem já roda o pacote local tem os dois em `local/client/data/things/772`, que é onde o Map Editor procura; se não estiverem lá, ele pede a pasta na primeira vez.
+The sprites come from the `Tibia.dat`/`Tibia.spr` of the project's 7.72 client, which are not in Git. If you already run the local package, you have both in `local/client/data/things/772`, which is where the Map Editor looks for them; if they are not there, it asks for the folder the first time.
 
 ## Map Editor (RME)
 
-Fica pronto em `tools/editors/map-editor/`, sem instalar nada:
+It is ready in `tools/editors/map-editor/`, with nothing to install:
 
 ```
 tools/editors/
   map-editor/
-    Antigas Map Editor.exe   o editor (RME 3.7 com o patch do Antigas)
-    data/                    perfil "Antigas 7.4": clients.xml, menubar.xml e antigas/ (pincéis, paletas, criaturas)
-    rme-default.cfg          pasta das sprites (local/client/data/things/772)
-    build/                   patch, script de compilação e gerador do perfil (mantenedores)
-  item-editor/               Item Editor no navegador
+    Antigas Map Editor.exe   the editor (RME 3.7 with the Antigas patch)
+    data/                    "Antigas 7.4" profile: clients.xml, menubar.xml and antigas/ (brushes, palettes, creatures)
+    rme-default.cfg          sprite folder (local/client/data/things/772)
+    build/                   patch, build script and profile generator (maintainers)
+  item-editor/               Item Editor in the browser
 ```
 
-Abra o **`Antigas Map Editor.exe`**: ele já abre o `data/world/map.otbm` do repositório, com `spawns.xml` e `houses.xml`, e salvar grava por cima dos mesmos arquivos. Ele lê o `data/items/items.xml` do servidor direto, então não há cópia para manter. Na primeira vez ele cria `rme.cfg` a partir do `rme-default.cfg` (o `rme.cfg` e a pasta `data/user` ficam fora do Git).
+Open **`Antigas Map Editor.exe`**: it opens the repository's `data/world/map.otbm` right away, with `spawns.xml` and `houses.xml`, and saving writes over the same files. It reads the server's `data/items/items.xml` directly, so there is no copy to keep in sync. The first time, it creates `rme.cfg` from `rme-default.cfg` (`rme.cfg` and the `data/user` folder stay out of Git).
 
-Funciona em pasta com acento (`C:\Users\Usuário`), porque o exe roda com a página de código UTF-8 do Windows (Windows 10 1903 ou mais novo).
+It works in folders with accents (`C:\Users\Usuário`), because the exe runs with the Windows UTF-8 code page (Windows 10 1903 or newer).
 
-### Por que um RME com patch
+### Why a patched RME
 
-O RME 3.7 oficial abre o mapa, mas **perde dados ao salvar**:
+The official RME 3.7 opens the map, but **loses data when saving**:
 
-- os números de chave, fechadura, porta de quest, porta de level e baú de quest (atributos OTBM 23 a 28, uns 540 no mapa);
-- o conteúdo dos baús de quest disfarçados de buraco ou tábua solta (2555, 2556);
-- o spawn do Oracle, que tem raio 0;
-- os NPCs cujo arquivo tem nome de monstro (`beholder.npc`, `cobra.npc`), que viram monstros.
+- the numbers of keys, locks, quest doors, level doors and quest chests (OTBM attributes 23 to 28, about 540 on the map);
+- the content of quest chests disguised as a hole or a loose board (2555, 2556);
+- the spawn of the Oracle, which has radius 0;
+- the NPCs whose file has a monster name (`beholder.npc`, `cobra.npc`), which turn into monsters.
 
-O `Antigas Map Editor.exe` é o RME 3.7 com [`build/rme-3.7-antigas.patch`](../tools/editors/map-editor/build/rme-3.7-antigas.patch): guarda tudo isso, mostra os números na dica do item e na janela de propriedades (seção "Antigas") troca os menus File, Floor e About pelo menu **Antigas** (teclas + e - mudam o andar, [ e ] o tamanho do pincel). A interface tem a cara do cliente: pedra cinza, títulos de miniwindow, slots de item nos pincéis, menu e barra de status escuros. O mapa ocupa a área toda, sem aba e sem barras de rolagem (ande com as setas, Ctrl+arrastar, o botão do meio do mouse ou o minimapa) e abre no templo da primeira cidade. Em volta dele fica a bancada: **régua de ferramentas à esquerda** (modo selecionar/desenhar, borda, borracha, zonas PZ/no-PvP/no-logout/PvP, portas e janelas); **barra de opções no topo** (forma e tamanho do pincel, botões Show para grade, criaturas, spawns, casas, zonas e tooltips, caixa **Find** que abre a busca de pincel já com o texto digitado e caixa **Go to** que aceita `x, y, z`); **painel lateral à direita** com o minimapa (clique vai ao lugar, arrastar move, a roda dá zoom no minimapa; ao lado, andar, zoom do mapa e Go to temple), a paleta (abas em botões, fila **Recent** com os últimos pincéis usados, lista de tilesets com filtro por nome nas vistas de ícones) e a ficha do tile sob o mouse (chão, itens, zona e casa); e a **barra de favoritos** sobre o mapa, que mostra os atalhos 1 a 0 do RME (clique usa, clique direito ou Ctrl+número grava o pincel atual, ou a posição no modo de seleção). A paleta desenha todos os pincéis numa janela só e o mapa é lido em várias threads (tiles e itens vêm do alocador mimalloc), então o editor abre com o mapa inteiro em cerca de 2,5 segundos. Menu **Antigas**: **Save map** (Ctrl+S, grava o `data/world/map.otbm`), **Reload data** (F5), **Preferences...**, **Item Editor...** abre o editor de itens dentro do RME (itens em grade de sprites ou lista, com busca e categorias; ficha com a prévia do "You see..." do jogo; campos para nome, descrição, ataque, defesa, armadura, peso e slot e os demais atributos do `items.xml`; grupo, stack order, velocidade, luz e flags do `items.otb` em botões; lista "Not saved" com Revert por item, "New item based on this", Check embutido e Save, Ctrl+S, gravando os dois arquivos do servidor) e **Item Editor in the browser** abre a página do navegador. **Não salve o mapa com o RME oficial.**
+`Antigas Map Editor.exe` is RME 3.7 with [`build/rme-3.7-antigas.patch`](../tools/editors/map-editor/build/rme-3.7-antigas.patch): it keeps all of that, shows the numbers in the item tooltip and in the properties window ("Antigas" section), and replaces the File, Floor and About menus with the **Antigas** menu (the + and - keys change the floor, [ and ] the brush size). The interface looks like the client: grey stone, miniwindow titles, item slots on the brushes, dark menu and status bar. The map fills the whole area, with no tab and no scroll bars (move with the arrows, Ctrl+drag, the middle mouse button or the minimap), and it opens at the temple of the first town. Around it is the workbench: the **tool strip on the left** (select/draw mode, border, eraser, PZ/no-PvP/no-logout/PvP zones, doors and windows); the **options bar on top** (brush shape and size, Show buttons for the grid, creatures, spawns, houses, zones and tooltips, a **Find** box that opens the brush search with the text already typed, and a **Go to** box that takes `x, y, z`); the **side panel on the right** with the minimap (a click goes to the place, dragging moves, the wheel zooms the minimap; next to it, the floor, the map zoom and Go to temple), the palette (tabs as buttons, a **Recent** row with the last brushes used, the tileset list with a name filter in the icon views) and the sheet of the tile under the mouse (ground, items, zone and house); and the **favorites bar** over the map, which shows the RME shortcuts 1 to 0 (a click uses one, a right-click or Ctrl+number saves the current brush, or the position in selection mode). The palette draws every brush in a single window and the map is read in several threads (tiles and items come from the mimalloc allocator), so the editor opens with the whole map in about 2.5 seconds. **Antigas** menu: **Save map** (Ctrl+S, writes `data/world/map.otbm`), **Reload data** (F5), **Preferences...**, **Item Editor...**, which opens the item editor inside RME (items in a sprite grid or a list, with search and categories; a sheet with a preview of the game's "You see..."; fields for name, description, attack, defense, armor, weight and slot and the other attributes of `items.xml`; group, stack order, speed, light and the `items.otb` flags as buttons; a "Not saved" list with Revert per item, "New item based on this", a built-in Check and Save, Ctrl+S, writing both server files), and **Item Editor in the browser**, which opens the browser page. **Do not save the map with the official RME.**
 
-Para gerar o exe de novo, num Linux ou WSL com MinGW-w64, rode `tools/editors/map-editor/build/build-rme-windows.sh`: ele compila as bibliotecas e o RME com o patch e troca o `Antigas Map Editor.exe`.
+To build the exe again, on Linux or WSL with MinGW-w64, run `tools/editors/map-editor/build/build-rme-windows.sh`: it builds the libraries and RME with the patch and replaces `Antigas Map Editor.exe`.
 
-Teste feito: abrir e salvar o mapa inteiro mantém todos os atributos (chaves, portas, baús, textos, action e unique ids, depots, portas de casa) e o conteúdo dos baús. O que muda no arquivo é só o que o servidor já ignora: o chão escondido embaixo de outro chão (o servidor fica só com o último), tiles vazios, nomes de monstro em minúsculas no `spawns.xml` e o `size` das casas recalculado.
+Test run: opening and saving the whole map keeps every attribute (keys, doors, chests, texts, action and unique ids, depots, house doors) and the content of the chests. The only things that change in the file are the ones the server already ignores: ground hidden under another ground (the server keeps only the last one), empty tiles, monster names in lowercase in `spawns.xml` and the recalculated `size` of the houses.
 
-### O que o perfil "Antigas 7.4" muda
+### What the "Antigas 7.4" profile changes
 
-- **Ids:** este servidor usa os ids do cliente (gold coin 3031), e o RME 7.60 usa os ids antigos do TFS (gold coin 2148). Todos os pincéis de chão, bordas, paredes e doodads do RME foram traduzidos para os ids do cliente; os poucos itens do 7.60 que o 7.4 não tem saíram.
-- **Simulador de caminhada (Antigas > Walk simulator, F12):** põe um personagem no centro da tela e abre um painel do simulador: anda com as setas e/ou W A S D (escolha no painel; diagonal Q E Z C ou numpad 7/9/1/3), seguindo as regras do servidor: itens que bloqueiam, escadas e buracos de `data/movements/scripts/others/floorchange.lua`, escada de mão e bueiro (`teleporters.lua`), corda (`rope.lua`), buraco de pá/picareta (`shovel.lua`, `pick.lua`) e os teleportes do mapa. Espaço usa escada/corda/bueiro/buraco, Home leva o personagem ao tile do mouse, Insert ou a caixa do painel liga o modo fantasma, Esc ou "Stop simulator" sai. Enquanto o simulador roda, os atalhos de uma letra do RME ficam desligados. Se o centro da tela não tiver onde pisar (mar), começa no templo da primeira cidade. A barra de status mostra a posição e o que travou, com "PROBLEM:" quando uma escada, buraco ou teleporte leva a lugar sem chão ou bloqueado. Portas fechadas abrem e mostram a chave, quest ou level pedidos. Lê os scripts direto da pasta `data` do repositório.
-- **Abas enxutas:** as ~40 abas do perfil 7.60 do RME viraram 14 abas do servidor, com os brushes e os itens juntos: Grounds (todos os chãos), Borders (só bordas: as soltas primeiro, depois os chãos desenhados como borda), Walls, doors and roofs, Stairs and holes, Nature, Exterior, Interior, Fields and splashes, Corpses, Weapons, Equipment, Containers, Runes e Tools and other items. Nenhum item do servidor fica fora de aba (teste).
-- **Monstros e NPCs:** a paleta **Monsters** sai de `data/monster` (164 nomes, com outfit) e a **NPCs** sai de `data/npc` (nome do arquivo, como no `spawns.xml`).
-- **Disfarces:** item com `disguise` aparece como o jogador vê, com a sprite do `disguisetarget` (a montanha 1099 aparece como 1128, o quadro de tasks 5365 como 5302). O arquivo do perfil é só para o editor; o servidor continua lendo `data/items/items.otb`.
-- **Marcador de spawn:** uma chama mística (item 1959); o RME usava o item 1507, que no 7.4 é uma parede.
-- **Formato:** o mapa continua em OTBM 2 com cabeçalho de itens 3.3, como já era salvo.
+- **Ids:** this server uses the client ids (gold coin 3031), and RME 7.60 uses the old TFS ids (gold coin 2148). Every ground, border, wall and doodad brush of RME was translated to the client ids; the few 7.60 items that 7.4 does not have were removed.
+- **Walk simulator (Antigas > Walk simulator, F12):** puts a character in the middle of the screen and opens a simulator panel: walk with the arrows and/or W A S D (pick in the panel; diagonals Q E Z C or numpad 7/9/1/3), following the server's rules: blocking items, the stairs and holes of `data/movements/scripts/others/floorchange.lua`, ladders and sewer grates (`teleporters.lua`), rope (`rope.lua`), shovel and pick holes (`shovel.lua`, `pick.lua`) and the map's teleports. Space uses a ladder, rope, sewer grate or hole, Home takes the character to the tile under the mouse, Insert or the box in the panel turns ghost mode on, and Esc or "Stop simulator" leaves. While the simulator runs, the one-letter shortcuts of RME are off. If the middle of the screen has nowhere to stand (sea), it starts at the temple of the first town. The status bar shows the position and what blocked the way, with "PROBLEM:" when stairs, a hole or a teleport lead to a place without ground or that is blocked. Closed doors open and show the key, quest or level they ask for. It reads the scripts directly from the repository's `data` folder.
+- **Leaner tabs:** the ~40 tabs of the RME 7.60 profile became 14 tabs for the server, with brushes and items together: Grounds (every ground), Borders (only borders: the loose ones first, then the grounds drawn as a border), Walls, doors and roofs, Stairs and holes, Nature, Exterior, Interior, Fields and splashes, Corpses, Weapons, Equipment, Containers, Runes, and Tools and other items. No server item is left out of a tab (tested).
+- **Monsters and NPCs:** the **Monsters** palette comes from `data/monster` (164 names, with outfit) and the **NPCs** palette from `data/npc` (file name, as in `spawns.xml`).
+- **Disguises:** an item with `disguise` shows the way the player sees it, with the sprite of its `disguisetarget` (mountain 1099 shows as 1128, task board 5365 as 5302). The profile file is only for the editor; the server still reads `data/items/items.otb`.
+- **Spawn marker:** a mystic flame (item 1959); RME used item 1507, which is a wall in 7.4.
+- **Format:** the map stays in OTBM 2 with item header 3.3, as it was already saved.
 
-### Atualizar o perfil (mantenedores)
+### Updating the profile (maintainers)
 
-Depois de adicionar monstros ou NPCs ou mudar `items.otb`/`items.xml` (itens novos só entram nas paletas assim), refaça o perfil:
+After adding monsters or NPCs or changing `items.otb`/`items.xml` (new items only reach the palettes this way), rebuild the profile:
 
 ```sh
 python3 tools/editors/map-editor/build/build-rme-profile.py --rme-data <RME 3.7>/data/760
@@ -62,19 +62,19 @@ python3 tools/editors/map-editor/build/build-rme-profile.py --rme-data <RME 3.7>
 
 ## Item Editor
 
-No Map Editor, **Antigas > Item Editor...** abre o editor de itens numa janela do próprio RME, já ligado a `data/items`. A versão do navegador continua em **Antigas > Item Editor in the browser**, ou abra `tools/editors/item-editor/index.html` no Chrome ou no Edge (funciona direto do disco, sem servidor e sem instalar nada).
+In the Map Editor, **Antigas > Item Editor...** opens the item editor in a window of RME itself, already pointed at `data/items`. The browser version is still in **Antigas > Item Editor in the browser**, or open `tools/editors/item-editor/index.html` in Chrome or Edge (it runs straight from the disk, with no server and nothing to install).
 
-1. **Open data/items** e escolha a pasta `data/items` do repositório.
-2. **Open client sprites** e escolha a pasta com `Tibia.dat` e `Tibia.spr`.
-3. Edite e clique em **Save**: os dois arquivos são gravados de volta na pasta. Em outros navegadores, ou abrindo pelo botão **Files…**, eles são baixados para você copiar.
+1. **Open data/items** and pick the repository's `data/items` folder.
+2. **Open client sprites** and pick the folder with `Tibia.dat` and `Tibia.spr`.
+3. Edit and click **Save**: both files are written back to the folder. In other browsers, or when opened through the **Files…** button, they are downloaded for you to copy.
 
-O que ele faz:
+What it does:
 
-- **Lista** com sprite, busca por id ou nome e filtros (alterados, com problema, itens só do servidor). Itens aposentados (`retired-items.json`) ficam escondidos por padrão.
-- **Game data (`items.xml`):** artigo, nome e atributos, com sugestão das chaves que o servidor entende, campos mágicos (`field`) com os valores internos e link para o item de destino de `decayto`, `transformequipto`, `disguisetarget` etc.
-- **Map flags (`items.otb`):** grupo, flags de mapa, velocidade do chão, luz e ordem na pilha. Flag diferente do que o `Tibia.dat` diz fica em laranja, e **Copy flags from Tibia.dat** copia as do cliente.
-- **New item based on this:** cria um item novo do servidor com o próximo id livre, com os dados do item escolhido e a sprite dele por `disguise` + `disguisetarget` (o servidor exige id de servidor igual ao do cliente, então item novo sem sprite nova sempre usa esse caminho).
-- **Problems:** checa ids duplicados, item que está só em um dos dois arquivos, referência para item que não existe, `type` inválido, chave desconhecida, item sem sprite e sem disguise, container sem `containersize`, item pegável sem peso e chão andável sem velocidade.
-- **Mesmo formato:** abrir e salvar sem mudar nada grava os dois arquivos byte a byte iguais, então o `git diff` mostra só o que foi editado.
+- **List** with sprites, search by id or name and filters (changed, with problems, server-only items). Retired items (`retired-items.json`) are hidden by default.
+- **Game data (`items.xml`):** article, name and attributes, with suggestions of the keys the server understands, magic fields (`field`) with their inner values, and a link to the target item of `decayto`, `transformequipto`, `disguisetarget` and the like.
+- **Map flags (`items.otb`):** group, map flags, ground speed, light and stack order. A flag that differs from what `Tibia.dat` says shows in orange, and **Copy flags from Tibia.dat** copies the client's.
+- **New item based on this:** creates a new server item with the next free id, the data of the chosen item and its sprite through `disguise` + `disguisetarget` (the server requires the server id to match the client id, so a new item without a new sprite always goes this way).
+- **Problems:** checks duplicated ids, items that are only in one of the two files, references to items that do not exist, an invalid `type`, unknown keys, items with no sprite and no disguise, containers without `containersize`, pickupable items without weight and walkable ground without speed.
+- **Same format:** opening and saving without changes writes both files byte for byte the same, so `git diff` only shows what was edited.
 
-Sprite nova de verdade (que não existe no cliente) continua entrando pelo `Tibia.dat`; veja [Itens](items.md).
+A truly new sprite (one the client does not have) still goes through `Tibia.dat`; see [Items](items.md).

@@ -3,12 +3,12 @@
 local function findTarget(player, param)
 	local name = param and param:match("^%s*(.-)%s*$") or ""
 	if name == "" then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, BotDetector.latin1("Informe o nome do personagem."))
+		player:sendTextMessage(MESSAGE_INFO_DESCR, BotDetector.latin1("Give the name of the character."))
 		return nil
 	end
 	local target = Player(name)
 	if not target then
-		player:sendTextMessage(MESSAGE_INFO_DESCR, BotDetector.latin1("Personagem " .. name .. " não está online."))
+		player:sendTextMessage(MESSAGE_INFO_DESCR, BotDetector.latin1("Character " .. name .. " is not online."))
 	end
 	return target
 end
@@ -25,18 +25,18 @@ local function suspects(player)
 	end
 	table.sort(rows, function(a, b) return a.score > b.score end)
 
-	local lines = { "Suspeitos online (pontos: 2 = atenção, 3+ = suspeito):" }
+	local lines = { "Suspects online (points: 2 = attention, 3+ = suspect):" }
 	for _, state in ipairs(rows) do
 		lines[#lines + 1] = string.format("%s - %d (%d%%): %s", state.name, state.score,
 			BotDetector.percent(state.score, state, nil), table.concat(state.reasons, "; "))
 	end
 	if #rows == 0 then
-		lines[#lines + 1] = "nenhum."
+		lines[#lines + 1] = "none."
 	end
 	local history = BotDetector.history
 	if #history > 0 then
 		lines[#lines + 1] = ""
-		lines[#lines + 1] = "Últimos alertas:"
+		lines[#lines + 1] = "Latest alerts:"
 		for i = #history, math.max(1, #history - 9), -1 do
 			local alert = history[i]
 			lines[#lines + 1] = string.format("%s %s (%d)", os.date("%d/%m %H:%M", alert.time), alert.name, alert.score)
@@ -67,13 +67,13 @@ function onSay(player, words, param)
 		local target = findTarget(player, param)
 		if target then
 			BotDetector.sendCheck(target, player:getName())
-			player:sendTextMessage(MESSAGE_INFO_DESCR, BotDetector.latin1("Verificação enviada para " .. target:getName() .. ". Você será avisado do resultado."))
+			player:sendTextMessage(MESSAGE_INFO_DESCR, BotDetector.latin1("Check sent to " .. target:getName() .. ". You will be told the result."))
 		end
 	elseif words == "/botclear" then
 		local target = findTarget(player, param)
 		if target then
 			BotDetector.clear(target, player:getName())
-			player:sendTextMessage(MESSAGE_INFO_DESCR, target:getName() .. " marcado como verificado por 2 horas.")
+			player:sendTextMessage(MESSAGE_INFO_DESCR, target:getName() .. " marked as verified for 2 hours.")
 		end
 	end
 	return false

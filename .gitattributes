@@ -1,2 +1,8 @@
 *.sh text eol=lf
 *.otb binary
+
+# Generated data: collapsed in diffs and left out of the language statistics.
+client/data/minimap-markers.txt linguist-generated
+client/modules/game_wiki/data/*.lua linguist-generated
+data/custom/questlog/catalog.lua linguist-generated
+src/retired_item_ids.h linguist-generated

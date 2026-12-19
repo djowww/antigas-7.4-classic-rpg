@@ -1,33 +1,33 @@
-# Compatibilidade com Tibia 7.4
+# Compatibility with Tibia 7.4
 
-O Antigas combina um recorte clássico com sistemas próprios. As alterações abaixo retiram comportamentos cuja introdução posterior ao 7.4 foi documentada pela CipSoft. Isso não certifica uma reprodução integral do jogo, do mapa ou do protocolo de 2004.
+Antigas combines a classic cut with systems of its own. The changes below remove behaviors that CipSoft documented as introduced after 7.4. This does not certify a complete reproduction of the 2004 game, map or protocol.
 
-## Correções documentadas
+## Documented corrections
 
-| Tema | Recorte aplicado | Fonte oficial |
+| Topic | Cut applied | Official source |
 | --- | --- | --- |
-| Port Hope nos barcos | Retirada a opção de viagem para Port Hope nos capitães que ofereciam esse destino e ajustadas suas listas de destinos. | [Tibia 7.5](https://www.tibia.com/news/?id=329&subtopic=newsarchive) |
-| Móveis | Os construction kits stock foram desativados nesta revisão. Desde 08/12/2026 as lojas de móveis vendem de novo, como sistema próprio: o móvel vem num pacote que só abre dentro da casa do dono (ver [CHANGELOG](../CHANGELOG.md)). Isso não reproduz a venda de móveis do 7.4. | [Solutions Against Cheaters](https://www.tibia.com/news/?id=327&subtopic=newsarchive) |
-| Addons e viagem | Desativadas as transações de addons e as viagens imediatas de capitães em estado `BUSY`. Saudações, fila e viagens normais para destinos mantidos foram preservadas. | [Tibia 7.8](https://www.tibia.com/news/?id=399&subtopic=newsarchive) |
-| Banco | Retirados os comandos de saldo, depósito e saque dos NPCs. A troca de moedas continua disponível. | [Tibia 7.9](https://www.tibia.com/news/?id=437&subtopic=newsarchive) |
-| Combate | Wands e rods stock não têm combate (nenhuma está em `weapons.xml`) e as magias de gelo (Ice Strike, Avalanche Rune e Icicle Rune) foram retiradas. Spear e throwing star deixam de usar chance de quebra. | [Tibia 7.6](https://www.tibia.com/news/?id=355&subtopic=newsarchive), [Tibia 8.1](https://www.tibia.com/news/?id=643&subtopic=newsarchive), [anúncio de quebra dos arremessáveis](https://www.tibia.com/news/?id=327&subtopic=newsarchive) |
-| Cliente e fala | Bloqueadas hotkeys de itens no modo `OLD_SCHOOL`; hotkeys de texto continuam disponíveis. O mute é verificado antes da tentativa de conjurar uma magia, e a configuração de referência deixa de desligar o limitador de mensagens. | [Tibia 7.8](https://www.tibia.com/news/?id=399&subtopic=newsarchive), [Tibia 7.3](https://www.tibia.com/news/?id=271&subtopic=newsarchive) |
-| Monstros posteriores | Retirados 90 registros de Cyclops Drone, Cyclops Smith, Frost Dragon e Crystal Spider. Espécies sem prova de posterioridade não foram excluídas por suposição. | [Cyclops Drone e Smith](https://www.tibia.com/news/?id=623&subtopic=newsarchive), [Frost Dragon e Crystal Spider](https://www.tibia.com/news/?id=521&subtopic=newsarchive) |
+| Port Hope by boat | The option to travel to Port Hope was removed from the captains that offered it, and their destination lists were adjusted. | [Tibia 7.5](https://www.tibia.com/news/?id=329&subtopic=newsarchive) |
+| Furniture | The stock construction kits were turned off in this revision. Since December 8, 2026 the furniture shops sell again, as a custom system: the furniture comes in a kit that only opens inside the owner's house (see the [CHANGELOG](../CHANGELOG.md)). This does not reproduce how furniture was sold in 7.4. | [Solutions Against Cheaters](https://www.tibia.com/news/?id=327&subtopic=newsarchive) |
+| Addons and travel | Addon trades and the instant travel of captains in the `BUSY` state were turned off. Greetings, the queue and normal travel to the destinations kept were preserved. | [Tibia 7.8](https://www.tibia.com/news/?id=399&subtopic=newsarchive) |
+| Bank | The balance, deposit and withdraw commands of the NPCs were removed. Money exchange is still available. | [Tibia 7.9](https://www.tibia.com/news/?id=437&subtopic=newsarchive) |
+| Combat | Stock wands and rods have no combat (none is in `weapons.xml`) and the ice spells (Ice Strike, Avalanche Rune and Icicle Rune) were removed. Spears and throwing stars no longer have a chance to break. | [Tibia 7.6](https://www.tibia.com/news/?id=355&subtopic=newsarchive), [Tibia 8.1](https://www.tibia.com/news/?id=643&subtopic=newsarchive), [announcement of breaking throwing weapons](https://www.tibia.com/news/?id=327&subtopic=newsarchive) |
+| Client and speech | Item hotkeys are blocked in `OLD_SCHOOL` mode; text hotkeys are still available. Muting is checked before a spell is cast, and the reference settings no longer turn the message limiter off. | [Tibia 7.8](https://www.tibia.com/news/?id=399&subtopic=newsarchive), [Tibia 7.3](https://www.tibia.com/news/?id=271&subtopic=newsarchive) |
+| Later monsters | 90 entries of Cyclops Drone, Cyclops Smith, Frost Dragon and Crystal Spider were removed. Species without proof of being later were not removed on assumption. | [Cyclops Drone and Smith](https://www.tibia.com/news/?id=623&subtopic=newsarchive), [Frost Dragon and Crystal Spider](https://www.tibia.com/news/?id=521&subtopic=newsarchive) |
 
-## Sistemas customizados
+## Custom systems
 
-Spears não quebram e cada arremesso transfere uma unidade da mão para o tile de destino, tanto no acerto quanto no erro; é necessário recuperá-las para continuar usando a mesma pilha. Essa regra não foi estendida às throwing stars: o destino anterior à mudança de 2005 ainda não foi confirmado em fonte primária.
+Spears do not break, and each throw moves one unit from the hand to the target tile, on a hit or a miss; you have to pick them up to keep using the same stack. This rule was not extended to throwing stars: what happened to them before the 2005 change has not been confirmed in a primary source yet.
 
-A party não divide experiência, como no 7.4: o shared experience só surgiu no [Tibia 8.1](https://tibia.fandom.com/wiki/Updates/8.10). O servidor já não dividia a experiência; em 18/12/2026 saíram também a opção do menu, que só trocava o ícone, e o restante do código. A party continua para convidar, liderar e receber o aviso de loot no canal Loot. Permanecem os sistemas próprios, incluindo Market, raridade, conquistas e Bestiary.
+The party does not split experience, as in 7.4: shared experience only arrived in [Tibia 8.1](https://tibia.fandom.com/wiki/Updates/8.10). The server already did not split experience; on December 18, 2026 the menu option, which only changed the icon, and the rest of the code were removed too. The party is still there to invite, lead and receive the loot notice in the Loot channel. The custom systems stay, including Market, rarity, achievements and Bestiary.
 
-Os sistemas próprios também não usam banco desde 08/12/2026: Market, tasks, bounty e casas pagam e recebem em moedas (mochila ou depot da cidade), e o saldo antigo vira moedas no depot no login. As arenas, seu NPC de ingressos e todos os trainers customizados permanecem desativados.
+The custom systems have not used a bank since December 8, 2026 either: Market, tasks, bounty and houses pay and receive in coins (backpack or the depot of the town), and an old balance turns into coins in the depot at login. The arenas, their ticket NPC and all the custom trainers stay turned off.
 
-## Limites de compatibilidade
+## Limits of compatibility
 
-- As correções oficiais listadas não certificam a origem histórica do mapa, dos spawns ou dos objetos de chão.
-- O aluguel é semanal na configuração de referência (`houseRentPeriod = "weekly"`) e sai do depot da cidade da casa; depois de 7 avisos sem pagamento a casa é liberada. O anúncio do [banco no 7.9](https://www.tibia.com/news/?id=437&subtopic=newsarchive) comprova a posterioridade do débito bancário, mas não certifica valores nem prazos da cobrança do 7.4; o período semanal e o preço por tamanho são escolhas deste servidor.
-- A Explorer Society mantém suas missões, requisitos, storages e ranks, incluindo Plant Collection e outras missões de área.
-- Throwing knife e small stone mantêm o comportamento existente porque não foi documentado um algoritmo anterior suficiente para reconstruí-lo. Fórmulas e valores não comprovados também não são apresentados como números oficiais do 7.4.
-- A compatibilidade integral do cliente e do protocolo com o 7.4 não foi certificada. Os atalhos `ADDRESS` para destinos mantidos e os IDs/preços do mobiliário direto também não receberam certificação histórica por estas fontes.
+- The official corrections listed do not certify the historical origin of the map, the spawns or the ground objects.
+- The rent is weekly in the reference settings (`houseRentPeriod = "weekly"`) and comes from the depot of the house's town; after 7 warnings without payment the house is freed. The announcement of the [bank in 7.9](https://www.tibia.com/news/?id=437&subtopic=newsarchive) proves that charging the bank came later, but it does not certify the amounts or deadlines of the 7.4 rent; the weekly period and the price by size are choices of this server.
+- The Explorer Society keeps its missions, requirements, storages and ranks, including Plant Collection and the other area missions.
+- Throwing knives and small stones keep their existing behavior, because no earlier algorithm was documented well enough to rebuild it. Formulas and values without proof are not presented as official 7.4 numbers either.
+- Full compatibility of the client and the protocol with 7.4 was not certified. The `ADDRESS` shortcuts to the destinations kept and the ids and prices of the furniture sold directly were not historically certified by these sources either.
 
-As fontes vinculadas sustentam as diferenças específicas descritas. Elas não validam automaticamente todo o conteúdo restante do Antigas.
+The linked sources support the specific differences described here. They do not automatically validate the rest of the content of Antigas.

@@ -1,30 +1,30 @@
-# Itens: items.otb e items.xml
+# Items: items.otb and items.xml
 
-O servidor lê os itens de dois arquivos no formato padrão do OpenTibia, os mesmos que o Remere's Map Editor (RME), o ItemEditor e o OTClient entendem:
+The server reads the items from two files in the standard OpenTibia format, the same ones Remere's Map Editor (RME), ItemEditor and OTClient understand:
 
-- `data/items/items.otb`: arquivo binário com o grupo de cada item (chão, recipiente, arma...), as flags de mapa (bloqueia passagem, bloqueia tiro, pode pegar, empilha, fica por cima, pendura na parede...), a velocidade do chão, a luz e a ordem de desenho. O id do servidor é igual ao id do cliente (o servidor recusa o arquivo se forem diferentes). Versão 3.3, a mesma registrada no cabeçalho do `map.otbm`.
-- `data/items/items.xml`: nome, artigo, descrição e todos os atributos de jogo (peso, ataque, defesa, armadura, slot, capacidade, decaimento, campos de fogo/energia/veneno, bônus de skill, proteções, camas, disfarces...).
+- `data/items/items.otb`: binary file with the group of each item (ground, container, weapon...), the map flags (blocks movement, blocks missiles, pickupable, stackable, always on top, hangs on a wall...), the ground speed, the light and the draw order. The server id is the same as the client id (the server refuses the file if they differ). Version 3.3, the same one recorded in the header of `map.otbm`.
+- `data/items/items.xml`: name, article, description and every game attribute (weight, attack, defense, armor, slot, capacity, decay, fire/energy/poison fields, skill bonuses, protections, beds, disguises...).
 
-Até 02/12/2026 tudo ficava em `data/items/items.srv`. A troca manteve os 5.275 itens com os mesmos ids e atributos: o servidor novo carrega exatamente os mesmos valores, campo por campo, que o carregador antigo.
+Until December 2, 2026 everything was in `data/items/items.srv`. The switch kept the 5,275 items with the same ids and attributes: the new server loads exactly the same values, field by field, as the old loader.
 
-## Editar
+## Editing
 
-- **Flags de mapa, grupo, luz e velocidade:** ItemEditor abrindo o `items.otb` (com o `Tibia.dat`/`Tibia.spr` do cliente 7.72).
-- **Nome e atributos:** direto no `items.xml`. Cada atributo é um `<attribute key="..." value="..."/>` e vale na ordem em que aparece (`slottype` e as proteções `absorb*` se somam).
-- **Mapa:** no RME, use o `items.otb` e o `items.xml` desta pasta na versão de cliente do mapa.
+- **Map flags, group, light and speed:** ItemEditor opening `items.otb` (with the `Tibia.dat`/`Tibia.spr` of the 7.72 client).
+- **Name and attributes:** directly in `items.xml`. Each attribute is an `<attribute key="..." value="..."/>` and applies in the order it appears (`slottype` and the `absorb*` protections add up).
+- **Map:** in RME, use the `items.otb` and `items.xml` of this folder with the client version of the map.
 
-Item novo precisa entrar nos dois arquivos com o mesmo id. Sprite nova de verdade (que não existe no cliente 7.72) entra no fim do `Tibia.dat`; como os ids 5302 a 5364 do servidor já são de itens aposentados, o item do servidor ganha outro id e usa `disguise` + `disguisetarget` apontando para o id do cliente. É assim que foram criados o mural de tasks e o quadro de recompensas (servidor 5365 a 5368, cliente 5302 a 5305). Depois de mudar itens, os dados da Game Wiki do cliente precisam ser gerados de novo.
+A new item has to be in both files with the same id. A truly new sprite (one the 7.72 client does not have) goes at the end of `Tibia.dat`; since server ids 5302 to 5364 already belong to retired items, the server item gets another id and uses `disguise` + `disguisetarget` pointing to the client id. That is how the task board and the reward board were made (server 5365 to 5368, client 5302 to 5305). After changing items, the Game Wiki data of the client has to be generated again.
 
-## Chaves do items.xml
+## items.xml keys
 
-| Chave | O que faz |
+| Key | What it does |
 | --- | --- |
 | `type` | `container`, `chest`, `key`, `door`, `teleport`, `bed`, `rune`, `depot`, `mailbox`, `magicfield` |
-| `weight`, `containersize`, `duration`, `decayto`, `charges`, `rotateto` | peso (centésimos de oz), slots, tempo em segundos até decair, item em que decai, cargas, item ao girar |
-| `attack`, `defense`, `armor`, `range`, `hitchance`, `maxhitchance` | combate |
-| `weapontype`, `ammotype`, `missileeffect`, `slottype` | tipo de arma, munição, efeito do tiro, slot do corpo |
-| `transformequipto`, `transformdeequipto`, `changetarget`, `destroytarget`, `disguisetarget` | trocas de id ao equipar, usar, destruir e o id mostrado ao cliente |
-| `writeable`, `writeonceitemid`, `maxtextlen` | escrita |
-| `speedboost`, `*boost`, `absorb*`, `healthgain`/`managain`/`*ticks`, `invisible`, `manashield`, `suppressdrunk` | efeitos de equipamento |
-| `field` | campo mágico (`fire`, `energy`, `poison`) com `damage`, `ticks`, `count` e `start` dentro, na ordem |
-| `useevent`, `collisionevent`, `separationevent`, `distuse`, `changeuse`, `disguise`, `corpse`, `destroy`, `showduration`, `stopduration`, `allowpickupable`, `replaceable` | comportamentos do 7.4 sem flag no OTB |
+| `weight`, `containersize`, `duration`, `decayto`, `charges`, `rotateto` | weight (hundredths of an oz), slots, seconds until it decays, item it decays into, charges, item when rotated |
+| `attack`, `defense`, `armor`, `range`, `hitchance`, `maxhitchance` | combat |
+| `weapontype`, `ammotype`, `missileeffect`, `slottype` | weapon type, ammunition, missile effect, body slot |
+| `transformequipto`, `transformdeequipto`, `changetarget`, `destroytarget`, `disguisetarget` | id changes when equipping, using and destroying, and the id shown to the client |
+| `writeable`, `writeonceitemid`, `maxtextlen` | writing |
+| `speedboost`, `*boost`, `absorb*`, `healthgain`/`managain`/`*ticks`, `invisible`, `manashield`, `suppressdrunk` | equipment effects |
+| `field` | magic field (`fire`, `energy`, `poison`) with `damage`, `ticks`, `count` and `start` inside, in this order |
+| `useevent`, `collisionevent`, `separationevent`, `distuse`, `changeuse`, `disguise`, `corpse`, `destroy`, `showduration`, `stopduration`, `allowpickupable`, `replaceable` | 7.4 behaviors with no flag in the OTB |

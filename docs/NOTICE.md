@@ -1,23 +1,27 @@
-# Direitos autorais e componentes de terceiros
+# Copyright and third-party components
 
-Este arquivo registra avisos encontrados no código e os limites da identificação de procedência. Ele não substitui os termos de cada componente e não atribui uma licença única a todos os arquivos do repositório.
+This file records the notices found in the code and the limits of what could be traced to its origin. It does not replace the terms of each component and does not give a single license to every file in the repository.
 
-## Código do servidor
+## Server code
 
-[src/otserv.cpp](../src/otserv.cpp), [src/otpch.h](../src/otpch.h) e [src/rsa.cpp](../src/rsa.cpp), entre outros arquivos do servidor, identificam a base como **Tibia GIMUD Server**, com copyright de **Alejandro Mujica, 2017**. Seus cabeçalhos declaram a **GNU General Public License, versão 2 ou qualquer versão posterior**, e incluem o aviso de ausência de garantia.
+[src/otserv.cpp](../src/otserv.cpp), [src/otpch.h](../src/otpch.h) and [src/rsa.cpp](../src/rsa.cpp), among other server files, identify the base as **Tibia GIMUD Server**, copyright **Alejandro Mujica, 2017**. Their headers declare the **GNU General Public License, version 2 or any later version**, and include the no-warranty notice.
 
-Preserve os cabeçalhos de copyright e licença e os demais créditos existentes ao modificar ou redistribuir esses arquivos. A organização do repositório não altera os termos declarados no código.
+Keep the copyright and license headers and the other existing credits when you modify or redistribute these files. The way the repository is organized does not change the terms declared in the code.
 
-## Biblioteca JSON Lua
+## Lua JSON library
 
-[data/lib/core/json.lua](../data/lib/core/json.lua) inclui copyright de **rxi, 2018** e o aviso de licença **MIT**. [client/modules/corelib/json.lua](../client/modules/corelib/json.lua) inclui copyright de **rxi, 2019** e o mesmo aviso MIT. Os textos completos estão nos arquivos e precisam acompanhar cópias ou partes substanciais dessas bibliotecas.
+[data/lib/core/json.lua](../data/lib/core/json.lua) carries the copyright of **rxi, 2018** and the **MIT** license notice. [client/modules/corelib/json.lua](../client/modules/corelib/json.lua) carries the copyright of **rxi, 2019** and the same MIT notice. The full texts are in the files and must go with copies or substantial parts of these libraries.
 
-## Cliente, conteúdo do jogo e assets
+## Client, game content and assets
 
-O snapshot do cliente contém arquivos de uma distribuição baseada em OTClient e modificações específicas deste projeto. Preserve os avisos presentes nesses arquivos e consulte os termos da base utilizada ao preparar uma distribuição completa.
+The client snapshot contains files of a distribution based on OTClient and changes specific to this project. Keep the notices present in these files and check the terms of the base you use when you prepare a complete distribution.
 
-A presença de mapas, definições de itens, NPCs, imagens, estilos ou outros assets neste repositório não estabelece, por si só, uma licença de redistribuição para esse conteúdo. Os termos declarados nos cabeçalhos C++ não comprovam direitos sobre todos os assets ou trabalhos de terceiros. Verifique a procedência e os termos aplicáveis a cada componente antes de redistribuí-lo.
+The client base was shared on OTLand by **Julian Bernal** ([JulianBernalV](https://otland.net/members/julianbernalv.273009/)), on top of OTClientV8. The modules that carry his notice keep a registration check marked `-- Anti-steal code`: [game_console](../client/modules/game_console/console.lua), [game_battle](../client/modules/game_battle/battle.lua), [client_options](../client/modules/client_options/options.lua), [game_containers](../client/modules/game_containers/containers.lua), [game_playerbars](../client/modules/game_playerbars/playerbars.lua) and [game_inventory](../client/modules/game_inventory/inventory.lua). The check compares `REGISTRATION_KEY` in [client/init.lua](../client/init.lua) and closes the client with his contact when the key does not match. Keep these blocks, the key and his contact when you copy or redistribute these modules.
 
-## Perfil do Remere's Map Editor
+Other authors named in the module files: **edubart** and **BeniS** (OTClient; player bars), **baxnie** and **edubart** (skills), **otclient.ovh** (OTClientV8; walking and the login screen), **Vithrax** (outfit window) and **bowt** (wiki window).
 
-Os arquivos de pincéis, bordas, paredes, doodads e paletas em [tools/editors/map-editor/data](../tools/editors/map-editor/data) foram gerados a partir dos dados 7.60 do **Remere's Map Editor** ([hjnilsson/rme](https://github.com/hjnilsson/rme)), distribuído sob a **GNU General Public License, versão 3**, com os ids de item traduzidos para os deste servidor. O `Antigas Map Editor.exe` é o RME 3.7 compilado com o patch [tools/editors/map-editor/build/rme-3.7-antigas.patch](../tools/editors/map-editor/build/rme-3.7-antigas.patch) (mesma licença; código-fonte original na tag v3.7 do hjnilsson/rme e o script de compilação ao lado do patch). O executável inclui o alocador **mimalloc** ([microsoft/mimalloc](https://github.com/microsoft/mimalloc), tag v2.1.7, licença MIT), usado para os tiles e itens do mapa.
+Maps, item definitions, NPCs, images, styles or other assets being in this repository does not, by itself, grant a license to redistribute them. The terms declared in the C++ headers do not prove rights over every asset or third-party work. Check the origin and the applicable terms of each component before you redistribute it.
+
+## Remere's Map Editor profile
+
+The brush, border, wall, doodad and palette files in [tools/editors/map-editor/data](../tools/editors/map-editor/data) were generated from the 7.60 data of **Remere's Map Editor** ([hjnilsson/rme](https://github.com/hjnilsson/rme)), distributed under the **GNU General Public License, version 3**, with the item ids translated to the ones of this server. `Antigas Map Editor.exe` is RME 3.7 built with the patch [tools/editors/map-editor/build/rme-3.7-antigas.patch](../tools/editors/map-editor/build/rme-3.7-antigas.patch) (same license; original source code at tag v3.7 of hjnilsson/rme, and the build script next to the patch). The executable includes the **mimalloc** allocator ([microsoft/mimalloc](https://github.com/microsoft/mimalloc), tag v2.1.7, MIT license), used for the tiles and items of the map.

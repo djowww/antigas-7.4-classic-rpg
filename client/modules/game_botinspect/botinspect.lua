@@ -22,7 +22,7 @@ local function latin1(text)
 end
 
 local VERDICT_COLORS = {
-  ['suspeito'] = '#FF5A4A', ['atenção'] = '#F0C860', ['normal'] = '#7FCF6A', ['sem dados'] = '#B4B4B4',
+  ['suspect'] = '#FF5A4A', ['attention'] = '#F0C860', ['normal'] = '#7FCF6A', ['no data'] = '#B4B4B4',
 }
 
 local function send(action, name)
@@ -124,7 +124,7 @@ local function show(data)
   local verdict = tostring(data.verdict or '')
   local color = VERDICT_COLORS[verdict] or '#C8C8C8'
   w('title'):setText(string.format('%s (level %d)', tostring(data.name), tonumber(data.level) or 0))
-  w('percent'):setText(verdict == 'sem dados' and '--' or (percent .. '%'))
+  w('percent'):setText(verdict == 'no data' and '--' or (percent .. '%'))
   w('percent'):setColor(color)
   w('bar'):setPercent(percent)
   w('bar'):setBackgroundColor(color)

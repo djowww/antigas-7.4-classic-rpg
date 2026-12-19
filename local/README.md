@@ -1,67 +1,67 @@
-# Teste local — servidor e cliente juntos
+# Local test — server and client together
 
-Este modo cria uma instalação independente. Nenhuma conta, senha, chave privada
-ou progresso do servidor público acompanha o pacote.
+This mode creates an independent installation. No account, password, private key
+or progress of the public server comes with the package.
 
-## Windows: iniciar
+## Windows: getting started
 
-1. Instale e abra o **Docker Desktop**, no modo de containers Linux. Essa é a
-   dependência necessária para executar o servidor Linux e o banco no Windows.
-2. Baixe e extraia o repositório, ou o pacote completo da release local.
-3. Dê dois cliques em **Tibia74-Local.exe** (no repositório ele fica nesta pasta, `local/`;
-   no pacote da release, na pasta principal). Na primeira vez, aguarde o download das
-   imagens e a compilação. As seguintes partidas aproveitam o cache.
-4. O cliente abre automaticamente. Entre com **conta `2`**, **senha `local123`**
-   e o personagem **Local Adventurer**. Para testar como GOD, use a **conta `1`**,
-   **senha `1`**, personagem **Gamemaster on Antigas** (GOD).
+1. Install and open **Docker Desktop**, in Linux containers mode. It is what runs
+   the Linux server and the database on Windows.
+2. Download and extract the repository, or the full package of the local release.
+3. Double-click **Tibia74-Local.exe** (in the repository it is in this folder, `local/`;
+   in the release package, in the main folder). The first time, wait for the images
+   to download and build. Later starts use the cache.
+4. The client opens on its own. Log in with **account `2`**, **password `local123`**
+   and the character **Local Adventurer**. To test as GOD, use **account `1`**,
+   **password `1`**, character **Gamemaster on Antigas** (GOD).
 
-O repositório baixa o cliente da release e confere seu SHA-256. O pacote completo
-já o inclui em `local/client/`. Não é preciso instalar compilador, PHP ou MySQL,
-configurar chaves RSA ou importar SQL manualmente. A primeira preparação precisa
-de internet. O cliente fornecido é Windows x64; o servidor em containers também
-pode ser iniciado em Linux com `docker compose up -d --build --wait` dentro desta pasta.
+The repository downloads the client from the release and checks its SHA-256. The full package
+already includes it in `local/client/`. You do not need to install a compiler, PHP or MySQL,
+set up RSA keys or import SQL by hand. The first setup needs an internet
+connection. The client provided is Windows x64; the containerized server can also
+be started on Linux with `docker compose up -d --build --wait` in this folder.
 
-## Endereços e dados
+## Addresses and data
 
-- Login: **127.0.0.1:17173**, protocolo **772** com a apresentação clássica 7.4.
-- Jogo: **127.0.0.1:17174**. Essas portas evitam conflito com outras instalações
-  que já utilizem 7171–7175.
-- Banco: apenas na rede privada do Compose, sem porta publicada no computador.
-- Conta de demonstração e credenciais de banco são públicas e exclusivas deste
-  ambiente de teste. Não use este perfil para hospedar um servidor público.
-- RSA: par novo por instalação, persistido no volume `local-keys`; apenas a parte
-  pública é copiada para o cliente. Nunca se usa a chave do servidor público.
-- Progresso: persiste no volume `local-db`. Ao fechar o jogo, o Tibia74-Local.exe
-  para os serviços sem apagar os dados. Reiniciar o computador também não apaga esses volumes.
+- Login: **127.0.0.1:17173**, protocol **772** with the classic 7.4 presentation.
+- Game: **127.0.0.1:17174**. These ports avoid conflicts with other installations
+  that already use 7171–7175.
+- Database: only on the private Compose network, with no port published on the computer.
+- The demo account and the database credentials are public and only meant for this
+  test environment. Do not use this profile to host a public server.
+- RSA: a new pair per installation, kept in the `local-keys` volume; only the public
+  part is copied to the client. The key of the public server is never used.
+- Progress: kept in the `local-db` volume. When you close the game, Tibia74-Local.exe
+  stops the services without deleting the data. Restarting the computer does not delete these volumes either.
 
-O site de cadastro, pagamentos e o launcher de produção não são
-necessários nem iniciados neste modo. O cliente não consulta o atualizador de
-produção. Use a conta pronta para explorar o servidor local.
+The sign-up site, payments and the production launcher are not
+needed or started in this mode. The client does not check the production
+updater. Use the ready account to explore the local server.
 
-## Se não iniciar
+## If it does not start
 
-Abra o Docker Desktop e confirme que o modo Linux está funcionando. Execute
-`docker compose logs --tail 60` nesta pasta (`local/`) para ver o diagnóstico.
-Se as portas 17173/17174 já estiverem ocupadas, pare a instalação que as utiliza
-antes de iniciar esta. Não é preciso desligar outros projetos Docker.
+Open Docker Desktop and make sure Linux mode works. Run
+`docker compose logs --tail 60` in this folder (`local/`) to see the diagnosis.
+If ports 17173/17174 are already taken, stop the installation that uses them
+before starting this one. You do not need to stop other Docker projects.
 
-Para iniciar só o servidor, sem abrir o cliente:
+To start only the server, without opening the client:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File local/start.ps1 -NoClient
 ```
 
-Não execute `docker compose down -v` se quiser conservar seus personagens.
+Do not run `docker compose down -v` if you want to keep your characters.
 
-## Empacotar outro cliente compatível
+## Packing another compatible client
 
-O código-fonte deste repositório não compila o executável OTClient. O cliente da
-release é um binário pré-compilado com os assets e módulos da distribuição do
-projeto. Avisos de autoria continuam em [NOTICE.md](../docs/NOTICE.md).
+The source code in this repository does not build the OTClient executable. The
+release client is a prebuilt binary with the assets and modules of the project's
+distribution. Authorship notices are in [NOTICE.md](../docs/NOTICE.md).
 
-Com uma distribuição completa disponível, `package-client.py` cria um ZIP limpo,
-excluindo configurações pessoais da raiz e o launcher de produção:
+With a complete distribution at hand, `package-client.py` creates a clean ZIP,
+leaving out personal settings in the root and the production launcher:
 
 ```sh
-python local/package-client.py CAMINHO_DO_CLIENTE Tibia74-Local-Client.zip
+python local/package-client.py CLIENT_PATH Tibia74-Local-Client.zip
 ```

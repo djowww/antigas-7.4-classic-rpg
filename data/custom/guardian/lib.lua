@@ -93,10 +93,10 @@ function Guardian.session(player)
 end
 
 local MISSING_TEXT = {
-	missing = "entrou sem o launcher oficial (cliente não mandou o token do Guardian)",
-	unknown = "token do Guardian inválido ou vencido",
-	expired = "sessão do Guardian vencida (launcher fechado há mais de 10 min)",
-	ip = "token do Guardian pedido de outro IP",
+	missing = "logged in without the official launcher (the client sent no Guardian token)",
+	unknown = "invalid or expired Guardian token",
+	expired = "Guardian session expired (launcher closed for more than 10 min)",
+	ip = "Guardian token requested from another IP",
 }
 
 -- Called by BotDetector.evaluate. Adds to reasons and returns the new score.
@@ -116,29 +116,29 @@ function Guardian.evaluate(player, score, reasons)
 
 	if session.beatAge > cfg.staleSeconds * 1000 then
 		score = score + cfg.scoreStale
-		reasons[#reasons + 1] = string.format("launcher fechado ou sem resposta há %d s", math.floor(session.beatAge / 1000))
+		reasons[#reasons + 1] = string.format("launcher closed or silent for %d s", math.floor(session.beatAge / 1000))
 	end
 
 	local found = {}
 	if has(session.worst, FLAG_BOT_TOOL) then
 		score = score + cfg.scoreBotTool
-		found[#found + 1] = "bot conhecido aberto no PC"
+		found[#found + 1] = "known bot open on the PC"
 	end
 	if has(session.worst, FLAG_INJECTED) then
 		score = score + cfg.scoreInjected
-		found[#found + 1] = "biblioteca de bot dentro do cliente"
+		found[#found + 1] = "bot library inside the client"
 	end
 	if has(session.worst, FLAG_FILES_MODIFIED) then
 		score = score + cfg.scoreModified
-		found[#found + 1] = "arquivos do cliente alterados"
+		found[#found + 1] = "client files changed"
 	end
 	if has(session.worst, FLAG_MACRO_TOOL) then
 		score = score + cfg.scoreMacro
-		found[#found + 1] = "programa de macro aberto"
+		found[#found + 1] = "macro tool open"
 	end
 	if has(session.worst, FLAG_NO_MANIFEST) then
 		score = score + cfg.scoreNoManifest
-		found[#found + 1] = "instalação sem a lista assinada de arquivos"
+		found[#found + 1] = "installation without the signed file list"
 	end
 	if #found > 0 then
 		local text = "Guardian: " .. table.concat(found, ", ")
