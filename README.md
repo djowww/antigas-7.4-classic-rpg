@@ -4,13 +4,12 @@
 
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/CVneyh53mZ)
 [![Site](https://img.shields.io/badge/site-tibia74.tech-c8a040)](https://tibia74.tech/)
+[![Local package](https://img.shields.io/github/v/release/djowww/antigas-7.4-classic-rpg?label=local%20package&color=2f7a3a)](https://github.com/djowww/antigas-7.4-classic-rpg/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--2.0-blue)](LICENSE)
 
-An independent MMORPG server inspired by Tibia 7.4. This repository holds the C++ core, the Lua scripts, the project's client modules (OTClient, OpenGL only) and a localhost environment for development and testing.
+An open-source MMORPG server inspired by Tibia 7.4, with systems of its own. This repository holds the C++ core, the Lua scripts, the project's client modules (OTClient, OpenGL only), the map and item editors and a localhost environment for development and testing.
 
-**Antigas - 7.4 classic rpg** is the name of the project and of the server. Antigas is also the name you see in the launcher, in the client and on the in-game currency (Antigas Coins).
-
-**Official site:** [tibia74.tech](https://tibia74.tech/) · **Discord:** [discord.gg/CVneyh53mZ](https://discord.gg/CVneyh53mZ)
+**Antigas** is the name of the server, of the client and of the in-game currency (Antigas Coins). Official site: [tibia74.tech](https://tibia74.tech/).
 
 ## Play now
 
@@ -72,7 +71,7 @@ Taken with the project's client on the test server (December 2026).
 
 ## What's new
 
-Since the last local release (December 8 to 17):
+Since the last local release (December 8 to 19):
 
 - **No bank, as in 7.4:** Market, tasks, bounties and houses use the coins in your backpack and the depot; old bank balances became coins in the depot.
 - **Store** in three columns with utility items only, and **Store and Market only inside a protection zone.**
@@ -82,9 +81,14 @@ Since the last local release (December 8 to 17):
 - **Rare items** with small real bonuses and a small glint on the ground.
 - **Houses** priced by size (400 gp per sqm) and every shop, boat and depot marked on the minimap.
 - **One reward per connection** on the daily board, the Bounty Hunter and PvP achievements, against farming with a second account.
+- **Offline training in every town:** straw mats next to the depot or temple of Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia, Ankrahmun and Port Hope, and the skill you gained shows in the Server Log.
+- **Client v131 to v138:** loot on screen (optional), Create Account inside the client, Options > Interface with minimap marks and your own health and mana bars, Discord Rich Presence, a sky-arc clock on the character screen, and a backpack bought with no backpack on goes straight to its slot.
+- **Original map:** floors 11 and 12 of the minotaur tower east of Darashia are back.
+- **Antigas Map Editor and Item Editor** for developers (see [below](#map-and-item-editors)).
+- **Closer to 7.4:** Paralyze, drunk and illusion no longer work on immune monsters such as Demon and Dragon Lord, and you can wear only one shield at a time.
 - Several rounds of bug hunting with up to 150 test players: the Tournament Camp and the Market list no longer freeze the server, and saves of houses, trades and characters are safer.
 
-The full history is in the [CHANGELOG](CHANGELOG.md) (in Portuguese).
+The full history is in the [CHANGELOG](CHANGELOG.md) (entries up to December 18, 2026 are in Portuguese).
 
 ## Try it on your computer
 
@@ -110,10 +114,14 @@ See the [local environment guide](local/README.md) for requirements, persistence
 | `data/custom/` | The project's own systems, one folder each (`market/`, `taskboard/`, `achievements/`...) with its `lib.lua` and the scripts the XML files register. |
 | `client/` | Modules, layouts, images and styles of the project's client, and the borderless window helper (`client/window`). Not a full OTClient distribution. |
 | `local/` | Localhost environment with Docker: `compose.yaml`, empty database (`schema.sql`, Market tables included), test accounts, the server configuration (`config.lua`) and the client starter (`Tibia74-Local.exe`). |
-| `tools/` | `editors/`: Map Editor (Remere's Map Editor with the Antigas profile) and Item Editor, see [editors](docs/dev-tools.md). `generate/`: Game Wiki, minimap, quest catalog, client sprites and pictures. |
-| `docs/` | Build, systems and component guides, contribution guide, license notices and the screenshots of this page. |
+| `tools/editors/` | Antigas Map Editor (Remere's Map Editor 3.7 patched for this server) and Item Editor, see [editors](docs/dev-tools.md). |
+| `docs/` | Build, systems and component guides, contribution guide and license notices. |
 
 The server uses MySQL/MariaDB. The local environment includes a demo database and Docker Compose setup; the full client is distributed in the local release. The website, the production launcher and the private services of tibia74.tech (portal and payments) are not part of this repository. See [building and configuration](docs/building.md) and [client](docs/client-and-web.md).
+
+### Map and item editors
+
+`tools/editors/map-editor/Antigas Map Editor.exe` is Remere's Map Editor 3.7 patched for this server. It opens `data/world/map.otbm` directly, keeps keys, doors and quest chests when saving (the stock RME drops them), has 14 tabs that hold every server item plus the monsters and NPCs, and a walk simulator (F12) that follows the server's stairs, ropes and teleports and points out the broken ones. **Antigas > Item Editor** edits `items.otb` and `items.xml` with sprites; a browser version is in `tools/editors/item-editor`. See the [editors guide](docs/dev-tools.md).
 
 ### Build the server
 
@@ -128,7 +136,7 @@ Dependencies include Boost System/Filesystem, LuaJIT, PugiXML, GMP and the MySQL
 
 ## Contributing
 
-Read the [contribution guide](docs/CONTRIBUTING.md) to propose changes and the [private report form](https://github.com/djowww/antigas-7.4-classic-rpg/security/advisories/new) for vulnerabilities. To chat, ask questions or report bugs, join the [Discord](https://discord.gg/CVneyh53mZ) or open an [issue](https://github.com/djowww/antigas-7.4-classic-rpg/issues/new). More documentation in [docs/INDEX.md](docs/INDEX.md). Most guides are in Portuguese.
+Read the [contribution guide](docs/CONTRIBUTING.md) to propose changes and the [private report form](https://github.com/djowww/antigas-7.4-classic-rpg/security/advisories/new) for vulnerabilities. To chat, ask questions or report bugs, join the [Discord](https://discord.gg/CVneyh53mZ) or open an [issue](https://github.com/djowww/antigas-7.4-classic-rpg/issues/new). More documentation in [docs/INDEX.md](docs/INDEX.md).
 
 ## Credits and licenses
 
@@ -137,6 +145,7 @@ The maintenance and adaptations of this project keep the authorship of the bases
 - **CipSoft and the creators of Tibia:** creators of the game and of the reference universe. This project is independent and has no official link with CipSoft.
 - **Alejandro Mujica:** the core headers identify the base as **Tibia GIMUD Server**, copyright 2017, under GPL version 2 or later.
 - **The OpenTibia and OTClient communities and the contributors of the distributions used:** bases, tools and knowledge. The client contains references to OTClientV8; each component's notices stay in its files.
+- **Julian Bernal** ([JulianBernalV on OTLand](https://otland.net/members/julianbernalv.273009/)): the client base, shared on OTLand. The modules with his notice keep his registration check and contact.
 - **rxi:** Lua JSON library, under the MIT license, with the original notices kept in the server and in the client.
 - **Contributors and community:** contributions, tests and reports recorded in the [commit history](https://github.com/djowww/antigas-7.4-classic-rpg/commits/main/) and the [contributor list](https://github.com/djowww/antigas-7.4-classic-rpg/graphs/contributors).
 

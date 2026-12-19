@@ -1,32 +1,32 @@
-# Documentação — Antigas - 7.4 classic rpg
+# Documentation — Antigas - 7.4 classic rpg
 
-Guias para conhecer o projeto, compilar o servidor e entender seus sistemas.
+Guides to get to know the project, build the server and understand its systems.
 
-## Começar
+## Getting started
 
-- [Apresentação do projeto](../README.md)
-- [Jogar em localhost: servidor, banco e cliente](../local/README.md)
-- [Compilação e configuração](building.md)
-- [Cliente, minimapa e ajudante de tela cheia](client-and-web.md)
-- [Histórico de mudanças](../CHANGELOG.md)
+- [About the project](../README.md)
+- [Play on localhost: server, database and client](../local/README.md)
+- [Building and configuration](building.md)
+- [Client, minimap and the borderless window helper](client-and-web.md)
+- [Changelog](../CHANGELOG.md)
 
-## Sistemas e regras
+## Systems and rules
 
-- [Mapa dos sistemas (pasta do servidor, módulo do cliente e opcode de cada um), o que foi retirado e as regras do Market, conquistas, Bestiary, Game Wiki, diário de quests, Loot, baús de exploração, luz e tochas](systems.md)
-- [Itens: items.otb e items.xml](items.md)
-- [Raridade de equipamentos](item-rarity.md)
-- [Fórmulas de dano e defesa](combat-formulas.md)
-- [Compatibilidade documentada com Tibia 7.4](classic-74-compatibility.md)
+- [Systems: where each one lives (server folder, client module and opcode), their rules and what was removed](systems.md)
+- [Items: items.otb and items.xml](items.md)
+- [Equipment rarity](item-rarity.md)
+- [Damage and defense formulas](combat-formulas.md)
+- [Documented compatibility with Tibia 7.4](classic-74-compatibility.md)
 
-## Ferramentas
+## Tools
 
-- [Editores de mapa e de itens (RME com o perfil do Antigas e Item Editor)](dev-tools.md)
+- [Map and item editors (RME with the Antigas profile, and the Item Editor)](dev-tools.md)
 
-Os scripts que geram dados e imagens do cliente (Game Wiki, minimapa, marcações do minimapa, catálogo de quests, ids dos itens aposentados, telas e sprites próprias) ficam com o mantenedor, fora do repositório. O que eles geram já está no repositório, então servidor e cliente funcionam sem eles.
+The scripts that generate the client's data and images (Game Wiki, minimap, minimap marks, quest catalog, ids of retired items, screens and custom sprites) stay with the maintainer, outside the repository. Everything they generate is already in the repository, so the server and the client work without them.
 
-## Desenvolvimento
+## Development
 
-- [Como contribuir](CONTRIBUTING.md)
-- [Origem do código e avisos de licença](NOTICE.md) · [Licença](../LICENSE)
+- [How to contribute](CONTRIBUTING.md)
+- [Code origin and license notices](NOTICE.md) · [License](../LICENSE)
 
-Para cadastro, notícias e download do cliente, acesse o [site oficial](https://tibia74.tech).
+For sign-up, news and the client download, visit the [official site](https://tibia74.tech).

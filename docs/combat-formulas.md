@@ -1,49 +1,49 @@
-# Fórmula de dano do servidor
+# Server damage formulas
 
-Este documento resume os cálculos implementados no núcleo do servidor.
+This document sums up the calculations implemented in the server core.
 
-## Ataque físico de jogador
+## Player physical attack
 
-O servidor calcula o dano máximo da arma com:
-
-```text
-máximo = round((nível inteiro / 5) + ((((skill / 4 + 1) × (ataque / 3)) × 1,03) / fatorDeAtaque))
-```
-
-Em que `skill` é a habilidade usada pela arma (por exemplo, sword, axe, club ou distance), `ataque` é o valor de ataque do item e `fatorDeAtaque` depende do modo de luta:
-
-- Ataque: `1,0`
-- Balanceado: `1,2`
-- Defesa: `2,0`
-
-Para ataques corpo a corpo, o dano sorteado vai de `0` até o máximo. Para ataques à distância, o mínimo depende do alvo: arredonda para cima `10% do nível` contra jogadores e `20% do nível` contra monstros. O ataque máximo à distância inclui o ataque da munição e da arma, quando aplicável.
-
-O valor é multiplicado pelo modificador da vocação (`meleeDamage` ou `distDamage`). No arquivo atual de vocações, esses modificadores são `1,0` para todas as vocações.
-
-## Magias com fórmula nível/magic level
-
-A fórmula genérica do servidor usa:
+The server calculates the maximum damage of a weapon with:
 
 ```text
-base = 2 × nível + 3 × magicLevel
-mínimo = base × coeficienteMínimo + constanteMínima
-máximo = base × coeficienteMáximo + constanteMáxima
-dano = valor aleatório entre mínimo e máximo
+maximum = round((whole level / 5) + ((((skill / 4 + 1) × (attack / 3)) × 1.03) / attackFactor))
 ```
 
-O dano é representado internamente como valor negativo. As magias podem definir os coeficientes e constantes no script ou substituir esse cálculo por um callback próprio. Por isso, não existe um único intervalo que sirva para todas as magias.
+Where `skill` is the skill the weapon uses (for example sword, axe, club or distance), `attack` is the attack value of the item and `attackFactor` depends on the fight mode:
 
-## Mitigação e limites
+- Offensive: `1.0`
+- Balanced: `1.2`
+- Defensive: `2.0`
 
-O dano calculado ainda pode ser reduzido ou zerado ao atingir o alvo, por defesa, armadura, bloqueio ou imunidade, conforme o tipo de combate e os parâmetros do ataque. Monstros também podem ter ataques com valores próprios definidos em seus arquivos e scripts.
+For melee attacks, the damage is drawn from `0` up to the maximum. For distance attacks, the minimum depends on the target: `10% of the level` against players and `20% of the level` against monsters, rounded up. The maximum distance attack includes the attack of the ammunition and of the weapon, when there is one.
 
-## Arquivos usados como referência
+The value is multiplied by the vocation modifier (`meleeDamage` or `distDamage`). In the current vocations file these modifiers are `1.0` for every vocation.
 
-- [`src/weapons.cpp`](../src/weapons.cpp) — cálculo do dano máximo e dano aleatório de armas.
-- [`src/player.cpp`](../src/player.cpp) — fator de ataque dos modos de luta.
-- [`src/combat.cpp`](../src/combat.cpp) — fórmula genérica por nível e magic level.
-- [`src/game.cpp`](../src/game.cpp) e [`src/creature.cpp`](../src/creature.cpp) — aplicação de bloqueio e mitigação.
-- [`data/XML/vocations.xml`](../data/XML/vocations.xml) — modificadores de dano por vocação.
-- [`data/spells/lib/spells.lua`](../data/spells/lib/spells.lua) — função auxiliar de dano em Lua.
+## Spells with the level/magic level formula
 
-Scripts individuais podem usar cálculos diferentes das fórmulas do núcleo.
+The server's generic formula uses:
+
+```text
+base = 2 × level + 3 × magicLevel
+minimum = base × minimumCoefficient + minimumConstant
+maximum = base × maximumCoefficient + maximumConstant
+damage = random value between minimum and maximum
+```
+
+Damage is stored internally as a negative value. Spells can set the coefficients and constants in their script or replace this calculation with a callback of their own. That is why no single range fits every spell.
+
+## Mitigation and limits
+
+The calculated damage can still be reduced or cancelled when it hits the target, by defense, armor, block or immunity, depending on the combat type and the parameters of the attack. Monsters can also have attacks with their own values, set in their files and scripts.
+
+## Files used as reference
+
+- [`src/weapons.cpp`](../src/weapons.cpp): maximum damage and random damage of weapons.
+- [`src/player.cpp`](../src/player.cpp): attack factor of the fight modes.
+- [`src/combat.cpp`](../src/combat.cpp): generic formula by level and magic level.
+- [`src/game.cpp`](../src/game.cpp) and [`src/creature.cpp`](../src/creature.cpp): block and mitigation.
+- [`data/XML/vocations.xml`](../data/XML/vocations.xml): damage modifiers by vocation.
+- [`data/spells/lib/spells.lua`](../data/spells/lib/spells.lua): Lua helper function for damage.
+
+Individual scripts can use calculations different from the core formulas.

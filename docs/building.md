@@ -1,10 +1,10 @@
-# Compilação e configuração do servidor
+# Building and configuring the server
 
-O servidor usa CMake 3.16 ou posterior, C++11, Boost system/filesystem, LuaJIT, PugiXML, GMP, threads e a biblioteca cliente MySQL/MariaDB. [CMakeLists.txt](../CMakeLists.txt) define o build.
+The server uses CMake 3.16 or later, C++11, Boost system/filesystem, LuaJIT, PugiXML, GMP, threads and the MySQL/MariaDB client library. [CMakeLists.txt](../CMakeLists.txt) defines the build.
 
 ## Ubuntu Linux
 
-Na raiz do repositório, instale as dependências (Ubuntu 22.04 ou 24.04):
+From the root of the repository, install the dependencies (Ubuntu 22.04 or 24.04) and build:
 
 ```sh
 sudo apt-get update
@@ -18,26 +18,26 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 2
 ```
 
-O executável gerado fica em `build/tfs`; a pasta `build/` é ignorada pelo Git. `libmariadb-dev-compat` fornece a interface `mysqlclient` procurada via pkg-config.
+The executable is written to `build/tfs`; Git ignores the `build/` folder. `libmariadb-dev-compat` provides the `mysqlclient` interface that CMake looks for through pkg-config.
 
-## Pré-requisitos para executar
+## What you need to run it
 
-Para uma instalação local automatizada, use [Tibia74-Local.exe e o guia local](../local/README.md). O Compose fornece MariaDB, schema vazio, personagem de demonstração e chave RSA nova; não requer importar dados de produção. O restante desta seção trata da instalação manual.
+For an automated local installation, use [Tibia74-Local.exe and the local guide](../local/README.md). Compose provides MariaDB, an empty schema, a demo character and a new RSA key; you do not need to import production data. The rest of this section covers a manual installation.
 
-Copie a configuração do ambiente local, [local/config.lua](../local/config.lua), para a raiz como `config.lua` e ajuste banco (`mysqlHost`, `mysqlUser`, `mysqlPass`, `mysqlDatabase`), portas, nome do servidor e mensagem de boas-vindas para o seu ambiente:
+Copy the settings of the local environment, [local/config.lua](../local/config.lua), to the root as `config.lua` and adjust the database (`mysqlHost`, `mysqlUser`, `mysqlPass`, `mysqlDatabase`), ports, server name and welcome message to your environment:
 
 ```sh
 cp local/config.lua config.lua
 ```
 
-O `config.lua` da raiz é ignorado pelo Git. O programa carrega a configuração e `data/` em relação ao diretório de execução; ao executar `./build/tfs`, use a raiz do repositório como diretório de trabalho.
+Git ignores the `config.lua` in the root. The program loads the settings and `data/` relative to the working directory, so run `./build/tfs` with the root of the repository as the working directory.
 
-Disponibilize uma base compatível antes de iniciar. [local/schema.sql](../local/schema.sql) contém a estrutura completa, incluindo as tabelas do Market (`market_offers`, `market_claims`, `market_requests` e `market_history`), e uma conta de demonstração; não importe essa conta em produção.
+Have a compatible database ready before you start it. [local/schema.sql](../local/schema.sql) has the full structure, including the Market tables (`market_offers`, `market_claims`, `market_requests` and `market_history`), and a demo account; do not import that account in production.
 
-## Chave RSA e cliente
+## RSA key and client
 
-A inicialização exige que `ANTIGAS_RSA_KEY_FILE` aponte para um arquivo privado legível pelo processo. O [carregador RSA](../src/rsa.cpp) espera exatamente dois primos decimais, `p` e `q`, separados por espaço ou quebra de linha, cujo módulo tenha 1024 bits; o expoente público é 65537. Um PEM não é o formato esperado por esse carregador.
+The server only starts with `ANTIGAS_RSA_KEY_FILE` pointing to a private file the process can read. The [RSA loader](../src/rsa.cpp) expects exactly two decimal primes, `p` and `q`, separated by a space or a line break, whose modulus has 1024 bits; the public exponent is 65537. A PEM file is not the format this loader expects.
 
-Mantenha o arquivo fora do repositório e configure a variável no ambiente que inicia o servidor. O cliente precisa usar a chave pública correspondente ao par privado escolhido. A chave pública incluída no snapshot do cliente não fornece a chave privada necessária para uma instalação independente.
+Keep the file out of the repository and set the variable in the environment that starts the server. The client must use the public key that matches the private pair you chose. The public key in the client snapshot does not give you the private key an independent installation needs.
 
-O projeto utiliza extensões próprias de comunicação. Consulte [cliente, launcher e site](client-and-web.md) para montar uma distribuição compatível com o servidor.
+The project uses its own protocol extensions. See [client, launcher and site](client-and-web.md) to put together a distribution that works with the server.

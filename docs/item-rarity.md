@@ -1,42 +1,41 @@
-# Raridade de equipamentos
+# Equipment rarity
 
-## Regras
+## Rules
 
-A raridade dá bônus pequenos ao personagem (09/12/2026). Cada status vale conforme o tier: vida máxima, mana máxima e resistência de 1% a 5%; velocidade de +1 a +5 fixos; skills, ataque e defesa de +1 a +3 (metade do tier, arredondada para cima). Somando todo o equipamento, o personagem tem no máximo +10% de vida, +10% de mana, 10% de resistência por elemento, +10 de velocidade e +3 em cada skill. Magic level nunca vem da raridade: não é mais sorteado, e itens antigos com ele não aplicam nem mostram esse status. Um item só dá bônus no próprio slot (arma e escudo nas mãos, o resto onde é vestido); segurado na mão ou no slot de flecha, não dá nada.
+Rarity gives the character small bonuses (since December 9, 2026). Each attribute is worth what its tier allows: maximum health, maximum mana and resistance from 1% to 5%; speed from +1 to +5; skills, attack and defense from +1 to +3 (half the tier, rounded up). Adding up all the equipment, a character gets at most +10% health, +10% mana, 10% resistance per element, +10 speed and +3 in each skill. Magic level never comes from rarity: it is no longer drawn, and old items that have it neither apply nor show that attribute. An item only gives its bonus in its own slot (weapon and shield in the hands, everything else where it is worn); held in a hand or in the arrow slot, it gives nothing.
 
-Cada equipamento elegível criado pelo loot de monstros pode receber uma raridade. A quantidade de status por item corresponde ao tier: incomum 1, raro 2, épico 3, lendário 4 e mítico 5. Cada item recebe status distintos, sem repetição no mesmo item. A configuração `itemRarityLootChance` usa escala de 0 a 10000; o padrão 1000 representa 10% dos equipamentos elegíveis. As chances originais de cada item no loot continuam valendo.
+Each eligible piece of equipment created by monster loot can get a rarity. The number of attributes per item matches the tier: uncommon 1, rare 2, epic 3, legendary 4 and mythic 5. Each item gets different attributes, with no repeats on the same item. The `itemRarityLootChance` setting uses a scale from 0 to 10000; the default of 1000 means 10% of the eligible equipment. The original chances of each item in the loot still apply.
 
-| Raridade | Identidade visual | Peso entre os itens com raridade | Status por item |
+| Rarity | Visual identity | Weight among items with rarity | Attributes per item |
 |---|---|---:|---:|
-| Incomum | Jade; 1 marca | 50% | 1 |
-| Raro | Azul aço; 2 marcas | 27% | 2 |
-| Épico | Lavanda; 3 marcas | 14% | 3 |
-| Lendário | Ouro antigo; 4 marcas | 7% | 4 |
-| Mítico | Carmim; 5 marcas | 2% | 5 |
+| Uncommon | Jade; 1 mark | 50% | 1 |
+| Rare | Steel blue; 2 marks | 27% | 2 |
+| Epic | Lavender; 3 marks | 14% | 3 |
+| Legendary | Antique gold; 4 marks | 7% | 4 |
+| Mythic | Crimson; 5 marks | 2% | 5 |
 
-- A primeira linha preserva o status principal do tipo do equipamento: armas recebem ataque, escudos defesa, botas velocidade, joias uma skill, e torso/pernas vida, mana ou resistência.
-- Os status adicionais são sorteados sem repetição entre vida máxima, mana máxima, velocidade, resistências (físico, energia, terra, fogo e gelo) e skills (fist, club, sword, axe, distance, shielding, fishing e magic level). Magic level saiu do sorteio.
-- O valor gravado no item continua o antigo; o que vale no jogo e aparece no look é o valor aplicado acima, calculado pelo tier (`Item::getRarityAppliedValue`).
-- Ataque e defesa somam o bônus ao atributo nativo ou refinado do item; varinhas somam o bônus ao dano.
-- Capacetes, mochilas, munição e outros itens empilháveis ficam fora do sorteio.
+- The first line keeps the main attribute of the equipment type: weapons get attack, shields defense, boots speed, jewelry a skill, and torso and legs health, mana or resistance.
+- The extra attributes are drawn, without repeats, among maximum health, maximum mana, speed, resistances (physical, energy, earth, fire and ice) and skills (fist, club, sword, axe, distance, shielding, fishing and magic level). Magic level was taken out of the draw.
+- The value saved in the item stays the old one; what counts in the game and shows on look is the applied value above, calculated from the tier (`Item::getRarityAppliedValue`).
+- Attack and defense add the bonus to the item's native or refined attribute; wands add the bonus to their damage.
+- Helmets, backpacks, ammunition and other stackable items are left out of the draw.
 
-Equipar, retirar ou transformar um item raro recalcula os bônus uma vez; subir ou perder nível recalcula os percentuais de vida e mana. Efeitos nativos, como a skill de um anel equipado, continuam sendo aplicados e removidos normalmente, uma única vez.
+Equipping, removing or transforming a rare item recalculates the bonuses once; gaining or losing a level recalculates the health and mana percentages. Native effects, such as the skill of an equipped ring, are still applied and removed as usual, only once.
 
-## Identificação no cliente
+## How the client shows it
 
-O módulo `game_rarityvisuals` identifica os tiers por cores e marcas nos slots do inventário e dos containers, além de efeitos nos itens no chão. Tooltips apresentam os atributos completos. Os efeitos visuais não alteram as chances ou os atributos dos itens.
+The `game_rarityvisuals` module marks the tiers with colors and marks on the slots of the inventory and of containers, and with effects on items on the floor. Tooltips show the full attributes. The visual effects do not change the chances or the attributes of the items.
 
-Corpos ainda não abertos recebem uma indicação visual até o servidor confirmar a abertura. Essa indicação não representa a quantidade de itens restantes no corpo.
+Corpses not opened yet get a visual hint until the server confirms they were opened. This hint does not say how many items are left in the corpse.
 
-## Persistência e integração
+## Saving and integration
 
-A raridade pertence à instância do item. O atributo 39 guarda o tier e o status principal; o atributo 40 guarda os status adicionais em códigos compactos de cinco bits. Clones, salvamentos e transformações preservam ambos. Equipamentos salvos no formato antigo recebem status faltantes de forma determinística ao carregar, então o próximo salvamento os persiste sem mudar o tier ou o primeiro status. Nenhum bônus de raridade é gravado nos atributos base do personagem.
+Rarity belongs to the item instance. Attribute 39 stores the tier and the main attribute; attribute 40 stores the extra attributes in compact five-bit codes. Clones, saves and transformations keep both. Equipment saved in the old format gets its missing attributes in a deterministic way when it loads, so the next save keeps them without changing the tier or the first attribute. No rarity bonus is saved into the character's base attributes.
 
-O opcode 127 envia tier e todos os status ao cliente. Atualizações de slots do inventário levam os metadados no mesmo pacote do item para evitar um quadro sem cor no login; containers continuam recebendo metadados junto com seu conteúdo. Consultas para páginas e mudanças individuais continuam usando tokens, e respostas antigas são descartadas. Tooltips listam os status completos; bordas e cores são restauradas após arrastar e limpas quando o item muda.
+Opcode 127 sends the tier and all the attributes to the client. Updates of inventory slots carry the metadata in the same packet as the item, to avoid a frame without color at login; containers still receive the metadata together with their content. Requests for pages and single changes still use tokens, and old answers are dropped. Tooltips list the full attributes; borders and colors come back after dragging and are cleared when the item changes.
 
-O Market atual representa ofertas por tipo/quantidade e não suporta atributos da instância; portanto recusa itens raros e refinados. Vendas a NPCs também protegem raros contra consumo por ID. Entregas de quests mantêm a regra original de aceitação de itens.
+The current Market stores offers by type and amount and does not support instance attributes, so it refuses rare and refined items. Sales to NPCs also protect rare items from being consumed by id. Quest deliveries keep the original rule for accepting items.
 
+## Data compatibility
 
-## Compatibilidade dos dados
-
-Itens raros persistem os atributos 39 e 40. Uma versão do servidor que não conheça esses atributos pode perder os metadados ao carregar ou salvar itens. Mudanças no formato precisam preservar os dois atributos. Definir `itemRarityLootChance = 0` suspende novos sorteios e mantém a raridade dos itens existentes.
+Rare items keep attributes 39 and 40. A server version that does not know these attributes can lose the metadata when it loads or saves items. Changes to the format must keep both attributes. Setting `itemRarityLootChance = 0` stops new draws and keeps the rarity of existing items.

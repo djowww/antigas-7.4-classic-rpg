@@ -481,6 +481,12 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 void Combat::CombatConditionFunc(Creature* caster, Creature* target, const CombatParams& params, CombatDamage*)
 {
 	for (const auto& condition : params.conditionList) {
+			// Paralyze, drunk, outfit e invisible respeitam a imunidade do alvo (demon, dragon lord...).
+			// Condicoes de dano (veneno, fogo, energia) checam a imunidade sozinhas (protecao legada).
+			if (caster != target && Combat::ConditionToDamageType(condition->getType()) == COMBAT_NONE && target->isImmune(condition->getType())) {
+				continue;
+			}
+
 			Condition* conditionCopy = condition->clone();
 			if (caster) {
 				conditionCopy->setParam(CONDITION_PARAM_OWNER, caster->getID());

@@ -1,163 +1,244 @@
-# Sistemas do Antigas
+# Antigas systems
 
-Este guia apresenta o comportamento dos sistemas customizados do Antigas - 7.4 classic rpg. As interfaces dependem dos módulos correspondentes do cliente oficial e das extensões de comunicação do servidor.
+This guide describes how the custom systems of Antigas - 7.4 classic rpg behave. Their windows depend on the matching modules of the official client and on the server's own protocol extensions.
 
-## Onde fica cada sistema
+## Where each system lives
 
-Cada sistema próprio fica numa pasta `data/custom/<sistema>/`: `lib.lua` guarda as regras e é carregado por [`data/custom/init.lua`](../data/custom/init.lua); `creature.lua`, `action.lua`, `globalevent.lua` e `talkaction.lua` são os scripts que os XML do servidor registram. As pastas do TFS (`data/actions`, `data/creaturescripts`, `data/globalevents`...) guardam só os scripts do 7.4. Quando o sistema tem janela no cliente, servidor e cliente conversam por um opcode estendido próprio.
+Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds the rules and is loaded by [`data/custom/init.lua`](../data/custom/init.lua); `creature.lua`, `action.lua`, `globalevent.lua` and `talkaction.lua` are the scripts the server's XML files register. The TFS folders (`data/actions`, `data/creaturescripts`, `data/globalevents`...) only keep the 7.4 scripts. When a system has a window in the client, server and client talk through an extended opcode of its own.
 
-| Sistema | Servidor | Cliente (`client/modules/`) | Opcode |
+| System | Server | Client (`client/modules/`) | Opcode |
 | --- | --- | --- | --- |
 | Market | `market/` | `game_market_antigas` | 202 |
 | Store | `store/` | `game_shop` | 201 |
-| Achievements (Trophy Hall) | `achievements/` (`deeds.lua`: salas II e III) | `game_achievements` | 126 |
-| Bestiary e Game Wiki | `bestiary/` | `game_wiki` | 124 |
-| Diário de quests | `questlog/` | `game_questlog` | 125 |
-| Raridade | `rarity/` e [`src/groundrarity.cpp`](../src/groundrarity.cpp) | `game_inventory`, `game_rarityvisuals` e `game_groundrarity` | 127 e 129 |
-| Canal Loot | `loot/` e [`src/loot.cpp`](../src/loot.cpp) | `game_loot` | 128 |
-| Loja dos NPCs no balcão | [`src/npctrade.cpp`](../src/npctrade.cpp) | `game_npcshop` | 130 |
-| Comida e regeneração na janela Skills | `regenstatus/` | `game_skills` | 131 |
-| Baús de exploração | `exploration/` | `game_exploration` | 132 |
-| Comandos de GM (`!commands`, `/ghost`) | `gmtools/` | `game_gmcommands` e `game_walking` | 134 e 133 |
-| Detecção de bots | `botdetector/` | `game_humancheck` e `game_botinspect` | 138 e 135 |
-| Guardian (sessão do launcher) | `guardian/` | `game_guardian` | 136 |
-| Casas | `houses/` | `game_houses` | 137 |
-| Janela Info | `infopanel/` | `game_info` | 139 |
-| Mural de tasks e Bounty Hunter | `taskboard/` e `bounty/` | `game_taskboard` | 140 |
-| Tournament Camp e áreas de treino das cidades | `camp/` | `game_camptraining` | 141 |
-| Recompensas diárias | `dailyrewards/` | `game_dailyrewards` | 142 |
-| Móveis em pacote | `furniture/` | `game_furniture` | 143 |
-| Analisadores de loot, experiência e suprimentos | [`data/lib/core/analyzersLib.lua`](../data/lib/core/analyzersLib.lua) | `game_analyzers` e `game_lootstatistics`, do cliente base (fora deste repositório) | 120 a 123 |
+| Achievements (Trophy Hall) | `achievements/` (`deeds.lua`: halls II and III) | `game_achievements` | 126 |
+| Bestiary and Game Wiki | `bestiary/` | `game_wiki` | 124 |
+| Quest journal | `questlog/` | `game_questlog` | 125 |
+| Rarity | `rarity/` and [`src/groundrarity.cpp`](../src/groundrarity.cpp) | `game_inventory`, `game_rarityvisuals` and `game_groundrarity` | 127 and 129 |
+| Loot channel | `loot/` and [`src/loot.cpp`](../src/loot.cpp) | `game_loot` | 128 |
+| NPC shop at the counter | [`src/npctrade.cpp`](../src/npctrade.cpp) | `game_npcshop` | 130 |
+| Food and regeneration in the Skills window | `regenstatus/` | `game_skills` | 131 |
+| Exploration chests | `exploration/` | `game_exploration` | 132 |
+| GM commands (`!commands`, `/ghost`) | `gmtools/` | `game_gmcommands` and `game_walking` | 134 and 133 |
+| Bot detection | `botdetector/` | `game_humancheck` and `game_botinspect` | 138 and 135 |
+| Guardian (launcher session) | `guardian/` | `game_guardian` | 136 |
+| Houses | `houses/` | `game_houses` | 137 |
+| Info window | `infopanel/` | `game_info` | 139 |
+| Task board and Bounty Hunter | `taskboard/` and `bounty/` | `game_taskboard` | 140 |
+| Tournament Camp and the training grounds of the towns | `camp/` | `game_camptraining` | 141 |
+| Daily rewards | `dailyrewards/` | `game_dailyrewards` | 142 |
+| Furniture kits | `furniture/` | `game_furniture` | 143 |
+| Loot, experience and supply analyzers | [`data/lib/core/analyzersLib.lua`](../data/lib/core/analyzersLib.lua) | `game_analyzers` and `game_lootstatistics`, from the base client (outside this repository) | 120 to 123 |
 
-Sistemas só do servidor, sem janela própria:
+Server-only systems, with no window of their own:
 
-- `economy/`: compras e troca de moedas gravam item e banco juntos, à prova de crash.
-- `globalboost/`: `/globalboost` (GOD) aumenta experiência, skill ou magia por algumas horas.
-- `onlinebonus/`: +0,2% de experiência e skill por hora online sem parar, até 5%.
-- `huntrules/`: noite de caça (+25% de experiência das 19:00 às 05:00 do jogo) e cansaço por criatura.
-- `cityguards/`: os guardas atacam monstros dentro das cidades.
-- `citylights/`: as luzes das cidades acendem ao anoitecer e não apagam até o amanhecer.
-- `books/`: conta os livros lidos para o achievement Bookworm.
-- `maptiles/`: teleportes e marcas de storage dos tiles do mapa, pelo movement id.
-- `server/`: save automático a cada 5 minutos e conexão do banco mantida viva.
+- `economy/`: purchases and coin exchanges save the item and the balance together, safe against crashes.
+- `globalboost/`: `/globalboost` (GOD) raises experience, skill or magic gain for a few hours.
+- `onlinebonus/`: +0.2% experience and skill for each hour online without a break, up to 5%.
+- `huntrules/`: hunting night (+25% experience from 19:00 to 05:00 game time) and fatigue per creature.
+- `cityguards/`: the guards attack monsters inside the towns.
+- `citylights/`: the town lights turn on at dusk and stay on until dawn.
+- `books/`: counts the books read for the Bookworm achievement.
+- `maptiles/`: teleports and storage marks of map tiles, by movement id.
+- `server/`: automatic save every 5 minutes and a database connection kept alive.
 
 ## Market
 
-O Market permite criar ofertas de compra e venda em **Gold** ou **Antigas Coins**. Uma oferta reserva os itens ou a moeda necessários e pode ser negociada parcialmente. Cancelamentos e negociações geram entregas pendentes, recolhidas pelo personagem na interface do Market.
+The Market lets you create buy and sell offers in **Gold** or **Antigas Coins**. An offer reserves the items or the currency it needs and can be traded in parts. Cancellations and trades create pending deliveries, which the character collects in the Market window.
 
-O histórico registra compras, vendas e cancelamentos junto às operações do sistema. A coleta parcial preserva o saldo pendente; a coleta completa registra a entrega como recolhida. Não há banco, como no 7.4: as ofertas são pagas com as moedas carregadas na mochila, e Gold (em crystal, platinum e gold coins), itens e Antigas Coins são entregues ao depot da cidade do personagem. O Market só responde dentro de protection zone.
+The history records purchases, sales and cancellations together with the system's operations. A partial collection keeps the pending balance; a full collection records the delivery as collected. There is no bank, as in 7.4: offers are paid with the coins carried in the backpack, and Gold (in crystal, platinum and gold coins), items and Antigas Coins are delivered to the depot of the character's town. The Market only answers inside a protection zone.
 
-O catálogo oferece filtro de itens próprios e os melhores preços das ofertas ativas por moeda. Esses valores representam as ofertas disponíveis, sem misturar Gold e Antigas Coins nem garantir que uma negociação será concluída naquele preço.
+The catalog has a filter for your own items and the best prices of the active offers per currency. These values show the offers available, never mix Gold and Antigas Coins and do not guarantee that a trade will close at that price.
 
-As ofertas representam tipo e quantidade de item. Equipamentos raros ou refinados são recusados, pois carregam atributos individuais que esse formato não preserva. Containers, fluid containers, portas, fields, splashes e itens com action id ou unique id também são recusados, porque não podem ser recriados só a partir do id e da quantidade. Wands e rods de combate são bloqueadas para novas ofertas; a fishing rod permanece disponível.
+Offers stand for an item type and an amount. Rare or refined equipment is refused, because it carries individual attributes this format does not keep. Containers, fluid containers, doors, fields, splashes and items with an action id or unique id are refused too, because they cannot be rebuilt from the id and the amount alone. Combat wands and rods are blocked for new offers; the fishing rod is still allowed.
 
-Cada personagem tem no máximo 15 ofertas ativas, e uma oferta reserva no máximo 100.000.000 de Gold ou 10.000 Antigas Coins. Quem tem Rookgaard como cidade (sem depot) fica com as entregas reservadas até chegar ao continente.
+Each character has at most 15 active offers, and an offer reserves at most 100,000,000 Gold or 10,000 Antigas Coins. A character whose town is Rookgaard (no depot) keeps the deliveries reserved until reaching the mainland.
 
-O cliente usa o módulo próprio [`game_market_antigas`](../client/modules/game_market_antigas/) (opcode 202); o `game_market` do OTClient usa o protocolo do Market oficial, que este servidor não tem. As moedas são o gold coin (3031, trocado em platinum 3035 e crystal 3043) e a Antigas Coin (5130). As tabelas `market_offers`, `market_claims`, `market_requests` e `market_history` estão em [`local/schema.sql`](../local/schema.sql).
+The client uses its own module [`game_market_antigas`](../client/modules/game_market_antigas/) (opcode 202); OTClient's `game_market` speaks the protocol of the official Market, which this server does not have. The currencies are the gold coin (3031, exchanged into platinum 3035 and crystal 3043) and the Antigas Coin (5130). The tables `market_offers`, `market_claims`, `market_requests` and `market_history` are in [`local/schema.sql`](../local/schema.sql).
 
-Referências: [`market.lua`](../data/custom/market/creature.lua) e [`economy.lua`](../data/custom/economy/lib.lua).
+References: [`market/creature.lua`](../data/custom/market/creature.lua) and [`economy/lib.lua`](../data/custom/economy/lib.lua).
+
+## Store
+
+The Store sells convenience, cosmetic and house items for premium points; nothing in it makes a character stronger. It opens from the client, only inside a protection zone.
+
+- **Points** belong to the account (`premium_points` in `accounts`). Using an Antigas Coin (5130) adds 1 point, and the Store's buy button opens the [site](https://tibia74.tech/coins.php). Antigas Coins are also a currency of the Market.
+- **Categories:** Premium Points (Antigas Ticket and Antigas Coin), Utilities (rope, shovel, pick, machete, scythe, fishing rod, bucket, watch, torches, farm and kitchen tools, parcel, label, letter and brown mushrooms), Backpacks (only the colour changes: they hold what the plain bag or backpack holds), Music and Toys, and House (pictures and the dustbin, blackboard, mailbox and home depot kits; see [houses and furniture](#houses-and-furniture)).
+- **Purchases** save the points and the item together, or neither. Without room or capacity for the item, nothing is charged. The window also shows the purchase history.
+
+Reference: [`store/creature.lua`](../data/custom/store/creature.lua).
+
+## Task board and Bounty Hunter
+
+A task board hangs in every depot (Thais, Carlin, Kazordoon, Ab'Dendriel, both depots of Venore, Edron, Darashia, Ankrahmun and Port Hope; in Ab'Dendriel it is a sign) and sparkles blue every 3 seconds. Using it opens the **Task board** window.
+
+- The board draws 3 hunting tasks for the character's level range: Novice (1 to 19), Adept (20 to 39), Expert (40 to 69) or Master (70 and up). Each task asks for 15 to 60 kills of one monster, and the task just finished is never drawn again right away.
+- Taking or dropping a task needs the character within 3 tiles of a board. There is one task at a time, and dropping it loses the progress.
+- Up to 3 tasks are paid per character per day. The day turns at 06:00 server time, with the server save.
+- The reward is paid on the last kill: gold worth 12% of the base experience of the monsters asked (rounded to 50), in coins to the bags, and experience worth 50% of it (rounded to 100). Coins that do not fit go to the depot of the home town.
+- The third task of the day adds a ring or amulet, drawn from a list per level range. It goes to the backpack, never straight to the ring or necklace slot, or to the depot when there is no room.
+- Each monster counts once, for the first character that has it as the task. A monster a town guard has hit does not count (see [city guards](#city-guards)).
+- The first task of the day also fills the gold seal of the [daily rewards](#daily-rewards).
+
+The **Bounty Hunter** tab of the same window shows the 9 biggest bounties on player killers, online or offline, with their outfit. Each unjustified kill takes 100 gold per level of the killer from the money they carry (as much as they have; there is no bank) and puts it on their head. Whoever kills them (last hit or most damage; a summon counts for its owner) collects the whole bounty into the backpack, and what does not fit goes to the depot; the server announces it to everyone. A character on the same connection as the wanted one cannot collect it, so the bounty stays. The gold only changes hands: no new gold is created.
+
+References: [`taskboard/lib.lua`](../data/custom/taskboard/lib.lua), [`bounty/lib.lua`](../data/custom/bounty/lib.lua) and [`bounty/creature.lua`](../data/custom/bounty/creature.lua).
+
+## Daily rewards
+
+A reward board hangs next to the task board in every depot. Each day it has three seals, claimed at the board (within 3 tiles), and each one pays its reward when claimed:
+
+| Level range | Bronze: come to a reward board | Silver: earn experience hunting | Gold: finish a task of the task board |
+| --- | --- | --- | --- |
+| Novice (1 to 19) | 30 gold coins and 3 brown mushrooms | 2,000 experience: 1 mana fluid and 50 gold coins | ultimate healing rune with 1 charge and 1 platinum coin |
+| Adept (20 to 39) | 50 gold coins and 5 brown mushrooms | 20,000 experience: 3 mana fluids and 1 platinum coin | ultimate healing rune with 2 charges and 3 platinum coins |
+| Expert (40 to 69) | 100 gold coins and 10 brown mushrooms | 60,000 experience: 5 mana fluids and 3 platinum coins | ultimate healing rune with 3 charges and 5 platinum coins |
+| Master (70 and up) | 2 platinum coins and 15 brown mushrooms | 150,000 experience: 8 mana fluids and 5 platinum coins | ultimate healing rune with 5 charges and 10 platinum coins |
+
+A day with the three seals claimed counts for the **weekly chest**. After 7 such days, not necessarily in a row, the chest gives 5, 10, 20 or 30 platinum coins by level range and a ring or amulet of the task board's list.
+
+- The level ranges and the day are the task board's: the day turns at 06:00 server time.
+- Each seal pays once a day per connection (IP): other characters and accounts on the same connection see it as claimed, so extra accounts cannot farm the board.
+- The board sparkles green only for characters that have a seal ready.
+- Rewards go to the bags; what does not fit goes to the depot.
+
+Reference: [`dailyrewards/lib.lua`](../data/custom/dailyrewards/lib.lua).
+
+## Houses and furniture
+
+Houses have no "!" commands. The right-click menu of a house door offers **Buy house** and **Leave house**, and the **Houses** window of the client lists the houses of each town with price, weekly rent, size, beds and owner.
+
+- **Buying:** stand within 5 tiles of a door of the house. The price is 400 gold per tile, paid with the money you carry, and it includes the first week. A character owns at most one house and needs a premium account (the official server makes every account premium with `freePremium = true`).
+- **Rent:** from the second week on, the weekly rent (a quarter of the monthly rent in `houses.xml`) is taken from the depot of the house's town. When it is missing, a warning letter arrives in that depot once a day, and after 7 warnings the house is freed. Paying clears the warnings.
+- **Moving out:** with Leave house, or when the house is lost, the items inside go to the owner's depot.
+- **Transfer:** the house changes owner when a house transfer document is traded.
+- Port Hope houses are not offered, because no ship or road reached the town in 7.4.
+
+The furniture shops of the towns sell furniture as light **kits**. A kit only becomes furniture inside a house, used by its owner or a subowner: lying on the floor it is built where it lies, and from a bag it is built on the tile the character faces. Kits never go on the floor outside a house, not even inside a bag lying on the street, and built furniture stays inside the house. The owner and subowners turn kit furniture back into its kit with **Wrap** on the right-click menu. Furniture that blocks the way must leave the doors free, and kits cannot go on stairs, holes or ladders. When the house changes hands, the kit furniture goes to the owner's depot as kits; furniture placed by the map stays with the house. The Store sells the dustbin, blackboard, mailbox and home depot kits; the home depot opens the depot of the house's town.
+
+References: [`houses/lib.lua`](../data/custom/houses/lib.lua), [`furniture/lib.lua`](../data/custom/furniture/lib.lua) and `House::transferToDepot` in [`src/house.cpp`](../src/house.cpp).
+
+## Tournament Camp and training grounds
+
+The Tournament Camp, north of Thais and west of the road to the north gate, has training dummies (Target Dummy, Sparring Dummy and Archery Target), three archery lanes and straw mats around a fire. Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia, Ankrahmun and Port Hope have a training ground with the same ring of straw mats, a flag and a sign, but no dummies, because the town guards attack every monster.
+
+- **Online,** the dummies only measure damage: they give no skill, never die and report every hit to the attacker ("Damage test" in the client).
+- **Offline,** skills are trained: use a straw mat, pick sword, axe, club, distance or magic level, and log out there. While the character is away, the picked skill and shielding advance at half the pace of hitting a monster every turn (magic level at half the mana the character would regenerate).
+- Offline training is paid from the **rest reserve**, which fills while you play: 1 hour for every 2 hours online, up to 12 hours. A new character starts with 2 hours.
+- You cannot rest right after attacking a player, with enemies around or with an empty reserve. Rests shorter than a minute are not reported; longer ones show the progress on login and in the Server Log.
+
+Reference: [`camp/lib.lua`](../data/custom/camp/lib.lua).
+
+## City guards
+
+The guards of the towns attack monsters that come into town, so monsters cannot be lured there. There are 11 guards from the original map (Rookgaard, Thais, Carlin, Ab'Dendriel, Edron, Port Hope and Kazordoon) and 7 City Guards added in Thais, Carlin and Venore; Darashia and Ankrahmun have none.
+
+- A guard hits the closest monster within 7 tiles east-west and 5 tiles north-south that it can see, every 2 seconds, for 15% to 25% of the monster's maximum health (at least 30).
+- Guards never attack players, player summons or NPCs, nor monsters on protection zones or monsters that spawn within 12 tiles of the guard (the ones that live there).
+- A monster a guard has hit was lured into town: it drops no loot and counts for no task, Bestiary entry or achievement.
+
+Reference: [`cityguards/lib.lua`](../data/custom/cityguards/lib.lua).
 
 ## Achievements
 
-As conquistas acompanham objetivos do personagem e guardam progresso e recompensas em storages persistentes. O servidor calcula os contadores, os marcos e os prêmios; o cliente exibe o progresso e solicita o resgate.
+Achievements follow goals of the character and keep their progress and rewards in persistent storages. The server counts the progress, the milestones and the prizes; the client shows the progress and asks for the reward.
 
-O painel destaca metas próximas e recompensas pendentes. Ao atingir uma meta, o direito ao prêmio fica registrado antes da tentativa de entrega. Se faltar capacidade ou espaço, a recompensa permanece pendente para resgate posterior. Repetir o pedido não entrega novamente um prêmio já recebido.
+The panel highlights goals that are close and rewards that are pending. When a goal is reached, the right to the prize is recorded before the delivery is tried. If capacity or room is missing, the reward stays pending to be claimed later. Asking again never delivers a prize already received.
 
-Referências: [`antigasAchievements.lua`](../data/custom/achievements/lib.lua) e [`achievements.lua`](../data/custom/achievements/creature.lua).
+References: [`achievements/lib.lua`](../data/custom/achievements/lib.lua) and [`achievements/creature.lua`](../data/custom/achievements/creature.lua).
 
 ## Bestiary
 
-O Bestiary mantém contadores de abates por monstro e personagem. Os dados são persistidos no servidor e enviados ao cliente para apresentação do catálogo e do progresso. Monstros invocados por jogadores não contam para esse progresso.
+The Bestiary keeps kill counters per monster and character. The data is kept on the server and sent to the client to show the catalog and the progress. Monsters summoned by players do not count.
 
-Cada Bestiary concluído concede um bônus permanente de **0,2% de experiência**. O servidor controla os contadores e o total de conclusões.
+Each completed Bestiary entry gives a permanent bonus of **0.2% experience**. The server controls the counters and the total of completed entries.
 
-No cliente, o Bestiary é uma aba da **Game Wiki** (botão Wiki do inventário), ao lado da Itempedia e do Hunting Guide. Os dados dessas abas são gerados dos arquivos do servidor por um script do mantenedor (fora do repositório): locais vêm de `spawns.xml`, loot dos monstros, atributos de `items.otb`/`items.xml` e compra e venda dos NPCs. Eles são refeitos depois de mudanças em spawns, monstros, itens ou NPCs.
+In the client, the Bestiary is a tab of the **Game Wiki** (Wiki button of the inventory), next to the Itempedia and the Hunting Guide. The data of these tabs is generated from the server files by a maintainer script (outside the repository): locations from `spawns.xml`, the monsters' loot, item attributes from `items.otb`/`items.xml` and what the NPCs buy and sell. It is generated again after changes to spawns, monsters, items or NPCs.
 
-Referências: [`antigasBestiary.lua`](../data/custom/bestiary/lib.lua) e [`bestiary.lua`](../data/custom/bestiary/creature.lua).
+References: [`bestiary/lib.lua`](../data/custom/bestiary/lib.lua) and [`bestiary/creature.lua`](../data/custom/bestiary/creature.lua).
 
-## Diário de quests
+## Quest journal
 
-O diário acompanha as descobertas do personagem. Listas, busca, filtros e detalhes incluem apenas quests conhecidas e etapas aceitas ou concluídas; o servidor filtra as respostas antes de enviá-las ao cliente.
+The journal follows what the character has discovered. Lists, search, filters and details only include known quests and steps that were accepted or finished; the server filters the answers before sending them to the client.
 
-O catálogo interpreta os estados existentes das quests. Uma missão sem sinal de início pode aparecer somente quando sua conclusão é registrada. As notas apresentam o progresso conhecido, e recompensas específicas são mostradas apenas quando os registros permitem identificar o item recebido.
+The catalog reads the existing states of the quests. A mission with no sign of a start may show up only once its end is recorded. The notes show the known progress, and specific rewards only show when the records tell which item was received.
 
-Esse diário organiza a informação para o jogador sem substituir os scripts originais de NPCs, missões e recompensas.
+The journal organizes the information for the player without replacing the original scripts of NPCs, missions and rewards.
 
-Referências: [`questJournal.lua`](../data/custom/questlog/journal.lua), [`questCatalog.lua`](../data/custom/questlog/catalog.lua) e [`questlog.lua`](../data/custom/questlog/creature.lua).
+References: [`questlog/journal.lua`](../data/custom/questlog/journal.lua), [`questlog/catalog.lua`](../data/custom/questlog/catalog.lua) and [`questlog/creature.lua`](../data/custom/questlog/creature.lua).
 
-## Raridade de equipamentos
+## Equipment rarity
 
-Equipamentos elegíveis do loot de monstros podem receber raridade e atributos adicionais. Há cinco tiers: **incomum, raro, épico, lendário e mítico**. A raridade pertence ao exemplar do item e acompanha sua persistência e transformações.
+Eligible equipment dropped by monsters can get a rarity and extra attributes. There are five tiers: **uncommon, rare, epic, legendary and mythic**. The rarity belongs to that copy of the item and stays with it when it is saved or transformed.
 
-O cliente utiliza bordas, cores e tooltips para apresentar os atributos. A identificação visual aparece no inventário, nos containers abertos e nos itens no chão. As integrações de comércio protegem itens com atributos individuais contra negociações que perderiam esses dados.
+The client uses borders, colors and tooltips to show the attributes. The visual marks show in the inventory, in open containers and on items on the floor. The trading systems protect items with individual attributes from trades that would lose that data.
 
-Consulte [raridade de equipamentos](item-rarity.md) para conhecer os pesos, bônus, itens elegíveis e detalhes da persistência.
+See [equipment rarity](item-rarity.md) for the weights, bonuses, eligible items and how it is saved.
 
 ## Loot
 
-O canal **Loot** abre ao entrar no jogo e pode ser reaberto na lista de canais. Cada morte gera uma mensagem para o dono do loot e os membros da party naquele momento. Os nomes dos itens usam a raridade de cada exemplar, permitindo cores diferentes para itens do mesmo tipo.
+The **Loot** channel opens when you log in and can be opened again from the channel list. Each kill sends a message to the owner of the loot and to the members of the party at that moment. Item names follow the rarity of each copy, so items of the same type can have different colors.
 
-Drops com raridade também geram um efeito e texto animado para os destinatários com o corpo visível. A cor do aviso corresponde à maior raridade encontrada.
+Drops with rarity also show an effect and animated text to the receivers who can see the corpse. The color of the notice matches the highest rarity found.
 
-Referências: [`loot.cpp`](../src/loot.cpp) e [`loot.lua`](../data/custom/loot/chatchannel.lua).
+References: [`src/loot.cpp`](../src/loot.cpp) and [`loot/chatchannel.lua`](../data/custom/loot/chatchannel.lua).
 
-## Baús de exploração
+## Exploration chests
 
-Cada região tem um baú escondido: Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun, Rookgaard e Port Hope. A cada início do servidor o baú de cada região é sorteado entre alguns esconderijos possíveis, em cantos fora do caminho e longe de casas e áreas protegidas.
+Each region has a hidden chest: Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun, Rookgaard and Port Hope. Every time the server starts, the chest of each region is placed at one of a few possible hiding spots, in corners off the beaten path and away from houses and protected areas.
 
-Ao abrir um baú, o jogador escolhe um de três prêmios na janela **Exploration**:
+When opening a chest, the player picks one of three prizes in the **Exploration** window:
 
-- **Ouro:** 0,4% da experiência total do personagem.
-- **Mana:** +0,2% de mana máxima e regeneração extra de mana.
-- **Vida:** +0,3% de vida máxima e regeneração extra de vida.
+- **Gold:** 0.4% of the character's total experience.
+- **Mana:** +0.2% maximum mana and extra mana regeneration.
+- **Life:** +0.3% maximum health and extra health regeneration.
 
-Cada baú só pode ser pego uma vez por personagem, e os bônus de atributo continuam valendo depois de sair e entrar de novo. A janela mostra quantas regiões o personagem já explorou. A equipe vê a lista dos baús do boot atual com o comando `/chests`.
+Each chest can be taken only once per character, and the attribute bonuses stay after logging out and in again. The window shows how many regions the character has explored. The staff sees the list of chests of the current boot with the `/chests` command.
 
-Referências: [`explorationChests.lua`](../data/custom/exploration/lib.lua), [`exploration_chest.lua`](../data/custom/exploration/action.lua) e o módulo do cliente [`game_exploration`](../client/modules/game_exploration/).
+References: [`exploration/lib.lua`](../data/custom/exploration/lib.lua), [`exploration/action.lua`](../data/custom/exploration/action.lua) and the client module [`game_exploration`](../client/modules/game_exploration/).
 
-## Luz e tochas
+## Light and torches
 
-A luz do jogo fica sempre ligada no cliente, como no 7.4: a opção de desligar as luzes e o ajuste de luz ambiente foram travados, então lugares escuros continuam escuros. Para compensar, as tochas acesas duram o dobro do tempo original.
+The game light is always on in the client, as in 7.4: the options to turn the lights off and to change the ambient light are locked, so dark places stay dark. To make up for it, lit torches last twice as long as the original ones.
 
-O terminal Lua do cliente (Ctrl+T) só abre para contas da equipe.
+The client's Lua terminal (Ctrl+T) only opens for staff accounts.
 
-Referências: [`options.lua`](../client/modules/client_options/options.lua), [`terminal.lua`](../client/modules/client_terminal/terminal.lua) e os tempos das tochas em `data/items/items.xml` (atributo `duration`).
+References: [`options.lua`](../client/modules/client_options/options.lua), [`terminal.lua`](../client/modules/client_terminal/terminal.lua) and the torch times in `data/items/items.xml` (the `duration` attribute).
 
-## Janela de Skills
+## Skills window
 
-As barras de progresso das skills usam um trilho escuro discreto, sem contorno preto, e ficam vazias em 0%. A janela também mostra o tempo restante de comida na linha Food.
+The skill progress bars use a discreet dark track, without a black outline, and stay empty at 0%. The window also shows the food time left on the Food line.
 
-Referências: [`skills.otui`](../client/modules/game_skills/skills.otui) e [`skills.lua`](../client/modules/game_skills/skills.lua).
+References: [`skills.otui`](../client/modules/game_skills/skills.otui) and [`skills.lua`](../client/modules/game_skills/skills.lua).
 
-## Detecção de bots
+## Bot detection
 
-O servidor acompanha padrões de jogo automatizado e avisa a equipe quando um personagem parece usar bot. Nenhuma punição é automática: a decisão fica com a equipe. Os critérios não são documentados publicamente.
+The server watches for patterns of automated play and warns the staff when a character seems to use a bot. No punishment is automatic: the staff decides. The criteria are not documented publicly.
 
-O launcher oficial participa com o **Guardian**. Antes de abrir o jogo ele confere os arquivos do cliente com a lista assinada da versão (`client.files.json`), procura programas de bot conhecidos e pede ao servidor um token de sessão, que o cliente apresenta ao entrar e que o launcher renova a cada minuto. Quem entra sem o launcher, fecha o launcher durante o jogo ou joga com arquivos alterados soma pontos no mesmo alerta para a equipe. O launcher roda no computador do jogador e pode ser burlado, por isso o servidor nunca confia só nele; `requireLauncher` em [`guardian.lua`](../data/custom/guardian/lib.lua) permite recusar quem entra sem o launcher.
+The official launcher takes part with the **Guardian**. Before opening the game it checks the client files against the signed list of the version (`client.files.json`), looks for known bot programs and asks the server for a session token, which the client presents when logging in and the launcher renews every minute. Logging in without the launcher, closing the launcher during the game or playing with changed files adds points to the same staff alert. The launcher runs on the player's computer and can be bypassed, so the server never trusts it alone; `requireLauncher` in [`guardian/lib.lua`](../data/custom/guardian/lib.lua) can refuse logins without the launcher.
 
-## Combate e conteúdo legado
+## Combat and legacy content
 
-As [fórmulas de combate](combat-formulas.md) descrevem os cálculos do núcleo e seus pontos de integração. Scripts de magias e definições de monstros podem estabelecer valores específicos.
+The [combat formulas](combat-formulas.md) describe the calculations of the core and where they plug in. Spell scripts and monster definitions can set their own values.
 
-Os sistemas Tusker (NPCs, tarefas e comando `!tasks`), o bounty hunter antigo por comando (`!hunt`; a aba Bounty Hunter do mural de tasks é outro sistema), coleta automática customizada de frascos vazios (`!vial`) e chance legada de dano crítico foram retirados. O uso normal de frascos e os diálogos dos NPCs para comprar, usar ou vender vials permanecem disponíveis.
+The Tusker systems (NPCs, tasks and the `!tasks` command), the old bounty hunter by command (`!hunt`; the Bounty Hunter tab of the task board is another system), the custom automatic collection of empty vials (`!vial`) and the legacy critical damage chance were removed. Using vials as usual and the NPC dialogs to buy, use or sell vials are still available.
 
-[`src/tasks.cpp`](../src/tasks.cpp) implementa a infraestrutura interna de filas do servidor e não depende do sistema de tarefas dos NPCs.
+[`src/tasks.cpp`](../src/tasks.cpp) implements the server's internal task queues and does not depend on the NPC task system.
 
-## Retirado em 18/12/2026
+## Removed on December 18, 2026
 
-Uma varredura cruzou o que o servidor carrega (XML, `dofile`, C++, banco e cliente) com o que existe no repositório. Saiu o que nada usava:
+A sweep crossed what the server loads (XML, `dofile`, C++, database and client) with what exists in the repository. What nothing used was removed:
 
-- **Montarias:** o 7.4 não tem. Saíram `mounts.xml`, `src/mounts.*` e o código de montar. O protocolo do cliente continua pedindo o campo, então o servidor manda sempre "sem montaria".
-- **Janelas modais** (`ModalWindow`): nenhum script abria. O treino offline do Tournament Camp usa a janela própria do opcode 141.
-- **Guerra de guildas:** sem comando nem tabela usada. As guildas continuam.
-- **Shared experience:** o servidor já não dividia experiência (ver [compatibilidade](classic-74-compatibility.md)); saíram a opção do menu, que só trocava o ícone, e o código.
-- **Magias de gelo:** Ice Strike, Avalanche Rune e Icicle Rune estavam desligadas (são do Tibia 8.1).
-- **`data/sql/`:** as migrações antigas do Market. As quatro tabelas e o índice já estão em `local/schema.sql`.
-- **Banco:** o `local/schema.sql` não cria mais as colunas `lookmount`, `ridingmount`, `offlinetraining_time`, `offlinetraining_skill` e `online_time` de `players` nem as tabelas `guild_invites`, `guild_wars` e `guildwar_kills`. Um banco que já existe não precisa mudar nada.
-- **Código morto:** 24 funções Lua antigas que nenhum script chamava (`doCreateItem`, `doPlayerAddItem`, `getWorldLight`, `saveServer`...), cerca de 30 funções C++ sem chamada, `data/lib/core/teleport.lua`, `Player:conjureItem`, `weatherConfig` e uma imagem sem uso do cliente.
+- **Mounts:** 7.4 has none. `mounts.xml`, `src/mounts.*` and the mounting code were removed. The client protocol still asks for the field, so the server always sends "no mount".
+- **Modal windows** (`ModalWindow`): no script opened one. The offline training of the Tournament Camp uses its own window on opcode 141.
+- **Guild wars:** no command or table used them. Guilds stay.
+- **Shared experience:** the server already did not split experience (see [compatibility](classic-74-compatibility.md)); the menu option, which only changed the icon, and the code were removed.
+- **Ice spells:** Ice Strike, Avalanche Rune and Icicle Rune were turned off (they are from Tibia 8.1).
+- **`data/sql/`:** the old Market migrations. The four tables and the index are already in `local/schema.sql`.
+- **Database:** `local/schema.sql` no longer creates the `lookmount`, `ridingmount`, `offlinetraining_time`, `offlinetraining_skill` and `online_time` columns of `players`, nor the `guild_invites`, `guild_wars` and `guildwar_kills` tables. An existing database does not need any change.
+- **Dead code:** 24 old Lua functions no script called (`doCreateItem`, `doPlayerAddItem`, `getWorldLight`, `saveServer`...), about 30 C++ functions without a caller, `data/lib/core/teleport.lua`, `Player:conjureItem`, `weatherConfig` and an unused client image.
 
-Ficam de propósito, mesmo sem uso hoje:
+Kept on purpose, even though nothing uses them today:
 
-- Os métodos da API Lua do TFS (`Player`, `Item`, `Creature`...) que nenhum script chama: são a caixa de ferramentas para scripts novos.
-- Os monstros só de GM (Apocalypse, Ferumbras, Infernatil, Morgaroth, Gamemaster, Mimic), sem spawn no mapa, para eventos.
-- O pacote local com Docker (`local/compose.yaml`, `local/Tibia74-Local.exe` e o `.dockerignore` da raiz, que também serve aos builds da VPS), usado pela release de teste.
+- The TFS Lua API methods (`Player`, `Item`, `Creature`...) that no script calls: they are the toolbox for new scripts.
+- The GM-only monsters (Apocalypse, Ferumbras, Infernatil, Morgaroth, Gamemaster, Mimic), with no spawn on the map, for events.
+- The local package with Docker (`local/compose.yaml`, `local/Tibia74-Local.exe` and the `.dockerignore` in the root, which also serves the VPS builds), used by the test release.

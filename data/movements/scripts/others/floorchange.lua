@@ -72,6 +72,44 @@ local list = {
 	[2198] = {x = -1, y = 1, z = -1},
 }
 
+-- Holes that were grass-rimmed ramps (600/601/604/605) in the middle of rock or
+-- cave floor now use the plain cave hole (385) or a trapdoor (369) on wooden
+-- floor. These items go straight down, but the stairs below these spots expect
+-- the player one tile to the side, so keep the old landing tile here.
+local positionOverride = {
+	["33074,32169,3"] = {x = -1, y = 0, z = 1},
+	["33076,32169,3"] = {x = 1, y = 0, z = 1},
+	["33216,31756,6"] = {x = -1, y = 0, z = 1},
+	["33241,31767,6"] = {x = 1, y = 0, z = 1},
+	["32536,31772,6"] = {x = -1, y = 0, z = 1},
+	["32251,32138,6"] = {x = -1, y = 0, z = 1},
+	["31980,32194,6"] = {x = 1, y = 0, z = 1},
+	["31992,32226,6"] = {x = 1, y = 0, z = 1},
+	["32026,32246,6"] = {x = 1, y = 0, z = 1},
+	["31998,31570,7"] = {x = -1, y = 0, z = 1},
+	["33099,31699,7"] = {x = -1, y = 0, z = 1},
+	["32695,31846,7"] = {x = -1, y = 0, z = 1},
+	["32831,31876,7"] = {x = 1, y = 0, z = 1},
+	["33173,31900,7"] = {x = 1, y = 0, z = 1},
+	["32544,31907,7"] = {x = -1, y = 0, z = 1},
+	["32532,31912,7"] = {x = -1, y = 0, z = 1},
+	["32540,31941,7"] = {x = -1, y = 0, z = 1},
+	["32519,31965,7"] = {x = -1, y = 0, z = 1},
+	["32764,31972,7"] = {x = 1, y = 0, z = 1},
+	["32495,31974,7"] = {x = -1, y = 0, z = 1},
+	["32549,31987,7"] = {x = -1, y = 0, z = 1},
+	["32865,32006,7"] = {x = -1, y = 0, z = 1},
+	["32779,32147,7"] = {x = -1, y = 0, z = 1},
+	["32804,32148,7"] = {x = 1, y = 0, z = 1},
+	["32146,32207,7"] = {x = -1, y = 0, z = 1},
+	["32597,32066,8"] = {x = 1, y = 0, z = 1},
+}
+
+local function getEntry(item)
+	local pos = item:getPosition()
+	return positionOverride[pos.x .. "," .. pos.y .. "," .. pos.z] or list[item:getId()]
+end
+
 -- A few stairs/holes of the base map lead into solid rock or to no tile at all
 -- (e.g. 33297,32279,11 and 33297,32285,11). teleportTo ignores blocking, so the
 -- player ended up stuck inside the rock. Only use the stairs when the other side
@@ -82,7 +120,7 @@ local function canLand(pos)
 end
 
 function onStepIn(creature, item, position, fromPosition)
-	local entry = list[item:getId()]
+	local entry = getEntry(item)
 	local relPos = item:getPosition():moveRel(entry.x, entry.y, entry.z)
 	if not canLand(relPos) then
 		-- Global (this script is loaded once per item id): two broken stairs side by
@@ -116,7 +154,7 @@ end
 
 function onAddItem(item, tileitem, position)
 	if tileitem:getId() ~= 293 and tileitem:getId() ~= 475 and tileitem:getId() ~= 476 and tileitem:getId() ~= 1066 then
-		local entry = list[tileitem:getId()]
+		local entry = getEntry(tileitem)
 		local relPos = tileitem:getPosition():moveRel(entry.x, entry.y, entry.z)
 		if canLand(relPos) then
 			item:moveTo(relPos)

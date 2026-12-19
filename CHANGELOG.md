@@ -1,8 +1,14 @@
-# Histórico de mudanças
+# Changelog
 
-As mudanças de cada dia de trabalho, da mais recente para a mais antiga. As notícias para jogadores também aparecem no [site](https://tibia74.tech/).
+The changes of each work day, newest first. Player news also appears on the [site](https://tibia74.tech/). Entries up to December 18, 2026 are in Portuguese.
 
-## No servidor oficial
+## On the official server
+
+### 2026-12-19
+
+- **Paralyze on immune monsters:** the Paralyze rune respects monster immunity again, as in 7.4: Demon, Dragon Lord, Hydra, Behemoth and the other immune monsters no longer slow down (a Demon dropped from 240 to 48 speed). The same goes for drunk and illusion on immune creatures.
+- **One shield at a time:** as in 7.4, you can no longer wear two shields at once (the rarity bonuses of both added up); the second one is refused with "You may use only one shield.". A shield with a weapon works as before.
+- **Cave holes:** holes and ramps inside caves no longer show a square of grass around them (26 fixed); they still lead to the same place.
 
 ### 2026-12-18
 
