@@ -132,7 +132,7 @@ Reference: [`camp/lib.lua`](../data/custom/camp/lib.lua).
 
 The guards of the towns attack monsters that come into town, so monsters cannot be lured there. There are 11 guards from the original map (Rookgaard, Thais, Carlin, Ab'Dendriel, Edron, Port Hope and Kazordoon) and 7 City Guards added in Thais, Carlin and Venore; Darashia and Ankrahmun have none.
 
-- A guard hits the closest monster within 7 tiles east-west and 5 tiles north-south that it can see, every 2 seconds, for 15% to 25% of the monster's maximum health (at least 30).
+- A guard hits the closest monster within 7 tiles east-west and 5 tiles north-south that it can see, every 2 seconds, for 3% to 5% of the monster's maximum health (at least 10), ignoring armor.
 - Guards never attack players, player summons or NPCs, nor monsters on protection zones or monsters that spawn within 12 tiles of the guard (the ones that live there).
 - A monster a guard has hit was lured into town: it drops no loot and counts for no task, Bestiary entry or achievement.
 

@@ -7,9 +7,9 @@
 CITY_GUARD_RANGE_X = 7
 CITY_GUARD_RANGE_Y = 5
 CITY_GUARD_NATIVE_RADIUS = 12
-CITY_GUARD_DAMAGE_MIN = 15 -- % da vida maxima do monstro por golpe
-CITY_GUARD_DAMAGE_MAX = 25
-CITY_GUARD_DAMAGE_FLOOR = 30 -- dano minimo por golpe
+CITY_GUARD_DAMAGE_MIN = 3 -- % da vida maxima do monstro por golpe
+CITY_GUARD_DAMAGE_MAX = 5
+CITY_GUARD_DAMAGE_FLOOR = 10 -- dano minimo por golpe
 CITY_GUARD_SHOUT_COOLDOWN = 20 -- segundos entre falas de cada guarda
 
 -- Guardas que defendem cidades: nome do NPC e a posicao de casa (Home do .npc).
@@ -134,7 +134,15 @@ local function strike(npc, monster, state)
 	end
 	monster:registerEvent("CityGuardKill")
 	CityGuards.struck[monster:getId()] = true
-	doTargetCombatHealth(npc, monster, COMBAT_PHYSICALDAMAGE, -low, -high, CONST_ME_DRAWBLOOD)
+	-- COMBAT_UNDEFINEDDAMAGE ignora a armadura (com golpes de 10 a 13, um cyclops de
+	-- armor 17 quase nao perdia vida) e ainda credita o dano ao guarda. Esse tipo
+	-- nao mostra o numero do dano, entao ele e mostrado aqui.
+	local before = monster:getHealth()
+	doTargetCombatHealth(npc, monster, COMBAT_UNDEFINEDDAMAGE, -low, -high, CONST_ME_DRAWBLOOD)
+	local dealt = before - math.max(0, monster:getHealth())
+	if dealt > 0 then
+		Game.sendAnimatedText(tostring(dealt), to, TEXTCOLOR_RED)
+	end
 
 	local now = os.time()
 	if state.target ~= monster:getId() and (state.shout or 0) + CITY_GUARD_SHOUT_COOLDOWN <= now then
