@@ -1579,6 +1579,7 @@ void LuaScriptInterface::registerFunctions()
 
 	registerMethod("Game", "getSpectators", LuaScriptInterface::luaGameGetSpectators);
 	registerMethod("Game", "getPlayers", LuaScriptInterface::luaGameGetPlayers);
+	registerMethod("Game", "loadGuild", LuaScriptInterface::luaGameLoadGuild);
 	registerMethod("Game", "loadMap", LuaScriptInterface::luaGameLoadMap);
 	registerMethod("Game", "sendAnimatedText", LuaScriptInterface::luaGameSendAnimatedText);
 
@@ -2039,6 +2040,8 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Guild", "addRank", LuaScriptInterface::luaGuildAddRank);
 	registerMethod("Guild", "getRankById", LuaScriptInterface::luaGuildGetRankById);
 	registerMethod("Guild", "getRankByLevel", LuaScriptInterface::luaGuildGetRankByLevel);
+	registerMethod("Guild", "getLevel", LuaScriptInterface::luaGuildGetLevel);
+	registerMethod("Guild", "setLevel", LuaScriptInterface::luaGuildSetLevel);
 
 	// Group
 	registerClass("Group", "", LuaScriptInterface::luaGroupCreate);
@@ -8733,6 +8736,65 @@ int LuaScriptInterface::luaGuildGetRankByLevel(lua_State* L)
 		setField(L, "id", rank->id);
 		setField(L, "name", rank->name);
 		setField(L, "level", rank->level);
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaGuildGetLevel(lua_State* L)
+{
+	// guild:getLevel()
+	const Guild* guild = getUserdata<const Guild>(L, 1);
+	if (guild) {
+		lua_pushnumber(L, guild->getLevel());
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaGuildSetLevel(lua_State* L)
+{
+	// guild:setLevel(level)
+	Guild* guild = getUserdata<Guild>(L, 1);
+	if (guild) {
+		guild->setLevel(static_cast<uint8_t>(std::max<int32_t>(1, std::min<int32_t>(40, getNumber<int32_t>(L, 2)))));
+		pushBoolean(L, true);
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaGameLoadGuild(lua_State* L)
+{
+	// Game.loadGuild(id): the guild object, read from the database when no member
+	// has logged in yet (a guild that was just founded, or with everyone offline).
+	uint32_t id = getNumber<uint32_t>(L, 1);
+	Guild* guild = g_game.getGuild(id);
+	if (!guild) {
+		Database* db = Database::getInstance();
+		std::ostringstream query;
+		query << "SELECT `name` FROM `guilds` WHERE `id` = " << id;
+		DBResult_ptr result = db->storeQuery(query.str());
+		if (result) {
+			guild = new Guild(id, result->getString("name"));
+			g_game.addGuild(guild);
+
+			query.str(std::string());
+			query << "SELECT `id`, `name`, `level` FROM `guild_ranks` WHERE `guild_id` = " << id;
+			if ((result = db->storeQuery(query.str()))) {
+				do {
+					guild->addRank(result->getNumber<uint32_t>("id"), result->getString("name"), result->getNumber<uint16_t>("level"));
+				} while (result->next());
+			}
+		}
+	}
+
+	if (guild) {
+		pushUserdata<Guild>(L, guild);
+		setMetatable(L, -1, "Guild");
 	} else {
 		lua_pushnil(L);
 	}

@@ -2010,10 +2010,31 @@ void Monster::updateLookDirection()
 	}
 }
 
-void Monster::dropLoot(Container* corpse, Creature*)
+void Monster::dropLoot(Container* corpse, Creature* lastHitCreature)
 {
 	if (corpse && lootDrop) {
 		mType->createLoot(corpse);
+
+		// Guild level 28 (Quartermaster): +3% gold in the loot of the member's kills.
+		Player* killer = lastHitCreature ? lastHitCreature->getPlayer() : nullptr;
+		if (!killer && lastHitCreature && lastHitCreature->getMaster()) {
+			killer = lastHitCreature->getMaster()->getPlayer();
+		}
+		if (killer && killer->getGuildBonusLevel() >= 28) {
+			for (Item* item : corpse->getItemList()) {
+				if (item->getID() != 3031) {
+					continue;
+				}
+				const uint32_t scaled = item->getItemCount() * 3u;
+				uint32_t extra = scaled / 100;
+				if (static_cast<uint32_t>(uniform_random(0, 99)) < scaled % 100) {
+					++extra;
+				}
+				if (extra > 0) {
+					item->setItemCount(static_cast<uint8_t>(std::min<uint32_t>(100, item->getItemCount() + extra)));
+				}
+			}
+		}
 	}
 }
 

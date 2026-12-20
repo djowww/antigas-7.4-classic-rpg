@@ -73,6 +73,7 @@ local function deed(key, name, title, items)
   return {prefix='deed_' .. key .. '_', name=name, short=name, title=title, items=items}
 end
 local function count(text) return function(target) return string.format(text, commas(target)) end end
+local function fixed(text) return function() return text end end
 local deeds = {
   deed('wayfarer', 'Wayfarer', count('Visit the temple of %s towns'), {'Ankh'}),
   deed('oldSalt', 'Old Salt', count('Arrive by boat or carpet at %s ports'), {'Bottle'}),
@@ -99,11 +100,147 @@ local deeds = {
   deed('ironWill', 'Iron Will', count('Train %s hours offline'), {'Elven amulet'}),
   deed('sharedSpoils', 'Shared Spoils', count('Defeat %s monsters in a party of the four vocations'), {'Present'}),
   deed('angler', 'Patient Angler', count('Catch %s fish'), {'Fishing rod'}),
+-- Rooms IV to XII: one trophy each (deeds 25-132 of the server).
+  -- Hall IV: common prey of the Bestiary
+  deed('slayRat', 'Rat Catcher', count('Rat: %s kills in the Bestiary'), {'Cheese'}),
+  deed('slayRotworm', 'Worm Turner', count('Rotworm: %s kills in the Bestiary'), {'Big Bone'}),
+  deed('slayTroll', 'Troll Bane', count('Troll: %s kills in the Bestiary'), {'Studded Club'}),
+  deed('slayWolf', 'Wolf Hunter', count('Wolf: %s kills in the Bestiary'), {'Wolf Tooth Chain'}),
+  deed('slayBear', 'Bear Wrestler', count('Bear: %s kills in the Bestiary'), {'Ham'}),
+  deed('slayOrc', 'Orc Breaker', count('Orc: %s kills in the Bestiary'), {'Orc Trophy'}),
+  deed('slayMinotaur', 'Minotaur Hunter', count('Minotaur: %s kills in the Bestiary'), {'Minotaur Trophy'}),
+  deed('slayDwarf', 'Dwarf Smasher', count('Dwarf: %s kills in the Bestiary'), {'Dwarven Helmet'}),
+  deed('slayElf', 'Elf Stalker', count('Elf: %s kills in the Bestiary'), {'Serpent Sword'}),
+  deed('slayAmazon', 'Amazon Slayer', count('Amazon: %s kills in the Bestiary'), {'Sabre'}),
+  deed('slayCyclops', 'Cyclops Hunter', count('Cyclops: %s kills in the Bestiary'), {'Cyclops Trophy'}),
+  deed('slaySkeleton', 'Bone Breaker', count('Skeleton: %s kills in the Bestiary'), {'Bone'}),
+  -- Hall V: dwellers of tombs and dungeons
+  deed('slayGhoul', 'Ghoul Burner', count('Ghoul: %s kills in the Bestiary'), {'Torch'}),
+  deed('slayMummy', 'Tomb Raider', count('Mummy: %s kills in the Bestiary'), {'Scarab Coin'}),
+  deed('slayScarab', 'Scarab Crusher', count('Scarab: %s kills in the Bestiary'), {'Scarab Amulet'}),
+  deed('slayDemonSkeleton', 'Grave Keeper', count('Demon Skeleton: %s kills in the Bestiary'), {'Bone Shield'}),
+  deed('slayBonebeast', 'Bonebeast Breaker', count('Bonebeast: %s kills in the Bestiary'), {'Bone Club'}),
+  deed('slayVampire', 'Vampire Hunter', count('Vampire: %s kills in the Bestiary'), {'Garlic Necklace'}),
+  deed('slayStoneGolem', 'Golem Breaker', count('Stone Golem: %s kills in the Bestiary'), {'Stone Skin Amulet'}),
+  deed('slayBeholder', 'Eye Gouger', count('Beholder: %s kills in the Bestiary'), {'Beholder Shield'}),
+  deed('slayNecromancer', 'Necromancer Hunter', count('Necromancer: %s kills in the Bestiary'), {'Candlestick'}),
+  deed('slayBanshee', 'Banshee Silencer', count('Banshee: %s kills in the Bestiary'), {'Mirror'}),
+  deed('slayOrcBerserker', 'Berserker Tamer', count('Orc Berserker: %s kills in the Bestiary'), {'Battle Shield'}),
+  deed('slayDwarfGuard', 'Guard Breaker', count('Dwarf Guard: %s kills in the Bestiary'), {'Dwarven Shield'}),
+  -- Hall VI: legendary prey
+  deed('slayDragon', 'Dragon Slayer', count('Dragon: %s kills in the Bestiary'), {'Dragon Shield'}),
+  deed('slayDragonLord', 'Dragon Lord Slayer', count('Dragon Lord: %s kills in the Bestiary'), {'Dragon Scale Mail'}),
+  deed('slayGiantSpider', 'Spider Bane', count('Giant Spider: %s kills in the Bestiary'), {'Knight Legs'}),
+  deed('slayBehemoth', 'Behemoth Hunter', count('Behemoth: %s kills in the Bestiary'), {'Behemoth Trophy'}),
+  deed('slayHydra', 'Hydra Tamer', count('Hydra: %s kills in the Bestiary'), {'Ring of Healing'}),
+  deed('slayWarlock', 'Warlock Bane', count('Warlock: %s kills in the Bestiary'), {'Mind Stone'}),
+  deed('slayBlackKnight', 'Black Knight\'s End', count('Black Knight: %s kills in the Bestiary'), {'Dark Helmet'}),
+  deed('slayHero', 'Hero Hunter', count('Hero: %s kills in the Bestiary'), {'Crown Shield'}),
+  deed('slayLich', 'Lich Bane', count('Lich: %s kills in the Bestiary'), {'Blue Robe'}),
+  deed('slaySerpentSpawn', 'Serpent Spawn Slayer', count('Serpent Spawn: %s kills in the Bestiary'), {'Royal Helmet'}),
+  deed('slayNightmare', 'Nightmare\'s End', count('Nightmare: %s kills in the Bestiary'), {'Ancient Rune'}),
+  deed('slayAncientScarab', 'Scarab Lord', count('Ancient Scarab: %s kills in the Bestiary'), {'Holy Scarab'}),
+  -- Hall VII: raids and invasions
+  deed('raidOrshabaal', 'Orshabaal Repelled', fixed('Defeat a demon of Orshabaal\'s raid on Edron'), {'Demon Shield'}),
+  deed('raidDemodras', 'Demodras Felled', fixed('Defeat a raider of Demodras near Port Hope'), {'Dragon Lance'}),
+  deed('raidDharalion', 'Dharalion\'s Fall', fixed('Defeat a raider of Dharalion in Shadowthorn'), {'Holy Falcon'}),
+  deed('raidNecropolis', 'Necropolis Watch', fixed('Defeat a raider of the Necropolis beholders'), {'Strange Symbol'}),
+  deed('raidMinoGeneral', 'General\'s Defeat', fixed('Defeat a raider of the minotaur general of Mintwallin'), {'Horned Helmet'}),
+  deed('raidDrefia', 'Drefia Cleansed', fixed('Defeat a raider of the necromancers of Drefia'), {'Candelabrum'}),
+  deed('raidSpiderPlague', 'Spider Plague', fixed('Defeat a raider of the spider plague of Kazordoon'), {'Machete'}),
+  deed('raidUndead', 'Undead Tide', fixed('Defeat a raider of the undead invasion of Darashia'), {'Blessed Ankh'}),
+  deed('raidScarabs', 'Scarab Swarm', fixed('Defeat a raider of the scarab invasion of Ankrahmun'), {'Sandals'}),
+  deed('raidThaisOrcs', 'Defender of Thais', fixed('Defeat a raider of the orc invasion of Thais'), {'Battle Hammer'}),
+  deed('raidCarlinOrcs', 'Defender of Carlin', fixed('Defeat a raider of the orcs at the tower of Carlin'), {'Viking Helmet'}),
+  deed('raidYetis', 'Yeti Hunter', fixed('Defeat a raider of the yetis of Folda'), {'Football'}),
+  -- Hall VIII: stories of the world
+  deed('qBlueDjinn', 'Friend of the Marid', fixed('Complete the missions of the Marid'), {'Mystic Turban'}),
+  deed('qGreenDjinn', 'Friend of the Efreet', fixed('Complete the missions of the Efreet'), {'Green Gem'}),
+  deed('qApeCity', 'Friend of the Apes', fixed('Complete the missions of Hairycles in Banuta'), {'Banana'}),
+  deed('qBanshee', 'The Banshee\'s Trial', fixed('Complete the Banshee Quest'), {'Wedding Ring'}),
+  deed('qExplorers', 'Explorer Society', fixed('Complete the missions of the Explorer Society'), {'Telescope'}),
+  deed('qErrands', 'Explorer\'s Errands', fixed('Deliver the giant smithhammer and Ratha\'s skull'), {'Giant Smithhammer'}),
+  deed('qOldDragon', 'The Old Dragon', fixed('Help the old dragon'), {'White Mushroom'}),
+  deed('qPostman', 'Archpostman', fixed('Become an archpostman'), {'Present'}),
+  deed('qWhiteRaven', 'White Raven Monastery', fixed('Return Brother Fugio\'s diary'), {'Red Robe'}),
+  deed('qWindtrouser', 'Windtrouser\'s Friend', fixed('Gain the friendship of Windtrouser'), {'Green Tunic'}),
+  deed('qSamBackpack', 'Sam\'s Old Backpack', fixed('Return Sam\'s old backpack and the dwarven armor'), {'Dwarven Armor'}),
+  deed('qParadoxClues', 'The Tale of Hugo', fixed('Follow the four clues of the tale of Hugo'), {'Wooden Doll'}),
+  -- Hall IX: famous treasures
+  deed('tDemonHelmet', 'Demon Helmet', fixed('Open the chest of the Demon Helmet'), {'Demon Helmet'}),
+  deed('tBanshee', 'Banshee\'s Reward', fixed('Open a reward chest of the Banshee Quest'), {'Stealth Ring'}),
+  deed('tAncientHelmet', 'Helmet of the Ancients', fixed('Open the seven chests of the Helmet of the Ancients'), {'Helmet of the Ancients'}),
+  deed('tOrcFortress', 'Orc Fortress', fixed('Open a treasure chest of the Orc Fortress'), {'Fire Sword'}),
+  deed('tBlackKnight', 'Black Knight\'s Treasure', fixed('Open a chest of the Black Knight'), {'Crown Armor'}),
+  deed('tNobleArmor', 'Noble Armor', fixed('Open a chest of the Noble Armor quest'), {'Noble Armor'}),
+  deed('tDevilHelmet', 'Devil Helmet', fixed('Open a chest of the Devil Helmet quest'), {'Devil Helmet'}),
+  deed('tDesertDungeon', 'Desert Dungeon', fixed('Open the chest of the Desert Dungeon'), {'Time Ring'}),
+  deed('tMedusa', 'Medusa Shield', fixed('Open the chest of the Medusa Shield'), {'Medusa Shield'}),
+  deed('tCrusader', 'Crusader Helmet', fixed('Open the chest of the Crusader Helmet'), {'Crusader Helmet'}),
+  deed('tNaginata', 'Naginata', fixed('Open the chest of the Naginata'), {'Naginata'}),
+  deed('tParadox', 'Paradox Tower', fixed('Open a reward chest of the Paradox Tower'), {'Might Ring'}),
+  -- Hall X: quest chests of every region
+  deed('cRookgaard', 'Rookgaard Secrets', count('Open %s quest chests near rookgaard'), {'Copper Key'}),
+  deed('cThais', 'Thais Hoard', count('Open %s quest chests near thais'), {'Silver Key'}),
+  deed('cCarlin', 'Carlin Cache', count('Open %s quest chests near carlin'), {'Bone Key'}),
+  deed('cKazordoon', 'Kazordoon Vaults', count('Open %s quest chests near kazordoon'), {'Golden Mug'}),
+  deed('cAbDendriel', 'Ab\'Dendriel Stash', count('Open %s quest chests near ab\'dendriel'), {'Teddy Bear'}),
+  deed('cVenore', 'Venore Coffers', count('Open %s quest chests near venore'), {'Crystal Necklace'}),
+  deed('cEdron', 'Edron Relics', count('Open %s quest chests near edron'), {'Protection Amulet'}),
+  deed('cDarashia', 'Darashia Sands', count('Open %s quest chests near darashia'), {'Platinum Amulet'}),
+  deed('cAnkrahmun', 'Ankrahmun Tombs', count('Open %s quest chests near ankrahmun'), {'Ancient Amulet'}),
+  deed('cSolitude', 'Isle of Solitude', count('Open %s quest chests near isle of solitude'), {'Family Brooch'}),
+  deed('cAll50', 'Chest Hunter', count('Open %s quest chests'), {'Great Shield'}),
+  deed('cAll100', 'Chest Legend', count('Open %s quest chests'), {'Phoenix Shield'}),
+  -- Hall XI: marks of the veteran
+  deed('vLibrarian', 'Librarian', count('Read %s different books'), {'Spellbook'}),
+  deed('vMasterAngler', 'Master Angler', count('Catch %s fish'), {'Salmon'}),
+  deed('vTaskmaster', 'Taskmaster', count('Complete %s tasks of the Task Board'), {'Closed Trap'}),
+  deed('vBountyLegend', 'Bounty Legend', count('Collect %s bounties'), {'Skull Staff'}),
+  deed('vDevoted', 'Devoted', count('Open %s weekly reward chests'), {'Piggy Bank'}),
+  deed('vMerchant', 'Merchant Prince', count('Sell %s times in the Market to other players'), {'Bag'}),
+  deed('vNightStalker', 'Creature of the Night', count('Defeat %s monsters at night'), {'Lamp'}),
+  deed('vBrothers', 'Brothers in Arms', count('Defeat %s monsters in a party of the four vocations'), {'Guardian Halberd'}),
+  deed('vUnbreakable', 'Unbreakable', count('Train %s hours offline'), {'Elven Amulet'}),
+  deed('vTireless', 'Tireless', count('Train %s times for an hour in the Tournament Camp'), {'Steel Shield'}),
+  deed('vLandlord', 'Landlord', count('Keep a house for %s days'), {'Golden Key'}),
+  deed('vMasterNaturalist', 'Master Naturalist', count('Complete %s Bestiary journals'), {'Dark Mushroom'}),
+  -- Hall XII: fates and roads
+  deed('promoted', 'Promoted', fixed('Get the promotion of your vocation'), {'Golden Helmet'}),
+  deed('knight50', 'Knight of Renown', count('Reach level %s as a knight'), {'Giant Sword'}),
+  deed('paladin50', 'Paladin of Renown', count('Reach level %s as a paladin'), {'Crossbow'}),
+  deed('sorcerer50', 'Sorcerer of Renown', count('Reach level %s as a sorcerer'), {'Orb'}),
+  deed('druid50', 'Druid of Renown', count('Reach level %s as a druid'), {'Magic Light Wand'}),
+  deed('untouched', 'Untouched', count('Reach level %s without ever dying'), {'Amulet of Loss'}),
+  deed('rookVeteran', 'Rookgaard Veteran', count('Reach level %s in Rookgaard, before choosing a vocation'), {'Leather Armor'}),
+  deed('deepDelver', 'Deep Delver', fixed('Reach the deepest floor of the world'), {'Pick'}),
+  deed('deathRat', 'Rat\'s Revenge', fixed('Be killed by a rat'), {'Mug'}),
+  deed('deathDragon', 'Dragon\'s Breath', fixed('Be killed by a dragon'), {'Fire Axe'}),
+  deed('deathSpider', 'Caught in the Web', fixed('Be killed by a giant spider'), {'Poison Dagger'}),
+  deed('deathDemon', 'Demon\'s Toy', fixed('Be killed by a demon'), {'Demon Trophy'}),
 }
 for _, track in ipairs(deeds) do tracks[#tracks + 1] = track end
-local ROOMS, PEDESTALS = {'I', 'II', 'III'}, 12
-local MAX_ENTRIES = 160
+local ROOMS = {
+  {'I', 'Hall I: level, skills and hunting'},
+  {'II', 'Hall II: travel, quests and the Bestiary'},
+  {'III', 'Hall III: tasks, houses, trade and training'},
+  {'IV', 'Hall IV: common prey of the Bestiary'},
+  {'V', 'Hall V: dwellers of tombs and dungeons'},
+  {'VI', 'Hall VI: legendary prey'},
+  {'VII', 'Hall VII: raids and invasions'},
+  {'VIII', 'Hall VIII: stories of the world'},
+  {'IX', 'Hall IX: famous treasures'},
+  {'X', 'Hall X: quest chests of every region'},
+  {'XI', 'Hall XI: marks of the veteran'},
+  {'XII', 'Hall XII: fates and roads'},
+}
+local PEDESTALS = 12
+-- Rows of hall_items.png: the 12 tracks of room I and the deeds of rooms II and
+-- III. The trophies of rooms IV to XII are the rows of hall_items2.png.
+local FIRST_SHEET_ROWS = 36
+local MAX_ENTRIES = 300
 local room = 1
+local roomCount = 1
 
 local hall = {scale=0, lights={}, glows={}, items={}, frames={}, dots={}, spots={}, trophies={}}
 local selected, userSelected = nil, false
@@ -124,8 +261,8 @@ local function send(action)
   if not g_game.isOnline() or not g_game.getFeature(GameExtendedOpcode) then return false end
   local protocol = g_game.getProtocolGame()
   if not protocol then return false end
-  -- deeds: this client shows rooms II and III, so the server may send them.
-  protocol:sendExtendedOpcode(OPCODE, json.encode({action = action, deeds = true}))
+  -- deeds and rooms: this client shows rooms II to XII, so the server may send them.
+  protocol:sendExtendedOpcode(OPCODE, json.encode({action = action, deeds = true, rooms = #ROOMS}))
   return true
 end
 
@@ -156,9 +293,21 @@ local function picture(class, parent, image, x, y, width, height)
   return widget
 end
 
--- Cell of hall_items.png: one row per track, five lit items then their silhouettes.
+-- Cell of hall_items.png (or hall_items2.png from room IV on): one row per
+-- track, five lit items then their silhouettes.
 local function itemClip(track, tier, lit)
-  return {x=((lit and 0 or 5) + tier - 1) * 32, y=(track - 1) * 32, width=32, height=32}
+  local row = track > FIRST_SHEET_ROWS and track - FIRST_SHEET_ROWS or track
+  return {x=((lit and 0 or 5) + tier - 1) * 32, y=(row - 1) * 32, width=32, height=32}
+end
+
+-- Shows the trophy of `track` on `widget`, switching the sheet when needed.
+local function showItem(widget, track, tier, lit)
+  local sheet = IMAGES .. (track > FIRST_SHEET_ROWS and 'hall_items2' or 'hall_items')
+  if widget.sheet ~= sheet then
+    widget:setImageSource(sheet)
+    widget.sheet = sheet
+  end
+  widget:setImageClip(itemClip(track, tier, lit))
 end
 
 function selectPedestal(index)
@@ -169,9 +318,15 @@ function selectPedestal(index)
 end
 
 function selectRoom(index)
-  if not ROOMS[index] or index == room then return end
+  if not ROOMS[index] or index > roomCount or index == room then return end
   room, selected, userSelected = index, nil, false
   render()
+end
+
+-- The arrows beside the room name; they wrap around.
+function stepRoom(step)
+  if roomCount <= 1 then return end
+  selectRoom((room - 1 + step) % roomCount + 1)
 end
 
 -- Lays the room out once for a zoom of 1 or 2; render() only repaints it.
@@ -221,9 +376,10 @@ local function buildHall(scale)
   -- The room buttons sit at the top of the big room; in the small one the
   -- bonuses take that space, so they go on the lower wall, over the doorway.
   window.rooms:setMarginTop(big and 8 or HALL_HEIGHT - 26)
-  for column, id in ipairs({'speed', 'attack', 'pvp', 'death'}) do
+  for column, id in ipairs({'speed', 'attack', 'pvp', 'death', 'xp'}) do
     window.bonuses[id].icon:setImageClip({x=(column - 1) * 32, y=0, width=32, height=32})
   end
+  hall.big = big
   window:setSize({width=p(HALL_WIDTH) + 14, height=(big and p(HALL_HEIGHT) or HALL_HEIGHT + 110) + 35})
 end
 
@@ -291,7 +447,7 @@ end
 local function renderPlaque(index, state)
   local track, plaque, tiers = state.track, window.plaque, window.tiers
   local shown = math.max(1, state.done)
-  plaque.bigFrame.bigItem:setImageClip(itemClip(index, shown, state.done > 0))
+  showItem(plaque.bigFrame.bigItem, index, shown, state.done > 0)
   -- The pictures are trophies of the hall, never items the player receives.
   plaque.bigFrame:setTooltip(state.done > 0 and ('Trophy: ' .. track.items[math.min(state.done, #track.items)]) or '')
   plaque.trackName:setText(track.name)
@@ -313,7 +469,7 @@ local function renderPlaque(index, state)
     local box, entry = tiers.tierRow['tier' .. tier], state.tiers[tier]
     box:setVisible(tier <= shownTiers)
     local status = tier <= state.done and 'Completed' or 'Locked'
-    box.slot.item:setImageClip(itemClip(index, tier, tier <= state.done))
+    showItem(box.slot.item, index, tier, tier <= state.done)
     box.caption:setText(entry and short(entry.target) or '-')
     box.caption:setColor(tier <= state.done and '#8fbf7a' or (tier == state.done + 1 and '#DDD8C6' or '#8f8e84'))
     if entry and tier == state.done + 1 then status = commas(entry.target - entry.progress) .. ' to go' end
@@ -321,6 +477,40 @@ local function renderPlaque(index, state)
     box:setTooltip(entry and string.format('%s\nTrophy: %s\nReward: %s\n%s', track.title(entry.target), trophy, rewardText(entry), status)
       or ('Trophy: ' .. trophy))
   end
+end
+
+-- The bonuses at the top right, icon and value only: account experience first.
+-- Speed only shows once earned (steps give it only on some servers).
+local BONUSES = {
+  {id='xp', key='accountExperience', name='XP', sign='+', percent=true, good=true, always=true,
+    tip='Extra experience from monsters for every character of the account.\nEach level or skill milestone and each achievement of halls II and III adds +0.1%, up to +6%.'},
+  {id='speed', key='speed', name='Speed', sign='+', tip='Extra speed from the steps walked while hunting.'},
+  {id='attack', key='attack', name='Damage', sign='+', percent=true,
+    tip='Extra damage on direct physical and magic hits.\n+1% at 100, 1,000, 10,000, 100,000 and 1,000,000 monster kills.'},
+  {id='pvp', key='pvp', name='PvP', sign='+', percent=true,
+    tip='Extra damage against players.\n+1% at 1, 10, 100, 1,000 and 10,000 PvP kills.'},
+  {id='death', key='deathReduction', name='Death loss', sign='-', percent=true, good=true,
+    tip='Less experience and skills lost on death.\n1% less at 1, 10, 100, 1,000 and 10,000 deaths.'},
+}
+
+function renderBonuses(b)
+  local width, shown = 0, 0
+  for _, bonus in ipairs(BONUSES) do
+    local widget = window.bonuses[bonus.id]
+    local value = tonumber(b[bonus.key])
+    local visible = value ~= nil and (value > 0 or bonus.id ~= 'speed')
+    widget:setVisible(visible)
+    if visible then
+      local text = bonus.sign .. string.format('%g', value) .. (bonus.percent and '%' or '')
+      widget.value:setText(text)
+      widget:setTooltip(bonus.tip)
+      widget.value:setColor(bonus.good and value > 0 and '#8FD46A' or '#DDD8C6')
+      widget:setWidth(32 + widget.value:getTextSize().width + 4)
+      width = width + widget:getWidth()
+      shown = shown + 1
+    end
+  end
+  window.bonuses:setWidth(math.max(1, width + math.max(0, shown - 1) * 2))
 end
 
 function render()
@@ -332,10 +522,17 @@ function render()
     if entry.completed then completed = completed + 1
     elseif entry.ready then readyCount = readyCount + 1 end
   end
-  local hasDeeds = states[PEDESTALS + 1].known
-  if not hasDeeds and room > 1 then room, selected, userSelected = 1, nil, false end
-  window.rooms:setVisible(hasDeeds)
-  for index in ipairs(ROOMS) do window.rooms['room' .. index]:setOn(index == room) end
+  -- Servers before the deeds only fill room I; servers before v140 rooms I to III.
+  roomCount = 1
+  for index = 2, #ROOMS do
+    if states[(index - 1) * PEDESTALS + 1] and states[(index - 1) * PEDESTALS + 1].known then roomCount = index end
+  end
+  if room > roomCount then room, selected, userSelected = 1, nil, false end
+  window.rooms:setVisible(roomCount > 1)
+  window.rooms.roomName:setText(ROOMS[room][1] .. ' / ' .. ROOMS[roomCount][1])
+  window.rooms.roomName:setTooltip(ROOMS[room][2])
+  window.rooms.prevRoom:setEnabled(roomCount > 1)
+  window.rooms.nextRoom:setEnabled(roomCount > 1)
   -- Until the player picks a pedestal, the plaque follows the closest goal of the room.
   if not userSelected or not selected then
     selected = trackAt(1)
@@ -356,7 +553,7 @@ function render()
       local glow = state.count > 0 and math.max(1, math.floor(done * 5 / state.count + 0.5)) or done
       if done > 0 then hall.lights[index]:setImageClip({x=(glow - 1) * 128, y=(index - 1) * 128, width=128, height=128}) end
       hall.glows[index]:setVisible(done > 0 and done == state.count)
-      hall.items[index]:setImageClip(itemClip(track, math.max(1, done), done > 0))
+      showItem(hall.items[index], track, math.max(1, done), done > 0)
       hall.frames[index]:setVisible(track == selected)
       local dots = state.known and state.count or (track <= PEDESTALS and 5 or #state.track.items)
       for tier = 1, 5 do
@@ -369,14 +566,7 @@ function render()
   end
   renderPlaque(selected, states[selected])
   local b = current and current.bonuses
-  if b then
-    window.bonuses.speed.value:setText('+' .. (tonumber(b.speed) or 0))
-    -- Steps no longer give speed (only rank progress): the icon only shows on old servers.
-    window.bonuses.speed:setVisible((tonumber(b.speed) or 0) > 0)
-    window.bonuses.attack.value:setText('+' .. (tonumber(b.attack) or 0) .. '%')
-    window.bonuses.pvp.value:setText('+' .. (tonumber(b.pvp) or 0) .. '%')
-    window.bonuses.death.value:setText('-' .. (tonumber(b.deathReduction) or 0) .. '%')
-  end
+  if b then renderBonuses(b) end
   window.bonuses:setVisible(b ~= nil)
   if current then
     window.message:setText(readyCount > 0 and 'Make room in your inventory, then use Claim rewards.' or '')
@@ -400,7 +590,7 @@ local function acceptProgress(payload)
   for _, entry in ipairs(payload.entries) do if not validEntry(entry) then return end end
   local id, page, pages = payload.snapshotId, payload.page, payload.pages
   if type(id) ~= 'number' or id < 1 or id > 2147483647 or id ~= math.floor(id)
-    or type(page) ~= 'number' or type(pages) ~= 'number' or pages < 1 or pages > 20
+    or type(page) ~= 'number' or type(pages) ~= 'number' or pages < 1 or pages > 40
     or page < 1 or page > pages or page ~= math.floor(page) or pages ~= math.floor(pages) then return end
   if latestSnapshot and id < latestSnapshot then return end
   if not incoming or incoming.id ~= id then

@@ -67,8 +67,10 @@ local function knownIp(player)
 	end
 	return loginIp[guid] or 0
 end
--- Clients that show rooms II and III (they ask with deeds = true). Older
--- clients refuse a catalog of more than 60 entries, so they never get them.
+-- Rooms the client shows: 1 = rooms II and III (it asks with deeds = true),
+-- 2 = also rooms IV to XII (deeds = true and rooms = 12). Clients before v129
+-- refuse a catalog of more than 60 entries and the ones before v140 one of
+-- more than 160, so each only gets what it can show.
 A.deedClients = A.deedClients or {}
 
 -- Called by Player:onGainExperience for experience from monsters.
@@ -284,8 +286,9 @@ function A.sendProgress(player)
 				completed=completed, ready=false, reward=rewardLabel()}
 		end
 	end
-	if AntigasDeeds and A.deedClients[player:getGuid()] then
-		for _, entry in ipairs(AntigasDeeds.entries(player)) do milestones[#milestones + 1] = entry end
+	local rooms = A.deedClients[player:getGuid()]
+	if AntigasDeeds and rooms then
+		for _, entry in ipairs(AntigasDeeds.entries(player, rooms)) do milestones[#milestones + 1] = entry end
 	end
 	-- NetworkMessage.addString rejects strings above 8192 bytes. A complete
 	-- catalog exceeds that limit, so send bounded pages from one snapshot.
@@ -365,6 +368,7 @@ end
 function A.onDeath(player, corpse, killer, mostDamageKiller, unjustified, mostDamageUnjustified)
 	if player and player:isPlayer() then
 		if addCounterReward(player, 'deaths', storage(player, A.STORAGE.DEATHS) + 1) then A.sendProgress(player) end
+		if AntigasDeeds then AntigasDeeds.onDeath(player, killer) end
 	end
 	return true
 end
@@ -379,7 +383,7 @@ function A.onExtendedOpcode(player, opcode, buffer)
 	if opcode ~= A.OPCODE or type(buffer) ~= 'string' or #buffer > 512 then return false end
 	local ok, request = pcall(json.decode, buffer)
 	if not ok or type(request) ~= 'table' then return false end
-	if request.deeds == true then A.deedClients[player:getGuid()] = true end
+	if request.deeds == true then A.deedClients[player:getGuid()] = request.rooms == 12 and 2 or 1 end
 	if request.action == 'getProgress' or request.action == 'claimRewards' then
 		local now, guid = os.time(), player:getGuid()
 		local previous = progressRequests[guid]

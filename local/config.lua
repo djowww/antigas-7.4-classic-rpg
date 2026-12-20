@@ -27,7 +27,7 @@ maxPlayers = 2000
 -- 0 selects maxPlayers + 256 (or 4096 when maxPlayers is unlimited).
 maxConnections = 0
 maxConnectionsPerIP = 128
-motd = "Local test server. Account: 2 / local123. Gamemaster on Antigas (GOD): 1 / 1"
+motd = "Local test server. Test account: 2 / 2 (Samples). Gamemaster on Antigas (GOD): 1 / 1"
 onePlayerOnlinePerAccount = true
 allowClones = false
 serverName = "Antigas - Local"

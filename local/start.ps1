@@ -67,7 +67,7 @@ try {
     Write-Host 'Starting local database and server. The first build takes several minutes.'
     Invoke-LocalCompose up -d --build --wait --wait-timeout 600
     Confirm-DevAccount
-    if ($NoClient) { Write-Host 'Server ready. Account: 2 / local123 | Gamemaster on Antigas (GOD): 1 / 1'; exit 0 }
+    if ($NoClient) { Write-Host 'Server ready. Test account: 2 / 2 (Samples) | Gamemaster on Antigas (GOD): 1 / 1'; exit 0 }
     $client = Join-Path $PSScriptRoot 'client'
     $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'client-release.json') -Raw | ConvertFrom-Json
     # The marker holds the SHA-256 of the installed client, so a new release replaces an old client.
@@ -105,7 +105,7 @@ try {
     $text = Get-Content -LiteralPath $init -Raw
     $text = [regex]::Replace($text, 'ANTIGAS_RSA_PUBLIC_KEY = "[^"]+"', ('ANTIGAS_RSA_PUBLIC_KEY = "' + $modulus + '"'))
     [IO.File]::WriteAllText($init, $text, (New-Object Text.UTF8Encoding($false)))
-    Write-Host 'Ready! Account: 2 | Password: local123 | Character: Local Adventurer. GOD: account 1 | password 1 | character Gamemaster on Antigas'
+    Write-Host 'Ready! Test account: 2 | Password: 2 | Characters: Sample Rookgaard, Sample Knight, Sample Elite Knight and the other vocations. GOD: account 1 | password 1 | character Gamemaster on Antigas'
     if ($NoLaunch) { exit 0 }
     Start-Process -FilePath (Join-Path $client 'Antigas_gl.exe') -WorkingDirectory $client
 } catch {

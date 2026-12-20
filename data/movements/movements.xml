@@ -3,6 +3,8 @@
 	<!-- main Map Based Movements -->
 
 
+	<!-- GM Island forcefields (data/custom/gmisland) -->
+	<movevent event="StepIn" movementid="9100" script="data/custom/gmisland/movement.lua" />
 	<movevent event="StepIn" movementid="1000" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="1001" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="1" script="main/1.lua" />

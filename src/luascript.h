@@ -962,6 +962,9 @@ class LuaScriptInterface
 		static int luaGuildAddRank(lua_State* L);
 		static int luaGuildGetRankById(lua_State* L);
 		static int luaGuildGetRankByLevel(lua_State* L);
+		static int luaGuildGetLevel(lua_State* L);
+		static int luaGuildSetLevel(lua_State* L);
+		static int luaGameLoadGuild(lua_State* L);
 
 		// Group
 		static int luaGroupCreate(lua_State* L);

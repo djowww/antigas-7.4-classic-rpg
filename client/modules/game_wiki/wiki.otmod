@@ -4,6 +4,6 @@ Module
   author: bowt
   reloadable: true
   sandboxed: true
-  scripts: [ wiki ]
+  scripts: [ huntroute, wiki ]
   @onLoad: init()
   @onUnload: terminate()

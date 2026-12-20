@@ -191,6 +191,14 @@ class Player final : public Creature, public Cylinder
 			return guild;
 		}
 		void setGuild(Guild* guild);
+		// Passive guild bonuses (data/custom/guilds): the level of the guild, 0 without one.
+		uint8_t getGuildBonusLevel() const {
+			return guild ? guild->getLevel() : 0;
+		}
+		uint32_t getGuildCapacityBonus() const {
+			return getGuildBonusLevel() >= 8 ? capacity / 20 : 0;
+		}
+		void onGuildBonusChanged();
 
 		const GuildRank* getGuildRank() const {
 			return guildRank;
@@ -401,7 +409,7 @@ class Player final : public Creature, public Cylinder
 			} else if (hasFlag(PlayerFlag_HasInfiniteCapacity)) {
 				return std::numeric_limits<uint32_t>::max();
 			}
-			return capacity;
+			return capacity + getGuildCapacityBonus();
 		}
 
 		uint32_t getFreeCapacity() const {
@@ -410,7 +418,7 @@ class Player final : public Creature, public Cylinder
 			} else if (hasFlag(PlayerFlag_HasInfiniteCapacity)) {
 				return std::numeric_limits<uint32_t>::max();
 			} else {
-				return std::max<int32_t>(0, capacity - inventoryWeight);
+				return std::max<int32_t>(0, static_cast<int32_t>(capacity + getGuildCapacityBonus()) - static_cast<int32_t>(inventoryWeight));
 			}
 		}
 
@@ -1159,7 +1167,7 @@ class Player final : public Creature, public Cylinder
 		}
 		void updateBaseSpeed() {
 			if (!hasFlag(PlayerFlag_SetMaxSpeed)) {
-				baseSpeed = vocation->getBaseSpeed() + (2 * (level - 1));
+				baseSpeed = vocation->getBaseSpeed() + (2 * (level - 1)) + (getGuildBonusLevel() >= 36 ? 5 : 0);
 			} else {
 				baseSpeed = PLAYER_MAX_SPEED;
 			}

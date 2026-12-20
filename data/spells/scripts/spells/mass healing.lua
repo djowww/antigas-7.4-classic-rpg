@@ -13,7 +13,7 @@ function onTargetCreature(creature, target)
 end
 combat:setCallback(CALLBACK_PARAM_TARGETCREATURE, "onTargetCreature")
 function onCastSpell(creature, variant)
- local factor = math.max(2 * creature:getLevel() + 3 * creature:getMagicLevel(), 100)
+ local factor = math.min(2 * creature:getLevel() + 3 * creature:getMagicLevel(), 100)
  castAmounts[creature:getId()] = math.floor((200 + math.random(-40, 40)) * factor / 100)
  local result = combat:execute(creature, variant)
  castAmounts[creature:getId()] = nil

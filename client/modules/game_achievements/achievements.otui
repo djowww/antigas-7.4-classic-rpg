@@ -162,29 +162,35 @@ MainWindow
       fit-children: false
 
     HallRoom
-      id: room1
+      id: prevRoom
+      width: 22
+      text: <
+      tooltip: Previous hall
+      @onClick: modules.game_achievements.stepRoom(-1)
+
+    Label
+      id: roomName
+      width: 58
+      height: 20
+      font: verdana-11px-rounded
+      color: #e2bd55
+      background-color: #000000a0
+      text-align: center
       text: I
-      tooltip: Hall I: level, skills and hunting
-      @onClick: modules.game_achievements.selectRoom(1)
 
     HallRoom
-      id: room2
-      text: II
-      tooltip: Hall II: travel, quests and the Bestiary
-      @onClick: modules.game_achievements.selectRoom(2)
-
-    HallRoom
-      id: room3
-      text: III
-      tooltip: Hall III: tasks, houses, trade and training
-      @onClick: modules.game_achievements.selectRoom(3)
+      id: nextRoom
+      width: 22
+      text: >
+      tooltip: Next hall
+      @onClick: modules.game_achievements.stepRoom(1)
 
   Panel
     id: bonuses
     anchors.top: parent.top
     anchors.right: hall.right
     margin-top: 6
-    margin-right: 12
+    margin-right: 26
     size: 262 32
     layout:
       type: horizontalBox
@@ -192,20 +198,19 @@ MainWindow
       fit-children: false
 
     HallBonus
+      id: xp
+
+    HallBonus
       id: speed
-      tooltip: Speed bonus
 
     HallBonus
       id: attack
-      tooltip: Damage bonus on direct physical and magic hits
 
     HallBonus
       id: pvp
-      tooltip: Extra damage against players
 
     HallBonus
       id: death
-      tooltip: Smaller loss on death
 
   Button
     id: claimButton
@@ -305,3 +310,15 @@ MainWindow
 
       HallTier
         id: tier5
+
+  Button
+    id: closeCross
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 3
+    margin-right: 3
+    size: 15 15
+    text: x
+    font: verdana-11px-rounded
+    tooltip: Close
+    @onClick: modules.game_achievements.hide()
