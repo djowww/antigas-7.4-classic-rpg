@@ -55,6 +55,13 @@ class Guild
 			memberCount = count;
 		}
 
+		// Guild level (1 to 40) of the Antigas guild system (data/custom/guilds).
+		// The passive bonuses the engine itself applies read it from here.
+		uint8_t getLevel() const {
+			return level;
+		}
+		void setLevel(uint8_t newLevel);
+
 		GuildRank* getRankById(uint32_t id);
 		const GuildRank* getRankByLevel(uint8_t level) const;
 		void addRank(uint32_t id, const std::string& name, uint8_t level);
@@ -66,6 +73,7 @@ class Guild
 		std::string name;
 		uint32_t id;
 		uint32_t memberCount = 0;
+		uint8_t level = 1;
 };
 
 #endif

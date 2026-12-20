@@ -210,6 +210,13 @@ SpecialMiniWindow
         phantom: true
         visible: false
 
+    AntigasSidebarAction
+      id: guildsButton
+      anchors.left: achievementsButton.right
+      anchors.top: SkillsButton.top
+      tooltip: Guilds.
+      @onClick: modules.game_guilds.toggle()
+
   UIWidget
     id: menuSeparator
     anchors.verticalCenter: menuToggle.verticalCenter

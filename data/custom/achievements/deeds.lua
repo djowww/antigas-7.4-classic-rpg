@@ -4,7 +4,14 @@
 -- completed for the whole ACCOUNT: the first character of an account that
 -- reaches a tier completes it, and other characters of the account see it
 -- completed and cannot earn its reward again. Completion is kept in
--- server_config as "achdeed_<account id>" (one character per tier, '1' done).
+-- server_config as "achdeed_<account id>" (one character per tier, '1' done)
+-- for the deeds of rooms II and III, and as "achdeedb_<account id>" (one
+-- character per deed) for the single tier deeds of rooms IV to XII: the
+-- value column holds 256 characters at most.
+--
+-- Rooms IV to XII only give a trophy. Most of them read what other systems
+-- already keep (Bestiary kills, quest storages, raids, the counters of rooms
+-- II and III); only the deaths and the deepest floor have counters of their own.
 --
 -- Rewards are small on purpose: a trophy in the hall (nothing but the picture),
 -- +0.1% experience for the whole account (counted with the level and skill
@@ -15,7 +22,10 @@ AntigasDeeds = AntigasDeeds or {}
 local D = AntigasDeeds
 
 D.CONFIG_PREFIX = 'achdeed_'
-D.PROGRESS_BASE = 18100 -- 18100 + deed index: counter of the deed on this character
+D.CONFIG_PREFIX_B = 'achdeedb_' -- deeds of rooms IV to XII, one character per deed
+D.PROGRESS_BASE = 18100 -- 18100 + deed index: counter of a deed of rooms II and III on this character
+D.PROGRESS_BASE_B = 18300 -- 18300 + deed index (18325-18432): counter of a deed of rooms IV to XII
+D.BOOK_A_SIZE = 24 -- deeds 1-24 are rooms II and III
 D.STORAGE = {
 	TEMPLES = 18125,     -- bit per town temple visited
 	RAIDS = 18126,       -- 18126-18127: bit per raid (order of data/raids/raids.xml)
@@ -57,6 +67,136 @@ D.list = {
 	{key = 'sharedSpoils', name = 'Shared Spoils', targets = {500}, rewards = {'xp'}},
 	{key = 'angler', name = 'Patient Angler', targets = {1000}, rewards = {{'trophy', kit = 5105, name = 'a water cask kit'}}},
 }
+-- Rooms IV to XII: one tier each and a trophy only. kind and arg say what is
+-- counted (see D.bookStates).
+function D.addBook2(list)
+	for _, deed in ipairs(list) do
+		deed.targets, deed.rewards, deed.book = {deed.target}, {'trophy'}, 2
+		D.list[#D.list + 1] = deed
+	end
+end
+
+-- Rooms IV to XII (deeds 25-132): one tier each, a trophy only. Same order as the client.
+D.addBook2({
+	-- Hall IV: common prey of the Bestiary
+	{key = 'slayRat', name = 'Rat Catcher', kind = 'slay', arg = 'Rat', target = 300},
+	{key = 'slayRotworm', name = 'Worm Turner', kind = 'slay', arg = 'Rotworm', target = 500},
+	{key = 'slayTroll', name = 'Troll Bane', kind = 'slay', arg = 'Troll', target = 300},
+	{key = 'slayWolf', name = 'Wolf Hunter', kind = 'slay', arg = 'Wolf', target = 200},
+	{key = 'slayBear', name = 'Bear Wrestler', kind = 'slay', arg = 'Bear', target = 100},
+	{key = 'slayOrc', name = 'Orc Breaker', kind = 'slay', arg = 'Orc', target = 300},
+	{key = 'slayMinotaur', name = 'Minotaur Hunter', kind = 'slay', arg = 'Minotaur', target = 300},
+	{key = 'slayDwarf', name = 'Dwarf Smasher', kind = 'slay', arg = 'Dwarf', target = 300},
+	{key = 'slayElf', name = 'Elf Stalker', kind = 'slay', arg = 'Elf', target = 200},
+	{key = 'slayAmazon', name = 'Amazon Slayer', kind = 'slay', arg = 'Amazon', target = 200},
+	{key = 'slayCyclops', name = 'Cyclops Hunter', kind = 'slay', arg = 'Cyclops', target = 300},
+	{key = 'slaySkeleton', name = 'Bone Breaker', kind = 'slay', arg = 'Skeleton', target = 300},
+	-- Hall V: dwellers of tombs and dungeons
+	{key = 'slayGhoul', name = 'Ghoul Burner', kind = 'slay', arg = 'Ghoul', target = 300},
+	{key = 'slayMummy', name = 'Tomb Raider', kind = 'slay', arg = 'Mummy', target = 300},
+	{key = 'slayScarab', name = 'Scarab Crusher', kind = 'slay', arg = 'Scarab', target = 300},
+	{key = 'slayDemonSkeleton', name = 'Grave Keeper', kind = 'slay', arg = 'Demon Skeleton', target = 300},
+	{key = 'slayBonebeast', name = 'Bonebeast Breaker', kind = 'slay', arg = 'Bonebeast', target = 200},
+	{key = 'slayVampire', name = 'Vampire Hunter', kind = 'slay', arg = 'Vampire', target = 200},
+	{key = 'slayStoneGolem', name = 'Golem Breaker', kind = 'slay', arg = 'Stone Golem', target = 200},
+	{key = 'slayBeholder', name = 'Eye Gouger', kind = 'slay', arg = 'Beholder', target = 200},
+	{key = 'slayNecromancer', name = 'Necromancer Hunter', kind = 'slay', arg = 'Necromancer', target = 200},
+	{key = 'slayBanshee', name = 'Banshee Silencer', kind = 'slay', arg = 'Banshee', target = 100},
+	{key = 'slayOrcBerserker', name = 'Berserker Tamer', kind = 'slay', arg = 'Orc Berserker', target = 200},
+	{key = 'slayDwarfGuard', name = 'Guard Breaker', kind = 'slay', arg = 'Dwarf Guard', target = 300},
+	-- Hall VI: legendary prey
+	{key = 'slayDragon', name = 'Dragon Slayer', kind = 'slay', arg = 'Dragon', target = 300},
+	{key = 'slayDragonLord', name = 'Dragon Lord Slayer', kind = 'slay', arg = 'Dragon Lord', target = 200},
+	{key = 'slayGiantSpider', name = 'Spider Bane', kind = 'slay', arg = 'Giant Spider', target = 200},
+	{key = 'slayBehemoth', name = 'Behemoth Hunter', kind = 'slay', arg = 'Behemoth', target = 100},
+	{key = 'slayHydra', name = 'Hydra Tamer', kind = 'slay', arg = 'Hydra', target = 100},
+	{key = 'slayWarlock', name = 'Warlock Bane', kind = 'slay', arg = 'Warlock', target = 50},
+	{key = 'slayBlackKnight', name = 'Black Knight\'s End', kind = 'slay', arg = 'Black Knight', target = 50},
+	{key = 'slayHero', name = 'Hero Hunter', kind = 'slay', arg = 'Hero', target = 200},
+	{key = 'slayLich', name = 'Lich Bane', kind = 'slay', arg = 'Lich', target = 100},
+	{key = 'slaySerpentSpawn', name = 'Serpent Spawn Slayer', kind = 'slay', arg = 'Serpent Spawn', target = 50},
+	{key = 'slayNightmare', name = 'Nightmare\'s End', kind = 'slay', arg = 'Nightmare', target = 50},
+	{key = 'slayAncientScarab', name = 'Scarab Lord', kind = 'slay', arg = 'Ancient Scarab', target = 200},
+	-- Hall VII: raids and invasions
+	{key = 'raidOrshabaal', name = 'Orshabaal Repelled', kind = 'raid', arg = 'edronorshabaal', target = 1},
+	{key = 'raidDemodras', name = 'Demodras Felled', kind = 'raid', arg = 'pohdemodras', target = 1},
+	{key = 'raidDharalion', name = 'Dharalion\'s Fall', kind = 'raid', arg = 'shadowthorndharalion', target = 1},
+	{key = 'raidNecropolis', name = 'Necropolis Watch', kind = 'raid', arg = 'necropolisbeholder', target = 1},
+	{key = 'raidMinoGeneral', name = 'General\'s Defeat', kind = 'raid', arg = 'mintwalinminogeneral', target = 1},
+	{key = 'raidDrefia', name = 'Drefia Cleansed', kind = 'raid', arg = 'drefianecromancer', target = 1},
+	{key = 'raidSpiderPlague', name = 'Spider Plague', kind = 'raid', arg = 'kazordoonspiderplague', target = 1},
+	{key = 'raidUndead', name = 'Undead Tide', kind = 'raid', arg = 'darashiaundeadinvasion', target = 1},
+	{key = 'raidScarabs', name = 'Scarab Swarm', kind = 'raid', arg = 'ankrahmunscarabinvasion', target = 1},
+	{key = 'raidThaisOrcs', name = 'Defender of Thais', kind = 'raid', arg = 'thaisorcinvasion', target = 1},
+	{key = 'raidCarlinOrcs', name = 'Defender of Carlin', kind = 'raid', arg = 'carlintowerorcs', target = 1},
+	{key = 'raidYetis', name = 'Yeti Hunter', kind = 'raid', arg = 'foldayetis', target = 1},
+	-- Hall VIII: stories of the world
+	{key = 'qBlueDjinn', name = 'Friend of the Marid', kind = 'quest', arg = {'blue-djinn'}, target = 1},
+	{key = 'qGreenDjinn', name = 'Friend of the Efreet', kind = 'quest', arg = {'green-djinn'}, target = 1},
+	{key = 'qApeCity', name = 'Friend of the Apes', kind = 'quest', arg = {'ape-city'}, target = 1},
+	{key = 'qBanshee', name = 'The Banshee\'s Trial', kind = 'quest', arg = {'banshee'}, target = 1},
+	{key = 'qExplorers', name = 'Explorer Society', kind = 'quest', arg = {'explorers'}, target = 1},
+	{key = 'qErrands', name = 'Explorer\'s Errands', kind = 'quest', arg = {'explorer-hammer', 'explorer-skull'}, target = 1},
+	{key = 'qOldDragon', name = 'The Old Dragon', kind = 'quest', arg = {'old-dragon'}, target = 1},
+	{key = 'qPostman', name = 'Archpostman', kind = 'quest', arg = {'postman'}, target = 1},
+	{key = 'qWhiteRaven', name = 'White Raven Monastery', kind = 'quest', arg = {'white-raven'}, target = 1},
+	{key = 'qWindtrouser', name = 'Windtrouser\'s Friend', kind = 'quest', arg = {'windtrouser'}, target = 1},
+	{key = 'qSamBackpack', name = 'Sam\'s Old Backpack', kind = 'quest', arg = {'sam-backpack'}, target = 1},
+	{key = 'qParadoxClues', name = 'The Tale of Hugo', kind = 'quest', arg = {'paradox-clues'}, target = 1},
+	-- Hall IX: famous treasures
+	{key = 'tDemonHelmet', name = 'Demon Helmet', kind = 'chest', arg = {mode = 'all', keys = {187}}, target = 1},
+	{key = 'tBanshee', name = 'Banshee\'s Reward', kind = 'chest', arg = {mode = 'any', keys = {193, 194, 195, 196, 197, 198}}, target = 1},
+	{key = 'tAncientHelmet', name = 'Helmet of the Ancients', kind = 'chest', arg = {mode = 'all', keys = {261, 262, 263, 264, 265, 266, 267}}, target = 1},
+	{key = 'tOrcFortress', name = 'Orc Fortress', kind = 'chest', arg = {mode = 'any', keys = {200, 201, 202}}, target = 1},
+	{key = 'tBlackKnight', name = 'Black Knight\'s Treasure', kind = 'chest', arg = {mode = 'any', keys = {154, 50}}, target = 1},
+	{key = 'tNobleArmor', name = 'Noble Armor', kind = 'chest', arg = {mode = 'any', keys = {151, 152}}, target = 1},
+	{key = 'tDevilHelmet', name = 'Devil Helmet', kind = 'chest', arg = {mode = 'any', keys = {146, 147}}, target = 1},
+	{key = 'tDesertDungeon', name = 'Desert Dungeon', kind = 'chest', arg = {mode = 'all', keys = {37}}, target = 1},
+	{key = 'tMedusa', name = 'Medusa Shield', kind = 'chest', arg = {mode = 'all', keys = {127}}, target = 1},
+	{key = 'tCrusader', name = 'Crusader Helmet', kind = 'chest', arg = {mode = 'all', keys = {137}}, target = 1},
+	{key = 'tNaginata', name = 'Naginata', kind = 'chest', arg = {mode = 'all', keys = {155}}, target = 1},
+	{key = 'tParadox', name = 'Paradox Tower', kind = 'chest', arg = {mode = 'any', keys = {41, 42, 43, 44}}, target = 1},
+	-- Hall X: quest chests of every region
+	{key = 'cRookgaard', name = 'Rookgaard Secrets', kind = 'region', arg = 'Near Rookgaard', target = 13},
+	{key = 'cThais', name = 'Thais Hoard', kind = 'region', arg = 'Near Thais', target = 15},
+	{key = 'cCarlin', name = 'Carlin Cache', kind = 'region', arg = 'Near Carlin', target = 8},
+	{key = 'cKazordoon', name = 'Kazordoon Vaults', kind = 'region', arg = 'Near Kazordoon', target = 12},
+	{key = 'cAbDendriel', name = 'Ab\'Dendriel Stash', kind = 'region', arg = 'Near Ab\'Dendriel', target = 5},
+	{key = 'cVenore', name = 'Venore Coffers', kind = 'region', arg = 'Near Venore', target = 10},
+	{key = 'cEdron', name = 'Edron Relics', kind = 'region', arg = 'Near Edron', target = 15},
+	{key = 'cDarashia', name = 'Darashia Sands', kind = 'region', arg = 'Near Darashia', target = 3},
+	{key = 'cAnkrahmun', name = 'Ankrahmun Tombs', kind = 'region', arg = 'Near Ankrahmun', target = 5},
+	{key = 'cSolitude', name = 'Isle of Solitude', kind = 'region', arg = 'Near Isle of Solitude', target = 10},
+	{key = 'cAll50', name = 'Chest Hunter', kind = 'region', arg = '*', target = 50},
+	{key = 'cAll100', name = 'Chest Legend', kind = 'region', arg = '*', target = 100},
+	-- Hall XI: marks of the veteran
+	{key = 'vLibrarian', name = 'Librarian', kind = 'vet', arg = 'bookworm', target = 200},
+	{key = 'vMasterAngler', name = 'Master Angler', kind = 'vet', arg = 'angler', target = 5000},
+	{key = 'vTaskmaster', name = 'Taskmaster', kind = 'vet', arg = 'contractor', target = 500},
+	{key = 'vBountyLegend', name = 'Bounty Legend', kind = 'vet', arg = 'headhunter', target = 50},
+	{key = 'vDevoted', name = 'Devoted', kind = 'vet', arg = 'faithful', target = 52},
+	{key = 'vMerchant', name = 'Merchant Prince', kind = 'vet', arg = 'trader', target = 100},
+	{key = 'vNightStalker', name = 'Creature of the Night', kind = 'vet', arg = 'nightHunter', target = 10000},
+	{key = 'vBrothers', name = 'Brothers in Arms', kind = 'vet', arg = 'sharedSpoils', target = 5000},
+	{key = 'vUnbreakable', name = 'Unbreakable', kind = 'vet', arg = 'ironWill', target = 500},
+	{key = 'vTireless', name = 'Tireless', kind = 'vet', arg = 'disciplined', target = 200},
+	{key = 'vLandlord', name = 'Landlord', kind = 'vet', arg = 'homeowner', target = 180},
+	{key = 'vMasterNaturalist', name = 'Master Naturalist', kind = 'vet', arg = 'naturalist', target = 122},
+	-- Hall XII: fates and roads
+	{key = 'promoted', name = 'Promoted', kind = 'misc', arg = 'promoted', target = 1},
+	{key = 'knight50', name = 'Knight of Renown', kind = 'misc', arg = 'voc4', target = 50},
+	{key = 'paladin50', name = 'Paladin of Renown', kind = 'misc', arg = 'voc3', target = 50},
+	{key = 'sorcerer50', name = 'Sorcerer of Renown', kind = 'misc', arg = 'voc1', target = 50},
+	{key = 'druid50', name = 'Druid of Renown', kind = 'misc', arg = 'voc2', target = 50},
+	{key = 'untouched', name = 'Untouched', kind = 'misc', arg = 'untouched', target = 30},
+	{key = 'rookVeteran', name = 'Rookgaard Veteran', kind = 'misc', arg = 'rook', target = 15},
+	{key = 'deepDelver', name = 'Deep Delver', kind = 'misc', arg = 'deep', target = 1},
+	{key = 'deathRat', name = 'Rat\'s Revenge', kind = 'death', arg = 'Rat', target = 1},
+	{key = 'deathDragon', name = 'Dragon\'s Breath', kind = 'death', arg = 'Dragon', target = 1},
+	{key = 'deathSpider', name = 'Caught in the Web', kind = 'death', arg = 'Giant Spider', target = 1},
+	{key = 'deathDemon', name = 'Demon\'s Toy', kind = 'death', arg = 'Demon', target = 1},
+})
+
 D.byKey = {}
 for index, deed in ipairs(D.list) do
 	deed.index = index
@@ -105,28 +245,41 @@ end
 
 -- ------------------------------------------------------------ account record
 
-local records = {}
+-- records[1] for rooms II and III, records[2] for rooms IV to XII.
+local records = {{}, {}}
+
+local function bookOf(deed)
+	return deed.book or 1
+end
 
 local function slotOf(deed, tier)
+	if bookOf(deed) == 2 then return deed.index - D.BOOK_A_SIZE end
 	return (deed.index - 1) * D.MAX_TIERS + tier
 end
 
-function D.record(player)
+local function configKey(book, accountId)
+	return (book == 2 and D.CONFIG_PREFIX_B or D.CONFIG_PREFIX) .. accountId
+end
+
+-- Record of the account for the deeds of `book` (1 when left out).
+function D.record(player, book)
+	book = book or 1
 	local accountId = player.getAccountId and player:getAccountId() or 0
 	if not accountId or accountId <= 0 then return nil, 0 end
-	local record = records[accountId]
+	local record = records[book][accountId]
 	if record == nil then
 		record = ''
-		local resultId = db.storeQuery('SELECT `value` FROM `server_config` WHERE `config` = ' .. db.escapeString(D.CONFIG_PREFIX .. accountId))
+		local resultId = db.storeQuery('SELECT `value` FROM `server_config` WHERE `config` = ' .. db.escapeString(configKey(book, accountId)))
 		if resultId ~= false and resultId ~= nil then
 			record = (result.getString(resultId, 'value') or ''):gsub('[^01]', '0')
 			result.free(resultId)
 		end
-		records[accountId] = record
+		records[book][accountId] = record
 	end
 	return record, accountId
 end
 
+-- `record` is the record of the deed's own book.
 function D.isDone(record, deed, tier)
 	local slot = slotOf(deed, tier)
 	return record ~= nil and record:sub(slot, slot) == '1'
@@ -139,7 +292,7 @@ function D.experienceTiers(player)
 	local count = 0
 	for _, deed in ipairs(D.list) do
 		for tier, reward in ipairs(deed.rewards) do
-			if rewardKind(reward) == 'xp' and D.isDone(record, deed, tier) then count = count + 1 end
+			if bookOf(deed) == 1 and rewardKind(reward) == 'xp' and D.isDone(record, deed, tier) then count = count + 1 end
 		end
 	end
 	return count
@@ -167,7 +320,8 @@ end
 function D.check(player, deed, value)
 	if type(deed) == 'string' then deed = D.byKey[deed] end
 	if not deed or not player or not player:isPlayer() then return false end
-	local record, accountId = D.record(player)
+	local book = bookOf(deed)
+	local record, accountId = D.record(player, book)
 	if not record then return false end
 	local reached = {}
 	for tier, target in ipairs(deed.targets) do
@@ -179,9 +333,9 @@ function D.check(player, deed, value)
 		end
 	end
 	if #reached == 0 then return false end
-	records[accountId] = record
+	records[book][accountId] = record
 	db.query(string.format("INSERT INTO `server_config` (`config`, `value`) VALUES (%s, %s) ON DUPLICATE KEY UPDATE `value` = %s",
-		db.escapeString(D.CONFIG_PREFIX .. accountId), db.escapeString(record), db.escapeString(record)))
+		db.escapeString(configKey(book, accountId)), db.escapeString(record), db.escapeString(record)))
 	local delivered = false
 	for _, tier in ipairs(reached) do
 		local reward = deed.rewards[tier]
@@ -201,14 +355,18 @@ end
 
 -- ------------------------------------------------------------ counters
 
+local function progressKey(deed)
+	return (bookOf(deed) == 2 and D.PROGRESS_BASE_B or D.PROGRESS_BASE) + deed.index
+end
+
 function D.counter(player, key)
-	return storage(player, D.PROGRESS_BASE + D.byKey[key].index)
+	return storage(player, progressKey(D.byKey[key]))
 end
 
 function D.add(player, key, amount)
 	local deed = D.byKey[key]
 	local value = D.counter(player, key) + (amount or 1)
-	player:setStorageValue(D.PROGRESS_BASE + deed.index, value)
+	player:setStorageValue(progressKey(deed), value)
 	D.check(player, deed, math.floor(value / (deed.scale or 1)))
 	return value
 end
@@ -217,7 +375,7 @@ end
 function D.raise(player, key, value)
 	local deed = D.byKey[key]
 	if value > D.counter(player, key) then
-		player:setStorageValue(D.PROGRESS_BASE + deed.index, value)
+		player:setStorageValue(progressKey(deed), value)
 		D.check(player, deed, value)
 	end
 end
@@ -268,6 +426,7 @@ function D.onWalk(player, fromPosition, toPosition)
 	if last and (last.z ~= fromPosition.z or math.abs(last.x - fromPosition.x) > 1 or math.abs(last.y - fromPosition.y) > 1) then
 		D.onArrival(player, last, fromPosition)
 	end
+	if toPosition.z == 15 and D.counter(player, 'deepDelver') == 0 then D.add(player, 'deepDelver') end
 	for _, temple in ipairs(templeList()) do
 		if toPosition.z == temple.z and math.abs(toPosition.x - temple.x) <= D.TEMPLE_RADIUS
 				and math.abs(toPosition.y - temple.y) <= D.TEMPLE_RADIUS then
@@ -413,8 +572,124 @@ function D.states(player, cheap)
 		legend = D.legendCount(player),
 		homeowner = D.houseDays(player),
 	}
-	if not cheap then states.designer = D.furnitureKinds(player) end
+	if not cheap then
+		states.designer = D.furnitureKinds(player)
+		D.bookStates(player, states)
+	end
 	return states
+end
+
+-- ------------------------------------------------------------ rooms IV to XII
+
+local raidBits
+local function raidBit(name)
+	if not raidBits then
+		raidBits = {}
+		local file = io.open('data/raids/raids.xml', 'r')
+		if file then
+			local text = file:read('*a')
+			file:close()
+			local index = 0
+			for raidName in text:gmatch('<raid%s+name="([^"]+)"') do
+				if not raidBits[raidName:lower()] and index < 62 then
+					raidBits[raidName:lower()] = index
+					index = index + 1
+				end
+			end
+		end
+	end
+	return raidBits[name:lower()]
+end
+
+local questById, chestQuests
+local function questIndex()
+	if questById then return end
+	questById, chestQuests = {}, {}
+	for _, quest in ipairs(quests()) do
+		questById[quest.id] = quest
+		if quest.kind == 'chest' and quest.steps[1] then
+			chestQuests[#chestQuests + 1] = {key = quest.steps[1].key, target = quest.steps[1].target, region = quest.region}
+		end
+	end
+end
+
+local bestiaryKeys = {}
+local function bestiaryKills(player, name)
+	local key = bestiaryKeys[name]
+	if key == nil then
+		key = AntigasBestiary and AntigasBestiary.storageKey(name) or false
+		bestiaryKeys[name] = key
+	end
+	return key and storage(player, key) or 0
+end
+
+local function raidDone(player, name)
+	local bit = raidBit(name)
+	if not bit then return false end
+	return hasBit(storage(player, D.STORAGE.RAIDS + math.floor(bit / 31)), bit % 31)
+end
+
+-- Fills `states` with the value of every deed of rooms IV to XII that reads
+-- another system. Needs the states of rooms II and III already in `states`.
+function D.bookStates(player, states)
+	questIndex()
+	local chestsByRegion, chestsTotal = {}, 0
+	for _, chest in ipairs(chestQuests) do
+		if player:getStorageValue(chest.key) >= chest.target then
+			chestsByRegion[chest.region] = (chestsByRegion[chest.region] or 0) + 1
+			chestsTotal = chestsTotal + 1
+		end
+	end
+	local vocation, level = player:getVocation():getId(), player:getLevel()
+	local base = vocation > 4 and vocation - 4 or vocation
+	for index = D.BOOK_A_SIZE + 1, #D.list do
+		local deed = D.list[index]
+		local kind, arg, value = deed.kind, deed.arg, nil
+		if kind == 'slay' then
+			value = bestiaryKills(player, arg)
+		elseif kind == 'raid' then
+			value = raidDone(player, arg) and 1 or 0
+		elseif kind == 'quest' then
+			value = 1
+			for _, id in ipairs(arg) do
+				local quest = questById[id]
+				if not quest or not questDone(player, quest) then value = 0 break end
+			end
+		elseif kind == 'chest' then
+			local opened = 0
+			for _, key in ipairs(arg.keys) do
+				if player:getStorageValue(key) >= 1 then opened = opened + 1 end
+			end
+			value = (arg.mode == 'any' and opened > 0 or opened == #arg.keys) and 1 or 0
+		elseif kind == 'region' then
+			value = arg == '*' and chestsTotal or chestsByRegion[arg] or 0
+		elseif kind == 'vet' then
+			local source = D.byKey[arg]
+			value = states[arg] or math.floor(D.counter(player, arg) / (source.scale or 1))
+		elseif kind == 'misc' then
+			if arg == 'promoted' then
+				value = vocation > 4 and 1 or 0
+			elseif arg:sub(1, 3) == 'voc' then
+				value = base == tonumber(arg:sub(4)) and level or 0
+			elseif arg == 'untouched' then
+				value = storage(player, AntigasAchievements.STORAGE.DEATHS) == 0 and level or 0
+			elseif arg == 'rook' then
+				value = vocation == 0 and level or 0
+			end
+		end
+		if value then states[deed.key] = value end
+	end
+	return states
+end
+
+-- Called when the character dies: deaths to a given monster.
+function D.onDeath(player, killer)
+	if not killer or not killer.isMonster or not killer:isMonster() or killer:getMaster() then return end
+	local name = killer:getName():lower()
+	for index = D.BOOK_A_SIZE + 1, #D.list do
+		local deed = D.list[index]
+		if deed.kind == 'death' and deed.arg:lower() == name then D.add(player, deed.key) end
+	end
 end
 
 function D.refresh(player)
@@ -436,14 +711,17 @@ function D.value(player, deed, states)
 end
 
 -- Entries for AntigasAchievements.sendProgress.
-function D.entries(player)
-	local record = D.record(player) or ''
+-- rooms: 1 = rooms II and III (clients from v129), 2 = also rooms IV to XII (from v140).
+function D.entries(player, rooms)
+	local records = {D.record(player) or '', (rooms or 1) >= 2 and D.record(player, 2) or ''}
 	local states = D.states(player)
+	local last = (rooms or 1) >= 2 and #D.list or D.BOOK_A_SIZE
 	local entries = {}
-	for _, deed in ipairs(D.list) do
+	for index = 1, last do
+		local deed = D.list[index]
 		local value = D.value(player, deed, states)
 		for tier, target in ipairs(deed.targets) do
-			local completed = D.isDone(record, deed, tier)
+			local completed = D.isDone(records[bookOf(deed)], deed, tier)
 			entries[#entries + 1] = {id = 'deed_' .. deed.key .. '_' .. tier, category = deed.name,
 				title = deed.name, progress = completed and target or math.max(0, math.min(value, target)),
 				target = target, completed = completed, ready = false, reward = D.rewardLabel(deed.rewards[tier])}
@@ -454,25 +732,6 @@ end
 
 -- ------------------------------------------------------------ hooks of the other systems
 
-local raidBits
-local function raidBit(name)
-	if not raidBits then
-		raidBits = {}
-		local file = io.open('data/raids/raids.xml', 'r')
-		if file then
-			local text = file:read('*a')
-			file:close()
-			local index = 0
-			for raidName in text:gmatch('<raid%s+name="([^"]+)"') do
-				if not raidBits[raidName:lower()] and index < 62 then
-					raidBits[raidName:lower()] = index
-					index = index + 1
-				end
-			end
-		end
-	end
-	return raidBits[name:lower()]
-end
 
 local function baseVocation(player)
 	local vocation = player:getVocation()
@@ -513,6 +772,10 @@ function D.onKill(player, target, lured)
 		local bit = raidBit(raidName)
 		if bit and setBit(player, D.STORAGE.RAIDS + math.floor(bit / 31), bit % 31) then
 			D.check(player, 'raidBreaker', D.states(player, true).raidBreaker)
+			for index = D.BOOK_A_SIZE + 1, #D.list do
+				local deed = D.list[index]
+				if deed.kind == 'raid' and deed.arg:lower() == raidName:lower() then D.check(player, deed, 1) end
+			end
 		end
 	end
 	-- The last hit and the most damage both call onKill: a monster counts once.
@@ -583,7 +846,7 @@ function D.onMarketSale(sellerGuid, buyerGuid)
 		D.add(sellerPlayer, 'trader')
 	else
 		-- Offline seller: the counter is saved now and checked when it logs in.
-		local key = D.PROGRESS_BASE + deed.index
+		local key = progressKey(deed)
 		db.query(string.format('INSERT INTO `player_storage` (`player_id`, `key`, `value`) VALUES (%d, %d, 1) ON DUPLICATE KEY UPDATE `value` = `value` + 1', sellerGuid, key))
 	end
 end

@@ -10,7 +10,7 @@ Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds th
 | --- | --- | --- | --- |
 | Market | `market/` | `game_market_antigas` | 202 |
 | Store | `store/` | `game_shop` | 201 |
-| Achievements (Trophy Hall) | `achievements/` (`deeds.lua`: halls II and III) | `game_achievements` | 126 |
+| Achievements (Trophy Hall) | `achievements/` (`deeds.lua`: halls II to XII) | `game_achievements` | 126 |
 | Bestiary and Game Wiki | `bestiary/` | `game_wiki` | 124 |
 | Quest journal | `questlog/` | `game_questlog` | 125 |
 | Rarity | `rarity/` and [`src/groundrarity.cpp`](../src/groundrarity.cpp) | `game_inventory`, `game_rarityvisuals` and `game_groundrarity` | 127 and 129 |
@@ -19,6 +19,7 @@ Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds th
 | Food and regeneration in the Skills window | `regenstatus/` | `game_skills` | 131 |
 | Exploration chests | `exploration/` | `game_exploration` | 132 |
 | GM commands (`!commands`, `/ghost`) | `gmtools/` | `game_gmcommands` and `game_walking` | 134 and 133 |
+| GM Island (staff: `/gmisland`, teleports to every hunt and quest chest) | `gmisland/` and the island in `data/world/map.otbm` (x 33570-33660, y 31270-31350) | - | - |
 | Bot detection | `botdetector/` | `game_humancheck` and `game_botinspect` | 138 and 135 |
 | Guardian (launcher session) | `guardian/` | `game_guardian` | 136 |
 | Houses | `houses/` | `game_houses` | 137 |
@@ -27,6 +28,7 @@ Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds th
 | Tournament Camp and the training grounds of the towns | `camp/` | `game_camptraining` | 141 |
 | Daily rewards | `dailyrewards/` | `game_dailyrewards` | 142 |
 | Furniture kits | `furniture/` | `game_furniture` | 143 |
+| Guilds | `guilds/` and [`src/guild.cpp`](../src/guild.cpp) | `game_guilds` | 144 |
 | Loot, experience and supply analyzers | [`data/lib/core/analyzersLib.lua`](../data/lib/core/analyzersLib.lua) | `game_analyzers` and `game_lootstatistics`, from the base client (outside this repository) | 120 to 123 |
 
 Server-only systems, with no window of their own:
@@ -37,6 +39,8 @@ Server-only systems, with no window of their own:
 - `huntrules/`: hunting night (+25% experience from 19:00 to 05:00 game time) and fatigue per creature.
 - `cityguards/`: the guards attack monsters inside the towns.
 - `citylights/`: the town lights turn on at dusk and stay on until dawn.
+- `charmanage/`: the **Rename** and **Delete** buttons of the character list. The client sends the request with the login packet (marker `ACM1` in [`src/protocollogin.cpp`](../src/protocollogin.cpp)); after the password check the login server calls the Lua function `onLoginCharacterAction` and answers with the new character list or the reason. The character has to be logged out. The first name change of an account is free (`freerename_<account id>` in `server_config`); after that each change uses up one **name change scroll** (5140, sold in the Store) kept by that character, in its inventory or a depot. A house owner, a guild leader or a character with open Market offers cannot be deleted. A deleted character keeps its row with `deletion` and `deleted` set, so staff can bring it back, but its name becomes `#<id> <name>` and is free again.
+- `helptutor/`: the **Antigas Tutor** answers the Help channel: it looks for known words in the message (English, Portuguese or Spanish) and answers the best topic with a short orange line in Help, addressed to the player, plus the full answer in a red private message. The answer comes in the language of the message (a lone game word like "boat" keeps the language the player used before; English when nothing tells it). The Portuguese and Spanish texts are in `translations.lua`, by the first key of each topic: change them together with the English text in `lib.lua`. They are saved in UTF-8 and sent in Latin-1, the encoding of the client. Longer sentences that ask nothing and report no problem are chat and get no answer, words also used in chat ("light", "level") count only in questions, and a trade offer is pointed to the Trade channel. "Where can I find" a creature or an item of the server is answered with the Hunting Guide or the Itempedia, and a word with one typing mistake is still understood. A topic answered in Help in the last 30 seconds gets a shorter line there, a question with no known word gets only a private list of topics (at most once every 10 minutes), and normal chat and thanks get no answer. Only players with the Help channel open are answered there. Players can also ask the tutor in private (one question every 10 seconds): `Game::playerSpeakTo` in [`src/game.cpp`](../src/game.cpp) hands private messages to names that are not players to the Lua function `onPrivateToNonPlayer`, and `Game::playerOpenPrivateChannel` accepts `HELP_TUTOR_NAME`, so "Message to" opens the conversation. Help has a cooldown of 1 minute per character, with the notice in the language of the player; tutors and staff are exempt, and the tutor answers them only when they clearly ask something (a question mark, a question word at the start or a single word), so it stays quiet when they answer a player.
 - `books/`: counts the books read for the Bookworm achievement.
 - `maptiles/`: teleports and storage marks of map tiles, by movement id.
 - `server/`: automatic save every 5 minutes and a database connection kept alive.
@@ -128,6 +132,21 @@ The Tournament Camp, north of Thais and west of the road to the north gate, has 
 
 Reference: [`camp/lib.lua`](../data/custom/camp/lib.lua).
 
+## Guilds
+
+The shield icon of the icon bar (next to Achievements) opens the **Guilds** window. Anyone can search the existing guilds, see their crest, level and leader, and apply to the ones that are recruiting. Founding a guild takes level 20 and 10,000 gold carried, inside a protection zone.
+
+- **Ranks:** Leader, Officer, Soldier and Recruit. Officers accept applications, invite players, promote up to Soldier and remove Soldiers and Recruits. Only the Leader changes the crest, the name, the dues, the salaries and the leadership.
+- **Crest and name:** the Leader picks the shield, the background, the emblem and three colours, the motto, and whether the group shows as a Guild, Family, Order or Clan. A new name shows on the characters after the next server save.
+- **Members:** the list shows rank, level, vocation, salary, donations and the **region** of the members who are online (the nearest town, never the exact spot).
+- **Fund:** members donate carried gold in a protection zone, and the guild may charge weekly dues. Every Sunday at the server save the dues come in (carried coins first, then the depot of the home town; a member who was offline pays at the next login), the salaries of Officers and Soldiers go to their depots, and the share the Leader picked (10% to 50% of what is left) buys guild experience at 1 gold for 1 XP. If the fund cannot pay every salary, all are cut alike and no XP is bought that week. Three missed dues turn a member into a Recruit. A salary that was still waiting is never lost: a member who leaves or is removed gets it in the depot (table `guild_owed` holds it until the next login), and the salary of a deleted character goes back to the fund.
+- **Levels:** level N to N+1 costs N x 100,000 XP, up to level 40. A guild starts with 10 member slots and each level opens 2 more.
+- **Passive bonuses,** one every 4 levels, for every member: 4 regeneration +5%, 8 capacity +5%, 12 experience +2%, 16 food lasts 10% longer, 20 5% less loss on death, 24 skill and magic level training +3%, 28 +3% gold in monster loot, 32 experience +4%, 36 +5 speed, 40 golden crest frame and regeneration +10%.
+- **No skull between members:** attacking or killing a member of the same guild gives no skull and no unjustified kill. The damage is dealt as usual.
+- The **Fief** tab is reserved for the future capture of towns.
+
+References: [`guilds/lib.lua`](../data/custom/guilds/lib.lua), `Guild::setLevel` in [`src/guild.cpp`](../src/guild.cpp) and `Player::isAttackJustified` in [`src/player.cpp`](../src/player.cpp).
+
 ## City guards
 
 The guards of the towns attack monsters that come into town, so monsters cannot be lured there. There are 11 guards from the original map (Rookgaard, Thais, Carlin, Ab'Dendriel, Edron, Port Hope and Kazordoon) and 7 City Guards added in Thais, Carlin and Venore; Darashia and Ankrahmun have none.
@@ -144,6 +163,8 @@ Achievements follow goals of the character and keep their progress and rewards i
 
 The panel highlights goals that are close and rewards that are pending. When a goal is reached, the right to the prize is recorded before the delivery is tried. If capacity or room is missing, the reward stays pending to be claimed later. Asking again never delivers a prize already received.
 
+The deeds of halls IV to XII (`deeds.lua`, 108 of one tier each) only give the trophy. Most read what other systems already keep (Bestiary kills, quest and chest storages, the raid bits, the counters of halls II and III); their account record is `achdeedb_<account id>` in `server_config`, apart from the record of halls II and III because the column holds 256 characters. Clients send `rooms = 12` to receive them; older clients only get halls I to III.
+
 References: [`achievements/lib.lua`](../data/custom/achievements/lib.lua) and [`achievements/creature.lua`](../data/custom/achievements/creature.lua).
 
 ## Bestiary
@@ -153,6 +174,8 @@ The Bestiary keeps kill counters per monster and character. The data is kept on 
 Each completed Bestiary entry gives a permanent bonus of **0.2% experience**. The server controls the counters and the total of completed entries.
 
 In the client, the Bestiary is a tab of the **Game Wiki** (Wiki button of the inventory), next to the Itempedia and the Hunting Guide. The data of these tabs is generated from the server files by a maintainer script (outside the repository): locations from `spawns.xml`, the monsters' loot, item attributes from `items.otb`/`items.xml` and what the NPCs buy and sell. It is generated again after changes to spawns, monsters, items or NPCs.
+
+The Hunting Guide sheet has a **How to get there** button: a trail from the nearest temple to the place, drawn only by the player's own client (`client/modules/game_wiki/huntroute.lua`). Gold steps are attached to the map tiles around the player, the minimap (`gamelib/ui/uiminimap.lua`, `updateRouteFlags`) shows dots along the way and a ring around each stair, hole, ladder, rope spot, lever or travel NPC, and a message says what to do there (for a boat: whom to talk to, the word to say and the price). The routes are in `client/modules/game_wiki/data/routes.lua`, made by a maintainer script (outside the repository) that searches the server map with the same floor changes as `floorchange.lua`, `teleporters.lua` and the rope, shovel and pick scripts, plus the travel NPCs; it runs again after map, NPC or Hunting Guide changes. Places only opened by a quest or puzzle get a trail up to where the way is blocked, or none.
 
 References: [`bestiary/lib.lua`](../data/custom/bestiary/lib.lua) and [`bestiary/creature.lua`](../data/custom/bestiary/creature.lua).
 

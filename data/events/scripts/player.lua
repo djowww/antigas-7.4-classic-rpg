@@ -208,6 +208,7 @@ function Player:onGainExperience(source, exp, rawExp)
   exp = exp + self:applyOnlineStayBonus(exp, ONLINE_STAY_BONUS_XP_REMAINDER_STORAGE) + self:applyBestiaryExperienceBonus(exp)
    + (AntigasAchievements and AntigasAchievements.applyExperienceBonus(self, exp) or 0)
    + (GlobalBoost and GlobalBoost.extra("exp", exp) or 0)
+   + (Guilds and Guilds.experienceBonus(self, exp) or 0)
   if DailyRewards then DailyRewards.onGainExperience(self, exp) end
   if AntigasAchievements and exp > 0 then AntigasAchievements.onHuntExperience(self) end
  end
@@ -223,5 +224,6 @@ function Player:onGainSkillTries(skill, tries)
  -- The online bonus and a /globalboost also apply to skill and magic level training.
  local boost = GlobalBoost and GlobalBoost.extra(skill == SKILL_MAGLEVEL and "magic" or "skill", tries, self, skill) or 0
  return tries + self:applyOnlineStayBonus(tries, ONLINE_STAY_BONUS_SKILL_REMAINDER_BASE + skill) + boost
+  + (Guilds and Guilds.skillBonus(self, skill, tries) or 0)
 end
 

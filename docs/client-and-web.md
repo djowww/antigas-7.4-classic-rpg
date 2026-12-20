@@ -46,4 +46,6 @@ The positions come from the server data (map, floor change scripts, `spawns.xml`
 client/window/build.ps1 -OutputExe path/to/the/client/Antigas_window.exe
 ```
 
+[client/window/capguard/](../client/window/capguard/) is the screen capture protection. Windows only accepts `SetWindowDisplayAffinity` from the process that owns the window, so the client loads it itself: it ships as `dbghelp.dll` next to `Antigas_gl.exe`, passes every dbghelp function on to the Windows DLL and protects the windows of the game. Build it with `client/window/capguard/build.ps1 -OutputDll path/to/the/client/dbghelp.dll` (needs Visual Studio with the C++ tools). To check it, start the client with the environment variable `CAPGUARD_LOG` set and read `%TEMP%\capguard.log`.
+
 The tibia74.tech site and the production launcher are not part of this repository.

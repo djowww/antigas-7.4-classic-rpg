@@ -69,6 +69,8 @@ function init()
 		name="Utilities"
 	})
 	toolsCategory.addItem(5, 3725, 100, "100 X Brown Mushroom", "So as not to be hungry.")
+	-- A new name for a character (data/custom/charmanage). The first change of each account is free.
+	toolsCategory.addItem(10, 5140, 1, "Name Change Scroll", "Changes the name of the character that keeps it: Rename on the character list. The first change of every account is free.")
 	-- Everyday tools every shopkeeper sells for a few gold coins: a convenience,
 	-- never an advantage.
 	toolsCategory.addItem(2, 3003, 1, "Rope", "Climb out of holes and pull things up.")

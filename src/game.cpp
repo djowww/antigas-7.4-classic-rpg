@@ -52,6 +52,7 @@ extern Spells* g_spells;
 extern Vocations g_vocations;
 extern GlobalEvents* g_globalEvents;
 extern Events* g_events;
+extern LuaEnvironment g_luaEnvironment;
 
 // Storage the "Close Call" achievement reads (data/custom/achievements/deeds.lua).
 static constexpr uint32_t STORAGE_CLOSE_CALL = 18129;
@@ -2039,6 +2040,26 @@ void Game::playerCloseChannel(uint32_t playerId, uint16_t channelId)
 	g_chat->removeUserFromChannel(*player, channelId);
 }
 
+// The Help tutor (HELP_TUTOR_NAME in data/custom/helptutor/lib.lua) is not a
+// character, but players can open a private conversation with it.
+static bool formatTutorName(std::string& name)
+{
+	lua_State* L = g_luaEnvironment.getLuaState();
+	if (!L) {
+		return false;
+	}
+
+	lua_getglobal(L, "HELP_TUTOR_NAME");
+	const std::string tutorName = lua_type(L, -1) == LUA_TSTRING ? lua_tostring(L, -1) : "";
+	lua_pop(L, 1);
+	if (tutorName.empty() || asLowerCaseString(name) != asLowerCaseString(tutorName)) {
+		return false;
+	}
+
+	name = tutorName;
+	return true;
+}
+
 void Game::playerOpenPrivateChannel(uint32_t playerId, std::string& receiver)
 {
 	Player* player = getPlayerByID(playerId);
@@ -2046,7 +2067,7 @@ void Game::playerOpenPrivateChannel(uint32_t playerId, std::string& receiver)
 		return;
 	}
 
-	if (!IOLoginData::formatPlayerName(receiver)) {
+	if (!formatTutorName(receiver) && !IOLoginData::formatPlayerName(receiver)) {
 		player->sendCancelMessage("A player with this name does not exist.");
 		return;
 	}
@@ -3434,11 +3455,42 @@ bool Game::playerYell(Player* player, const std::string& text)
 	return true;
 }
 
+// A private message to a name that is not a player is offered to the Lua
+// function onPrivateToNonPlayer(player, receiver, text) first; it returns true
+// when it took the message (the Help tutor of data/custom/helptutor/lib.lua).
+static bool luaPrivateToNonPlayer(Player* player, const std::string& receiver, const std::string& text)
+{
+	lua_State* L = g_luaEnvironment.getLuaState();
+	if (!L) {
+		return false;
+	}
+
+	lua_getglobal(L, "onPrivateToNonPlayer");
+	if (!lua_isfunction(L, -1)) {
+		lua_pop(L, 1);
+		return false;
+	}
+
+	if (!g_luaEnvironment.reserveScriptEnv()) {
+		lua_pop(L, 1);
+		return false;
+	}
+
+	LuaScriptInterface::pushUserdata<Player>(L, player);
+	LuaScriptInterface::setMetatable(L, -1, "Player");
+	LuaScriptInterface::pushString(L, receiver);
+	LuaScriptInterface::pushString(L, text);
+	return g_luaEnvironment.callFunction(3);
+}
+
 bool Game::playerSpeakTo(Player* player, SpeakClasses type, const std::string& receiver,
                          const std::string& text)
 {
 	Player* toPlayer = getPlayerByName(receiver);
 	if (!toPlayer) {
+		if (luaPrivateToNonPlayer(player, receiver, text)) {
+			return true;
+		}
 		player->sendTextMessage(MESSAGE_STATUS_SMALL, "A player with this name is not online.");
 		return false;
 	}

@@ -16027,9 +16027,9 @@
 		<attribute key="useevent" value="1" />
 		<attribute key="weight" value="2000" />
 	</item>
-	<item id="5140" article="a" name="house scroll">
-		<attribute key="description" value="Use this item to buy a house" />
-		<attribute key="weight" value="1" />
+	<item id="5140" article="a" name="name change scroll">
+		<attribute key="description" value="Changes the name of this character: log out and choose Rename on the character list. Keep it in the backpack or in a depot." />
+		<attribute key="weight" value="10" />
 	</item>
 	<item id="5141" article="a" name="training sword">
 		<attribute key="description" value="Item that grants 20% faster skill up" />

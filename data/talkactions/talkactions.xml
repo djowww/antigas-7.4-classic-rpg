@@ -35,6 +35,7 @@
 	<talkaction words="/mccheck" script="mccheck.lua" permission="access" minaccounttype="god" usage="/mccheck" help="Lists players logged in from the same IP." />
 	<talkaction words="/ghost" script="ghost.lua" permission="access" minaccounttype="gamemaster" usage="/ghost" help="Turns invisibility on or off. Invisible GODs also walk through walls." />
 	<talkaction words="/clean" script="clean.lua" permission="access" minaccounttype="god" usage="/clean" help="Removes loose items from the map." />
+	<talkaction words="/gmisland" separator=" " script="data/custom/gmisland/talkaction.lua" permission="access" minaccounttype="gamemaster" usage="/gmisland [hunts|quests]" help="Goes to GM Island, or straight to its Hunting hall or Quest hall." />
 	<talkaction words="/chests" script="data/custom/exploration/talkaction.lua" permission="access" usage="/chests" help="Shows where each exploration chest is this boot, with a /gotopos." />
 	<talkaction words="/storagevalue" separator=" " script="storagevalue.lua" permission="access" usage="/storagevalue key, value" help="Sets a storage value on your own character." />
 	<talkaction words="/globalboost" separator=" " script="data/custom/globalboost/talkaction.lua" permission="access" minaccounttype="god" usage="/globalboost exp|skill|magic, percent, hours" help="Boosts a rate for every player for some hours." />

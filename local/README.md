@@ -11,8 +11,10 @@ or progress of the public server comes with the package.
 3. Double-click **Tibia74-Local.exe** (in the repository it is in this folder, `local/`;
    in the release package, in the main folder). The first time, wait for the images
    to download and build. Later starts use the cache.
-4. The client opens on its own. Log in with **account `2`**, **password `local123`**
-   and the character **Local Adventurer**. To test as GOD, use **account `1`**,
+4. The client opens on its own. Log in with **account `2`**, **password `2`**
+   and pick a Sample: **Sample Rookgaard** (level 1), one per vocation at level 8
+   (Sample Knight, Paladin, Sorcerer, Druid) and promoted at level 20 (Sample Elite Knight,
+   Royal Paladin, Master Sorcerer, Elder Druid). To test as GOD, use **account `1`**,
    **password `1`**, character **Gamemaster on Antigas** (GOD).
 
 The repository downloads the client from the release and checks its SHA-256. The full package

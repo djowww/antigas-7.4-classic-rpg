@@ -14,6 +14,9 @@ LoginServerExtendedCharacterList = 101
 LoginServerCharacterDetails = 102
 -- Marker after the password that asks the server for LoginServerCharacterDetails.
 CHARACTER_DETAILS_MARKER = 'ACL1'
+-- Marker of a rename/delete request from the character list (client_entergame/charmanage.lua):
+-- the RSA block carries a digest, the request follows it.
+CHARACTER_ACTION_MARKER = 'ACM1'
 
 -- Since 10.76
 LoginServerRetry = 10
@@ -32,6 +35,13 @@ function ProtocolLogin:login(host, port, accountName, accountPassword, authentic
   self.connectCallback = self.sendLoginPacket
 
   self:connect(host, port)
+end
+
+-- Asks the login server to rename or delete a character; it answers with the
+-- new character list (onCharacterList) or the reason (onLoginError).
+function ProtocolLogin:characterAction(host, port, accountName, accountPassword, request)
+  self.characterRequest = request
+  self:login(host, port, accountName, accountPassword, '', false)
 end
 
 function ProtocolLogin:cancelLogin()
@@ -89,7 +99,12 @@ function ProtocolLogin:sendLoginPacket()
   end
 
   msg:addString(self.accountPassword)
-  msg:addString(CHARACTER_DETAILS_MARKER)
+  if self.characterRequest then
+    msg:addString(CHARACTER_ACTION_MARKER)
+    msg:addString(g_crypt.sha1Encode(self.characterRequest, false):lower():sub(1, 16))
+  else
+    msg:addString(CHARACTER_DETAILS_MARKER)
+  end
 
   if self.getLoginExtendedData then
     local data = self:getLoginExtendedData()
@@ -104,6 +119,10 @@ function ProtocolLogin:sendLoginPacket()
 
   if g_game.getFeature(GameLoginPacketEncryption) then
     msg:encryptRsa()
+  end
+
+  if self.characterRequest then
+    msg:addString(self.characterRequest)
   end
 
   if g_game.getFeature(GameOGLInformation) then

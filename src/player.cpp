@@ -3439,6 +3439,8 @@ bool Player::isAttackJustified(const Player* target) const
  if(!target) return false;
  if(g_game.getWorldType()==WORLD_TYPE_PVP_ENFORCED) return true;
  if(target->playerKillerEnd || target->skull==SKULL_WHITE) return true;
+ // Members of the same guild never mark each other: no skull, no unjustified kill.
+ if(guild && guild==target->guild) return true;
  if(target->formerAggressor && LegacyDeath::withinGrace(target->formerMarksClearedAt,OTSYS_TIME()/1000)) return true;
  const uint32_t leader = legacyPartyLeader(true);
  if(leader && leader==target->legacyPartyLeader(true)) return true;
@@ -3462,6 +3464,7 @@ void Player::addAttacked(const Player* attacked)
 {
  if(!attacked || attacked==this || hasFlag(PlayerFlag_NotGainInFight) || g_game.getWorldType()!=WORLD_TYPE_PVP) return;
  if(attacked->hasLegacyAttacked(this,true)) return;
+ if(guild && guild==attacked->guild) return;
  const uint32_t leader=legacyPartyLeader(true);
  if(leader && leader==attacked->legacyPartyLeader(true)) return;
  attackedSet.insert(attacked->getID());
@@ -3507,6 +3510,8 @@ int32_t Player::getLegacyDeathAchievementPercent() const
  // Storage 17806 (achievements) scales the final loss: N means "N% less loss".
  int32_t achievementReduction = 0;
  getStorageValue(17806, achievementReduction);
+ // Guild level 20 (Second wind): 5% less loss, added to the achievements.
+ if (getGuildBonusLevel() >= 20) achievementReduction += 5;
  achievementReduction = std::max<int32_t>(0, std::min<int32_t>(100, achievementReduction));
  return 100 - achievementReduction;
 }
@@ -3777,6 +3782,18 @@ void Player::setGuild(Guild* guild)
 	if (oldGuild) {
 		oldGuild->removeMember(this);
 	}
+	onGuildBonusChanged();
+}
+
+void Player::onGuildBonusChanged()
+{
+	// Capacity and walking speed depend on the guild level.
+	const int32_t oldBase = baseSpeed;
+	updateBaseSpeed();
+	if (baseSpeed != oldBase) {
+		g_game.changeSpeed(this, 0);
+	}
+	sendStats();
 }
 
 Item* Player::getFirstItemById(uint16_t itemId, int32_t subType /*= -1*/) const

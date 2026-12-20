@@ -32,6 +32,9 @@ class ProtocolLogin : public Protocol
 		uint16_t otclientV8 = 0;
 		// Set when the client asks for level, vocation, outfit and town in the character list.
 		bool characterDetails = false;
+		// Rename/delete request sent from the character list (marker ACM1).
+		bool hasCharacterRequest = false;
+		std::string characterRequest;
 		enum {server_sends_first = false};
 		enum {protocol_identifier = 0x01};
 		enum {use_checksum = true};
@@ -47,6 +50,8 @@ class ProtocolLogin : public Protocol
 		void disconnectClient(const std::string& message);
 
 		void getCharacterList(uint32_t accountNumber, const std::string& password);
+		void characterAction(uint32_t accountNumber, const std::string& password, const std::string& action,
+		                     const std::string& name, const std::string& newName);
 };
 
 #endif

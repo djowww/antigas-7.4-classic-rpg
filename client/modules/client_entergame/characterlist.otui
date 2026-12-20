@@ -77,6 +77,23 @@ CharSelectTextButton < UIButton
   $hover:
     color: #ffffff
 
+CharSelectIconButton < UIButton
+  size: 44 44
+  image-source: /images/charselect/fx/button-nav
+  image-clip: 0 0 44 44
+
+  $hover:
+    image-clip: 0 44 44 44
+
+  $pressed:
+    image-clip: 0 88 44 44
+
+  UIWidget
+    id: icon
+    size: 32 32
+    anchors.centerIn: parent
+    phantom: true
+
 CharSelectNavButton < UIButton
   size: 44 44
   image-source: /images/charselect/fx/button-nav
@@ -218,54 +235,6 @@ UIWindow
     phantom: true
 
   UIWidget
-    id: clockArc
-    size: 184 80
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 52
-    margin-left: 72
-    image-source: /images/charselect/fx/clock-arc
-    phantom: true
-
-  UIWidget
-    id: clockSun
-    size: 28 28
-    anchors.top: clockArc.top
-    anchors.left: clockArc.left
-    image-source: /images/charselect/fx/clock-sun
-    phantom: true
-
-  UIWidget
-    id: clockMoon
-    size: 28 28
-    anchors.top: clockArc.top
-    anchors.left: clockArc.left
-    image-source: /images/charselect/fx/clock-moon
-    phantom: true
-
-  Label
-    id: clockTime
-    anchors.top: clockArc.top
-    anchors.horizontalCenter: clockArc.horizontalCenter
-    margin-top: 32
-    font: charselect-title
-    color: #ebe5d6
-    text-auto-resize: true
-    background-color: alpha
-    phantom: true
-
-  Label
-    id: clockText
-    anchors.top: clockArc.bottom
-    anchors.horizontalCenter: clockArc.horizontalCenter
-    margin-top: 4
-    font: verdana-11px-rounded
-    color: #ebe5d6
-    text-auto-resize: true
-    background-color: alpha
-    phantom: true
-
-  UIWidget
     id: portrait
     size: 112 112
     anchors.left: parent.left
@@ -273,7 +242,7 @@ UIWindow
     margin-left: 72
     margin-bottom: 86
     image-source: /images/charselect/fx/portrait
-    phantom: true
+    @onClick: CharacterList.doLogin()
 
   UICreature
     id: portraitHero
@@ -310,29 +279,47 @@ UIWindow
   UIButton
     id: buttonOk
     !text: tr('Enter Game')
-    size: 138 44
+    size: 116 30
+    anchors.horizontalCenter: portrait.horizontalCenter
+    anchors.top: portrait.bottom
+    margin-top: -18
+    image-source: /images/charselect/fx/button-enter
+    image-clip: 0 0 36 30
+    image-border: 15
+    font: sans-bold-16px
+    color: #16130f
+    @onClick: CharacterList.doLogin()
+
+    $hover:
+      image-clip: 0 30 36 30
+
+    $pressed:
+      image-clip: 0 60 36 30
+
+  CharSelectIconButton
+    id: renameCharacter
     anchors.left: cardName.left
     anchors.top: cardInfo.bottom
     margin-left: 2
     margin-top: 14
-    image-source: /images/charselect/fx/button-enter
-    image-clip: 0 0 48 44
-    image-border: 14
-    font: sans-bold-16px
-    color: #22150a
-    @onClick: CharacterList.doLogin()
+    !tooltip: tr('Rename character')
+    @onClick: CharManage.showRename()
+    @onSetup: self:getChildById('icon'):setImageSource('/images/charselect/fx/icon-rename')
 
-    $hover:
-      image-clip: 0 44 48 44
-
-    $pressed:
-      image-clip: 0 88 48 44
+  CharSelectIconButton
+    id: deleteCharacter
+    anchors.left: renameCharacter.right
+    anchors.top: renameCharacter.top
+    margin-left: 8
+    !tooltip: tr('Delete character')
+    @onClick: CharManage.showDelete()
+    @onSetup: self:getChildById('icon'):setImageSource('/images/charselect/fx/icon-delete')
 
   CharSelectNavButton
     id: prevCharacter
-    anchors.left: buttonOk.right
-    anchors.top: buttonOk.top
-    margin-left: 10
+    anchors.left: deleteCharacter.right
+    anchors.top: renameCharacter.top
+    margin-left: 18
     text: <
     !tooltip: tr('Previous character')
     @onClick: CharacterList.switchCharacter(-1)
@@ -340,7 +327,7 @@ UIWindow
   CharSelectNavButton
     id: nextCharacter
     anchors.left: prevCharacter.right
-    anchors.top: buttonOk.top
+    anchors.top: renameCharacter.top
     margin-left: 8
     text: >
     !tooltip: tr('Next character')
@@ -359,8 +346,8 @@ UIWindow
 
   Label
     id: loadStatus
-    anchors.left: buttonOk.left
-    anchors.top: buttonOk.top
+    anchors.left: renameCharacter.left
+    anchors.top: renameCharacter.top
     margin-top: 6
     font: verdana-11px-rounded
     color: #ebe5d6

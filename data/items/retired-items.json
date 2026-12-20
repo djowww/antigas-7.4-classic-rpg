@@ -4,7 +4,7 @@
   "referenceMappingBijectionVerified": true,
   "preserveIds": true,
   "excludeTerrainAndStructuralMap": true,
-  "currentClientEntries": 224,
+  "currentClientEntries": 223,
   "serverOnlyEntries": 62,
   "ids": [
     {
@@ -736,12 +736,6 @@
     {
       "id": 5139,
       "name": "a light shovel",
-      "reason": "extra_definition_outside_complete_reference_mapping",
-      "clientEntry": true
-    },
-    {
-      "id": 5140,
-      "name": "a house scroll",
       "reason": "extra_definition_outside_complete_reference_mapping",
       "clientEntry": true
     },

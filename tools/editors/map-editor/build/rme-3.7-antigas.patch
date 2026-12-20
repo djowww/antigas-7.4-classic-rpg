@@ -1,8 +1,8 @@
 diff --git a/source/CMakeLists.txt b/source/CMakeLists.txt
-index d15a4c6..e19346c 100644
+index d15a4c6..e69707f 100644
 --- a/source/CMakeLists.txt
 +++ b/source/CMakeLists.txt
-@@ -151,6 +151,12 @@ ${CMAKE_CURRENT_LIST_DIR}/live_server.cpp
+@@ -151,6 +151,13 @@ ${CMAKE_CURRENT_LIST_DIR}/live_server.cpp
  ${CMAKE_CURRENT_LIST_DIR}/live_socket.cpp
  ${CMAKE_CURRENT_LIST_DIR}/live_tab.cpp
  ${CMAKE_CURRENT_LIST_DIR}/main_menubar.cpp
@@ -11,6 +11,7 @@ index d15a4c6..e19346c 100644
 +${CMAKE_CURRENT_LIST_DIR}/antigas_simulator.cpp
 +${CMAKE_CURRENT_LIST_DIR}/antigas_theme.cpp
 +${CMAKE_CURRENT_LIST_DIR}/antigas_layout.cpp
++${CMAKE_CURRENT_LIST_DIR}/antigas_quests.cpp
 +${CMAKE_CURRENT_LIST_DIR}/antigas_alloc.cpp
  ${CMAKE_CURRENT_LIST_DIR}/main_toolbar.cpp
  ${CMAKE_CURRENT_LIST_DIR}/map.cpp
@@ -5831,6 +5832,813 @@ index 0000000..9c88b72
 +		return old;
 +	return wxString();
 +}
++
++#endif
+diff --git a/source/antigas_quests.cpp b/source/antigas_quests.cpp
+new file mode 100644
+index 0000000..4a95601
+--- /dev/null
++++ b/source/antigas_quests.cpp
+@@ -0,0 +1,724 @@
++// Antigas: the Quests page of the palette (see antigas_quests.h)
++#include "main.h"
++#include "antigas_quests.h"
++#include "antigas_layout.h"
++#include "antigas_theme.h"
++#include "antigas_paths.h"
++#include "gui.h"
++#include "editor.h"
++#include "map.h"
++#include "tile.h"
++#include "item.h"
++#include "complexitem.h"
++#include "items.h"
++#include "sprites.h"
++#include "map_tab.h"
++#include "map_display.h"
++
++#include <wx/vlbox.h>
++#include <wx/textctrl.h>
++#include <wx/ffile.h>
++#include <wx/dcbuffer.h>
++#include <wx/dcmemory.h>
++#include <map>
++#include <set>
++
++namespace {
++
++const wxColour Gold(227, 197, 122);
++const wxColour Dim(170, 170, 170);
++const wxColour Red(235, 110, 95);
++const wxColour Cyan(120, 200, 230);
++const wxColour Green(140, 210, 120);
++
++struct State {
++	const Map* map = nullptr;
++	std::vector<AntigasQuests::Entry> entries;
++	bool visible = false;
++	int picked = -1;
++} state;
++
++wxString ReadFile(const wxString& path)
++{
++	wxFFile f(path, "rb");
++	wxString text;
++	if(f.IsOpened())
++		f.ReadAll(&text, wxConvUTF8);
++	return text;
++}
++
++wxString DataDir()
++{
++	wxString dir = antigasServerDir("", "server");
++	if(!dir.empty() && !dir.EndsWith("/") && !dir.EndsWith("\\"))
++		dir += "/";
++	return dir;
++}
++
++// value of "field": "..." starting at from, inside [from, end)
++wxString JsonString(const wxString& text, const wxString& field, size_t from, size_t end)
++{
++	wxString pattern = "\"" + field + "\": \"";
++	size_t at = text.find(pattern, from);
++	if(at == wxString::npos || at >= end)
++		return wxString();
++	at += pattern.length();
++	wxString out;
++	for(size_t i = at; i < end; ++i) {
++		wxUniChar c = text[i];
++		if(c == '\\' && i + 1 < end) {
++			out += text[++i];
++			continue;
++		}
++		if(c == '"')
++			break;
++		out += c;
++	}
++	return out;
++}
++
++struct QuestInfo {
++	wxString name, region, rewards;
++	bool chest = false;
++};
++
++// key -> quest of the Quest Log (data/custom/questlog/catalog.lua, JSON inside Lua)
++std::map<int, QuestInfo> ReadCatalog(const wxString& data)
++{
++	std::map<int, QuestInfo> out;
++	wxString text = ReadFile(data + "custom/questlog/catalog.lua");
++	const wxString idTag = "\"id\": \"";
++	size_t at = text.find(idTag);
++	while(at != wxString::npos) {
++		size_t next = text.find(idTag, at + 1);
++		size_t end = next == wxString::npos ? text.length() : next;
++		QuestInfo info;
++		info.chest = text.Mid(at + idTag.length(), 6) == "chest-";
++		info.name = JsonString(text, "name", at, end);
++		info.region = JsonString(text, "region", at, end);
++		info.rewards = JsonString(text, "rewards", at, end);
++		const wxString keyTag = "\"key\": ";
++		size_t k = text.find(keyTag, at);
++		while(k != wxString::npos && k < end) {
++			long key = 0;
++			size_t s = k + keyTag.length(), e = s;
++			while(e < end && wxIsdigit(text[e])) ++e;
++			if(text.Mid(s, e - s).ToLong(&key) && key > 0) {
++				auto it = out.find(key);
++				if(it == out.end() || (info.chest && !it->second.chest))
++					out[key] = info;
++			}
++			k = text.find(keyTag, e);
++		}
++		at = next;
++	}
++	return out;
++}
++
++// every Position(x, y, z) in text[from, end)
++std::vector<Position> Positions(const wxString& text, size_t from, size_t end)
++{
++	std::vector<Position> out;
++	size_t at = text.find("Position(", from);
++	while(at != wxString::npos && at < end) {
++		size_t close = text.find(")", at);
++		if(close == wxString::npos)
++			break;
++		wxArrayString parts = wxSplit(text.Mid(at + 9, close - at - 9), ',');
++		long x, y, z;
++		if(parts.size() == 3 && parts[0].Trim(false).ToLong(&x) && parts[1].Trim(false).ToLong(&y) && parts[2].Trim(false).ToLong(&z))
++			out.push_back(Position(x, y, z));
++		at = text.find("Position(", close);
++	}
++	return out;
++}
++
++// ids of data/items/retired-items.json: the server drops them (chests.lua: "no longer available")
++std::set<int> RetiredItems(const wxString& data)
++{
++	std::set<int> out;
++	wxString text = ReadFile(data + "items/retired-items.json");
++	const wxString tag = "\"id\": ";
++	size_t at = text.find(tag);
++	while(at != wxString::npos) {
++		size_t s = at + tag.length(), e = s;
++		while(e < text.length() && wxIsdigit(text[e])) ++e;
++		long id = 0;
++		if(text.Mid(s, e - s).ToLong(&id))
++			out.insert(id);
++		at = text.find(tag, e);
++	}
++	return out;
++}
++
++// item ids that data/actions/actions.xml sends to others/chests.lua
++std::set<int> ChestScriptItems(const wxString& data)
++{
++	std::set<int> out;
++	wxString text = ReadFile(data + "actions/actions.xml");
++	wxArrayString lines = wxSplit(text, '\n');
++	for(const wxString& line : lines) {
++		if(!line.Contains("chests.lua") || line.Contains("exploration"))
++			continue;
++		auto attr = [&](const wxString& name) -> long {
++			wxString tag = name + "=\"";
++			int at = line.Find(tag);
++			long v = -1;
++			if(at != wxNOT_FOUND)
++				line.Mid(at + tag.length()).BeforeFirst('"').ToLong(&v);
++			return v;
++		};
++		long id = attr("itemid"), from = attr("fromid"), to = attr("toid");
++		if(id > 0)
++			out.insert(id);
++		if(from > 0 && to >= from)
++			for(long i = from; i <= to; ++i)
++				out.insert(i);
++	}
++	return out;
++}
++
++wxString ItemText(const Item* item)
++{
++	const ItemType& type = g_items[item->getID()];
++	wxString name = wxstr(type.name);
++	if(name.empty())
++		name = wxString::Format("item %d", item->getID());
++	if(type.stackable && item->getCount() > 1)
++		return wxString::Format("%d %s", item->getCount(), name);
++	return name;
++}
++
++int LookOf(uint16_t id)
++{
++	if(id == 0 || !g_items.typeExists(id))
++		return 0;
++	return g_items[id].clientID;
++}
++
++void DrawItemSprite(wxDC& dc, uint16_t id, int x, int y)
++{
++	int look = LookOf(id);
++	if(look == 0 || g_gui.gfx.isUnloaded())
++		return;
++	Sprite* sprite = g_gui.gfx.getSprite(look);
++	if(sprite)
++		sprite->DrawTo(&dc, SPRITE_SIZE_32x32, x, y);
++}
++
++const char* KindName(AntigasQuests::Kind kind)
++{
++	switch(kind) {
++		case AntigasQuests::QUEST_CHEST: return "Quest chest";
++		case AntigasQuests::EXPLORATION: return "Exploration chest spot";
++		case AntigasQuests::DAILY_BOARD: return "Daily rewards board";
++	}
++	return "";
++}
++
++bool Matches(const AntigasQuests::Entry& e, int filter, const wxString& search)
++{
++	switch(filter) {
++		case 1: if(e.kind != AntigasQuests::QUEST_CHEST) return false; break;
++		case 2: if(e.kind == AntigasQuests::QUEST_CHEST) return false; break;
++		case 3: if(e.problem.empty()) return false; break;
++	}
++	if(search.empty())
++		return true;
++	wxString all = (e.name + " " + e.region + " " + e.reward + " " + e.problem + " " + e.note).Lower();
++	all += wxString::Format(" %d %d,%d,%d %d, %d, %d", e.key, e.pos.x, e.pos.y, e.pos.z, e.pos.x, e.pos.y, e.pos.z);
++	wxArrayString words = wxSplit(search.Lower(), ' ');
++	for(const wxString& w : words)
++		if(!w.empty() && !all.Contains(w))
++			return false;
++	return true;
++}
++
++// Word wrap for the details box
++int DrawWrapped(wxDC& dc, const wxString& text, int x, int y, int width, int maxLines = 99)
++{
++	const int lineH = dc.GetCharHeight();
++	wxArrayString words = wxSplit(text, ' ');
++	wxString line;
++	int lines = 0;
++	for(size_t i = 0; i < words.size(); ++i) {
++		wxString test = line.empty() ? words[i] : line + " " + words[i];
++		if(!line.empty() && dc.GetTextExtent(test).GetWidth() > width) {
++			if(++lines >= maxLines) {
++				dc.DrawText(line + " ...", x, y);
++				return y + lineH;
++			}
++			dc.DrawText(line, x, y);
++			y += lineH;
++			line = words[i];
++		} else {
++			line = test;
++		}
++	}
++	if(!line.empty()) {
++		dc.DrawText(line, x, y);
++		y += lineH;
++	}
++	return y;
++}
++
++// ---------------------------------------------------------------------------
++// The list
++
++class QuestList : public wxVListBox {
++public:
++	QuestList(QuestPalettePanel* panel) : wxVListBox(panel, wxID_ANY, wxDefaultPosition, wxSize(200, 200), wxBORDER_NONE), panel(panel)
++	{
++		SetBackgroundStyle(wxBG_STYLE_PAINT);
++		SetBackgroundColour(AntigasTheme::Dark);
++		SetSelectionBackground(wxColour(70, 62, 40));
++		Bind(wxEVT_LISTBOX, [this](wxCommandEvent& e) { this->panel->Pick(this->panel->Row(e.GetSelection()), false); });
++		Bind(wxEVT_LISTBOX_DCLICK, [this](wxCommandEvent& e) { this->panel->Pick(this->panel->Row(e.GetSelection()), true); });
++	}
++protected:
++	QuestPalettePanel* panel;
++	wxCoord OnMeasureItem(size_t) const override { return 46; }
++	void OnDrawBackground(wxDC& dc, const wxRect& rect, size_t n) const override
++	{
++		dc.SetPen(*wxTRANSPARENT_PEN);
++		dc.SetBrush(wxBrush(IsSelected(n) ? wxColour(70, 62, 40) : (n % 2 ? wxColour(46, 46, 46) : AntigasTheme::Dark)));
++		dc.DrawRectangle(rect);
++	}
++	void OnDrawItem(wxDC& dc, const wxRect& rect, size_t n) const override
++	{
++		int index = panel->Row(int(n));
++		const auto& entries = AntigasQuests::Entries();
++		if(index < 0 || index >= int(entries.size()))
++			return;
++		const AntigasQuests::Entry& e = entries[index];
++		wxRect slot(rect.x + 4, rect.y + 4, 38, 38);
++		AntigasTheme::DrawSlot(dc, slot);
++		uint16_t show = e.rewardIds.empty() || LookOf(e.rewardIds[0]) == 0 ? e.itemId : e.rewardIds[0];
++		DrawItemSprite(dc, show, slot.x + 3, slot.y + 3);
++		if(e.rewardIds.size() > 1) {
++			dc.SetFont(AntigasTheme::Font(true));
++			dc.SetTextForeground(*wxWHITE);
++			wxString more = wxString::Format("+%d", int(e.rewardIds.size()) - 1);
++			dc.DrawText(more, slot.GetRight() - dc.GetTextExtent(more).GetWidth() - 1, slot.GetBottom() - 13);
++		}
++		const int x = rect.x + 48, w = rect.width - 52;
++		dc.SetBackgroundMode(wxTRANSPARENT);
++		dc.SetClippingRegion(rect.x, rect.y, rect.width - 2, rect.height);
++		dc.SetFont(AntigasTheme::Font(true));
++		dc.SetTextForeground(!e.problem.empty() ? Red : IsSelected(n) ? Gold : AntigasTheme::Text);
++		dc.DrawText(e.name, x, rect.y + 3);
++		dc.SetFont(AntigasTheme::Font());
++		dc.SetTextForeground(wxColour(205, 205, 205));
++		wxString reward = e.reward;
++		while(reward.length() > 3 && dc.GetTextExtent(reward).GetWidth() > w)
++			reward = reward.Left(reward.length() - 4) + L"\u2026";
++		dc.DrawText(reward, x, rect.y + 17);
++		wxColour kindColour = e.kind == AntigasQuests::QUEST_CHEST ? Gold : e.kind == AntigasQuests::EXPLORATION ? Cyan : Green;
++		dc.SetTextForeground(Dim);
++		wxString where = wxString::Format("%d, %d, %d", e.pos.x, e.pos.y, e.pos.z);
++		dc.DrawText(where, x, rect.y + 30);
++		wxString tag = e.kind == AntigasQuests::QUEST_CHEST ? wxString::Format("quest %d", e.key)
++			: e.kind == AntigasQuests::EXPLORATION ? wxString("exploration") : wxString("daily");
++		dc.SetTextForeground(kindColour);
++		dc.DrawText(tag, rect.GetRight() - dc.GetTextExtent(tag).GetWidth() - 6, rect.y + 30);
++		dc.DestroyClippingRegion();
++	}
++};
++
++// ---------------------------------------------------------------------------
++// Filter buttons
++
++class QuestFilters : public AntigasButtonStrip {
++public:
++	QuestFilters(QuestPalettePanel* panel) : AntigasButtonStrip(panel, wxSize(200, 30), 400), panel(panel) { Rearrange(); }
++protected:
++	QuestPalettePanel* panel;
++	wxString Label(int i) const
++	{
++		int count = 0;
++		for(const auto& e : AntigasQuests::Entries())
++			if(Matches(e, i, wxString()))
++				++count;
++		static const char* names[] = {"All", "Quest chests", "Scripts", "Problems"};
++		return wxString::Format("%s %d", names[i], count);
++	}
++	void Arrange() override
++	{
++		wxClientDC dc(this);
++		dc.SetFont(AntigasTheme::Font());
++		int x = 6;
++		static const char* tips[] = {
++			"Everything that gives a reward when clicked",
++			"Chests (and bodies, boxes...) of the map with a quest number (attribute 28)",
++			"Exploration chest spots and daily rewards boards, placed by Lua scripts",
++			"Empty chests, chests no script opens"};
++		for(int i = 0; i < 4; ++i) {
++			wxString label = Label(i);
++			int w = dc.GetTextExtent(label).GetWidth() + 12;
++			buttons.push_back({i, wxRect(x, 5, w, 22), label, tips[i]});
++			x += w + 3;
++		}
++	}
++	bool IsOn(int id) const override { return panel->filter == id; }
++	void Clicked(int id, bool right) override
++	{
++		if(right)
++			return;
++		panel->filter = id;
++		panel->Filter();
++	}
++	unsigned long State() const override
++	{
++		return panel->filter * 1000003UL + AntigasQuests::Entries().size() * 7 + (AntigasQuests::ScannedMap() ? 1 : 0);
++	}
++};
++
++// ---------------------------------------------------------------------------
++// Details of the row picked
++
++class QuestDetails : public wxWindow {
++public:
++	QuestDetails(wxWindow* parent) : wxWindow(parent, wxID_ANY, wxDefaultPosition, wxSize(200, 150))
++	{
++		SetBackgroundStyle(wxBG_STYLE_PAINT);
++		Bind(wxEVT_PAINT, [this](wxPaintEvent&) { Paint(); });
++		Bind(wxEVT_SIZE, [this](wxSizeEvent& e) { Refresh(); e.Skip(); });
++	}
++	void Paint()
++	{
++		wxAutoBufferedPaintDC dc(this);
++		wxRect r = GetClientRect();
++		AntigasTheme::DrawStone(dc, r);
++		dc.SetBackgroundMode(wxTRANSPARENT);
++		dc.SetFont(AntigasTheme::Font());
++		const auto& entries = AntigasQuests::Entries();
++		int index = AntigasQuests::Picked();
++		const int x = 8, w = r.width - 16;
++		if(index < 0 || index >= int(entries.size())) {
++			dc.SetTextForeground(Dim);
++			int y = 8;
++			if(!AntigasQuests::ScannedMap()) {
++				DrawWrapped(dc, "Open a map to list its quests.", x, y, w);
++				return;
++			}
++			y = DrawWrapped(dc, "Click a row to go there and select it on the map. Double click opens its properties (quest number, reward inside).", x, y, w);
++			DrawWrapped(dc, "While this page is open the map marks them: gold = quest chest, blue = exploration spot, green = daily board, red = problem.", x, y + 6, w);
++			return;
++		}
++		const AntigasQuests::Entry& e = entries[index];
++		int y = 6;
++		wxRect slot(x, y, 38, 38);
++		AntigasTheme::DrawSlot(dc, slot);
++		DrawItemSprite(dc, e.itemId, slot.x + 3, slot.y + 3);
++		dc.SetFont(AntigasTheme::Font(true));
++		dc.SetTextForeground(Gold);
++		DrawWrapped(dc, e.name, x + 46, y + 2, w - 46, 2);
++		dc.SetFont(AntigasTheme::Font());
++		dc.SetTextForeground(Dim);
++		wxString sub = wxString(KindName(e.kind));
++		if(!e.region.empty())
++			sub += " - " + e.region;
++		dc.DrawText(sub, x + 46, y + 30);
++		y += 46;
++		dc.SetTextForeground(AntigasTheme::Text);
++		y = DrawWrapped(dc, "Reward: " + e.reward, x, y, w, 3);
++		wxString line = wxString::Format("Position: %d, %d, %d", e.pos.x, e.pos.y, e.pos.z);
++		if(e.kind == AntigasQuests::QUEST_CHEST)
++			line += wxString::Format("    Quest number: %d", e.key);
++		dc.DrawText(line, x, y);
++		y += dc.GetCharHeight();
++		if(!e.note.empty()) {
++			dc.SetTextForeground(Dim);
++			y = DrawWrapped(dc, e.note, x, y, w, 3);
++		}
++		if(!e.problem.empty()) {
++			dc.SetTextForeground(Red);
++			DrawWrapped(dc, "Problem: " + e.problem, x, y, w, 3);
++		}
++	}
++};
++
++} // namespace
++
++// ---------------------------------------------------------------------------
++
++const Map* AntigasQuests::ScannedMap() { return state.map; }
++const std::vector<AntigasQuests::Entry>& AntigasQuests::Entries() { return state.entries; }
++bool AntigasQuests::MarkersVisible() { return state.visible; }
++int AntigasQuests::Picked() { return state.picked; }
++
++void AntigasQuests::Rescan(Map& map)
++{
++	wxBusyCursor busy;
++	state.map = &map;
++	state.entries.clear();
++	state.picked = -1;
++	const wxString data = DataDir();
++	std::map<int, QuestInfo> catalog = ReadCatalog(data);
++	std::set<int> scriptItems = ChestScriptItems(data);
++	std::set<int> retired = RetiredItems(data);
++
++	// Quest chests of the map
++	std::vector<Entry> chests;
++	MapIterator it = map.begin(), end = map.end();
++	while(it != end) {
++		Tile* tile = (*it)->get();
++		++it;
++		if(!tile)
++			continue;
++		for(Item* item : tile->items) {
++			uint16_t key = item->getAntigasAttribute(Item::ANTIGAS_CHESTQUESTNUMBER);
++			if(key == 0)
++				continue;
++			Entry e;
++			e.kind = QUEST_CHEST;
++			e.pos = tile->getPosition();
++			e.itemId = item->getID();
++			e.key = key;
++			auto info = catalog.find(key);
++			if(info != catalog.end()) {
++				e.name = info->second.name;
++				e.region = info->second.region;
++			} else {
++				e.name = wxString::Format("Quest %d", key);
++				e.note = "Not in the Quest Log (data/custom/questlog/catalog.lua).";
++			}
++			Container* box = dynamic_cast<Container*>(item);
++			if(box) {
++				for(Item* inside : box->getVector()) {
++					if(!e.reward.empty())
++						e.reward += ", ";
++					e.reward += ItemText(inside);
++					e.rewardIds.push_back(inside->getID());
++				}
++			}
++			if(e.rewardIds.empty()) {
++				e.reward = "nothing";
++				e.problem = "the chest is empty; players get \"The " + wxstr(g_items[e.itemId].name) + " is empty.\"";
++			} else {
++				wxString gone;
++				for(uint16_t id : e.rewardIds)
++					if(retired.count(id))
++						gone += (gone.empty() ? "" : ", ") + wxstr(g_items[id].name);
++				if(!gone.empty())
++					e.problem = "retired item (" + gone + "), the server drops it: players get \"This item reward is no longer available.\" or an empty chest";
++				if(e.rewardIds.size() > 1)
++					e.note += (e.note.empty() ? "" : " ") + wxString::Format("%d items inside: the game gives only one of them.", int(e.rewardIds.size()));
++			}
++			if(!scriptItems.empty() && !scriptItems.count(e.itemId))
++				e.problem = wxString::Format("no action in actions.xml opens item %d with chests.lua, clicking does nothing", e.itemId);
++			chests.push_back(e);
++		}
++	}
++	std::map<int, int> perKey;
++	for(const Entry& e : chests)
++		perKey[e.key]++;
++	for(Entry& e : chests) {
++		e.sameKey = perKey[e.key];
++		if(e.sameKey > 1)
++			e.note = wxString::Format("%d chests share quest number %d: the player takes one of them. ", e.sameKey, e.key) + e.note;
++	}
++	std::sort(chests.begin(), chests.end(), [](const Entry& a, const Entry& b) {
++		int c = a.name.CmpNoCase(b.name);
++		if(c != 0) return c < 0;
++		if(a.pos.z != b.pos.z) return a.pos.z < b.pos.z;
++		if(a.pos.y != b.pos.y) return a.pos.y < b.pos.y;
++		return a.pos.x < b.pos.x;
++	});
++	state.entries = chests;
++
++	// Exploration chests: one per region, on one of its spots, drawn at each start
++	wxString text = ReadFile(data + "custom/exploration/lib.lua");
++	size_t at = text.find("{name = \"");
++	while(at != wxString::npos) {
++		size_t nameEnd = text.find("\"", at + 9);
++		size_t lineEnd = text.find("\n", at);
++		wxString region = text.Mid(at + 9, nameEnd - at - 9);
++		std::vector<Position> spots = Positions(text, at, lineEnd == wxString::npos ? text.length() : lineEnd);
++		for(size_t i = 0; i < spots.size(); ++i) {
++			Entry e;
++			e.kind = EXPLORATION;
++			e.pos = spots[i];
++			e.itemId = 2479;
++			e.name = wxString::Format("Exploration chest - %s", region);
++			e.region = region;
++			e.reward = "pick one: gold (0.4% of experience), +0.2% mana or +0.3% health";
++			e.note = wxString::Format("Spot %d of %d: at each server start the chest of %s goes to one of them (data/custom/exploration/lib.lua). Once per character.", int(i + 1), int(spots.size()), region);
++			state.entries.push_back(e);
++		}
++		at = text.find("{name = \"", at + 1);
++	}
++
++	// Daily rewards boards
++	text = ReadFile(data + "custom/dailyrewards/lib.lua");
++	at = text.find("{town = \"");
++	while(at != wxString::npos) {
++		size_t nameEnd = text.find("\"", at + 9);
++		size_t lineEnd = text.find("\n", at);
++		wxString town = text.Mid(at + 9, nameEnd - at - 9);
++		std::vector<Position> spots = Positions(text, at, lineEnd == wxString::npos ? text.length() : lineEnd);
++		long item = 0;
++		int itemAt = text.Mid(at, lineEnd - at).Find("item = ");
++		if(itemAt != wxNOT_FOUND)
++			text.Mid(at + itemAt + 7, lineEnd - at - itemAt - 7).BeforeFirst('}').Trim().ToLong(&item);
++		if(!spots.empty()) {
++			Entry e;
++			e.kind = DAILY_BOARD;
++			e.pos = spots[0];
++			e.itemId = item > 0 ? item : 0;
++			e.name = "Daily rewards board - " + town;
++			e.region = town;
++			e.reward = "3 daily seals (visit, experience, task); a chest on the 7th day";
++			e.note = "Placed by data/custom/dailyrewards/lib.lua at server start.";
++			state.entries.push_back(e);
++		}
++		at = text.find("{town = \"", at + 1);
++	}
++}
++
++// ---------------------------------------------------------------------------
++
++QuestPalettePanel::QuestPalettePanel(wxWindow* parent) : PalettePanel(parent, wxID_ANY)
++{
++	wxSizer* sizer = AntigasTheme::GroupSizer(this, "Quests");
++
++	wxSizer* top = newd wxBoxSizer(wxHORIZONTAL);
++	search = newd wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(100, -1));
++	search->SetHint("Search name, reward, x,y,z...");
++	search->SetToolTip("Words to find in the name, reward, region, quest number or position");
++	search->Bind(wxEVT_TEXT, [this](wxCommandEvent&) { Filter(); });
++	search->Bind(wxEVT_SET_FOCUS, [](wxFocusEvent& e) { g_gui.DisableHotkeys(); e.Skip(); });
++	search->Bind(wxEVT_KILL_FOCUS, [](wxFocusEvent& e) { g_gui.EnableHotkeys(); e.Skip(); });
++	top->Add(search, 1, wxALIGN_CENTER_VERTICAL | wxALL, 4);
++	top->Add(AntigasTheme::NewButton(this, "Refresh", wxSize(64, 22), [this]() { RefreshScan(); }), 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 4);
++	sizer->Add(top, 0, wxEXPAND);
++
++	filters = newd QuestFilters(this);
++	sizer->Add(filters, 0, wxEXPAND);
++
++	list = newd QuestList(this);
++	sizer->Add(list, 1, wxEXPAND);
++
++	details = newd QuestDetails(this);
++	sizer->Add(details, 0, wxEXPAND);
++
++	wxSizer* buttons = newd wxBoxSizer(wxHORIZONTAL);
++	buttons->Add(AntigasTheme::NewButton(this, "Go to", wxSize(70, 22), [this]() { Pick(AntigasQuests::Picked(), false); }), 0, wxALL, 4);
++	buttons->Add(AntigasTheme::NewButton(this, "Properties", wxSize(84, 22), [this]() { Pick(AntigasQuests::Picked(), true); }), 0, wxTOP | wxBOTTOM, 4);
++	sizer->Add(buttons, 0, wxEXPAND);
++
++	SetSizerAndFit(sizer);
++	AntigasTheme::Apply(this);
++}
++
++QuestPalettePanel::~QuestPalettePanel()
++{
++	state.visible = false;
++}
++
++wxString QuestPalettePanel::GetName() const { return "Quests"; }
++PaletteType QuestPalettePanel::GetType() const { return TILESET_QUEST; }
++// keeps the brush of the other pages
++Brush* QuestPalettePanel::GetSelectedBrush() const { return g_gui.GetCurrentBrush(); }
++
++void QuestPalettePanel::OnSwitchIn()
++{
++	state.visible = true;
++	if(g_gui.IsEditorOpen() && state.map != &g_gui.GetCurrentMap())
++		RefreshScan();
++	g_gui.RefreshView();
++}
++
++void QuestPalettePanel::OnSwitchOut()
++{
++	state.visible = false;
++	g_gui.RefreshView();
++}
++
++void QuestPalettePanel::OnUpdate()
++{
++	// another map: the list belongs to the old one
++	if(state.map && (!g_gui.IsEditorOpen() || state.map != &g_gui.GetCurrentMap())) {
++		state.map = nullptr;
++		state.entries.clear();
++		state.picked = -1;
++		if(state.visible && g_gui.IsEditorOpen())
++			RefreshScan();
++		else
++			Filter();
++	}
++}
++
++void QuestPalettePanel::RefreshScan()
++{
++	if(!g_gui.IsEditorOpen())
++		return;
++	AntigasQuests::Rescan(g_gui.GetCurrentMap());
++	Filter();
++	g_gui.RefreshView();
++}
++
++void QuestPalettePanel::Filter()
++{
++	int keep = state.picked;
++	rows.clear();
++	wxString words = search->GetValue().Trim().Trim(false);
++	const auto& entries = state.entries;
++	for(size_t i = 0; i < entries.size(); ++i)
++		if(Matches(entries[i], filter, words))
++			rows.push_back(int(i));
++	list->SetItemCount(rows.size());
++	list->SetSelection(wxNOT_FOUND);
++	for(size_t i = 0; i < rows.size(); ++i)
++		if(rows[i] == keep)
++			list->SetSelection(int(i));
++	list->Refresh();
++	filters->Refresh();
++	details->Refresh();
++}
++
++void QuestPalettePanel::Pick(int index, bool open)
++{
++	if(index < 0 || index >= int(state.entries.size()) || !g_gui.IsEditorOpen())
++		return;
++	state.picked = index;
++	details->Refresh();
++	const AntigasQuests::Entry e = state.entries[index];
++	Editor* editor = g_gui.GetCurrentEditor();
++	if(!editor || state.map != &editor->map)
++		return;
++	g_gui.SetScreenCenterPosition(e.pos);
++	Tile* tile = editor->map.getTile(e.pos);
++	Item* target = nullptr;
++	if(tile) {
++		for(Item* item : tile->items)
++			if(item->getID() == e.itemId && (e.kind != AntigasQuests::QUEST_CHEST || item->getAntigasAttribute(Item::ANTIGAS_CHESTQUESTNUMBER) == e.key))
++				target = item;
++		if(!target && tile->ground && e.kind != AntigasQuests::QUEST_CHEST)
++			target = tile->ground;
++	}
++	if(tile && target) {
++		g_gui.SetSelectionMode();
++		editor->selection.start();
++		editor->selection.clear();
++		editor->selection.add(tile, target);
++		editor->selection.finish();
++		editor->selection.updateSelectionCount();
++	}
++	g_gui.RefreshView();
++	if(open && tile && target) {
++		MapTab* tab = g_gui.GetCurrentMapTab();
++		if(tab) {
++			wxCommandEvent evt;
++			tab->GetCanvas()->OnProperties(evt);
++			RefreshScan();
++			// back to the same chest
++			for(size_t i = 0; i < state.entries.size(); ++i)
++				if(state.entries[i].pos == e.pos && state.entries[i].kind == e.kind && state.entries[i].itemId == e.itemId)
++					state.picked = int(i);
++			Filter();
++		}
++	} else {
++		AntigasLayout::FocusMap();
++	}
++}
+diff --git a/source/antigas_quests.h b/source/antigas_quests.h
+new file mode 100644
+index 0000000..c04a0ca
+--- /dev/null
++++ b/source/antigas_quests.h
+@@ -0,0 +1,71 @@
++// Antigas: the Quests page of the palette.
++// Lists everything a player clicks for a reward: the quest chests of the map
++// (attribute 28, data/actions/scripts/others/chests.lua), the hiding spots of the
++// exploration chests and the daily reward boards (both placed by Lua scripts).
++// Clicking a row goes there; the page marks them on the map while it is open.
++#ifndef RME_ANTIGAS_QUESTS_H_
++#define RME_ANTIGAS_QUESTS_H_
++
++#include "palette_common.h"
++#include "position.h"
++#include <vector>
++
++class Map;
++class wxTextCtrl;
++class wxVListBox;
++
++namespace AntigasQuests {
++	enum Kind { QUEST_CHEST, EXPLORATION, DAILY_BOARD };
++
++	struct Entry {
++		Kind kind = QUEST_CHEST;
++		Position pos;
++		uint16_t itemId = 0;     // the chest on the map (0 for script spots)
++		uint16_t key = 0;        // quest number (storage) of a quest chest
++		int sameKey = 1;         // chests that share the key (the player takes one)
++		wxString name;           // quest name from the Quest Log, or a description
++		wxString region;
++		wxString reward;         // what the player gets
++		std::vector<uint16_t> rewardIds;
++		wxString problem;        // empty when fine
++		wxString note;
++	};
++
++	// Map scanned last; the markers are drawn only over this map
++	const Map* ScannedMap();
++	const std::vector<Entry>& Entries();
++	// Reads the map and the server scripts again
++	void Rescan(Map& map);
++	// The page is open: the map draws the markers
++	bool MarkersVisible();
++	// Index in Entries() of the row picked last, -1 when none
++	int Picked();
++}
++
++class QuestPalettePanel : public PalettePanel {
++public:
++	QuestPalettePanel(wxWindow* parent);
++	~QuestPalettePanel();
++
++	wxString GetName() const override;
++	PaletteType GetType() const override;
++	Brush* GetSelectedBrush() const override;
++	void OnSwitchIn() override;
++	void OnSwitchOut() override;
++	void OnUpdate() override;
++
++	void Filter();
++	void Pick(int row, bool open);
++	void RefreshScan();
++	int Row(int list) const { return list >= 0 && list < int(rows.size()) ? rows[list] : -1; }
++	int filter = 0;
++
++protected:
++	wxTextCtrl* search;
++	wxWindow* filters;
++	wxVListBox* list;
++	wxWindow* details;
++	std::vector<int> rows;  // indexes in Entries() shown in the list
++};
 +
 +#endif
 diff --git a/source/antigas_simulator.cpp b/source/antigas_simulator.cpp
@@ -14840,26 +15648,28 @@ index 7730679..e9460f3 100644
  						if (topSelectedItem->isOpen()) {
  							Append(MAP_POPUP_MENU_SWITCH_DOOR, "&Close door", "Close this door");
 diff --git a/source/map_drawer.cpp b/source/map_drawer.cpp
-index f0cc430..28fbd90 100644
+index f0cc430..8362b5b 100644
 --- a/source/map_drawer.cpp
 +++ b/source/map_drawer.cpp
-@@ -27,6 +27,7 @@
+@@ -27,6 +27,8 @@
  #include "gui.h"
  #include "sprites.h"
  #include "map_drawer.h"
++#include "antigas_quests.h"
 +#include "antigas_simulator.h"
  #include "map_display.h"
  #include "copybuffer.h"
  #include "live_socket.h"
-@@ -193,6 +194,7 @@ void MapDrawer::Draw()
+@@ -193,6 +195,8 @@ void MapDrawer::Draw()
  		DrawSelectionBox();
  	DrawLiveCursors();
  	DrawBrush();
++	DrawAntigasQuests();
 +	DrawAntigasSimulator();
  	if(options.show_grid)
  		DrawGrid();
  	if(options.show_ingame_box)
-@@ -201,6 +203,29 @@ void MapDrawer::Draw()
+@@ -201,6 +205,74 @@ void MapDrawer::Draw()
  		DrawTooltips();
  }
  
@@ -14886,10 +15696,55 @@ index f0cc430..28fbd90 100644
 +	glDisable(GL_TEXTURE_2D);
 +}
 +
++// Antigas: frames over the quest chests while the Quests page of the palette is open
++void MapDrawer::DrawAntigasQuests()
++{
++	if(!AntigasQuests::MarkersVisible() || AntigasQuests::ScannedMap() != &editor.map)
++		return;
++	const auto& entries = AntigasQuests::Entries();
++	const int picked = AntigasQuests::Picked();
++	int adjust = floor > GROUND_LAYER ? 0 : TILE_SIZE * (GROUND_LAYER - floor);
++	auto quad = [](int x, int y, int w, int h) {
++		glVertex2f(x, y);
++		glVertex2f(x + w, y);
++		glVertex2f(x + w, y + h);
++		glVertex2f(x, y + h);
++	};
++	const GLboolean textured = glIsEnabled(GL_TEXTURE_2D);
++	glDisable(GL_TEXTURE_2D);
++	glBegin(GL_QUADS);
++	for(size_t i = 0; i < entries.size(); ++i) {
++		const AntigasQuests::Entry& e = entries[i];
++		if(e.pos.z != floor)
++			continue;
++		int cx = e.pos.x * TILE_SIZE - view_scroll_x - adjust;
++		int cy = e.pos.y * TILE_SIZE - view_scroll_y - adjust;
++		uint8_t r = 255, g = 205, b = 60;
++		if(!e.problem.empty()) { r = 240; g = 70; b = 50; }
++		else if(e.kind == AntigasQuests::EXPLORATION) { r = 90; g = 200; b = 255; }
++		else if(e.kind == AntigasQuests::DAILY_BOARD) { r = 110; g = 230; b = 90; }
++		if(int(i) == picked) {
++			glColor4ub(r, g, b, 80);
++			quad(cx, cy, TILE_SIZE, TILE_SIZE);
++		}
++		glColor4ub(r, g, b, 230);
++		const int t = 2; // frame
++		quad(cx, cy, TILE_SIZE, t);
++		quad(cx, cy + TILE_SIZE - t, TILE_SIZE, t);
++		quad(cx, cy + t, t, TILE_SIZE - 2 * t);
++		quad(cx + TILE_SIZE - t, cy + t, t, TILE_SIZE - 2 * t);
++		// corner flag, still visible when zoomed out
++		quad(cx + TILE_SIZE - 10, cy, 10, 10);
++	}
++	glEnd();
++	if(textured)
++		glEnable(GL_TEXTURE_2D);
++}
++
  void MapDrawer::DrawBackground()
  {
  	// Black Background
-@@ -1083,7 +1108,7 @@ void MapDrawer::BlitItem(int& draw_x, int& draw_y, const Tile* tile, const Item*
+@@ -1083,7 +1155,7 @@ void MapDrawer::BlitItem(int& draw_x, int& draw_y, const Tile* tile, const Item*
  	int pattern_z = pos.z % spr->pattern_z;
  
  	if(it.isSplash() || it.isFluidContainer()) {
@@ -14898,7 +15753,7 @@ index f0cc430..28fbd90 100644
  	} else if(it.isHangable) {
  		if(tile->hasProperty(HOOK_SOUTH)) {
  			pattern_x = 1;
-@@ -1184,7 +1209,7 @@ void MapDrawer::BlitItem(int& draw_x, int& draw_y, const Position& pos, const It
+@@ -1184,7 +1256,7 @@ void MapDrawer::BlitItem(int& draw_x, int& draw_y, const Position& pos, const It
  	int pattern_z = pos.z % spr->pattern_z;
  
  	if(it.isSplash() || it.isFluidContainer()) {
@@ -14907,7 +15762,7 @@ index f0cc430..28fbd90 100644
  	} else if(it.isHangable) {
  		pattern_x = 0;
  		/*
-@@ -1329,7 +1354,7 @@ void MapDrawer::WriteTooltip(Item* item, std::ostringstream& stream)
+@@ -1329,7 +1401,7 @@ void MapDrawer::WriteTooltip(Item* item, std::ostringstream& stream)
  	const uint16_t unique = item->getUniqueID();
  	const uint16_t action = item->getActionID();
  	const std::string& text = item->getText();
@@ -14916,7 +15771,7 @@ index f0cc430..28fbd90 100644
  		return;
  
  	if(stream.tellp() > 0)
-@@ -1343,6 +1368,13 @@ void MapDrawer::WriteTooltip(Item* item, std::ostringstream& stream)
+@@ -1343,6 +1415,13 @@ void MapDrawer::WriteTooltip(Item* item, std::ostringstream& stream)
  		stream << "uid: " << unique << "\n";
  	if(!text.empty())
  		stream << "text: " << text << "\n";
@@ -14931,14 +15786,15 @@ index f0cc430..28fbd90 100644
  
  void MapDrawer::WriteTooltip(Waypoint* waypoint, std::ostringstream& stream)
 diff --git a/source/map_drawer.h b/source/map_drawer.h
-index a6257f6..0244d08 100644
+index a6257f6..bab210e 100644
 --- a/source/map_drawer.h
 +++ b/source/map_drawer.h
-@@ -122,6 +122,7 @@ public:
+@@ -122,6 +122,8 @@ public:
  	void DrawIngameBox();
  	void DrawGrid();
  	void DrawTooltips();
 +	void DrawAntigasSimulator();
++	void DrawAntigasQuests();
  
  	void TakeScreenshot(uint8_t* screenshot_buffer);
  
@@ -16300,7 +17156,7 @@ index 1171f8e..2b63e63 100644
  	std::map<wxWindow*, Brush*> remembered_brushes;
  
 diff --git a/source/palette_common.cpp b/source/palette_common.cpp
-index 744016a..14b07ca 100644
+index 744016a..12fd68d 100644
 --- a/source/palette_common.cpp
 +++ b/source/palette_common.cpp
 @@ -16,6 +16,7 @@
@@ -16327,6 +17183,14 @@ index 744016a..14b07ca 100644
  	sp_sizer->Add(panel, 0, wxEXPAND);
  	GetSizer()->Add(sp_sizer, 0, wxEXPAND);
  
+@@ -105,6 +113,7 @@ wxString PalettePanel::GetName() const
+ 		case TILESET_HOUSE: return "House Palette";
+ 		case TILESET_RAW: return "RAW Palette";
+ 		case TILESET_WAYPOINT: return "Waypoint Palette";
++		case TILESET_QUEST: return "Quests";
+ 		case TILESET_UNKNOWN: return "Unknown";
+ 	}
+ 	return wxEmptyString;
 diff --git a/source/palette_creature.cpp b/source/palette_creature.cpp
 index f986124..12a616e 100644
 --- a/source/palette_creature.cpp
@@ -16409,10 +17273,18 @@ index a9f1e9c..7f7b5b9 100644
  	waypoint_list = newd wxListCtrl(this, PALETTE_WAYPOINT_LISTBOX,
  		wxDefaultPosition, wxDefaultSize,
 diff --git a/source/palette_window.cpp b/source/palette_window.cpp
-index 89d4bfd..b0c734c 100644
+index 89d4bfd..a5311cc 100644
 --- a/source/palette_window.cpp
 +++ b/source/palette_window.cpp
-@@ -30,6 +30,9 @@
+@@ -23,6 +23,7 @@
+ #include "map_display.h"
+ 
+ #include "palette_window.h"
++#include "antigas_quests.h"
+ #include "palette_brushlist.h"
+ #include "palette_house.h"
+ #include "palette_creature.h"
+@@ -30,6 +31,9 @@
  
  #include "house_brush.h"
  #include "map.h"
@@ -16422,20 +17294,28 @@ index 89d4bfd..b0c734c 100644
  
  // ============================================================================
  // Palette window
-@@ -53,7 +56,7 @@ PaletteWindow::PaletteWindow(wxWindow* parent, const TilesetContainer& tilesets)
+@@ -51,9 +55,10 @@ PaletteWindow::PaletteWindow(wxWindow* parent, const TilesetContainer& tilesets)
+ 	creature_palette(nullptr),
+ 	house_palette(nullptr),
  	waypoint_palette(nullptr),
- 	raw_palette(nullptr)
+-	raw_palette(nullptr)
++	raw_palette(nullptr),
++	quest_palette(nullptr)
  {
 -	SetMinSize(wxSize(225, 250));
 +	SetMinSize(wxSize(296, 250));
  
  	// Create choicebook
  	choicebook = newd wxChoicebook(this, PALETTE_CHOICEBOOK, wxDefaultPosition, wxSize(230, 250));
-@@ -79,10 +82,24 @@ PaletteWindow::PaletteWindow(wxWindow* parent, const TilesetContainer& tilesets)
+@@ -79,10 +84,28 @@ PaletteWindow::PaletteWindow(wxWindow* parent, const TilesetContainer& tilesets)
  	raw_palette = static_cast<BrushPalettePanel*>(CreateRAWPalette(choicebook, tilesets));
  	choicebook->AddPage(raw_palette, raw_palette->GetName());
  
 -	// Setup sizers
++	// Antigas: chests and other things that give a reward when clicked
++	quest_palette = newd QuestPalettePanel(choicebook);
++	choicebook->AddPage(quest_palette, quest_palette->GetName());
++
 +	// Antigas: the side panel, top to bottom: minimap, palette (page buttons instead of the
 +	// drop-down, recent brushes, the pages) and the tile under the mouse
  	wxSizer* sizer = newd wxBoxSizer(wxVERTICAL);
@@ -16459,7 +17339,7 @@ index 89d4bfd..b0c734c 100644
  	SetSizer(sizer);
  
  	// Load first page
-@@ -93,7 +110,8 @@ PaletteWindow::PaletteWindow(wxWindow* parent, const TilesetContainer& tilesets)
+@@ -93,7 +116,8 @@ PaletteWindow::PaletteWindow(wxWindow* parent, const TilesetContainer& tilesets)
  
  PaletteWindow::~PaletteWindow()
  {
@@ -16469,8 +17349,28 @@ index 89d4bfd..b0c734c 100644
  }
  
  PalettePanel* PaletteWindow::CreateTerrainPalette(wxWindow *parent, const TilesetContainer& tilesets)
+@@ -226,6 +250,9 @@ void PaletteWindow::InvalidateContents()
+ 	if(waypoint_palette) {
+ 		waypoint_palette->OnUpdate();
+ 	}
++	if(quest_palette) {
++		quest_palette->OnUpdate();
++	}
+ }
+ 
+ void PaletteWindow::SelectPage(PaletteType id)
+@@ -401,6 +428,9 @@ void PaletteWindow::OnUpdate(Map* map)
+ 		waypoint_palette->SetMap(map);
+ 		waypoint_palette->OnUpdate();
+ 	}
++	if(quest_palette) {
++		quest_palette->OnUpdate();
++	}
+ }
+ 
+ void PaletteWindow::OnKey(wxKeyEvent& event)
 diff --git a/source/palette_window.h b/source/palette_window.h
-index 9346471..2eb7ea5 100644
+index 9346471..fcfb59c 100644
 --- a/source/palette_window.h
 +++ b/source/palette_window.h
 @@ -71,6 +71,7 @@ protected:
@@ -16481,6 +17381,14 @@ index 9346471..2eb7ea5 100644
  
  	BrushPalettePanel* terrain_palette;
  	BrushPalettePanel* doodad_palette;
+@@ -79,6 +80,7 @@ protected:
+ 	HousePalettePanel* house_palette;
+ 	WaypointPalettePanel* waypoint_palette;
+ 	BrushPalettePanel* raw_palette;
++	class QuestPalettePanel* quest_palette;
+ 
+ 	DECLARE_EVENT_TABLE()
+ };
 diff --git a/source/settings.cpp b/source/settings.cpp
 index f16958a..3656e76 100644
 --- a/source/settings.cpp
@@ -16573,3 +17481,15 @@ index 96c0ea7..bf1d25d 100644
  	TileLocation*  location;
  	Item*          ground;
  	ItemVector     items;
+diff --git a/source/tileset.h b/source/tileset.h
+index 84af43b..2c104c3 100644
+--- a/source/tileset.h
++++ b/source/tileset.h
+@@ -29,6 +29,7 @@ enum TilesetCategoryType {
+ 	TILESET_RAW,
+ 	TILESET_HOUSE,
+ 	TILESET_WAYPOINT,
++	TILESET_QUEST, // Antigas: Quests page
+ };
+ 
+ class TilesetCategory {

@@ -112,6 +112,7 @@
 	<action fromid="2814" toid="2816" script="data/custom/books/action.lua" />
 	<action fromid="2818" toid="2819" script="data/custom/books/action.lua" />
 	<action fromid="2833" toid="2848" script="data/custom/books/action.lua" />
+	<action itemid="5140" script="data/custom/charmanage/action.lua" />
 
 	<!-- Exploration chests: one action id per region -->
 	<action fromaid="47101" toaid="47110" script="data/custom/exploration/action.lua" />
@@ -457,9 +458,6 @@
 
 
     <action itemid="5130" script="others/olderac.lua"/>
-    <action itemid="3031" script="others/money.lua"/>
-	<action itemid="3035" script="others/money.lua"/>
-	<action itemid="3043" script="others/money.lua"/>
 
 
 

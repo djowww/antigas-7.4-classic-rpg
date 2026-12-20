@@ -52,6 +52,7 @@ function UIMinimap:onSetup()
   self.flagWindow = nil
   self.flags = {}
   self.guideFlags = {}
+  self.routeFlags = {}
   self.alternatives = {}
   self.onAddAutomapFlag = function(pos, icon, description) self:addFlag(pos, icon, description) end
   self.onRemoveAutomapFlag = function(pos, icon, description) self:removeFlag(pos, icon, description) end
@@ -77,6 +78,7 @@ function UIMinimap:onDestroy()
     self.guideEvent = nil
   end
   self.guideFlags = {}
+  self:clearRouteFlags()
 end
 
 function UIMinimap:onVisibilityChange()
@@ -97,6 +99,7 @@ function UIMinimap:scheduleGuideFlags()
   self.guideEvent = scheduleEvent(function()
     self.guideEvent = nil
     self:updateGuideFlags()
+    self:updateRouteFlags()
   end, 100)
 end
 
@@ -180,6 +183,76 @@ function UIMinimap:updateGuideFlags()
       flag:setTooltip(mark.description)
       self.guideFlags[mark] = flag
       self:centerInPosition(flag, mark.pos)
+    end
+  end
+end
+
+-- Hunting Guide route ("How to get there"): a trail of dots on the floor the
+-- minimap shows and a ring around each stair, ladder, rope spot or boat NPC.
+-- The route belongs to modules.game_wiki (HuntRoute); nothing is saved.
+local ROUTE_MAX_WIDGETS = 700
+local ROUTE_DOT = '/images/ui/route_minimap_dot'
+local ROUTE_RING = '/images/ui/route_minimap_ring'
+
+function UIMinimap:clearRouteFlags()
+  for _,flag in pairs(self.routeFlags or {}) do
+    flag:destroy()
+  end
+  self.routeFlags = {}
+end
+
+function UIMinimap:updateRouteFlags()
+  if not self.routeFlags then return end
+  local route = HuntRoute and HuntRoute.get and HuntRoute.get()
+  local camera = self:getCameraPosition()
+  local scale = self:getScale()
+  local wanted, count = {}, 0
+  if route and camera and scale and scale > 0 then
+    local halfWidth = math.ceil(self:getWidth() / scale / 2) + 2
+    local halfHeight = math.ceil(self:getHeight() / scale / 2) + 2
+    local minX, maxX = camera.x - halfWidth, camera.x + halfWidth
+    local minY, maxY = camera.y - halfHeight, camera.y + halfHeight
+    -- Zoomed out, a dot on every tile would be one thick line: space them.
+    local every = scale >= 4 and 1 or (scale >= 2 and 2 or (scale >= 1 and 3 or 6))
+    for _,mark in ipairs(route.marks) do
+      local pos = mark.pos
+      if pos.z == camera.z and pos.x >= minX and pos.x <= maxX and pos.y >= minY and pos.y <= maxY then
+        wanted[mark] = true
+        count = count + 1
+      end
+    end
+    for index,point in ipairs(route.points[camera.z] or {}) do
+      if count >= ROUTE_MAX_WIDGETS then break end
+      if point.n % every == 0 and point.x >= minX and point.x <= maxX and point.y >= minY and point.y <= maxY then
+        wanted[point] = true
+        count = count + 1
+      end
+    end
+  end
+  for key,flag in pairs(self.routeFlags) do
+    if not wanted[key] then
+      self.routeFlags[key] = nil
+      flag:destroy()
+    end
+  end
+  for key in pairs(wanted) do
+    if not self.routeFlags[key] then
+      local flag = g_ui.createWidget('UIWidget')
+      flag:setFocusable(false)
+      if key.pos then
+        flag:setImageSource(ROUTE_RING)
+        flag:setSize({width = 17, height = 17})
+        flag:setTooltip(key.text)
+        flag.routeRing = true
+        self:insertChild(1, flag)
+      else
+        flag:setImageSource(ROUTE_DOT)
+        flag:setSize({width = 6, height = 6})
+        flag:setPhantom(true)
+        self:insertChild(1, flag)
+      end
+      self.routeFlags[key] = flag
+      self:centerInPosition(flag, key.pos or key)
     end
   end
 end
@@ -382,6 +455,9 @@ function UIMinimap:onMouseRelease(pos, button)
     local menu = g_ui.createWidget('PopupMenu')
     menu:setGameMenu(true)
     menu:addOption(tr('Create mark'), function() self:createFlagWindow(mapPos) end)
+    if HuntRoute and HuntRoute.get and HuntRoute.get() then
+      menu:addOption(tr('Stop the hunt route'), function() HuntRoute.stop() end)
+    end
     if self:areGuideFlagsEnabled() then
       menu:addOption(tr('Hide map marks'), function() self:setGuideFlagsEnabled(false) end)
       if self:areGuideStairsEnabled() then
