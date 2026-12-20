@@ -7,6 +7,7 @@ huntButton = nil
 marketButton = nil
 questButton = nil
 achievementsButton = nil
+guildsButton = nil
 
 local bindings = {}
 local syncing = false
@@ -114,6 +115,20 @@ local glyphPatterns = {
     '.hf....ffs..',
     '.s......ss..',
     '............'
+  },
+  guilds = {
+    '............',
+    '.hhhhhhhhhs.',
+    '.hfffhsfffs.',
+    '.hfffhsfffs.',
+    '.hhhhhsssss.',
+    '.hfffhsfffs.',
+    '..hffhsffs..',
+    '..hffhsffs..',
+    '...hfhsfs...',
+    '....hhss....',
+    '.....ss.....',
+    '............'
   }
 }
 
@@ -214,7 +229,7 @@ local function createGlyph(button, name)
 end
 
 function setActionSelected(name, selected)
-  local buttons = {market = marketButton, quest = questButton, achievements = achievementsButton}
+  local buttons = {market = marketButton, quest = questButton, achievements = achievementsButton, guilds = guildsButton}
   local button = buttons[name]
   if button then button:setOn(selected == true) end
 end
@@ -261,8 +276,8 @@ function togglePanel(name)
 end
 
 function resizeButtons()
-  if not playerBarsWindow or not skillsButton or not questButton or not achievementsButton then return end
-  local buttons = {skillsButton, battleButton, vipButton, huntButton, marketButton, questButton, achievementsButton}
+  if not playerBarsWindow or not skillsButton or not questButton or not achievementsButton or not guildsButton then return end
+  local buttons = {skillsButton, battleButton, vipButton, huntButton, marketButton, questButton, achievementsButton, guildsButton}
   local toggle = playerBarsWindow:getChildById('menuToggle')
   local separator = playerBarsWindow:getChildById('menuSeparator')
   if not toggle or not separator then return end
@@ -310,6 +325,7 @@ function init()
   marketButton = playerBarsWindow:recursiveGetChildById('marketButton')
   questButton = playerBarsWindow:recursiveGetChildById('questButton')
   achievementsButton = playerBarsWindow:recursiveGetChildById('achievementsButton')
+  guildsButton = playerBarsWindow:recursiveGetChildById('guildsButton')
 
     -- Anti-steal code
   if (REGISTRATION_KEY ~= "AbcDeFgH") then
@@ -327,10 +343,11 @@ function init()
   createGlyph(marketButton, 'market')
   createGlyph(questButton, 'quest')
   createGlyph(achievementsButton, 'achievements')
+  createGlyph(guildsButton, 'guilds')
 end
 
 function terminate()
-  for _, button in ipairs({skillsButton, battleButton, vipButton, huntButton, marketButton, questButton, achievementsButton}) do
+  for _, button in ipairs({skillsButton, battleButton, vipButton, huntButton, marketButton, questButton, achievementsButton, guildsButton}) do
     if button.antigasToolbarGlyph then
       -- createGlyph gave this button its own signal list; class handlers stay intact.
       disconnect(button, {onStyleApply = refreshGlyph})
@@ -343,7 +360,7 @@ function terminate()
 	})
 
 	playerBarsWindow:destroy()
-  playerBarsWindow, skillsButton, battleButton, vipButton, huntButton, marketButton, questButton, achievementsButton = nil, nil, nil, nil, nil, nil, nil, nil
+  playerBarsWindow, skillsButton, battleButton, vipButton, huntButton, marketButton, questButton, achievementsButton, guildsButton = nil, nil, nil, nil, nil, nil, nil, nil, nil
 end
 
 function updateMenuToggle()

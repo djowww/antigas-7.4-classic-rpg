@@ -1,0 +1,56 @@
+MainWindow
+  id: guildFoundWindow
+  size: 300 190
+  @onEscape: self:destroy()
+
+  Label
+    id: info
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 30
+    text-wrap: true
+    color: #C3C3BC
+
+  Label
+    id: nameLabel
+    anchors.top: info.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    text: Name
+    text-auto-resize: true
+
+  TextEdit
+    id: name
+    anchors.top: nameLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    max-length: 24
+
+  Panel
+    id: kinds
+    anchors.top: name.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    height: 20
+    layout:
+      type: horizontalBox
+      spacing: 2
+
+  Button
+    id: cancel
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    size: 70 20
+    text: Cancel
+    @onClick: self:getParent():destroy()
+
+  Button
+    id: ok
+    anchors.right: cancel.left
+    anchors.bottom: parent.bottom
+    margin-right: 4
+    size: 90 20
+    text: Found

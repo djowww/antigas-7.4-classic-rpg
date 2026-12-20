@@ -6,7 +6,7 @@ function onUse(player, item, fromPosition, target, toPosition)
 	if condition and math.floor(condition:getTicks() / 1000 + (itemType:getNutrition() * 12)) > MAX_FOOD_SECONDS then
 		player:sendTextMessage(MESSAGE_STATUS_SMALL, "You are full.")
 	else
-		player:feed(itemType:getNutrition() * 12)
+		player:feed(Guilds and Guilds.foodSeconds(player, itemType:getNutrition() * 12) or itemType:getNutrition() * 12)
 		item:remove(1)
 		RegenStatus.send(player)
 	end

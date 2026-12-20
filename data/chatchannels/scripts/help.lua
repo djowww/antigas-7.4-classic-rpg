@@ -4,6 +4,41 @@ local muted = Condition(CONDITION_CHANNELMUTEDTICKS, CONDITIONID_DEFAULT)
 muted:setParameter(CONDITION_PARAM_SUBID, CHANNEL_HELP)
 muted:setParameter(CONDITION_PARAM_TICKS, 3600000)
 
+-- Short introduction of the automatic tutor, only for the player who opens the
+-- channel, in the last language that player used with it (English at first).
+-- Accents are written as Latin-1 codes, the encoding of the client.
+local INTRO_DELAY = 600 -- ms: onJoin runs before the client opens the tab
+local intro = {
+	en = "Hi! I am an automatic tutor, not a person. Ask your question here, in English, portugu\234s or espa\241ol: I answer in this channel and send the details in private.",
+	pt = "Oi! Sou um tutor autom\225tico, n\227o uma pessoa. Escreva sua d\250vida aqui: eu respondo neste canal e mando os detalhes no privado.",
+	es = "\161Hola! Soy un tutor autom\225tico, no una persona. Escribe tu duda aqu\237: respondo en este canal y env\237o los detalles en privado.",
+}
+local introPending = {}
+
+local function sendIntro(cid)
+	introPending[cid] = nil
+	local player = Player(cid)
+	if player and HelpTutor.isMember(player) then
+		local text = intro[HelpTutor.lastLanguage[player:getGuid()]] or intro.en
+		player:sendChannelMessage(HELP_TUTOR_NAME, text, TALKTYPE_CHANNEL_O, CHANNEL_HELP)
+	end
+end
+
+function onJoin(player)
+	HelpTutor.onJoin(player)
+	local cid = player:getId()
+	if not introPending[cid] then
+		introPending[cid] = true
+		addEvent(sendIntro, INTRO_DELAY, cid)
+	end
+	return true
+end
+
+function onLeave(player)
+	HelpTutor.onLeave(player)
+	return true
+end
+
 function onSpeak(player, type, message)
 	local playerAccountType = player:getAccountType()
 	if player:getLevel() == 1 and playerAccountType == ACCOUNT_TYPE_NORMAL then
@@ -55,6 +90,21 @@ function onSpeak(player, type, message)
 			return false
 		end
 	end
+
+	if not HelpTutor.isMember(player) then
+		return false
+	end
+
+	-- One message per minute in Help (staff and tutors are exempt); the
+	-- automatic tutor answers the message (data/custom/helptutor/lib.lua).
+	local wait = HelpTutor.cooldownLeft(player)
+	if wait > 0 then
+		local texts = HelpTutor.texts[HelpTutor.languageOf(player, message)]
+		player:sendCancelMessage(string.format(texts.cooldown, wait))
+		return false
+	end
+	HelpTutor.markSpoke(player)
+	HelpTutor.onPlayerMessage(player, message)
 
 	if type == TALKTYPE_CHANNEL_Y then
 		if playerAccountType >= ACCOUNT_TYPE_TUTOR or getPlayerFlagValue(player, PlayerFlag_TalkOrangeHelpChannel) then

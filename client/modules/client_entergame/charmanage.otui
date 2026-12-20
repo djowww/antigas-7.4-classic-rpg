@@ -1,0 +1,61 @@
+CharManageLabel < Label
+  color: #BFBFBF
+  anchors.left: parent.left
+  anchors.right: parent.right
+  anchors.top: prev.bottom
+  margin-top: 8
+  text-wrap: true
+  text-auto-resize: true
+
+CharManageWindow < MainWindow
+  size: 300 260
+  @onEscape: CharManage.hide()
+  @onEnter: CharManage.submit()
+
+  Label
+    id: introLabel
+    color: #BFBFBF
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    text-wrap: true
+    text-auto-resize: true
+
+  TextEdit
+    id: nameEdit
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 6
+    height: 18
+    max-length: 25
+
+  CharManageLabel
+    id: noteLabel
+    color: #9a9384
+
+  Label
+    id: statusLabel
+    color: #E0B040
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 8
+    text-wrap: true
+    text-auto-resize: true
+
+  Button
+    id: cancelButton
+    !text: tr('Cancel')
+    width: 64
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    @onClick: CharManage.hide()
+
+  Button
+    id: confirmButton
+    width: 64
+    anchors.right: prev.left
+    anchors.bottom: parent.bottom
+    margin-right: 8
+    @onClick: CharManage.submit()

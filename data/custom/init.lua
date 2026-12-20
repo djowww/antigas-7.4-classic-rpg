@@ -36,6 +36,12 @@ dofile('data/custom/botdetector/lib.lua')
 -- Launcher sessions (Guardian): what the official launcher reports, read by the bot detector.
 dofile('data/custom/guardian/lib.lua')
 
+-- Automatic tutor of the Help channel and its 1 minute cooldown.
+dofile('data/custom/helptutor/lib.lua')
+
+-- Rename (1 free per account, then a name change scroll from the Store) and delete from the character list.
+dofile('data/custom/charmanage/lib.lua')
+
 -- Staff command list for the client F1 window, read from talkactions.xml.
 dofile('data/custom/gmtools/lib.lua')
 
@@ -55,5 +61,11 @@ dofile('data/custom/dailyrewards/lib.lua')
 -- Tournament Camp: damage test dummies and offline training on the straw mats.
 dofile('data/custom/camp/lib.lua')
 
+-- Guilds: crest, ranks, fund, weekly upkeep, levels and passive bonuses.
+dofile('data/custom/guilds/lib.lua')
+
 -- Achievements of rooms II and III of the Trophy Hall (travel, quests, houses, tasks...).
 dofile('data/custom/achievements/deeds.lua')
+
+-- GM Island (staff only): teleports to every hunting place and quest chest.
+dofile('data/custom/gmisland/lib.lua')

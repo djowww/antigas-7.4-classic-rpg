@@ -371,7 +371,9 @@ void Weapon::internalUseWeapon(Player* player, Item* item, Creature* target, int
 		var.type = VARIANT_NUMBER;
 		var.number = target->getID();
 		HuntSupplyUse scriptedSupply(player, item);
+		const int32_t priorHealth = target->getHealth(), priorMana = target->getMana();
 		executeUseWeapon(player, var);
+		if (target->getHealth() < priorHealth || target->getMana() < priorMana) player->refreshLegacyLearningCredit();
 	} else {
 		CombatDamage damage;
 		damage.type = params.combatType;

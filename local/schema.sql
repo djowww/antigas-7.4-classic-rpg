@@ -1,4 +1,4 @@
--- Empty local test schema. No production data. GOD login (Gamemaster on Antigas): 1 / 1. Demo login: 2 / local123
+-- Empty local test schema. No production data. GOD login (Gamemaster on Antigas): 1 / 1. Test login (Samples): 2 / 2
 SET FOREIGN_KEY_CHECKS=0;
 CREATE TABLE `accounts` (
   `id` int(11) NOT NULL,
@@ -163,6 +163,66 @@ CREATE TABLE `guilds` (
   UNIQUE KEY `ownerid` (`ownerid`),
   CONSTRAINT `guilds_ibfk_1` FOREIGN KEY (`ownerid`) REFERENCES `players` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+CREATE TABLE `guild_antigas` (
+  `guild_id` int(11) NOT NULL,
+  `kind` tinyint NOT NULL DEFAULT 1,
+  `crest` varchar(24) NOT NULL DEFAULT '1,2,1,1,5,4',
+  `motto` varchar(60) NOT NULL DEFAULT '',
+  `level` tinyint unsigned NOT NULL DEFAULT 1,
+  `xp` bigint unsigned NOT NULL DEFAULT 0,
+  `fund` bigint unsigned NOT NULL DEFAULT 0,
+  `dues` int unsigned NOT NULL DEFAULT 0,
+  `share` tinyint unsigned NOT NULL DEFAULT 30,
+  `salary_officer` int unsigned NOT NULL DEFAULT 0,
+  `salary_soldier` int unsigned NOT NULL DEFAULT 0,
+  `recruiting` tinyint NOT NULL DEFAULT 1,
+  `last_week` int unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`guild_id`),
+  CONSTRAINT `guild_antigas_fk` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE `guild_member_antigas` (
+  `player_id` int(11) NOT NULL,
+  `guild_id` int(11) NOT NULL,
+  `donated` bigint unsigned NOT NULL DEFAULT 0,
+  `missed` tinyint unsigned NOT NULL DEFAULT 0,
+  `dues_week` int unsigned NOT NULL DEFAULT 0,
+  `salary_pending` bigint unsigned NOT NULL DEFAULT 0,
+  `joined` int unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`player_id`),
+  KEY `guild_id` (`guild_id`),
+  CONSTRAINT `guild_member_antigas_fk1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `guild_member_antigas_fk2` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE `guild_requests` (
+  `guild_id` int(11) NOT NULL,
+  `player_id` int(11) NOT NULL,
+  `invite` tinyint NOT NULL DEFAULT 0,
+  `created` int unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`guild_id`, `player_id`),
+  KEY `player_id` (`player_id`),
+  CONSTRAINT `guild_requests_fk1` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `guild_requests_fk2` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE `guild_log` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `guild_id` int(11) NOT NULL,
+  `at` int unsigned NOT NULL DEFAULT 0,
+  `text` varchar(160) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`),
+  KEY `guild_id` (`guild_id`),
+  CONSTRAINT `guild_log_fk` FOREIGN KEY (`guild_id`) REFERENCES `guilds` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE `guild_owed` (
+  `player_id` int(11) NOT NULL,
+  `amount` bigint unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`player_id`),
+  CONSTRAINT `guild_owed_fk` FOREIGN KEY (`player_id`) REFERENCES `players` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
 
 CREATE TABLE `house_lists` (
   `house_id` int(11) NOT NULL,
@@ -377,9 +437,55 @@ CREATE TABLE `tile_store` (
 SET FOREIGN_KEY_CHECKS=1;
 
 INSERT INTO server_config VALUES ('db_version','0');
-INSERT INTO accounts (id,password,type,premdays) VALUES (1,SHA1('1'),5,0),(2,SHA1('local123'),1,0);
+INSERT INTO accounts (id,password,type,premdays) VALUES (1,SHA1('1'),5,0),(2,SHA1('2'),1,0);
 INSERT INTO players (id,name,account_id,group_id,town_id,posx,posy,posz,cap,conditions,comment,sex,looktype)
- VALUES (1,'Local Adventurer',2,1,11,32097,32219,7,400,X'','Local demo character',1,128),
- (2,'Gamemaster on Antigas',1,3,1,32369,32241,7,400,X'','Local developer character',1,75);
-INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES
- (1,3,101,2854,1,X''),(1,4,102,3562,1,X''),(1,6,103,3270,1,X''),(1,7,104,3559,1,X''),(1,101,105,3577,5,X'');
+ VALUES (1,'Gamemaster on Antigas',1,3,1,32369,32241,7,400,X'','Local developer character',1,75);
+-- Official test account 2 / 2: one sample per vocation. Level 8 = arrived from Rookgaard,
+-- level 20 = promoted. Health, mana and capacity follow data/XML/vocations.xml.
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Rookgaard',2,1,1,0,150,150,0,128,78,68,58,95,0,0,0,100,11,32097,32219,7,X'',400,1,0,10,10,10,10,10,10,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Sorcerer',2,1,8,1,185,185,4200,130,78,68,58,95,3,35,35,100,1,32369,32241,7,X'',470,1,1797800000,12,12,12,12,14,15,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3355,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3361,1,X''),(@s,5,104,3059,1,X''),(@s,7,105,3559,1,X''),(@s,8,106,3552,1,X''),(@s,102,107,3003,1,X''),(@s,102,108,3457,1,X''),(@s,102,109,2920,1,X''),(@s,102,110,3725,10,X''),(@s,102,111,3031,100,X''),(@s,102,112,3198,5,X''),(@s,102,113,3198,5,X''),(@s,102,114,2874,10,X''),(@s,102,115,2874,10,X'');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Light Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Intense Healing');
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Druid',2,1,8,2,185,185,4200,133,78,68,58,95,3,35,35,100,1,32369,32241,7,X'',470,1,1797800000,12,12,12,12,14,15,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3355,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3361,1,X''),(@s,5,104,3059,1,X''),(@s,7,105,3559,1,X''),(@s,8,106,3552,1,X''),(@s,102,107,3003,1,X''),(@s,102,108,3457,1,X''),(@s,102,109,2920,1,X''),(@s,102,110,3725,10,X''),(@s,102,111,3031,100,X''),(@s,102,112,3198,5,X''),(@s,102,113,3152,1,X''),(@s,102,114,3152,1,X''),(@s,102,115,2874,10,X''),(@s,102,116,2874,10,X'');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Light Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Intense Healing');
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Paladin',2,1,8,3,185,185,4200,129,78,68,58,95,1,35,35,100,1,32369,32241,7,X'',470,1,1797800000,12,15,15,15,30,25,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3352,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3358,1,X''),(@s,6,104,3350,1,X''),(@s,7,105,3558,1,X''),(@s,8,106,3552,1,X''),(@s,10,107,3447,100,X''),(@s,102,108,3003,1,X''),(@s,102,109,3457,1,X''),(@s,102,110,2920,1,X''),(@s,102,111,3725,10,X''),(@s,102,112,3031,100,X''),(@s,102,113,3277,1,X'');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Light Healing');
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Knight',2,1,8,4,185,185,4200,131,78,68,58,95,0,35,35,100,1,32369,32241,7,X'',470,1,1797800000,15,30,30,30,15,30,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3354,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3359,1,X''),(@s,5,104,3409,1,X''),(@s,6,105,3264,1,X''),(@s,7,106,3372,1,X''),(@s,8,107,3552,1,X''),(@s,102,108,3003,1,X''),(@s,102,109,3457,1,X''),(@s,102,110,2920,1,X''),(@s,102,111,3725,10,X''),(@s,102,112,3031,100,X''),(@s,102,113,3286,1,X'');
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Master Sorcerer',2,1,20,5,245,245,98800,130,78,68,58,95,20,395,395,100,1,32369,32241,7,X'',590,1,1797800000,15,14,14,14,18,20,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3574,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3567,1,X''),(@s,5,104,3059,1,X''),(@s,7,105,3362,1,X''),(@s,8,106,3552,1,X''),(@s,102,107,3003,1,X''),(@s,102,108,3457,1,X''),(@s,102,109,2920,1,X''),(@s,102,110,3725,10,X''),(@s,102,111,3031,100,X''),(@s,102,112,3155,1,X''),(@s,102,113,3155,1,X''),(@s,102,114,3155,1,X''),(@s,102,115,3191,2,X''),(@s,102,116,3191,2,X''),(@s,102,117,3160,1,X''),(@s,102,118,3160,1,X''),(@s,102,119,2874,10,X''),(@s,102,120,2874,10,X''),(@s,102,121,2874,10,X''),(@s,102,122,3031,100,X'');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Light Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Intense Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Ultimate Healing');
+INSERT INTO player_storage (player_id,`key`,value) VALUES (@s,30018,1);
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Elder Druid',2,1,20,6,245,245,98800,133,78,68,58,95,20,395,395,100,1,32369,32241,7,X'',590,1,1797800000,15,14,14,14,18,20,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3574,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3567,1,X''),(@s,5,104,3059,1,X''),(@s,7,105,3362,1,X''),(@s,8,106,3552,1,X''),(@s,102,107,3003,1,X''),(@s,102,108,3457,1,X''),(@s,102,109,2920,1,X''),(@s,102,110,3725,10,X''),(@s,102,111,3031,100,X''),(@s,102,112,3155,1,X''),(@s,102,113,3155,1,X''),(@s,102,114,3191,2,X''),(@s,102,115,3191,2,X''),(@s,102,116,3160,1,X''),(@s,102,117,3160,1,X''),(@s,102,118,3160,1,X''),(@s,102,119,2874,10,X''),(@s,102,120,2874,10,X''),(@s,102,121,2874,10,X''),(@s,102,122,3031,100,X'');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Light Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Intense Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Ultimate Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Heal Friend');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Mass Healing');
+INSERT INTO player_storage (player_id,`key`,value) VALUES (@s,30018,1);
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Royal Paladin',2,1,20,7,305,305,98800,129,78,68,58,95,8,215,215,100,1,32369,32241,7,X'',710,1,1797800000,15,20,20,20,60,45,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3375,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3370,1,X''),(@s,6,104,3349,1,X''),(@s,7,105,3557,1,X''),(@s,8,106,3552,1,X''),(@s,10,107,3450,100,X''),(@s,102,108,3003,1,X''),(@s,102,109,3457,1,X''),(@s,102,110,2920,1,X''),(@s,102,111,3725,10,X''),(@s,102,112,3031,100,X''),(@s,102,113,3191,2,X''),(@s,102,114,3191,2,X''),(@s,102,115,3160,1,X''),(@s,102,116,3160,1,X''),(@s,102,117,3031,100,X'');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Light Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Intense Healing');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Ultimate Healing');
+INSERT INTO player_storage (player_id,`key`,value) VALUES (@s,30018,1);
+INSERT INTO players (name,account_id,group_id,level,vocation,health,healthmax,experience,looktype,lookhead,lookbody,looklegs,lookfeet,maglevel,mana,manamax,soul,town_id,posx,posy,posz,conditions,cap,sex,lastlogin,skill_fist,skill_club,skill_sword,skill_axe,skill_dist,skill_shielding,comment) VALUES ('Sample Elite Knight',2,1,20,8,365,365,98800,131,78,68,58,95,4,95,95,100,1,32369,32241,7,X'',770,1,1797800000,20,60,60,60,20,55,'Official test sample');
+SET @s=LAST_INSERT_ID();
+INSERT INTO player_items (player_id,pid,sid,itemtype,count,attributes) VALUES (@s,1,101,3351,1,X''),(@s,3,102,2854,1,X''),(@s,4,103,3370,1,X''),(@s,5,104,3416,1,X''),(@s,6,105,3280,1,X''),(@s,7,106,3371,1,X''),(@s,8,107,3552,1,X''),(@s,102,108,3003,1,X''),(@s,102,109,3457,1,X''),(@s,102,110,2920,1,X''),(@s,102,111,3725,10,X''),(@s,102,112,3031,100,X''),(@s,102,113,3160,1,X''),(@s,102,114,3160,1,X''),(@s,102,115,3160,1,X''),(@s,102,116,3282,1,X''),(@s,102,117,3031,100,X'');
+INSERT INTO player_spells (player_id,name) VALUES (@s,'Light Healing');
+INSERT INTO player_storage (player_id,`key`,value) VALUES (@s,30018,1);

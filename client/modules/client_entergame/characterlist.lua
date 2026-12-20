@@ -352,17 +352,6 @@ local function daylight(minute)
   return (1140 - minute) / 120
 end
 
--- centre, horizon and radius of the arc inside clock-arc.png
--- (CLOCK_ARC of tools/generate/generate-loading-images.py)
-local CLOCK_ARC_X, CLOCK_ARC_Y, CLOCK_ARC_RADIUS = 92, 74, 66
-
-local function phaseName(minute)
-  if minute >= 300 and minute < 420 then return 'Dawn' end
-  if minute >= 420 and minute < 1020 then return 'Day' end
-  if minute >= 1020 and minute < 1140 then return 'Dusk' end
-  return 'Night'
-end
-
 -- The scenery is shown pixel by pixel. Only a window bigger than the picture
 -- gets it doubled.
 local function sceneZoom(W, H)
@@ -434,8 +423,6 @@ local function relayout()
   w:getChildById('hero'):setMarginBottom(8 * zoom)
   -- smaller windows keep the card closer to the corner
   local side = W < 1500 and 40 or 72
-  w:getChildById('clockArc'):setMarginLeft(side)
-  w:getChildById('clockArc'):setMarginTop(W < 1500 and 32 or 52)
   w:getChildById('portrait'):setMarginLeft(side)
   w:getChildById('portrait'):setMarginBottom(H < 900 and 56 or 86)
   placeLight(cx, cy, entering and entering.light or lightSize)
@@ -455,19 +442,6 @@ local function updateAmbient()
   end
   for _, id in ipairs(NIGHT_PARTS) do w:getChildById(id):setOpacity(night) end
   w:getChildById('dusk'):setOpacity(dusk)
-  if w.clockMinute ~= minute or w.clockTown ~= w.town then
-    w.clockMinute, w.clockTown = minute, w.town
-    w:getChildById('clockTime'):setText(string.format('%02d:%02d', math.floor(minute / 60), minute % 60))
-    w:getChildById('clockText'):setText(phaseName(minute) .. ' in ' .. (w.town or 'Thais'))
-    -- the sun crosses the arc from 06:00 to 18:00 and the moon the rest of the day
-    local day = minute >= 360 and minute < 1080
-    local angle = math.pi * (1 - ((minute - (day and 360 or 1080)) % 1440) / 720)
-    local body, other = w:getChildById(day and 'clockSun' or 'clockMoon'), w:getChildById(day and 'clockMoon' or 'clockSun')
-    body:setMarginLeft(math.floor(CLOCK_ARC_X + math.cos(angle) * CLOCK_ARC_RADIUS - body:getWidth() / 2 + 0.5))
-    body:setMarginTop(math.floor(CLOCK_ARC_Y - math.sin(angle) * CLOCK_ARC_RADIUS - body:getHeight() / 2 + 0.5))
-    body:show()
-    other:hide()
-  end
 end
 
 local function setHeroDirection(direction)
@@ -518,7 +492,7 @@ local function updateSwitch()
 end
 
 -- Runs while the character screen exists: the torch flickers, the hero looks
--- around and the clock follows the game.
+-- around and the light follows the game.
 local function idleTick()
   if not charactersWindow or not charactersWindow:isVisible() or entering then return end
   local now = g_clock.millis()
@@ -541,7 +515,7 @@ end
 local MIN_LOADING = 900    -- the light needs a moment to close even on a fast login
 local CLOSE_MS = 700
 local FX_FRAME = 70        -- teleport effect frame
-local CHROME = { 'buttonOk', 'prevCharacter', 'nextCharacter', 'switchCount', 'buttonCancel' }
+local CHROME = { 'buttonOk', 'renameCharacter', 'deleteCharacter', 'prevCharacter', 'nextCharacter', 'switchCount', 'buttonCancel' }
 
 canEnterHere = function(charInfo)
   if not charactersWindow or not charactersWindow:isVisible() or not characterList then return false end
@@ -880,6 +854,16 @@ function CharacterList.doLogin()
   else
     displayErrorBox(tr('Error'), tr('You must select a character to login!'))
   end
+end
+
+-- Name of the character chosen on the list (Rename and Delete buttons).
+function CharacterList.getSelectedName()
+  local selected = characterList and characterList:getFocusedChild()
+  return selected and selected.characterName or nil
+end
+
+function CharacterList.isEntering()
+  return entering ~= nil
 end
 
 function CharacterList.destroyLoadBox()

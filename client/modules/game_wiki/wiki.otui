@@ -1309,17 +1309,27 @@ MainWindow
           tooltip: How many of this creature live in this place.
 
         Button
-          id: huntShowMap
+          id: huntRoute
           anchors.bottom: parent.bottom
           anchors.left: parent.left
+          size: 258 20
+          text: How to get there
+          tooltip: Show a trail from the nearest temple to this place. Only you see it.
+
+        Button
+          id: huntShowMap
+          anchors.bottom: huntRoute.top
+          anchors.left: parent.left
+          margin-bottom: 4
           size: 126 20
           text: Show on map
           tooltip: Center the minimap on this place.
 
         Button
           id: huntOpenBestiary
-          anchors.bottom: parent.bottom
+          anchors.bottom: huntRoute.top
           anchors.left: prev.right
+          margin-bottom: 4
           margin-left: 6
           size: 126 20
           text: Open in Bestiary

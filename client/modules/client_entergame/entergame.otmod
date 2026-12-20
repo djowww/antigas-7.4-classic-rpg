@@ -3,9 +3,9 @@ Module
   description: Manages enter game and character list windows
   author: edubart & otclient.ovh
   website: https://github.com/edubart/otclient
-  scripts: [ entergame, characterlist, createaccount ]
+  scripts: [ entergame, characterlist, createaccount, charmanage ]
   @onLoad: EnterGame.init() CharacterList.init()
-  @onUnload: CreateAccount.terminate() EnterGame.terminate() CharacterList.terminate()
+  @onUnload: CharManage.terminate() CreateAccount.terminate() EnterGame.terminate() CharacterList.terminate()
   
   load-later:
     - game_things

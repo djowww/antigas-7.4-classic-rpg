@@ -1,0 +1,1031 @@
+GuildTitle < Label
+  font: verdana-11px-rounded
+  color: #C9A03C
+  text-auto-resize: true
+
+GuildDim < Label
+  color: #9A9A9A
+  text-auto-resize: true
+
+GuildValue < Label
+  font: verdana-11px-rounded
+  color: #E8E8E8
+  text-auto-resize: true
+
+GuildTab < Button
+  height: 20
+  color: #C3C3BC
+  $on:
+    image-clip: 0 46 22 23
+    color: #F0D98A
+
+GuildOption < Button
+  height: 20
+  color: #C3C3BC
+  $on:
+    image-clip: 0 46 22 23
+    color: #F0D98A
+
+GuildCrest < UIWidget
+  size: 64 72
+  phantom: true
+  UIWidget
+    id: base
+    anchors.fill: parent
+    image-smooth: true
+    phantom: true
+  UIWidget
+    id: bg
+    anchors.fill: parent
+    image-smooth: true
+    phantom: true
+  UIWidget
+    id: emblem
+    anchors.fill: parent
+    image-smooth: true
+    phantom: true
+  UIWidget
+    id: frame
+    anchors.fill: parent
+    image-smooth: true
+    phantom: true
+
+GuildSwatch < UIWidget
+  size: 30 20
+  border-width: 1
+  border-color: #000000
+  $on:
+    border-width: 2
+    border-color: #F0D98A
+
+GuildEmblemButton < GuildOption
+  size: 36 36
+  UIWidget
+    id: icon
+    anchors.centerIn: parent
+    size: 28 31
+    image-smooth: true
+    phantom: true
+
+GuildRow < UIWidget
+  height: 42
+  focusable: true
+  background-color: alpha
+  $focus:
+    background-color: #ffffff18
+  GuildCrest
+    id: crest
+    size: 32 36
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+  Label
+    id: name
+    anchors.left: crest.right
+    anchors.top: parent.top
+    margin-left: 8
+    margin-top: 6
+    anchors.right: level.left
+    margin-right: 4
+    height: 14
+    font: verdana-11px-rounded
+    color: #F1ECDC
+    phantom: true
+  Label
+    id: sub
+    anchors.left: name.left
+    anchors.top: name.bottom
+    anchors.right: level.left
+    margin-top: 2
+    margin-right: 4
+    height: 14
+    color: #9A9A9A
+    phantom: true
+  Label
+    id: status
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 8
+    width: 74
+    phantom: true
+  Label
+    id: members
+    anchors.right: status.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 48
+    phantom: true
+  Label
+    id: level
+    anchors.right: members.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 44
+    font: verdana-11px-rounded
+    color: #F0D98A
+    phantom: true
+
+GuildMemberRow < UIWidget
+  height: 18
+  focusable: true
+  background-color: alpha
+  $focus:
+    background-color: #ffffff18
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    width: 150
+    color: #F1ECDC
+    phantom: true
+  Label
+    id: rank
+    anchors.left: name.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 62
+    font: verdana-11px-rounded
+    phantom: true
+  Label
+    id: level
+    anchors.left: rank.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 112
+    phantom: true
+  Label
+    id: region
+    anchors.left: level.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 158
+    phantom: true
+  Label
+    id: salary
+    anchors.left: region.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 78
+    phantom: true
+  Label
+    id: donated
+    anchors.left: salary.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    phantom: true
+
+GuildApplicationRow < UIWidget
+  height: 24
+  Label
+    id: name
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    text-auto-resize: true
+    color: #F1ECDC
+  Button
+    id: refuse
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 6
+    size: 60 20
+    text: Refuse
+  Button
+    id: accept
+    anchors.right: refuse.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    size: 60 20
+    text: Accept
+
+GuildLine < Label
+  text-wrap: true
+  text-auto-resize: true
+  phantom: true
+
+GuildStat < FlatPanel
+  height: 54
+  GuildDim
+    id: label
+    anchors.top: parent.top
+    anchors.left: parent.left
+    margin: 6 0 0 8
+  GuildValue
+    id: value
+    anchors.top: label.bottom
+    anchors.left: label.left
+    margin-top: 2
+  Label
+    id: note
+    anchors.top: value.bottom
+    anchors.left: label.left
+    anchors.right: parent.right
+    margin-top: 2
+    color: #C3C3BC
+
+GuildSum < UIWidget
+  height: 16
+  Label
+    id: left
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    text-auto-resize: true
+  Label
+    id: right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    font: verdana-11px-rounded
+    text-auto-resize: true
+
+GuildSlider < UIWidget
+  height: 34
+  Label
+    id: label
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    font: verdana-11px-rounded
+    color: #E8E8E8
+  HorizontalScrollBar
+    id: bar
+    anchors.top: label.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 3
+    step: 1
+
+GuildBonusCard < FlatPanel
+  Label
+    id: head
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 6 6 0 8
+    font: verdana-11px-rounded
+  Label
+    id: name
+    anchors.top: head.bottom
+    anchors.left: head.left
+    anchors.right: head.right
+    margin-top: 3
+    font: verdana-11px-rounded
+    color: #F1ECDC
+  Label
+    id: text
+    anchors.top: name.bottom
+    anchors.left: head.left
+    anchors.right: head.right
+    anchors.bottom: parent.bottom
+    margin-top: 3
+    text-wrap: true
+    color: #C3C3BC
+
+GuildCell < UIWidget
+  border-width: 1
+  border-color: #0f0f0e
+
+MainWindow
+  id: guildWindow
+  !text: tr('Guilds')
+  size: 720 500
+  @onEscape: modules.game_guilds.hide()
+
+  Panel
+    id: tabs
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 20
+    layout:
+      type: horizontalBox
+      spacing: 3
+
+    GuildTab
+      id: find
+      width: 84
+      text: Find guilds
+      @onClick: modules.game_guilds.selectTab('find')
+    GuildTab
+      id: guild
+      width: 70
+      text: My guild
+      @onClick: modules.game_guilds.selectTab('guild')
+    GuildTab
+      id: members
+      width: 72
+      text: Members
+      @onClick: modules.game_guilds.selectTab('members')
+    GuildTab
+      id: crest
+      width: 108
+      text: Crest and name
+      @onClick: modules.game_guilds.selectTab('crest')
+    GuildTab
+      id: fund
+      width: 122
+      text: Fund and salaries
+      @onClick: modules.game_guilds.selectTab('fund')
+    GuildTab
+      id: levels
+      width: 130
+      text: Levels and bonuses
+      @onClick: modules.game_guilds.selectTab('levels')
+    GuildTab
+      id: fief
+      width: 44
+      text: Fief
+      @onClick: modules.game_guilds.selectTab('fief')
+
+  Label
+    id: status
+    anchors.left: parent.left
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 8
+    color: #9A9A9A
+
+  Button
+    id: closeButton
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    size: 70 20
+    !text: tr('Close')
+    @onClick: modules.game_guilds.hide()
+
+  Panel
+    id: content
+    anchors.top: tabs.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: closeButton.top
+    margin-top: 8
+    margin-bottom: 8
+
+    Panel
+      id: nonePanel
+      anchors.fill: parent
+      visible: false
+      GuildValue
+        id: noneTitle
+        anchors.centerIn: parent
+        text: You are not in a guild.
+      GuildDim
+        anchors.top: noneTitle.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 6
+        text: Look for one in Find guilds, or found your own there.
+
+    Panel
+      id: findPanel
+      anchors.fill: parent
+      visible: false
+
+      FlatPanel
+        id: card
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: 220
+
+        GuildCrest
+          id: crest
+          size: 96 108
+          anchors.top: parent.top
+          anchors.horizontalCenter: parent.horizontalCenter
+          margin-top: 10
+        Label
+          id: name
+          anchors.top: crest.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 6
+          text-align: center
+          font: verdana-11px-rounded
+          color: #F1ECDC
+        Label
+          id: sub
+          anchors.top: name.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin-top: 3
+          text-align: center
+          color: #9A9A9A
+        Label
+          id: motto
+          anchors.top: sub.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 4 8 0 8
+          height: 28
+          text-align: center
+          text-wrap: true
+          color: #C3C3BC
+        Panel
+          id: facts
+          anchors.top: motto.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 6 10 0 10
+          height: 100
+          layout:
+            type: verticalBox
+            spacing: 2
+        Button
+          id: found
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          margin: 0 10 10 10
+          height: 22
+          text: Found a new guild
+          @onClick: modules.game_guilds.showFound()
+        Button
+          id: apply
+          anchors.left: found.left
+          anchors.right: found.right
+          anchors.bottom: found.top
+          margin-bottom: 4
+          height: 22
+          text: Apply to join
+          @onClick: modules.game_guilds.applySelected()
+
+      Label
+        id: searchLabel
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 4
+        text: Search
+        text-auto-resize: true
+        font: verdana-11px-rounded
+
+      CheckBox
+        id: recruiting
+        anchors.right: card.left
+        anchors.verticalCenter: searchLabel.verticalCenter
+        margin-right: 10
+        width: 112
+        text: Recruiting only
+        @onCheckChange: modules.game_guilds.refreshList()
+
+      TextEdit
+        id: search
+        anchors.left: searchLabel.right
+        anchors.right: recruiting.left
+        anchors.verticalCenter: searchLabel.verticalCenter
+        margin-left: 6
+        margin-right: 8
+        max-length: 24
+        @onTextChange: modules.game_guilds.onSearch()
+
+      ScrollableFlatPanel
+        id: list
+        anchors.top: search.bottom
+        anchors.left: parent.left
+        anchors.right: scroll.left
+        anchors.bottom: parent.bottom
+        margin-top: 6
+        vertical-scrollbar: scroll
+        layout:
+          type: verticalBox
+          fit-children: false
+
+      VerticalScrollBar
+        id: scroll
+        anchors.top: search.bottom
+        anchors.bottom: parent.bottom
+        anchors.right: card.left
+        margin-top: 6
+        margin-right: 8
+        step: 42
+        pixels-scroll: true
+
+    Panel
+      id: guildPanel
+      anchors.fill: parent
+      visible: false
+
+      FlatPanel
+        id: head
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 92
+
+        GuildCrest
+          id: crest
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 12
+        Label
+          id: name
+          anchors.top: parent.top
+          anchors.left: crest.right
+          margin: 14 0 0 14
+          font: sans-bold-16px
+          color: #F1ECDC
+          text-auto-resize: true
+        GuildDim
+          id: sub
+          anchors.top: name.bottom
+          anchors.left: name.left
+          margin-top: 3
+        GuildValue
+          id: level
+          anchors.top: sub.bottom
+          anchors.left: name.left
+          margin-top: 8
+          color: #F0D98A
+        GuildValue
+          id: xp
+          anchors.right: parent.right
+          anchors.verticalCenter: level.verticalCenter
+          margin-right: 12
+        ProgressBar
+          id: bar
+          anchors.left: level.right
+          anchors.right: xp.left
+          anchors.verticalCenter: level.verticalCenter
+          margin-left: 8
+          margin-right: 8
+          height: 12
+          background-color: #C9A227
+        GuildValue
+          id: rank
+          anchors.top: parent.top
+          anchors.right: parent.right
+          margin: 14 12 0 0
+          color: #F0D98A
+
+      Panel
+        id: stats
+        anchors.top: head.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 8
+        height: 54
+        layout:
+          type: horizontalBox
+          spacing: 8
+
+        GuildStat
+          id: members
+          width: 166
+        GuildStat
+          id: fund
+          width: 166
+        GuildStat
+          id: upkeep
+          width: 166
+        GuildStat
+          id: fief
+          width: 166
+
+      FlatPanel
+        id: bonusBox
+        anchors.top: stats.bottom
+        anchors.left: parent.left
+        anchors.right: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        margin-top: 8
+        margin-right: 4
+        GuildTitle
+          id: title
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 8 0 0 8
+          text: Bonuses for every member
+        Panel
+          id: lines
+          anchors.top: title.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          margin: 6 8 6 8
+          layout:
+            type: verticalBox
+            spacing: 2
+
+      FlatPanel
+        id: logBox
+        anchors.top: stats.bottom
+        anchors.left: parent.horizontalCenter
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-top: 8
+        margin-left: 4
+        GuildTitle
+          id: title
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 8 0 0 8
+          text: Guild log
+        Button
+          id: leave
+          anchors.top: parent.top
+          anchors.right: parent.right
+          margin: 5 6 0 0
+          size: 84 20
+          text: Leave guild
+          @onClick: modules.game_guilds.leaveGuild()
+        Panel
+          id: lines
+          anchors.top: title.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          margin: 6 8 6 8
+          layout:
+            type: verticalBox
+            spacing: 2
+
+    Panel
+      id: membersPanel
+      anchors.fill: parent
+      visible: false
+
+      Label
+        id: count
+        anchors.top: parent.top
+        anchors.left: parent.left
+        margin-top: 4
+        text-auto-resize: true
+      Button
+        id: applications
+        anchors.top: parent.top
+        anchors.right: parent.right
+        size: 120 20
+        text: Applications
+        @onClick: modules.game_guilds.toggleApplications()
+      Button
+        id: invite
+        anchors.top: parent.top
+        anchors.right: applications.left
+        margin-right: 4
+        size: 100 20
+        text: Invite player
+        @onClick: modules.game_guilds.showInvite()
+
+      FlatPanel
+        id: header
+        anchors.top: applications.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+        height: 20
+        GuildMemberRow
+          id: titles
+          anchors.fill: parent
+          focusable: false
+
+      ScrollableFlatPanel
+        id: list
+        anchors.top: header.bottom
+        anchors.left: parent.left
+        anchors.right: scroll.left
+        anchors.bottom: hint.top
+        margin-bottom: 6
+        vertical-scrollbar: scroll
+        layout:
+          type: verticalBox
+          fit-children: false
+
+      VerticalScrollBar
+        id: scroll
+        anchors.top: header.bottom
+        anchors.bottom: hint.top
+        anchors.right: parent.right
+        margin-bottom: 6
+        step: 18
+        pixels-scroll: true
+
+      GuildDim
+        id: hint
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        text: Region is the city or area of members who are online, never the exact spot. Right click a member to manage.
+
+    Panel
+      id: crestPanel
+      anchors.fill: parent
+      visible: false
+
+      FlatPanel
+        id: left
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        width: 230
+
+        GuildCrest
+          id: crest
+          size: 128 144
+          anchors.top: parent.top
+          anchors.horizontalCenter: parent.horizontalCenter
+          margin-top: 10
+        GuildDim
+          id: nameLabel
+          anchors.top: crest.bottom
+          anchors.left: parent.left
+          margin: 8 0 0 10
+          text: Name
+        TextEdit
+          id: name
+          anchors.top: nameLabel.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 2 10 0 10
+          max-length: 24
+        GuildDim
+          id: kindLabel
+          anchors.top: name.bottom
+          anchors.left: nameLabel.left
+          margin-top: 6
+          text: Shown as
+        Panel
+          id: kinds
+          anchors.top: kindLabel.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 2 10 0 10
+          height: 20
+          layout:
+            type: horizontalBox
+            spacing: 2
+        GuildDim
+          id: mottoLabel
+          anchors.top: kinds.bottom
+          anchors.left: nameLabel.left
+          margin-top: 6
+          text: Motto
+        TextEdit
+          id: motto
+          anchors.top: mottoLabel.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 2 10 0 10
+          max-length: 60
+        CheckBox
+          id: recruiting
+          anchors.top: motto.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          margin: 8 10 0 10
+          text: Recruiting (accepts applications)
+        Button
+          id: save
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: parent.bottom
+          margin: 0 10 10 10
+          height: 22
+          text: Save crest and name
+          @onClick: modules.game_guilds.saveCrest()
+
+      FlatPanel
+        id: right
+        anchors.top: parent.top
+        anchors.left: left.right
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        margin-left: 8
+
+        Panel
+          id: options
+          anchors.fill: parent
+          margin: 8 10 8 10
+          layout:
+            type: verticalBox
+            spacing: 4
+
+          GuildTitle
+            text: Shield
+          Panel
+            id: shapes
+            height: 20
+            layout:
+              type: horizontalBox
+              spacing: 3
+          GuildTitle
+            text: Background
+          Panel
+            id: patterns
+            height: 20
+            layout:
+              type: horizontalBox
+              spacing: 3
+          GuildTitle
+            text: Emblem
+          Panel
+            id: emblems
+            height: 36
+            layout:
+              type: horizontalBox
+              spacing: 3
+          GuildTitle
+            text: Main colour
+          Panel
+            id: color1
+            height: 20
+            layout:
+              type: horizontalBox
+              spacing: 3
+          GuildTitle
+            text: Background colour
+          Panel
+            id: color2
+            height: 20
+            layout:
+              type: horizontalBox
+              spacing: 3
+          GuildTitle
+            text: Emblem colour
+          Panel
+            id: color3
+            height: 20
+            layout:
+              type: horizontalBox
+              spacing: 3
+          Label
+            id: hint
+            height: 30
+            text-wrap: true
+            color: #9A9A9A
+            text: Only the Leader can change the crest, the name and the motto.
+
+    Panel
+      id: fundPanel
+      anchors.fill: parent
+      visible: false
+
+      FlatPanel
+        id: right
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: 250
+
+        Panel
+          id: sums
+          anchors.fill: parent
+          margin: 8 10 8 10
+          layout:
+            type: verticalBox
+            spacing: 3
+
+      FlatPanel
+        id: left
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: right.left
+        anchors.bottom: parent.bottom
+        margin-right: 8
+
+        GuildTitle
+          id: title
+          anchors.top: parent.top
+          anchors.left: parent.left
+          margin: 10 0 0 10
+          text: Guild fund
+        Label
+          id: fund
+          anchors.left: title.right
+          anchors.verticalCenter: title.verticalCenter
+          margin-left: 8
+          font: sans-bold-16px
+          color: #F0D98A
+          text-auto-resize: true
+        TextEdit
+          id: amount
+          anchors.top: title.bottom
+          anchors.left: title.left
+          margin-top: 10
+          width: 90
+          max-length: 8
+        Button
+          id: donate
+          anchors.left: amount.right
+          anchors.verticalCenter: amount.verticalCenter
+          margin-left: 4
+          size: 90 20
+          text: Donate gold
+          @onClick: modules.game_guilds.donate()
+        GuildDim
+          id: donateHint
+          anchors.left: donate.right
+          anchors.verticalCenter: amount.verticalCenter
+          margin-left: 6
+          text: carried coins, in a protection zone
+        Panel
+          id: sliders
+          anchors.top: amount.bottom
+          anchors.left: parent.left
+          anchors.right: parent.right
+          anchors.bottom: save.top
+          margin: 12 10 6 10
+          layout:
+            type: verticalBox
+            spacing: 6
+          GuildSlider
+            id: dues
+          GuildDim
+            text: Charged on Sunday or at next login: carried coins, then depot.
+          GuildSlider
+            id: share
+          GuildDim
+            text: 1 gp buys 1 guild XP. Three missed dues demote to Recruit.
+          GuildSlider
+            id: officer
+          GuildSlider
+            id: soldier
+          GuildDim
+            text: Salaries go to the depot of each member. Recruits earn nothing.
+        Button
+          id: save
+          anchors.left: parent.left
+          anchors.bottom: parent.bottom
+          margin: 0 0 10 10
+          size: 130 22
+          text: Save the rules
+          @onClick: modules.game_guilds.saveSettings()
+        GuildDim
+          id: saveHint
+          anchors.left: save.right
+          anchors.verticalCenter: save.verticalCenter
+          margin-left: 8
+          text: Leader only
+
+    Panel
+      id: levelsPanel
+      anchors.fill: parent
+      visible: false
+
+      FlatPanel
+        id: top
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 50
+        GuildSlider
+          id: view
+          anchors.left: parent.left
+          anchors.verticalCenter: parent.verticalCenter
+          margin-left: 10
+          width: 200
+        Panel
+          id: facts
+          anchors.left: view.right
+          anchors.right: parent.right
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          margin-left: 12
+          layout:
+            type: horizontalBox
+            spacing: 6
+
+      Panel
+        id: cells
+        anchors.top: top.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        margin-top: 6
+        height: 12
+        layout:
+          type: horizontalBox
+          spacing: 2
+
+      Panel
+        id: cards
+        anchors.top: cells.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: rule.top
+        margin-top: 6
+        margin-bottom: 6
+        layout:
+          type: grid
+          cell-size: 135 142
+          cell-spacing: 6
+          num-columns: 5
+
+      GuildDim
+        id: rule
+        anchors.left: parent.left
+        anchors.bottom: parent.bottom
+        text: Level cap 40. Every level opens 2 member slots. Every 4th level turns on one passive bonus for all members.
+
+    Panel
+      id: fiefPanel
+      anchors.fill: parent
+      visible: false
+      Label
+        id: title
+        anchors.centerIn: parent
+        font: sans-bold-16px
+        color: #F1ECDC
+        text: Fiefs are a future system
+        text-auto-resize: true
+      Label
+        anchors.top: title.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        margin-top: 8
+        width: 460
+        height: 46
+        text-wrap: true
+        text-align: center
+        color: #C3C3BC
+        text: Later on, a guild will be able to capture a city and hold it as its fief, with its crest flying there. This tab only reserves the place.

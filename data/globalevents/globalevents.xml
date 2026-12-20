@@ -12,6 +12,8 @@
 	<globalevent type="startup" name="ExplorationChests" script="data/custom/exploration/globalevent.lua" />
 	<globalevent type="startup" name="TaskBoards" script="data/custom/taskboard/globalevent.lua" />
 	<globalevent type="startup" name="RewardBoards" script="data/custom/dailyrewards/globalevent.lua" />
+	<globalevent type="startup" name="GuildsStartup" script="data/custom/guilds/globalevent.lua" />
+	<globalevent name="GuildsUpkeep" interval="300000" script="data/custom/guilds/globalevent.lua" />
 	<globalevent type="startup" name="CampTraining" script="data/custom/camp/globalevent.lua" />
 	<globalevent type="startup" name="RashidSpawn" script="RashidSpawn.lua" />	
 	<globalevent name="SpawnRaid" interval="60000" script="raids.lua"/>

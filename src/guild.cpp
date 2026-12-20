@@ -64,3 +64,14 @@ void Guild::addRank(uint32_t rankId, const std::string& rankName, uint8_t level)
 {
 	ranks.emplace_back(rankId, rankName, level);
 }
+
+void Guild::setLevel(uint8_t newLevel)
+{
+	if (level == newLevel) {
+		return;
+	}
+	level = newLevel;
+	for (Player* player : membersOnline) {
+		player->onGuildBonusChanged();
+	}
+}

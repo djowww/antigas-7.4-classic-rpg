@@ -1,0 +1,11 @@
+Module
+  name: game_guilds
+  description: Guilds window (find guilds, crest, ranks, fund, levels and bonuses)
+  author: Antigas
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1007
+  dependencies: [ game_interface ]
+  scripts: [ guilds ]
+  @onLoad: init()
+  @onUnload: terminate()

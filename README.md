@@ -96,7 +96,7 @@ Download the [local package for Windows](https://github.com/djowww/antigas-7.4-c
 
 | Account | Password | Character |
 | --- | --- | --- |
-| `2` | `local123` | `Local Adventurer` |
+| `2` | `2` | `Sample Rookgaard` (level 1), `Sample Knight`/`Paladin`/`Sorcerer`/`Druid` (level 8), `Sample Elite Knight`/`Royal Paladin`/`Master Sorcerer`/`Elder Druid` (level 20) |
 | `1` | `1` | `Gamemaster on Antigas` (GOD, for testing) |
 
 Server and client use **127.0.0.1**, ports **17173/17174**. Database and keys are prepared automatically, with no production data. The first start compiles the server and can take several minutes; it needs internet. Closing the game stops the local server without erasing progress.

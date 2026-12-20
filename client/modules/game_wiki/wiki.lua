@@ -536,6 +536,52 @@ local function huntRiskText(entry)
 	return text
 end
 
+-- "How to get there": the trail of huntroute.lua, from the nearest temple.
+local routeHunt -- the place the route button of the sheet stands for
+local routeFlag -- the "route starts here" mark on the minimap, gone with the route
+
+function updateRouteButton(hunt)
+	hunt = hunt or routeHunt
+	routeHunt = hunt
+	if not wikiWindow or not hunt then return end
+	local button = child('huntRoute')
+	local data = HuntRoute.find(hunt)
+	button:setEnabled(data ~= nil)
+	if not data then
+		button:setText('How to get there')
+		button:setTooltip('No road leads here: a quest or a puzzle opens the way.')
+	elseif HuntRoute.isActive(hunt) then
+		button:setText('Stop the route')
+		button:setTooltip('Hide the trail to this place.')
+	else
+		button:setText('How to get there')
+		button:setTooltip(string.format('Show a trail from the %s temple to this place. Only you see it.', data.from))
+	end
+	button.onClick = function() toggleRoute(hunt) end
+end
+
+function toggleRoute(hunt)
+	if HuntRoute.isActive(hunt) then
+		HuntRoute.stop()
+		huntStatus = 'Route hidden.'
+	else
+		local route = HuntRoute.start(hunt)
+		if not route then return end
+		local minimap = modules.game_minimap and modules.game_minimap.minimapWidget
+		if minimap then
+			removeMapFlag()
+			minimap:addFlag(route.first, 5, route.from .. ' temple: the route starts here', true)
+			local flag = minimap:getFlag(route.first)
+			mapFlag = flag and flag.temporary and flag or nil
+			routeFlag = mapFlag
+		end
+		huntStatus = string.format('Follow the gold trail from the %s temple to the %s hunt.%s', route.from, hunt.name,
+			route.partial and ' It ends where a quest blocks the way.' or '')
+	end
+	updateRouteButton(hunt)
+	updateStatus()
+end
+
 -- The sheet of one place: numbers, the spot on a small map and who lives there.
 local function showHunt(entry)
 	child('huntSheet'):setVisible(entry ~= nil)
@@ -607,6 +653,7 @@ local function showHunt(entry)
 	end
 
 	child('huntShowMap').onClick = function() showOnMap(hunt.x, hunt.y, hunt.z, hunt.name .. ' hunt') end
+	updateRouteButton(hunt)
 	local open = child('huntOpenBestiary')
 	open:setEnabled(target ~= nil)
 	open.onClick = function() if target then openMonster(target) end end
@@ -991,6 +1038,7 @@ local function onGameEnd()
 	-- The minimap widget outlives the session: a flag left there could never
 	-- be removed by the wiki again and would show to the next character.
 	removeMapFlag()
+	HuntRoute.stop()
 	hide()
 	updateVisibleProgress()
 end
@@ -1051,6 +1099,13 @@ function init()
 		end
 	end
 
+	HuntRoute.onStop = function()
+		-- The temple mark of the route leaves with it (arrived, stopped on the
+		-- sheet or on the minimap menu); a mark of "Show on map" stays.
+		if routeFlag and mapFlag == routeFlag then removeMapFlag() end
+		routeFlag = nil
+		updateRouteButton()
+	end
 	connect(g_game, {onGameStart = onGameStart, onGameEnd = onGameEnd})
 	connect(rootWidget, {onGeometryChange = resizeWiki})
 	ProtocolGame.registerExtendedOpcode(BESTIARY_OPCODE, onBestiaryOpcode, true)
@@ -1074,6 +1129,8 @@ function terminate()
 	disconnect(g_game, {onGameStart = onGameStart, onGameEnd = onGameEnd})
 	ProtocolGame.unregisterExtendedOpcode(BESTIARY_OPCODE)
 	removeMapFlag()
+	HuntRoute.onStop = nil
+	HuntRoute.stop()
 	if wikiWindow then wikiWindow:destroy() end
 	wikiWindow, monsterRows, itemRows, houseRows, mapDots, mapFlag, built = nil, {}, {}, {}, {}, nil, false
 	detailKey = nil
