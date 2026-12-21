@@ -1,7 +1,7 @@
 -- CONFIG
 APP_NAME = "Tibia 7.4 Local"
 g_app.setName("Tibia 7.4 Local")
-APP_VERSION = 148        -- Antigas 7.4 client release
+APP_VERSION = 149        -- Antigas 7.4 client release
 SERVER_VERSION = 772
 -- Keep mount fields enabled for protocol compatibility, but hide mount UI/actions.
 MOUNTS_ENABLED = false
@@ -68,6 +68,48 @@ elseif settings:exists('layout') then
   layout = settings:getValue('layout')
 end
 g_resources.setLayout(layout)
+
+-- Only scripts that came with the client may run. OTClient also reads /modules
+-- and /mods from the player's data folder (%APPDATA%), and a bot dropped there
+-- would start together with the game, so the client refuses to open until it
+-- is removed. The launcher checks the install folder itself (client.files.json).
+local function foreignScripts()
+  -- This engine has no g_resources.getRealDir, so each file is looked up directly in
+  -- the player's data folder. Files with the same name as an official one never
+  -- replace it (the install folder is searched first), but are reported as well.
+  local writeDir = g_resources.getWriteDir()
+  local found = {}
+  local function inWriteDir(path)
+    local file = io.open(writeDir .. path:sub(2), 'rb')
+    if file then file:close() end
+    return file ~= nil
+  end
+  local function walk(path)
+    for _, name in ipairs(g_resources.listDirectoryFiles(path)) do
+      if #found >= 5 then return end
+      local child = path .. '/' .. name
+      -- Official names are plain ASCII; io.open would not find other ones.
+      if path == '/mods' or name:find('[\128-\255]') or inWriteDir(child) then
+        table.insert(found, writeDir .. child:sub(2))
+      elseif g_resources.directoryExists(child) then
+        walk(child)
+      end
+    end
+  end
+  -- Styles, layouts and particles can carry Lua too, and /data is also read without
+  -- its prefix (/styles is /data/styles), so all of them are checked.
+  for _, root in ipairs({ '/modules', '/mods', '/data', '/styles', '/layouts', '/particles', '/locales' }) do
+    if g_resources.directoryExists(root) then walk(root) end
+  end
+  return found
+end
+
+local foreign = foreignScripts()
+if #foreign > 0 then
+  g_logger.fatal('Antigas found scripts that did not come with the client:\n\n' ..
+    table.concat(foreign, '\n') ..
+    '\n\nBots and changed clients are not allowed. Delete these files (or install the client again from https://tibia74.tech) and open the game again.')
+end
 
 -- load mods
 g_modules.discoverModules()
