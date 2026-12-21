@@ -6,6 +6,7 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ### 2026-12-20
 
+- **Route mark on the minimap (client v148):** the "route starts here" mark that How to get there puts on the minimap now leaves with the route, when you arrive or stop it. A mark made with Show on map stays.
 - **Sharp status icons (client v147):** the icons of poison, fire, haste, hunger, skulls and the others under the equipment are now drawn at their exact size instead of being rescaled, so they are no longer blurred.
 - **Screen capture protection (client v147):** the client asks Windows to keep the game window out of screen captures, against bots that read the screen. Print Screen, OBS and screen sharing are expected to show it black; the client's own screenshot still works.
 - **GM Island (staff):** a copy of the Isle of Solitude, the island of the gamemasters of the original game, far to the east of the map where no player can reach it. `/gmisland` takes a gamemaster there (`/gmisland hunts` or `/gmisland quests` go straight to a hall). Two teleports on the island lead underground: the Hunting hall has one teleport for each of the 494 hunting places of the Hunting Guide and the Quest hall one for each of the 226 quest chests, in rows by town (look at a teleport to see where it goes). Only staff can use them, and a player who logs in on the island is sent to the temple.
