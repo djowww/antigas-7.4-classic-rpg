@@ -26,15 +26,17 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:17173:17173"
-      - "127.0.0.1:17174:17174"
+      - "127.0.0.1:7171:7171"
+      - "127.0.0.1:7172:7172"
+      # Login port of the client in release local-test-v3; remove with the next release.
+      - "127.0.0.1:17173:7171"
     volumes:
       - local-keys:/local-state
     environment:
       ANTIGAS_RSA_KEY_FILE: /local-state/rsa.txt
     stop_grace_period: 90s
     healthcheck:
-      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1',17173),2).close()"]
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1',7171),2).close()"]
       interval: 5s
       timeout: 3s
       retries: 90

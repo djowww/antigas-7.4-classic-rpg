@@ -1,0 +1,36 @@
+StaticMainWindow
+  id: updaterWindow
+  text: Antigas update
+  width: 360
+
+  layout:
+    type: verticalBox
+    fit-children: true
+
+  Label
+    id: status
+    text: Checking for updates...
+    text-align: center
+    margin-top: 4
+
+  ProgressBar
+    id: mainProgress
+    height: 15
+    background-color: #b8862f
+    margin-bottom: 5
+    margin-top: 6
+
+  Label
+    id: downloadStatus
+    text-align: center
+    text-auto-resize: true
+    text-wrap: true
+    visible: false
+
+  ProgressBar
+    id: downloadProgress
+    height: 15
+    background-color: #6f8f3a
+    margin-bottom: 8
+    margin-top: 5
+    visible: false

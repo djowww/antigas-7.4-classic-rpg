@@ -49,6 +49,15 @@ void House::setOwner(uint32_t guid, bool updateDatabase/* = true*/, Player* play
 	}
 
 	if (isLoaded && owner == guid) {
+		// Same owner: only the name on the doors is read again (a character
+		// renamed on the character list, data/custom/charmanage).
+		if (guid != 0) {
+			const std::string name = IOLoginData::getNameByGuid(guid);
+			if (!name.empty() && name != ownerName) {
+				ownerName = name;
+				updateDoorDescription();
+			}
+		}
 		return;
 	}
 

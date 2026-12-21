@@ -406,7 +406,7 @@ function EnterGame.doLogin()
   G.stayLogged = true
   G.server = serverSelector:getText():trim()
   G.host = Servers and Servers[G.server]
-  if type(G.host) ~= 'string' or G.host ~= '127.0.0.1:17173:772' then
+  if type(G.host) ~= 'string' or G.host ~= '127.0.0.1:7171:772' then
     return EnterGame.onError('Select the local test server.')
   end
   G.clientVersion = tonumber(clientVersionSelector:getText())  

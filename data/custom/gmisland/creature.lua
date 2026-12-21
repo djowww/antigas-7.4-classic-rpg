@@ -1,4 +1,4 @@
--- Sends a player without access who logs in on GM Island to the temple.
+-- Staff always logs in on GM Island; a player without access found there goes to the temple.
 function onLogin(player)
 	GmIsland.onLogin(player)
 	return true

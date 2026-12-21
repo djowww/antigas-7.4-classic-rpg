@@ -4,6 +4,15 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ## On the official server
 
+### 2026-12-21
+
+- **Busy servers:** the Guilds window of a full guild opens faster when many players are online; applying and withdrawing again and again, or inviting someone twice, no longer floods the guild with messages; when many players ask the Antigas Tutor the same thing at once, its short "same answer as above" line goes only to the player who asked, so the Help channel stays readable.
+- A house door shows the new name of its owner right after a rename, without waiting for a restart.
+- **Disconnect protection:** a character killed by monsters while its player's connection is down loses nothing (experience, skills, items or Amulet of Loss), once every 7 days per account. It does not count when the game was closed, when the character was already low on health or losing the fight, when a player took part, or on new accounts; afterwards the character rests 30 minutes in the temple. Details in [`docs/systems.md`](docs/systems.md#disconnect-protection).
+- **Standard Tibia ports (client v153):** the server now uses 7171 for login and 7172 for the game, on the official server and in the local package. The old ports of the official server, 7173 and 7174, stay open for older clients.
+- **The client updates itself (client v152):** when the game opens it looks for a new version on the site, downloads only the files that changed, closes, installs them and opens again in a few seconds, with no launcher. Every file is checked against the signed list of the release before it is copied; if anything fails, or the site is down, the game opens as usual.
+- **The client opens its own security session (client v151):** the official client now tells the server by itself that it is the official one, also when it is opened without the launcher. When the bot check closes the client, the message names the program that was found and the game closes by itself after 10 seconds.
+
 ### 2026-12-20
 
 - **Bot checks inside the client (client v149, v150):** the client now closes itself, with a message, while a known bot or cheat tool runs on the computer (ElfBot, WindBot, MageBot, XenoBot, Cheat Engine and the others the launcher looks for), when a bot library is loaded into it or a debugger is attached, also when it is opened without the launcher. It also refuses to open while the player's data folder holds scripts that did not come with it (OTClient loads `modules` and `mods` from there too). Since v150 macro tools close it too (AutoHotkey, X-Mouse Button Control, Auto Recorder, TinyTask and similar), and RiftBot and TibiaNG were added.

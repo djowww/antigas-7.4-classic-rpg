@@ -50,7 +50,6 @@ return {
 			{"Defense", "27"},
 			{"Weight", "61.00 oz"},
 		}, drops = {
-			{"Nightmare", 2},
 			{"Ghost", 1},
 		}, npc = {
 			{"sells", "Alesar", "Darashia", 5000, 1},
@@ -645,7 +644,6 @@ return {
 			{"Black Knight", 1},
 			{"Hydra", 1},
 			{"Necromancer", 1},
-			{"Nightmare", 1},
 		}, npc = {}},
 	{id = 3246, name = "Boots of Waterwalking", cat = "Armor", desc = "(This item has 5 charges left)", lines = {
 			{"Type", "Boots"},
@@ -2297,7 +2295,6 @@ return {
 			{"Minotaur Mage", 4},
 			{"Mummy", 4},
 			{"Necromancer", 4},
-			{"Nightmare", 4},
 			{"Orc", 4},
 			{"Orc Berserker", 4},
 			{"Orc Leader", 4},
@@ -2602,7 +2599,6 @@ return {
 			{"Gargoyle", 4},
 			{"Hydra", 4},
 			{"Lion", 4},
-			{"Nightmare", 4},
 			{"Panda", 4},
 			{"Polar Bear", 4},
 			{"Rotworm", 4},
@@ -2911,7 +2907,6 @@ return {
 		}, drops = {
 			{"Black Knight", 2},
 			{"Giant Spider", 1},
-			{"Nightmare", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 5000, 1},
 			{"buys", "Hardek", "Thais", 375, 1},
@@ -3931,7 +3926,6 @@ return {
 			{"Ammunition", "Bolt"},
 			{"Weight", "0.90 oz"},
 		}, drops = {
-			{"Nightmare", 4},
 			{"Dragon Lord", 3},
 			{"Serpent Spawn", 3},
 		}, npc = {}},
@@ -5775,9 +5769,7 @@ return {
 			{"Attack", "20"},
 			{"Defense", "10"},
 			{"Weight", "61.50 oz"},
-		}, drops = {
-			{"Nightmare", 1},
-		}, npc = {}},
+		}, drops = {}, npc = {}},
 	{id = 3279, name = "War Hammer", cat = "Weapons", lines = {
 			{"Type", "Club, two-handed"},
 			{"Attack", "45"},
