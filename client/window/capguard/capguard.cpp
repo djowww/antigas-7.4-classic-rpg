@@ -80,7 +80,7 @@ static const BotName kBots[] = {
     { "elfbot", true, "ElfBot" }, { "bbot", false, "BBot" }, { "windbot", true, "WindBot" },
     { "ibot", false, "iBot" }, { "magebot", true, "MageBot" }, { "tibiaauto", true, "Tibia Auto" },
     { "tibiabot", true, "TibiaBot" }, { "neobot", true, "NeoBot" }, { "redbot", true, "RedBot" },
-    { "blackd", true, "Blackd Proxy" }, { "xenobot", true, "XenoBot" }, { "rifbot", true, "RifBot" },
+    { "blackd", false, "Blackd Proxy" }, { "blackdproxy", true, "Blackd Proxy" }, { "xenobot", true, "XenoBot" }, { "rifbot", true, "RifBot" },
     { "candybot", true, "CandyBot" }, { "cheatengine", true, "Cheat Engine" },
     { "otclientbot", true, "OTClient bot" }, { "kingbot", true, "KingBot" },
     { "riftbot", true, "RiftBot" }, { "tibiang", true, "TibiaNG" }, { "ngbot", true, "NG Bot" },
@@ -158,7 +158,10 @@ static bool findBot(wchar_t* found, size_t size)
             normalize(pe.szExeFile, name, sizeof(name));
             if (const char* label = botProcess(name)) {
                 CloseHandle(snap);
-                MultiByteToWideChar(CP_ACP, 0, label, -1, found, (int)size);
+                // "AutoHotkey (AutoHotkey64.exe)": the player sees which program to close.
+                wchar_t text[96];
+                MultiByteToWideChar(CP_ACP, 0, label, -1, text, _countof(text));
+                _snwprintf_s(found, size, _TRUNCATE, L"%ls (%ls)", text, pe.szExeFile);
                 return true;
             }
         }
@@ -193,6 +196,15 @@ static BOOL CALLBACK hideOwn(HWND h, LPARAM)
     return TRUE;
 }
 
+// The message box only blocks this thread: the game would stay connected behind the
+// hidden window (and a bot with it) for as long as nobody clicks OK.
+static DWORD WINAPI closeLater(LPVOID)
+{
+    Sleep(10000);
+    TerminateProcess(GetCurrentProcess(), 0);
+    return 0;
+}
+
 static void refuse(const wchar_t* what)
 {
     if (GetEnvironmentVariableA("CAPGUARD_LOG", NULL, 0)) {
@@ -204,12 +216,16 @@ static void refuse(const wchar_t* what)
             fclose(f);
         }
     }
+    HANDLE t = CreateThread(NULL, 0, closeLater, NULL, 0, NULL);
+    if (t) CloseHandle(t);
+    else TerminateProcess(GetCurrentProcess(), 0);
     // The game window is borderless fullscreen and would cover the message.
     EnumWindows(hideOwn, 0);
     wchar_t text[512];
     _snwprintf_s(text, _countof(text), _TRUNCATE,
         L"Antigas was closed because %ls is running on this computer.\n\n"
-        L"Bots and cheat tools are not allowed. Close it and open the game again.", what);
+        L"Bots and cheat tools are not allowed. Close it and open the game again.\n"
+        L"The game closes by itself in a few seconds.", what);
     MessageBoxW(NULL, text, L"Antigas", MB_OK | MB_ICONWARNING | MB_TOPMOST | MB_SETFOREGROUND);
     TerminateProcess(GetCurrentProcess(), 0);
 }
