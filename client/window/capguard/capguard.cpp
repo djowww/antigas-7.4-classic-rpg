@@ -8,11 +8,18 @@
 // The bot check reads only process names (like Task Manager) and the list of libraries
 // loaded in this process. It does not depend on the launcher, so it also works when
 // Antigas_gl.exe is opened without the launcher.
-// No hooks, no network, no access to any other process. Build: build.ps1 (32-bit).
+// It also opens the Guardian session the launcher used to open alone (src/guardian.cpp on the
+// server): it asks the game server for a token, keeps it alive and leaves it in
+// guardian-<pid>.session for the client module game_guardian, which sends it after login.
+// The server drops players without a session, so a client without this DLL cannot play.
+// No hooks, no access to any other process. Build: build.ps1 (32-bit).
+#include <winsock2.h>
+#include <ws2tcpip.h>
 #include <windows.h>
 #include <tlhelp32.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 static HMODULE g_real;
 
@@ -230,11 +237,202 @@ static void refuse(const wchar_t* what)
     TerminateProcess(GetCurrentProcess(), 0);
 }
 
+// ---- Guardian session ----------------------------------------------------------------
+// The same requests as launcher/AntigasLauncher/GuardianClient.cs, on the status port of
+// the server the client logs in to (first entry of Servers in init.lua).
+static const int kTokenLength = 32;
+
+// Finds a line like `  Name = "host:port:version"` after "Servers" in init.lua.
+static bool readEndpoint(char* host, size_t hostSize, char* port, size_t portSize)
+{
+    wchar_t path[MAX_PATH + 16];
+    lstrcpynW(path, g_clientDir, MAX_PATH);
+    lstrcatW(path, L"init.lua");
+    HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, 0, NULL);
+    if (f == INVALID_HANDLE_VALUE) return false;
+    static char text[256 * 1024];
+    DWORD size = 0;
+    BOOL ok = ReadFile(f, text, sizeof(text) - 1, &size, NULL);
+    CloseHandle(f);
+    if (!ok) return false;
+    text[size] = 0;
+    const char* line = strstr(text, "Servers");
+    if (!line) return false;
+    for (line = strchr(line, '\n'); line; line = strchr(line, '\n')) {
+        const char* c = ++line;
+        while (*c == ' ' || *c == '\t') ++c;
+        if (!((*c >= 'A' && *c <= 'Z') || (*c >= 'a' && *c <= 'z') || *c == '_')) continue;
+        while ((*c >= 'A' && *c <= 'Z') || (*c >= 'a' && *c <= 'z') || (*c >= '0' && *c <= '9') || *c == '_') ++c;
+        while (*c == ' ' || *c == '\t') ++c;
+        if (*c++ != '=') continue;
+        while (*c == ' ' || *c == '\t') ++c;
+        if (*c++ != '"') continue;
+        size_t n = 0;
+        while (((*c >= 'A' && *c <= 'Z') || (*c >= 'a' && *c <= 'z') || (*c >= '0' && *c <= '9') || *c == '.' || *c == '-') && n + 1 < hostSize)
+            host[n++] = *c++;
+        host[n] = 0;
+        if (n == 0 || *c++ != ':') continue;
+        n = 0;
+        while (*c >= '0' && *c <= '9' && n + 1 < portSize) port[n++] = *c++;
+        port[n] = 0;
+        if (n == 0 || *c != ':') continue;
+        return true;
+    }
+    return false;
+}
+
+// Sends one request and reads the answer (the server closes the connection after it).
+static int exchange(const char* host, const char* port, const unsigned char* body, int bodySize, unsigned char* answer, int answerSize)
+{
+    addrinfo hints = {}, *list = NULL;
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_protocol = IPPROTO_TCP;
+    if (getaddrinfo(host, port, &hints, &list) || !list) return -1;
+    SOCKET s = socket(list->ai_family, list->ai_socktype, list->ai_protocol);
+    int total = -1;
+    if (s != INVALID_SOCKET) {
+        DWORD timeout = 6000;
+        setsockopt(s, SOL_SOCKET, SO_RCVTIMEO, (const char*)&timeout, sizeof(timeout));
+        setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, (const char*)&timeout, sizeof(timeout));
+        if (connect(s, list->ai_addr, (int)list->ai_addrlen) == 0) {
+            // Packet: length (2 bytes), protocol 0xFF (status), then the request.
+            unsigned char packet[512];
+            int size = 3 + bodySize;
+            packet[0] = (unsigned char)((1 + bodySize) & 0xFF);
+            packet[1] = (unsigned char)((1 + bodySize) >> 8);
+            packet[2] = 0xFF;
+            memcpy(packet + 3, body, bodySize);
+            if (send(s, (const char*)packet, size, 0) == size) {
+                total = 0;
+                while (total < answerSize) {
+                    int r = recv(s, (char*)answer + total, answerSize - total, 0);
+                    if (r <= 0) break;
+                    total += r;
+                }
+            }
+        }
+        closesocket(s);
+    }
+    freeaddrinfo(list);
+    return total;
+}
+
+static const char kDetail[] = "client";
+
+// New session: writes the token (32 hex digits) and returns the heartbeat interval in seconds.
+static int issueSession(const char* host, const char* port, char* token)
+{
+    unsigned char body[16 + sizeof(kDetail)];
+    int n = 0;
+    body[n++] = 'G'; body[n++] = 1;
+    body[n++] = 0; body[n++] = 0; // launcher version 0: the session comes from the client itself
+    body[n++] = 0; body[n++] = 0; // client version
+    body[n++] = 0;                // flags: nothing found (a bot closes the game instead)
+    body[n++] = (unsigned char)(sizeof(kDetail) - 1); body[n++] = 0;
+    memcpy(body + n, kDetail, sizeof(kDetail) - 1); n += sizeof(kDetail) - 1;
+    unsigned char answer[64];
+    int got = exchange(host, port, body, n, answer, sizeof(answer));
+    if (got < 7 + kTokenLength || answer[0] != 'G' || answer[1] != 1 || answer[2] != 0) return 0;
+    for (int i = 0; i < kTokenLength; ++i) {
+        char c = (char)answer[7 + i];
+        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return 0;
+        token[i] = c;
+    }
+    token[kTokenLength] = 0;
+    int interval = answer[5] | (answer[6] << 8);
+    return interval < 15 ? 15 : interval > 600 ? 600 : interval;
+}
+
+// 1: alive, 0: the server no longer knows the token, -1: no answer.
+static int heartbeat(const char* host, const char* port, const char* token)
+{
+    unsigned char body[16 + kTokenLength + sizeof(kDetail)];
+    int n = 0;
+    body[n++] = 'G'; body[n++] = 2;
+    body[n++] = kTokenLength; body[n++] = 0;
+    memcpy(body + n, token, kTokenLength); n += kTokenLength;
+    body[n++] = 0;
+    body[n++] = (unsigned char)(sizeof(kDetail) - 1); body[n++] = 0;
+    memcpy(body + n, kDetail, sizeof(kDetail) - 1); n += sizeof(kDetail) - 1;
+    unsigned char answer[16];
+    int got = exchange(host, port, body, n, answer, sizeof(answer));
+    if (got < 3 || answer[0] != 'G' || answer[1] != 2) return -1;
+    return answer[2] == 0 ? 1 : 0;
+}
+
+static void sessionPath(wchar_t* path, DWORD pid)
+{
+    _snwprintf_s(path, MAX_PATH + 32, _TRUNCATE, L"%lsguardian-%lu.session", g_clientDir, pid);
+}
+
+static void writeToken(const char* token)
+{
+    wchar_t path[MAX_PATH + 32], temp[MAX_PATH + 40];
+    sessionPath(path, GetCurrentProcessId());
+    _snwprintf_s(temp, _countof(temp), _TRUNCATE, L"%ls.tmp", path);
+    HANDLE f = CreateFileW(temp, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (f == INVALID_HANDLE_VALUE) return;
+    DWORD written = 0;
+    BOOL ok = WriteFile(f, token, kTokenLength, &written, NULL) && written == (DWORD)kTokenLength;
+    CloseHandle(f);
+    if (ok) MoveFileExW(temp, path, MOVEFILE_REPLACE_EXISTING);
+    else DeleteFileW(temp);
+}
+
+// Files of clients that are no longer running (a closed game leaves its file behind).
+static void removeOldTokens()
+{
+    wchar_t pattern[MAX_PATH + 32];
+    _snwprintf_s(pattern, _countof(pattern), _TRUNCATE, L"%lsguardian-*.session*", g_clientDir);
+    WIN32_FIND_DATAW fd;
+    HANDLE find = FindFirstFileW(pattern, &fd);
+    if (find == INVALID_HANDLE_VALUE) return;
+    do {
+        DWORD pid = wcstoul(fd.cFileName + 9, NULL, 10);
+        if (pid == GetCurrentProcessId()) continue;
+        HANDLE p = pid ? OpenProcess(SYNCHRONIZE, FALSE, pid) : NULL;
+        bool running = p && WaitForSingleObject(p, 0) == WAIT_TIMEOUT;
+        if (p) CloseHandle(p);
+        if (!running) {
+            wchar_t path[MAX_PATH + 32];
+            _snwprintf_s(path, _countof(path), _TRUNCATE, L"%ls%ls", g_clientDir, fd.cFileName);
+            DeleteFileW(path);
+        }
+    } while (FindNextFileW(find, &fd));
+    FindClose(find);
+}
+
+static DWORD WINAPI guardianSession(LPVOID)
+{
+    char host[254], port[8];
+    if (!readEndpoint(host, sizeof(host), port, sizeof(port))) return 0;
+    WSADATA wsa;
+    if (WSAStartup(MAKEWORD(2, 2), &wsa)) return 0;
+    removeOldTokens();
+    char token[kTokenLength + 1] = {};
+    int interval = 60;
+    for (;;) {
+        if (!token[0]) {
+            int got = issueSession(host, port, token);
+            if (!got) { Sleep(10000); continue; } // server down or busy: try again
+            interval = got;
+            writeToken(token); // game_guardian sends the new token, also in the middle of a game
+        } else if (heartbeat(host, port, token) == 0) {
+            token[0] = 0; // the server restarted or forgot the session
+            continue;
+        }
+        Sleep(interval * 1000);
+    }
+}
+
 // Keeps checking: the window can be recreated, and re-reading the flag costs nothing.
 // Bots are looked for every 3 s (a process list takes about a millisecond).
 static DWORD WINAPI guard(LPVOID)
 {
     initFolders();
+    HANDLE t = CreateThread(NULL, 0, guardianSession, NULL, 0, NULL);
+    if (t) CloseHandle(t);
     for (unsigned tick = 0;; ++tick) {
         if (tick % 6 == 0) {
             wchar_t found[MAX_PATH + 1];

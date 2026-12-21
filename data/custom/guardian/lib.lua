@@ -1,14 +1,14 @@
--- Guardian: what the official launcher reports about the computer.
+-- Guardian: the session that shows a player uses the official client.
 --
--- The launcher asks the server for a session token before it starts the
--- client (src/guardian.cpp, answered on the status port), the client sends
--- that token right after login (module game_guardian, opcode 136) and the
--- launcher keeps the session alive with a heartbeat every 60 seconds.
+-- The client DLL (client/window/capguard) and the launcher, when it is used,
+-- ask the server for a session token (src/guardian.cpp, answered on the status
+-- port) and keep it alive with a heartbeat every 60 seconds. The client sends
+-- the token right after login (module game_guardian, opcode 136).
 --
--- Like the rest of the bot detector this only adds to the staff alert. A
--- launcher runs on the player's computer and can be faked, so the server
--- never trusts it alone. Set requireLauncher to true to refuse players that
--- did not come through the launcher.
+-- What the launcher reports only adds to the staff alert: it runs on the
+-- player's computer and can be faked. With requireLauncher the server also
+-- drops players that never send a valid token (another client, or the
+-- official one without its DLL); staff is never dropped.
 
 Guardian = Guardian or {}
 
@@ -18,7 +18,7 @@ Guardian.config = {
 	enabled = true,
 	graceSeconds = 45,       -- time the client has to present its token after login
 	staleSeconds = 150,      -- heartbeats come every 60 s
-	requireLauncher = false, -- true: players without a valid session are disconnected after the grace time
+	requireLauncher = true,  -- players without a valid session (client DLL or launcher) are disconnected after the grace time
 
 	scoreMissing = 2,        -- no token, unknown token or token from another IP
 	scoreStale = 2,          -- launcher closed while playing
@@ -93,9 +93,9 @@ function Guardian.session(player)
 end
 
 local MISSING_TEXT = {
-	missing = "logged in without the official launcher (the client sent no Guardian token)",
+	missing = "the client sent no Guardian token (not the official client, or its dbghelp.dll is missing)",
 	unknown = "invalid or expired Guardian token",
-	expired = "Guardian session expired (launcher closed for more than 10 min)",
+	expired = "Guardian session expired (no heartbeat for more than 10 min)",
 	ip = "Guardian token requested from another IP",
 }
 
@@ -158,7 +158,7 @@ function Guardian.enforce(player)
 	end
 	local session, why = Guardian.session(player)
 	if not session and MISSING_TEXT[why] then
-		player:sendTextMessage(MESSAGE_STATUS_WARNING, "Please start the game with the official launcher.")
+		player:sendTextMessage(MESSAGE_STATUS_WARNING, "This game client is not the official one or is missing files. Install it again from https://tibia74.tech.")
 		local cid = player:getId()
 		addEvent(function()
 			local target = Player(cid)
