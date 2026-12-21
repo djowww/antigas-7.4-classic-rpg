@@ -33,36 +33,6 @@ return json.decode([=[
     ]
   },
   {
-    "id": "explorer-hammer",
-    "name": "Explorer Society - Giant Smithhammer",
-    "region": "Explorer bases",
-    "kind": "story",
-    "description": "Bring the giant smithhammer to a member of the Explorer Society.",
-    "steps": [
-      {
-        "key": 303,
-        "target": 1,
-        "name": "Deliver the smithhammer"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "explorer-skull",
-    "name": "Explorer Society - Ratha's Skull",
-    "region": "Explorer bases",
-    "kind": "story",
-    "description": "Return the lost skull to a member of the Explorer Society.",
-    "steps": [
-      {
-        "key": 302,
-        "target": 1,
-        "name": "Return Ratha's skull"
-      }
-    ],
-    "complete": []
-  },
-  {
     "id": "green-djinn",
     "name": "Green Djinn - Efreet",
     "region": "Mal'ouquah",
@@ -148,66 +118,6 @@ return json.decode([=[
     "complete": []
   },
   {
-    "id": "ape-city",
-    "name": "The Ape City",
-    "region": "Banuta / Hairycles",
-    "kind": "story",
-    "description": "Help Hairycles and report back after each task. Progress comes from the existing mission record.",
-    "steps": [
-      {
-        "key": 293,
-        "target": 2,
-        "name": "Whisper moss"
-      },
-      {
-        "key": 293,
-        "target": 4,
-        "name": "The cough syrup"
-      },
-      {
-        "key": 293,
-        "target": 6,
-        "name": "The lizard parchment"
-      },
-      {
-        "key": 293,
-        "target": 8,
-        "name": "The ancient signs"
-      },
-      {
-        "key": 293,
-        "target": 10,
-        "name": "The hydra egg"
-      },
-      {
-        "key": 293,
-        "target": 12,
-        "name": "The charm of life"
-      },
-      {
-        "key": 293,
-        "target": 14,
-        "name": "The rotten casks"
-      },
-      {
-        "key": 293,
-        "target": 16,
-        "name": "The holy hair"
-      },
-      {
-        "key": 293,
-        "target": 18,
-        "name": "The final mission"
-      }
-    ],
-    "complete": [
-      [
-        293,
-        18
-      ]
-    ]
-  },
-  {
     "id": "banshee",
     "name": "The Banshee Quest",
     "region": "Ghostlands",
@@ -253,86 +163,6 @@ return json.decode([=[
     "complete": [
       [
         11,
-        1
-      ]
-    ]
-  },
-  {
-    "id": "explorers",
-    "name": "The Explorer Society",
-    "region": "Port Hope / Northport",
-    "kind": "story",
-    "description": "Join the Explorer Society through Angus or Mortimer, finish research missions and report your discoveries.",
-    "steps": [
-      {
-        "key": 300,
-        "target": 1,
-        "name": "Join the society"
-      },
-      {
-        "key": 304,
-        "target": 6,
-        "name": "Butterfly hunt"
-      },
-      {
-        "key": 305,
-        "target": 6,
-        "name": "Plant collection"
-      },
-      {
-        "key": 306,
-        "target": 2,
-        "name": "Ice delivery"
-      },
-      {
-        "key": 308,
-        "target": 2,
-        "name": "Lizard urn"
-      },
-      {
-        "key": 309,
-        "target": 2,
-        "name": "Beholder secrets"
-      },
-      {
-        "key": 310,
-        "target": 2,
-        "name": "Orc powder"
-      },
-      {
-        "key": 311,
-        "target": 2,
-        "name": "Elven poetry"
-      },
-      {
-        "key": 313,
-        "target": 2,
-        "name": "Memory stone"
-      },
-      {
-        "key": 315,
-        "target": 2,
-        "name": "Rune writings"
-      },
-      {
-        "key": 317,
-        "target": 2,
-        "name": "Ectoplasm"
-      },
-      {
-        "key": 318,
-        "target": 2,
-        "name": "Spectral dress"
-      },
-      {
-        "key": 323,
-        "target": 1,
-        "name": "Astral travel"
-      }
-    ],
-    "complete": [
-      [
-        323,
         1
       ]
     ]
@@ -810,22 +640,6 @@ return json.decode([=[
     "steps": [
       {
         "key": 61,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-291",
-    "name": "Bone Key - Thais",
-    "region": "Near Thais",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "bone key",
-    "steps": [
-      {
-        "key": 291,
         "target": 1,
         "name": "Completion registered by the server"
       }

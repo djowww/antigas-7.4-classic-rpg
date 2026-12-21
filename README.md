@@ -81,7 +81,7 @@ Since the last local release (December 8 to 19):
 - **Rare items** with small real bonuses and a small glint on the ground.
 - **Houses** priced by size (400 gp per sqm) and every shop, boat and depot marked on the minimap.
 - **One reward per connection** on the daily board, the Bounty Hunter and PvP achievements, against farming with a second account.
-- **Offline training in every town:** straw mats next to the depot or temple of Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia, Ankrahmun and Port Hope, and the skill you gained shows in the Server Log.
+- **Offline training in every town:** straw mats next to the depot or temple of Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia and Ankrahmun, and the skill you gained shows in the Server Log.
 - **Client v131 to v138:** loot on screen (optional), Create Account inside the client, Options > Interface with minimap marks and your own health and mana bars, Discord Rich Presence, a sky-arc clock on the character screen, and a backpack bought with no backpack on goes straight to its slot.
 - **Original map:** floors 11 and 12 of the minotaur tower east of Darashia are back.
 - **Antigas Map Editor and Item Editor** for developers (see [below](#map-and-item-editors)).

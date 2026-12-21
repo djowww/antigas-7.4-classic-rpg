@@ -6,7 +6,6 @@
 	<!-- GM Island forcefields (data/custom/gmisland) -->
 	<movevent event="StepIn" movementid="9100" script="data/custom/gmisland/movement.lua" />
 	<movevent event="StepIn" movementid="1000" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1001" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="1" script="main/1.lua" />
 	<movevent event="StepOut" movementid="1" script="main/1.lua" />
 	<movevent event="StepIn" movementid="2" script="main/2.lua" />
@@ -251,21 +250,10 @@
 	<movevent event="StepIn" movementid="149" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="AddItem" movementid="149" tileitem="1" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="150" script="main/150.lua" />
-	<movevent event="StepIn" movementid="151" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="151" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="152" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="152" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="153" script="main/153.lua" />
-	<movevent event="StepIn" movementid="154" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="155" script="main/155.lua" />
-	<movevent event="AddItem" movementid="155" tileitem="1" script="main/155.lua" />
 	<movevent event="StepIn" movementid="156" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="AddItem" movementid="156" tileitem="1" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="157" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="AddItem" movementid="157" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="158" script="main/158.lua" />
-	<movevent event="AddItem" movementid="158" tileitem="1" script="main/158.lua" />
-	<movevent event="StepIn" movementid="159" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="160" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="AddItem" movementid="160" tileitem="1" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="161" script="main/161.lua" />
@@ -330,8 +318,6 @@
 	<movevent event="AddItem" movementid="202" tileitem="1" script="main/202.lua" />
 	<movevent event="StepIn" movementid="204" script="main/204.lua" />
 	<movevent event="AddItem" movementid="204" tileitem="1" script="main/204.lua" />
-	<movevent event="StepIn" movementid="205" script="main/205.lua" />
-	<movevent event="AddItem" movementid="205" tileitem="1" script="main/205.lua" />
 	<movevent event="StepIn" movementid="206" script="main/206.lua" />
 	<movevent event="AddItem" movementid="206" tileitem="1" script="main/206.lua" />
 	<movevent event="StepIn" movementid="207" script="main/207.lua" />

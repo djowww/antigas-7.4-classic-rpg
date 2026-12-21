@@ -6,7 +6,7 @@ Antigas combines a classic cut with systems of its own. The changes below remove
 
 | Topic | Cut applied | Official source |
 | --- | --- | --- |
-| Port Hope by boat | The option to travel to Port Hope was removed from the captains that offered it, and their destination lists were adjusted. | [Tibia 7.5](https://www.tibia.com/news/?id=329&subtopic=newsarchive) |
+| Port Hope, Tiquanda and the Dark Cathedral | These areas only arrived with Tibia 7.5, so they are not in the map: the jungle west of the Kha'zeel mountains is sea, as in the 7.4 map, and their monsters, NPCs, houses and boat routes were removed. | [Tibia 7.5](https://www.tibia.com/news/?id=329&subtopic=newsarchive) |
 | Furniture | The stock construction kits were turned off in this revision. Since December 8, 2026 the furniture shops sell again, as a custom system: the furniture comes in a kit that only opens inside the owner's house (see the [CHANGELOG](../CHANGELOG.md)). This does not reproduce how furniture was sold in 7.4. | [Solutions Against Cheaters](https://www.tibia.com/news/?id=327&subtopic=newsarchive) |
 | Addons and travel | Addon trades and the instant travel of captains in the `BUSY` state were turned off. Greetings, the queue and normal travel to the destinations kept were preserved. | [Tibia 7.8](https://www.tibia.com/news/?id=399&subtopic=newsarchive) |
 | Bank | The balance, deposit and withdraw commands of the NPCs were removed. Money exchange is still available. | [Tibia 7.9](https://www.tibia.com/news/?id=437&subtopic=newsarchive) |

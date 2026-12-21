@@ -319,7 +319,7 @@ HelpTutor.topics = {
 		weak = {"explore", "explorar", "chest", "bau", "cofre"},
 		help = "each region hides one exploration chest, moved on every server start.",
 		pm = {
-			"Each region (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun, Rookgaard and Port Hope) hides one chest in a quiet corner, at a new spot on every server start.",
+			"Each region (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun and Rookgaard) hides one chest in a quiet corner, at a new spot on every server start.",
 			"Opening it lets you pick gold, more mana or more health, once per character.",
 		},
 	},
@@ -338,7 +338,7 @@ HelpTutor.topics = {
 		help = "captains at the harbours sail between towns; they are marked on the minimap.",
 		pm = {
 			"Talk to a captain at the harbour: say hi, then the town name. If that captain does not sail there, ask for passage to see the towns they serve. Boats, carpets, shops and depots are marked on the minimap.",
-			"As in 7.4, no captain sails to Port Hope.",
+			"As in 7.4, there is no Port Hope: the colony was only founded in a later version.",
 		},
 	},
 	{

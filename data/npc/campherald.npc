@@ -29,7 +29,7 @@ VANISH,!           -> "May your blade stay sharp."
 "offline"   -> *
 "mat"       -> *
 "skill"     -> *
-"city"      -> "Every city has a training ground with the same straw mats: Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia, Ankrahmun and Port Hope. Look for the flag and the sign near the depot or the temple."
+"city"      -> "Every city has a training ground with the same straw mats: Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia and Ankrahmun. Look for the flag and the sign near the depot or the temple."
 "cities"    -> *
 "ground"    -> *
 "grounds"   -> *

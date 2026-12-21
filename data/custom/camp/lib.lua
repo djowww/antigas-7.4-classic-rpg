@@ -84,7 +84,6 @@ C.grounds = {
 	{town = "Edron", origin = Position(33176, 31788, 7)}, -- the sand yard of the castle, between its coal basins
 	{town = "Darashia", origin = Position(33191, 32445, 7)}, -- the square north west of the temple
 	{town = "Ankrahmun", origin = Position(33108, 32855, 7), clear = {{2, 2, 3648}, {-1, 0, 3639}}}, -- the oasis south west of the depot
-	{town = "Port Hope", origin = Position(32602, 32743, 7), clear = {{2, 2, 3747}, {3, 2, 3894}}}, -- the lawn between the temple and the depot
 }
 
 C.matUse = C.matUse or {} -- player id -> {position, time}
