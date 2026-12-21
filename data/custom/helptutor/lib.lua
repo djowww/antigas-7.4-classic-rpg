@@ -1158,13 +1158,14 @@ local function answer(cid, text)
 		end
 		return
 	end
-	-- A topic answered a moment ago gets a shorter line, so the channel does not
-	-- repeat itself; the player is always answered in both places.
+	-- A topic answered a moment ago gets a shorter line that only the player who
+	-- asked sees, so the channel does not fill up when many players ask the same
+	-- thing at once; the player is always answered in both places.
 	local now = os.time()
 	local reply = HelpTutor.localize(topic, lang)
 	local last = HelpTutor.lastTopic[reply.help]
 	if last and now - last < HELP_TUTOR_REPEAT_INTERVAL then
-		HelpTutor.sendToChannel(player:getName() .. ", " .. texts.same .. " " .. texts.details)
+		player:sendChannelMessage(HELP_TUTOR_NAME, player:getName() .. ", " .. texts.same .. " " .. texts.details, TALKTYPE_CHANNEL_O, HELP_TUTOR_CHANNEL)
 	else
 		HelpTutor.lastTopic[reply.help] = now
 		HelpTutor.sendToChannel(player:getName() .. ", " .. reply.help .. " " .. texts.details)
