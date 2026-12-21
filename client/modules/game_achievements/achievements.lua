@@ -142,7 +142,7 @@ local deeds = {
   deed('slayAncientScarab', 'Scarab Lord', count('Ancient Scarab: %s kills in the Bestiary'), {'Holy Scarab'}),
   -- Hall VII: raids and invasions
   deed('raidOrshabaal', 'Orshabaal Repelled', fixed('Defeat a demon of Orshabaal\'s raid on Edron'), {'Demon Shield'}),
-  deed('raidDemodras', 'Demodras Felled', fixed('Defeat a raider of Demodras near Port Hope'), {'Dragon Lance'}),
+  deed('raidDemodras', 'Demodras Felled', fixed('Defeat a raider of Demodras on the Plains of Havoc'), {'Dragon Lance'}),
   deed('raidDharalion', 'Dharalion\'s Fall', fixed('Defeat a raider of Dharalion in Shadowthorn'), {'Holy Falcon'}),
   deed('raidNecropolis', 'Necropolis Watch', fixed('Defeat a raider of the Necropolis beholders'), {'Strange Symbol'}),
   deed('raidMinoGeneral', 'General\'s Defeat', fixed('Defeat a raider of the minotaur general of Mintwallin'), {'Horned Helmet'}),

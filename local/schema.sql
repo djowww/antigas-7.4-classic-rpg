@@ -410,6 +410,28 @@ CREATE TABLE `players_online` (
   PRIMARY KEY (`player_id`)
 ) ENGINE=MEMORY DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
+-- Disconnect protection (data/custom/disconnect).
+CREATE TABLE `disconnect_drops` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `account_id` int(11) NOT NULL,
+  `time` int(11) NOT NULL,
+  `mass` tinyint(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`), KEY `account_time` (`account_id`, `time`), KEY `time` (`time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
+CREATE TABLE `disconnect_deaths` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `account_id` int(11) NOT NULL,
+  `player_name` varchar(255) NOT NULL,
+  `time` int(11) NOT NULL,
+  `dropped_at` int(11) NOT NULL,
+  `protected` tinyint(1) NOT NULL DEFAULT 0,
+  `mass` tinyint(1) NOT NULL DEFAULT 0,
+  `reason` varchar(255) NOT NULL DEFAULT '',
+  `details` varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (`id`), KEY `account_time` (`account_id`, `time`), KEY `dropped_at` (`dropped_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+
 CREATE TABLE `server_config` (
   `config` varchar(50) NOT NULL,
   `value` varchar(256) NOT NULL DEFAULT '',

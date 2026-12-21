@@ -35,6 +35,8 @@
 #include "groups.h"
 #include "town.h"
 
+#include <deque>
+
 class BehaviourDatabase;
 class House;
 class NetworkMessage;
@@ -962,6 +964,29 @@ class Player final : public Creature, public Cylinder
 			lastPong = OTSYS_TIME();
 		}
 
+		// Connection tracking of the disconnect protection (data/custom/disconnect).
+		static const uint32_t STORAGE_DISCONNECT_REST = 17930; // os.time() until which the character rests
+		struct ConnectionInfo {
+			int64_t silentMs;    // since the last packet of the client
+			bool closed;         // the client closed the connection while it was still answering
+			bool playerDamage;   // damage of a player (or a summon of one) in the last minute
+			bool wasHit;         // damage taken in the 10 s before the last packet
+			int32_t pool;        // health, plus mana under magic shield, at the last packet
+			int32_t maxPool;
+			int32_t netDamage;   // damage minus healing in the 10 s before the last packet
+			uint32_t reconnects; // times a client took over the character still in the game
+			time_t reconnectedAt;
+		};
+		void onClientConnected();
+		void onClientPacket();
+		void onClientReleased();
+		ConnectionInfo getConnectionInfo() const;
+		bool mustRestAfterDisconnect() const;
+		void setDeathProtected(bool value) {
+			deathProtected = value;
+			setDropLoot(!value);
+		}
+
 		void onThink(uint32_t interval) final;
 
 		void postAddNotification(Thing* thing, const Cylinder* oldParent, int32_t index, cylinderlink_t link = LINK_OWNER) final;
@@ -1088,6 +1113,15 @@ class Player final : public Creature, public Cylinder
 		int64_t lastWalkthroughAttempt = 0;
 		int64_t lastPing;
 		int64_t lastPong;
+		int64_t lastClientPacket = 0;
+		int32_t poolAtLastPacket = 0;
+		int32_t maxPoolAtLastPacket = 0;
+		uint32_t reconnects = 0;
+		time_t reconnectedAt = 0;
+		bool closedByClient = false;
+		bool deathProtected = false;
+		std::deque<std::pair<int64_t, int32_t>> healthChanges; // time, change of health (or shielding mana)
+		void addHealthChange(int32_t change);
 		int64_t nextAction = 0;
 
 		BedItem* bedItem = nullptr;

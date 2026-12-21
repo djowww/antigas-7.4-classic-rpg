@@ -24,7 +24,7 @@ foreach ($n in $names) {
 }
 [IO.File]::WriteAllText("$tmp\exports.inc", $inc.ToString())
 [IO.File]::WriteAllText("$tmp\capguard.def", $def.ToString())
-$cmd = "call `"$vs\VC\Auxiliary\Build\vcvarsamd64_x86.bat`" >nul && cd /d `"$tmp`" && cl /nologo /O2 /MT /W3 /LD /I `"$tmp`" `"$PSScriptRoot\capguard.cpp`" /Fe:dbghelp.dll /link /DEF:capguard.def user32.lib"
+$cmd = "call `"$vs\VC\Auxiliary\Build\vcvarsamd64_x86.bat`" >nul && cd /d `"$tmp`" && cl /nologo /O2 /MT /W3 /LD /I `"$tmp`" `"$PSScriptRoot\capguard.cpp`" /Fe:dbghelp.dll /link /DEF:capguard.def user32.lib ws2_32.lib"
 [IO.File]::WriteAllText("$tmp\b.cmd", "@echo off`r`nchcp 65001 >nul`r`n$cmd`r`n", (New-Object Text.UTF8Encoding($false)))
 & cmd /c "$tmp\b.cmd"
 if ($LASTEXITCODE -ne 0) { throw 'capguard build failed.' }

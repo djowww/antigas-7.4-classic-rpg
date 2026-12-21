@@ -101,6 +101,8 @@ Unmute Player: /unmute nick.
 	player:registerEvent("HumanCheck")
 	player:registerEvent("InfoPanel")
 	Guardian.onLogin(player)
+	player:registerEvent("DisconnectGuard")
+	DisconnectGuard.onLogin(player)
 	player:registerEvent("BestiaryKill")
 	player:registerEvent("AchievementsKill")
 	player:registerEvent("AchievementsDeath")
