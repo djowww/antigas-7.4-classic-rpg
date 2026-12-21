@@ -6,7 +6,7 @@
 // reports); this DLL sits next to it under that name, passes every dbghelp function on to
 // the real Windows DLL, and protects the windows of its own process.
 // The bot check reads only process names (like Task Manager) and the list of libraries
-// loaded in this process. It is the same list the launcher uses, so it also works when
+// loaded in this process. It does not depend on the launcher, so it also works when
 // Antigas_gl.exe is opened without the launcher.
 // No hooks, no network, no access to any other process. Build: build.ps1 (32-bit).
 #include <windows.h>
@@ -72,9 +72,9 @@ static BOOL CALLBACK protect(HWND h, LPARAM)
 }
 
 // ---- bot check -----------------------------------------------------------------------
-// Same names as launcher/AntigasLauncher/ProcessScanner.cs (BotProcesses). Generic macro
-// tools (AutoHotkey and similar) are not here: many players use them for other things,
-// the launcher and the server only note them.
+// The bots of launcher/AntigasLauncher/ProcessScanner.cs (BotProcesses) and, since v150, macro
+// tools too (AutoHotkey, X-Mouse Button Control, Auto Recorder and similar). The launcher and
+// the server only note macro tools; the client closes the game while one is open.
 struct BotName { const char* name; bool prefix; const char* label; };
 static const BotName kBots[] = {
     { "elfbot", true, "ElfBot" }, { "bbot", false, "BBot" }, { "windbot", true, "WindBot" },
@@ -83,6 +83,15 @@ static const BotName kBots[] = {
     { "blackd", true, "Blackd Proxy" }, { "xenobot", true, "XenoBot" }, { "rifbot", true, "RifBot" },
     { "candybot", true, "CandyBot" }, { "cheatengine", true, "Cheat Engine" },
     { "otclientbot", true, "OTClient bot" }, { "kingbot", true, "KingBot" },
+    { "riftbot", true, "RiftBot" }, { "tibiang", true, "TibiaNG" }, { "ngbot", true, "NG Bot" },
+    // Macro, mouse and recording tools.
+    { "xmouse", true, "X-Mouse Button Control" }, { "autorecorder", true, "Auto Recorder" },
+    { "automouse", true, "Auto Mouse Recorder" }, { "mouserecorder", true, "Mouse Recorder" },
+    { "macro", true, "a macro tool" }, { "autohotkey", true, "AutoHotkey" },
+    { "tinytask", true, "TinyTask" }, { "pulover", true, "Pulover's Macro Creator" },
+    { "uopilot", true, "UoPilot" }, { "autoit3", true, "AutoIt" },
+    { "ghostmouse", true, "GhostMouse" }, { "autoclicker", true, "Auto Clicker" },
+    { "opautoclicker", true, "OP Auto Clicker" },
 };
 // Words in the file name of a library loaded into the game from outside the client
 // and Windows folders (launcher: BotLibrary).
