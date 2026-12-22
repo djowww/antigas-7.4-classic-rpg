@@ -510,6 +510,21 @@ bool Spell::configureSpell(const pugi::xml_node& node)
 	return true;
 }
 
+bool Spell::isLearnable() const
+{
+	// Spells of the vocations follow needLearnSpells of config.lua; the others
+	// (house and monster spells) keep their own needlearn.
+	if (vocSpellMap.empty()) {
+		return learnable;
+	}
+	return g_config.getBoolean(ConfigManager::NEED_LEARN_SPELLS);
+}
+
+bool Spell::isKnownBy(const Player* player) const
+{
+	return !isLearnable() || player->hasLearnedInstantSpell(name);
+}
+
 bool Spell::playerSpellCheck(Player* player) const
 {
 	if (player->hasFlag(PlayerFlag_CannotUseSpells)) {
@@ -563,14 +578,14 @@ bool Spell::playerSpellCheck(Player* player) const
 		return false;
 	}
 
-	if (isInstant() && isLearnable()) {
-		if (!player->hasLearnedInstantSpell(getName())) {
-			player->sendCancelMessage(RETURNVALUE_YOUNEEDTOLEARNTHISSPELL);
-			g_game.addMagicEffect(player->getPosition(), CONST_ME_POFF);
-			return false;
-		}
-	} else if (!vocSpellMap.empty() && vocSpellMap.find(player->getVocationId()) == vocSpellMap.end()) {
+	if (!vocSpellMap.empty() && vocSpellMap.find(player->getVocationId()) == vocSpellMap.end()) {
 		player->sendCancelMessage(RETURNVALUE_YOURVOCATIONCANNOTUSETHISSPELL);
+		g_game.addMagicEffect(player->getPosition(), CONST_ME_POFF);
+		return false;
+	}
+
+	if (isInstant() && !isKnownBy(player)) {
+		player->sendCancelMessage(RETURNVALUE_YOUNEEDTOLEARNTHISSPELL);
 		g_game.addMagicEffect(player->getPosition(), CONST_ME_POFF);
 		return false;
 	}
@@ -1519,17 +1534,11 @@ bool InstantSpell::canCast(const Player* player) const
 		return true;
 	}
 
-	if (isLearnable()) {
-		if (player->hasLearnedInstantSpell(getName())) {
-			return true;
-		}
-	} else {
-		if (vocSpellMap.empty() || vocSpellMap.find(player->getVocationId()) != vocSpellMap.end()) {
-			return true;
-		}
+	if (!vocSpellMap.empty() && vocSpellMap.find(player->getVocationId()) == vocSpellMap.end()) {
+		return false;
 	}
 
-	return false;
+	return isKnownBy(player);
 }
 
 std::string ConjureSpell::getScriptEventName() const

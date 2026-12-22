@@ -66,6 +66,9 @@ mysqlSock = ""
 
 allowChangeOutfit = true
 freePremium = true
+-- true: the spells of each vocation are learned from the NPCs, as in Tibia 7.4.
+-- false: everyone casts the spells of their vocation without learning them.
+needLearnSpells = true
 kickIdlePlayerAfterMinutes = 15
 -- Use the core's existing message limiter default; its numerical threshold is
 -- an implementation setting, not a certified value from the 7.4 manual.
