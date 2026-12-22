@@ -6,6 +6,7 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ### 2026-12-22
 
+- **Respawn times of 7.7:** monsters come back with the times and the clock of the original 7.7 server: it starts when a monster dies, takes half to all of the time of that place (10 minutes for most) and brings back one monster of each kind at a time. Until now almost everything came back in about 90 seconds. More players online and the hunting night still make it faster.
 - **Raids:** raid monsters that nobody kills leave when the time of the raid ends. Until now they stayed on the map until the next restart.
 - **Map fixes:** Captain Bluebear, in Thais, stands on the deck again instead of on the railing; the tree of key 5010, near Venore, can be reached; the mail sign no longer lists Port Hope; a black hole under Edron was closed, and the last remains of Banuta, Dark Cathedral and Tiquanda were removed.
 - **Code sweep, server:** the guild chat closes for whoever leaves or is removed from the guild (it could still be read until logout). Characters with long names (21 to 25 letters) work with exiva, exura sio, the VIP list and the commands. A monster keeps taking fire, energy and poison damage when no player is near. Treasure Seeker asks for 1, 5 and 9 exploration chests, since the map now has 9. The Bounty Hunter board no longer lists deleted characters, the online bonus goes on after a dropped connection, searching the Market with accents works, and guild donations, founding and disbanding never lose gold if the database fails.
