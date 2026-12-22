@@ -175,3 +175,26 @@ index 301ecda..74d9c0d 100644
  #ifndef _WIN32
  		// Register before worker threads start; callbacks run on the network loop.
  		boost::asio::signal_set shutdownSignals { io_service, SIGTERM, SIGINT };
+diff --git a/src/protocollogin.cpp b/src/protocollogin.cpp
+--- a/src/protocollogin.cpp
++++ b/src/protocollogin.cpp
+@@ -271,10 +271,18 @@
+ 	output->addByte(0x64);
+ 
+ 	output->addByte(size);
++	uint32_t worldAddress = inet_addr(g_config.getString(ConfigManager::IP).c_str());
++#ifdef _WIN32
++	// Windows package open to friends: many routers refuse the public address from inside,
++	// so who plays on the same computer enters through it.
++	if ((getIP() & 0xFF) == 127) {
++		worldAddress = inet_addr("127.0.0.1");
++	}
++#endif
+ 	for (uint8_t i = 0; i < size; i++) {
+ 		output->addString(account.characters[i]);
+ 		output->addString(g_config.getString(ConfigManager::SERVER_NAME));
+-		output->add<uint32_t>(inet_addr(g_config.getString(ConfigManager::IP).c_str()));
++		output->add<uint32_t>(worldAddress);
+ 		output->add<uint16_t>(g_config.getNumber(ConfigManager::GAME_PORT));
+ 	}
+ 

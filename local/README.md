@@ -3,18 +3,17 @@
 This mode creates an independent installation. No account, password, private key
 or progress of the public server comes with the package.
 
-## Windows without Docker (from local-test-v4)
+## Windows without Docker (recommended)
 
-This package arrives with the release local-test-v4. Until then, use Docker as described below.
-
-1. Download **Tibia74-Local-Windows.zip** from the release and extract the whole zip.
+1. Download **Antigas-v4-Windows.zip** from the [local release](https://github.com/djowww/antigas-7.4-classic-rpg/releases/tag/local-test-v4)
+   and extract the whole zip.
 2. Open **Antigas.exe**. The server starts (the first time it also creates the database) and
    the game opens by itself. Log in with **`2` / `2`** or, as GOD,
    **`1` / `1`**.
 
 The package has the server compiled for Windows, a portable MariaDB (port **3317**, only on
-this computer) and the client, all in the folder `files`. Antigas.exe is also the server panel,
-and the only way to open this server. In English or Portuguese, it shows the console (with search and filters), the players online, the last errors
+this computer) and the client, all in the folder `files`. Antigas.exe is also the server panel, and the only way to open this server. In English or
+Portuguese, it shows the console (with search and filters), the players online, the last errors
 and the use of processor and memory; creates and edits accounts and characters; backs up and
 restores the database; sends messages, saves, disconnects a player, reloads the scripts and
 restarts with a warning. Its Settings page changes the world name, rates, ports and more
@@ -31,7 +30,7 @@ To make the package again (Visual Studio, CMake, Ninja and vcpkg are needed):
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File local/windows/build/build-server.ps1 -Vcpkg C:\vcpkg -BuildDir C:\antigas-build
-powershell -ExecutionPolicy Bypass -File local/windows/package.ps1 -ServerExe C:\antigas-build\out\tfs.exe -ClientZip Tibia74-Local-Client.zip -MariaDbZip mariadb-11.4.14-winx64.zip -Vcpkg C:\vcpkg -Output Tibia74-Local-Windows.zip
+powershell -ExecutionPolicy Bypass -File local/windows/package.ps1 -ServerExe C:\antigas-build\out\tfs.exe -ClientZip Tibia74-Local-Client.zip -MariaDbZip mariadb-11.4.14-winx64.zip -Vcpkg C:\vcpkg -Output Antigas-v4-Windows.zip
 ```
 
 `local/windows/build/windows.patch` has the few changes the server needs to compile on Windows

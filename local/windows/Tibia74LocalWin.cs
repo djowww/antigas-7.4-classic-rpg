@@ -157,10 +157,17 @@ static class Program
             }
             Application app = new Application();
             app.ShutdownMode = ShutdownMode.OnMainWindowClose;
-            Panel panel = new Panel(root, args);
+            Panel panel;
+            try { panel = new Panel(root, args); }
+            catch (Exception error)
+            {
+                MessageBox.Show(error.Message, "Antigas 7.4 Server", MessageBoxButton.OK, MessageBoxImage.Error);
+                return 1;
+            }
             Thread listen = new Thread(() => { while (true) { again.WaitOne(); panel.OpenedAgain(); } });
             listen.IsBackground = true;
             listen.Start();
+            app.SessionEnding += (s, e) => panel.WindowsEnding();
             app.DispatcherUnhandledException += (s, e) => { panel.Crash(e.Exception); e.Handled = true; };
             return app.Run(panel.Window);
         }
@@ -171,6 +178,8 @@ class Panel
 {
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool AttachConsole(uint processId);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool FreeConsole();
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern bool ShutdownBlockReasonCreate(IntPtr window, string reason);
+    [DllImport("user32.dll")] static extern bool ShutdownBlockReasonDestroy(IntPtr window);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool GenerateConsoleCtrlEvent(uint ctrlEvent, uint processGroupId);
     [DllImport("kernel32.dll", SetLastError = true)] static extern bool SetConsoleCtrlHandler(IntPtr handler, bool add);
 
@@ -201,8 +210,13 @@ class Panel
     TimeSpan lastCpu;
     bool cpuKnown, trayHintShown;
     string logFilter = "all", logSearch = "";
-    int dbJobs;
+    int dbJobs, jobs;
+    bool restartIsDaily, charsOld, knownPasswords, wasMaximized;
+    DateTime configSeen;
+    DispatcherTimer searchWait;
     volatile bool dbStartedByJob;
+    Process database;
+    int databaseBusy;
     readonly object dbGate = new object();
     System.Windows.Forms.NotifyIcon tray;
 
@@ -295,6 +309,7 @@ class Panel
         LoadIni();
         ReadConfig();
         LoadSettingsForm(new LuaConfig(configFile));
+        configSeen = File.GetLastWriteTimeUtc(configFile);
         ApplyLanguage();
         loading = false;
         if (!autoStart || selfTest != null) Say("panel", T("The server is stopped. Check Settings if you want to change the world, then press Start."));
@@ -431,7 +446,17 @@ class Panel
             RadioButton chosen = filter;
             chosen.Checked += (s, e) => { logFilter = chosen.Name.Substring(3).ToLowerInvariant(); RebuildConsole(); };
         }
-        txtSearch.TextChanged += (s, e) => { logSearch = txtSearch.Text.Trim(); RebuildConsole(); };
+        searchWait = new DispatcherTimer();
+        searchWait.Interval = TimeSpan.FromMilliseconds(250); // not at every letter: thousands of lines are drawn again
+        searchWait.Tick += (s, e) => { searchWait.Stop(); logSearch = txtSearch.Text.Trim(); RebuildConsole(); };
+        txtSearch.TextChanged += (s, e) => { searchWait.Stop(); searchWait.Start(); };
+        Window.Activated += (s, e) => RereadConfig();
+        Window.PreviewKeyDown += (s, e) =>
+        {
+            if (e.Key != System.Windows.Input.Key.Escape || overlay.Visibility != Visibility.Visible) return;
+            e.Handled = true;
+            (dlgCancel.Visibility == Visibility.Visible ? dlgCancel : dlgOk).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        };
         btnBroadcast.Click += (s, e) => Broadcast();
         txtBroadcast.KeyDown += (s, e) => { if (e.Key == System.Windows.Input.Key.Enter) Broadcast(); };
         btnSaveNow.Click += (s, e) => SendCommand("save", "");
@@ -458,6 +483,7 @@ class Panel
         foreach (Canvas chart in new Canvas[] { chartPlayers, chartCpu, chartMem }) chart.SizeChanged += (s, e) => DrawCharts();
         Window.StateChanged += (s, e) =>
         {
+            if (Window.WindowState != WindowState.Minimized) wasMaximized = Window.WindowState == WindowState.Maximized;
             if (tray == null || Window.WindowState != WindowState.Minimized) return;
             Window.Hide();
             if (!trayHintShown) { trayHintShown = true; Balloon(T("Still running"), T("The panel is next to the clock. Double-click the icon to open it."), false); }
@@ -507,16 +533,20 @@ class Panel
     void EverySecond(int ticks)
     {
         if (state != State.Online) { restartAt = null; return; }
+        // Closed in the instant between opening its ports and being shown as online.
+        Process running = server;
+        if (running != null && !busy) { try { if (running.HasExited) { ThreadPool.QueueUserWorkItem(o => ServerExited(running)); return; } } catch { } }
         DateTime now = DateTime.Now;
         TimeSpan up = now - startedAt;
         cardUptime.Text = ((int)up.TotalHours).ToString("00") + ":" + up.Minutes.ToString("00") + ":" + up.Seconds.ToString("00");
         if (ticks % 5 == 0) PollPlayers();
         if (ticks % 2 == 0) SampleHealth();
+        if (!busy) WatchDatabase();
         TimeSpan time;
         if (dailyRestart && restartAt == null && lastDaily != now.Date && TimeSpan.TryParseExact(dailyTime, "hh\\:mm", CultureInfo.InvariantCulture, out time))
         {
             DateTime target = now.Date + time;
-            if (now >= target.AddMinutes(-5) && now < target) { lastDaily = now.Date; ScheduleRestart(target); }
+            if (now >= target.AddMinutes(-5) && now < target) { lastDaily = now.Date; ScheduleRestart(target); restartIsDaily = restartAt != null; }
         }
         if (restartAt != null)
         {
@@ -539,7 +569,7 @@ class Panel
     void ScheduleRestart(DateTime at)
     {
         if (state != State.Online || busy) return;
-        restartAt = at;
+        restartAt = at; restartIsDaily = false;
         double left = (at - DateTime.Now).TotalSeconds;
         warned3 = left <= 180; warned1 = left <= 60;
         int minutes = Math.Max(1, (int)Math.Round(left / 60));
@@ -591,7 +621,9 @@ class Panel
             : navBackups.IsChecked == true ? "Backups" : navLogs.IsChecked == true ? "Log files" : "Settings");
         if (loading) return;
         if (navBackups.IsChecked == true) ListBackups();
-        if (navAccounts.IsChecked == true && chars.Count == 0) LoadChars(null);
+        // While the server runs the characters change: read again at every visit.
+        if (navAccounts.IsChecked == true && (chars.Count == 0 || charsOld || state == State.Online)) LoadChars(null);
+        if (navSettings.IsChecked == true) RereadConfig();
         if (navHealth.IsChecked == true) UI(DrawCharts);
         if (navLogs.IsChecked == true) ListLogs();
         if (main && chkFollow.IsChecked == true) consoleBox.ScrollToEnd();
@@ -648,14 +680,47 @@ class Panel
 
     void OnClosing(object sender, CancelEventArgs e)
     {
-        if (allowClose || (state == State.Stopped && !busy)) return;
+        if (allowClose || (state == State.Stopped && !busy && jobs == 0)) return;
         e.Cancel = true;
-        if (closing || state == State.Stopping) return;
-        Action close = () => { allowClose = true; Window.Close(); };
-        if (state != State.Online || players.Count == 0) { closing = true; BeginStop(close); return; } // nobody to warn
+        if (closing) return;
+        Action close = CloseWhenDone;
+        if (state != State.Online || players.Count == 0) // nobody to warn
+        {
+            closing = true;
+            Say("panel", T("Closing the panel as soon as the work in progress ends."));
+            BeginStop(close);
+            return;
+        }
         ShowWindow();
         Dialog(T("Stop the server and close?"), T("The server is running. It will kick the players, save everything and stop, and then this window closes."),
             T("Save, stop and close"), T("Keep it running"), () => { closing = true; BeginStop(close); });
+    }
+
+
+    // A backup or an edit in progress ends first, and turns off the database it used.
+    void CloseWhenDone()
+    {
+        if (jobs == 0) { allowClose = true; Window.Close(); return; }
+        Thread wait = new Thread(() => { while (jobs > 0) Thread.Sleep(100); UI(CloseWhenDone); });
+        wait.IsBackground = true;
+        wait.Start();
+    }
+
+    // Windows is shutting down or signing out: it waits while the server saves.
+    public void WindowsEnding()
+    {
+        if (state == State.Stopped && !busy && dbJobs == 0) return;
+        IntPtr handle = new System.Windows.Interop.WindowInteropHelper(Window).Handle;
+        closing = true; stopWanted = true; allowClose = true;
+        ShutdownBlockReasonCreate(handle, T("Saving and stopping the server (this can take some seconds)..."));
+        for (int i = 0; i < 600 && (busy || dbJobs > 0); i++) Thread.Sleep(100);
+        if (!busy && state == State.Online)
+        {
+            busy = true;
+            try { StopAll(); } catch { }
+            busy = false;
+        }
+        ShutdownBlockReasonDestroy(handle);
     }
 
     public void Crash(Exception error)
@@ -732,7 +797,7 @@ class Panel
             if (Matches(line)) blocks.Add(Shown(line));
         }
         if (history.Count > 6000) history.RemoveRange(0, history.Count - 5000);
-        while (blocks.Count > 4000) blocks.Remove(blocks.FirstBlock);
+        while (blocks.Count > 1500) blocks.Remove(blocks.FirstBlock);
         if (follow) consoleBox.ScrollToEnd();
         Refresh();
     }
@@ -766,7 +831,7 @@ class Panel
         BlockCollection blocks = consoleBox.Document.Blocks;
         blocks.Clear();
         List<Paragraph> shown = new List<Paragraph>();
-        for (int i = history.Count - 1; i >= 0 && shown.Count < 4000; i--)
+        for (int i = history.Count - 1; i >= 0 && shown.Count < 1500; i--)
             if (Matches(history[i])) shown.Add(Shown(history[i]));
         for (int i = shown.Count - 1; i >= 0; i--) blocks.Add(shown[i]);
         consoleBox.ScrollToEnd();
@@ -779,6 +844,8 @@ class Panel
         string text = line.Text;
         if (text.IndexOf("Saved house items", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("Server saved", StringComparison.OrdinalIgnoreCase) >= 0)
             lastSave = line.At.ToString("HH:mm");
+        // What the panel or a gamemaster says to everyone is never an error of the server.
+        if (text.StartsWith("> Panel message to everyone") || text.StartsWith("> Broadcasted message")) { openBlock = null; return ""; }
         bool isError = ErrorText.IsMatch(text), isWarning = !isError && WarningText.IsMatch(text);
         bool inBlock = openBlock != null && (line.At - openBlock.At).TotalSeconds < 2 && openBlock.Lines < 16;
         if (inBlock && text.Trim().Length > 0 && !text.StartsWith(">") && !LoginText.IsMatch(text) && !isWarning && !(isError && text.Contains("[Error")))
@@ -836,6 +903,7 @@ class Panel
             catch (Exception error)
             {
                 ok = false;
+                if (state != State.Stopped) closing = false; // the X works again
                 Say("err", error.Message);
                 string message = error.Message;
                 UI(() => { ShowWindowIfHidden(); Dialog(T(failTitle), message, "OK", null, null); Balloon(T(failTitle), message, false); });
@@ -884,7 +952,7 @@ class Panel
         {
             ReadConfig();
             PatchClientAddress();
-            StartDatabase();
+            lock (dbGate) { StartDatabase(); dbStartedByJob = false; } // a job of the Accounts page may be turning it off
             bool existed = File.Exists(System.IO.Path.Combine(dbData, "tibia74-schema-ok.txt"));
             PrepareDatabase();
             if (existed && autoBackup) AutoBackup();
@@ -894,14 +962,14 @@ class Panel
         }
         catch
         {
-            state = State.Stopped;
-            try { StopDatabase(); } catch { }
+            CloseDatabase();
             throw;
         }
         startedAt = DateTime.Now;
         state = State.Online;
         cpuKnown = false;
-        Say("ok", T("The server is online. Account 2 / password 2 (Samples). GOD: account 1 / password 1 (Gamemaster on Antigas)."));
+        Say("ok", knownPasswords ? T("The server is online. Account 2 / password 2 (Samples). GOD: account 1 / password 1 (Gamemaster on Antigas).") : T("The server is online."));
+        if (friendsOn && knownPasswords) Say("warn", T("Friends can connect, and accounts 1 (GOD) and 2 still have the passwords everyone knows. Change them in Accounts."));
         if (friendsOn) Say("panel", T("Friends connect to {0}, ports {1} and {2}.", friendAddress, loginPort, gamePort));
         UI(() => { Refresh(); PollPlayers(); LoadTowns(); });
         if (mayOpenGame && openGame && !GameOpen()) UI(() => { if (!stopWanted) OpenGame(); }); // not if Stop or the X was pressed meanwhile
@@ -912,9 +980,19 @@ class Panel
         state = State.Stopping;
         UI(Refresh);
         StopServer();
-        if (dbJobs > 0) dbStartedByJob = true; else StopDatabase();
-        state = State.Stopped;
+        CloseDatabase();
         Say("panel", T("Server and database stopped."));
+    }
+
+    // Turns the database off, or leaves that to the job still using it.
+    void CloseDatabase()
+    {
+        lock (dbGate)
+        {
+            try { if (dbJobs > 0) dbStartedByJob = true; else StopDatabase(); } catch { }
+            charsOld = true;
+            state = State.Stopped;
+        }
     }
 
     string MissingFile()
@@ -994,7 +1072,8 @@ class Panel
     {
         if (PortOpen(dbPort))
         {
-            if (FindProcess("mariadbd", System.IO.Path.Combine(dbBin, "mariadbd.exe")) == null)
+            database = FindProcess("mariadbd", System.IO.Path.Combine(dbBin, "mariadbd.exe"));
+            if (database == null)
                 throw new Exception(T("Port {0} is in use by another program (maybe another copy of this package). Close it and press Start again.", dbPort));
             Say("panel", T("The database is already on."));
             return;
@@ -1016,13 +1095,41 @@ class Panel
         Say("panel", T("Starting the database..."));
         ProcessStartInfo info = new ProcessStartInfo(System.IO.Path.Combine(dbBin, "mariadbd.exe"),
             "--defaults-file=\"" + System.IO.Path.Combine(dbData, "my.ini") + "\" --port=" + dbPort +
-            " --datadir=\"" + dbData + "\" --bind-address=127.0.0.1 --log-error=\"" + System.IO.Path.Combine(logDir, "database.err") + "\"");
+            " --datadir=\"" + dbData + "\" --bind-address=127.0.0.1" + DatabaseOptions + " --log-error=\"" + System.IO.Path.Combine(logDir, "database.err") + "\"");
         info.WorkingDirectory = root;
         info.UseShellExecute = false;
         info.CreateNoWindow = true;
-        Process.Start(info);
-        for (int i = 0; i < 120 && !PortOpen(dbPort); i++) Thread.Sleep(500);
+        database = Process.Start(info);
+        for (int i = 0; i < 120 && !PortOpen(dbPort) && !database.HasExited; i++) Thread.Sleep(500);
         if (!PortOpen(dbPort)) throw new Exception(T("The database did not start (see logs\\database.err)."));
+    }
+
+    // Same as the production server. The first two are what keeps a confirmed save after a crash or a power cut.
+    const string DatabaseOptions = " --innodb-flush-log-at-trx-commit=1 --innodb-doublewrite=ON" +
+        " --character-set-server=utf8mb4 --collation-server=utf8mb4_uca1400_ai_ci";
+
+    // The database closed by itself with the server on: opens it again (it recovers alone) and the server reconnects.
+    void WatchDatabase()
+    {
+        if (database == null || !database.HasExited || Interlocked.Exchange(ref databaseBusy, 1) == 1) return;
+        ThreadPool.QueueUserWorkItem(o =>
+        {
+            try { ReopenDatabase(); }
+            catch (Exception error) { Say("err", error.Message); Thread.Sleep(10000); }
+            Interlocked.Exchange(ref databaseBusy, 0);
+        });
+    }
+
+    bool ReopenDatabase()
+    {
+        lock (dbGate)
+        {
+            if (state == State.Stopped || database == null || !database.HasExited) return false;
+            Say("err", T("The database closed by itself. Opening it again..."));
+            StartDatabase();
+            Say("ok", T("The database is back. Everything that was saved is there."));
+            return true;
+        }
     }
 
     void PrepareDatabase()
@@ -1046,10 +1153,15 @@ class Panel
             File.WriteAllText(marker, DateTime.Now.ToString("s"));
             File.Delete(importing);
         }
-        // Keeps the GOD account 1 / 1 without changing passwords.
-        string result = Sql(GodSql, "localgame", "tibia_local");
-        if (result.Contains("dev-other-password"))
-            Say("warn", T("Account 1 already exists with another password; the GOD account (1 / 1) was not created."));
+        // The GOD account 1 / 1, only once: what the Accounts page changes later stays.
+        string god = System.IO.Path.Combine(dbData, "tibia74-god-ok.txt");
+        if (!File.Exists(god))
+        {
+            if (Sql(GodSql, "localgame", "tibia_local").Contains("dev-other-password"))
+                Say("warn", T("Account 1 already exists with another password; the GOD account (1 / 1) was not created."));
+            File.WriteAllText(god, "");
+        }
+        knownPasswords = Sql("SELECT COUNT(*) FROM accounts WHERE id IN (1, 2) AND password = SHA1(id);", "localgame", "tibia_local").Trim() == "2";
         // What the panel asks the running server to do, and the towns the server tells back.
         Sql("CREATE TABLE IF NOT EXISTS panel_commands (id INT AUTO_INCREMENT PRIMARY KEY, command VARCHAR(32) NOT NULL, param VARCHAR(255) NOT NULL DEFAULT '', done TINYINT NOT NULL DEFAULT 0, result VARCHAR(255) NOT NULL DEFAULT '');\n" +
             "CREATE TABLE IF NOT EXISTS panel_towns (id INT PRIMARY KEY, name VARCHAR(64) NOT NULL, x INT NOT NULL, y INT NOT NULL, z INT NOT NULL);\n" +
@@ -1300,9 +1412,12 @@ END//
         else
         {
             Say("err", T("The server closed by itself right after starting. The console shows why."));
-            state = State.Stopped;
-            try { if (dbJobs > 0) dbStartedByJob = true; else StopDatabase(); } catch { }
-            UI(() => { Refresh(); Balloon(T("The server closed"), T("The server closed by itself right after starting. The console shows why."), false); });
+            UI(() =>
+            {
+                if (busy || state != State.Online) return;
+                RunBusy(() => { state = State.Stopping; CloseDatabase(); }, null);
+                Balloon(T("The server closed"), T("The server closed by itself right after starting. The console shows why."), false);
+            });
         }
     }
 
@@ -1312,6 +1427,7 @@ END//
         Process process = server;
         server = null;
         if (process == null || process.HasExited) return;
+        try { if (ReopenDatabase()) Thread.Sleep(2500); } catch (Exception error) { Say("err", error.Message); } // the last save needs it
         Say("panel", T("Saving and stopping the server (this can take some seconds)..."));
         bool clean = StopProcess(process);
         Say(clean ? "panel" : "warn", clean ? T("The server saved and closed.") : T("The server did not answer and was ended (the last automatic save counts)."));
@@ -1494,8 +1610,26 @@ END//
         return false;
     }
 
+    // config.lua edited in Notepad: the form shows it, instead of saving the old values over it.
+    bool RereadConfig()
+    {
+        if (loading) return false;
+        try
+        {
+            DateTime changed = File.GetLastWriteTimeUtc(configFile);
+            if (changed == configSeen) return false;
+            LoadSettingsForm(new LuaConfig(configFile));
+            configSeen = changed;
+            if (state == State.Stopped && !busy) { ReadConfig(); Refresh(); }
+            Note(T("config.lua was changed outside the panel, so the form was read again. Check it and press Save if you change anything."), false);
+            return true;
+        }
+        catch { return false; } // still being written
+    }
+
     bool SaveSettings()
     {
+        if (RereadConfig()) return false;
         int max, exp, skill, magic, loot, login, game, death, pz, idle, protection, redSkull;
         string name = setName.Text.Trim();
         if (name.Length == 0) return Bad(T("Give the world a name."), setName);
@@ -1517,8 +1651,11 @@ END//
         if (!Regex.IsMatch(time, "^([01][0-9]|2[0-3]):[0-5][0-9]$")) return Bad(T("Write the time of the daily restart as HH:MM, like 05:00."), setDailyTime);
         bool friends = setFriends.IsChecked == true;
         string address = setFriendAddress.Text.Trim();
-        if (friends && !Regex.IsMatch(address, @"^[A-Za-z0-9]([A-Za-z0-9.\-]{0,58}[A-Za-z0-9])?$")) return Bad(T("Write the address your friends will use, like 192.168.0.10."), setFriendAddress);
-        if (friends && (address == "127.0.0.1" || address.ToLowerInvariant() == "localhost")) return Bad(T("127.0.0.1 only works on this computer. Write the address of this computer in the network."), setFriendAddress);
+        // The server tells the game four numbers: a name like myserver.ddns.net would never connect.
+        System.Net.IPAddress parsed;
+        if (friends && (!Regex.IsMatch(address, @"^[1-9]\d{0,2}(\.\d{1,3}){3}$") || !System.Net.IPAddress.TryParse(address, out parsed)))
+            return Bad(T("Write the address your friends will use as four numbers, like 192.168.0.10. A name does not work in this game."), setFriendAddress);
+        if (friends && address.StartsWith("127.")) return Bad(T("127.0.0.1 only works on this computer. Write the address of this computer in the network."), setFriendAddress);
         try
         {
             LuaConfig config = new LuaConfig(configFile);
@@ -1543,6 +1680,13 @@ END//
             config.SetString("ip", friends ? address : "127.0.0.1");
             config.Set("bindOnlyGlobalAddress", friends ? "false" : "true");
             config.Save();
+            configSeen = File.GetLastWriteTimeUtc(configFile);
+            bool daily = setDailyRestart.IsChecked == true;
+            if (daily != dailyRestart || time != dailyTime)
+            {
+                lastDaily = DateTime.MinValue; // a new time counts today too
+                if (restartIsDaily) CancelRestart(true);
+            }
             openGame = setOpenGame.IsChecked == true; autoStart = setAutoStart.IsChecked == true; trayOn = setTray.IsChecked == true;
             notifyOn = setNotify.IsChecked == true; autoBackup = setAutoBackup.IsChecked == true; dailyRestart = setDailyRestart.IsChecked == true;
             dailyTime = time;
@@ -1560,9 +1704,11 @@ END//
     // A copy of the game that logs in on the address of this computer, to send to friends.
     void MakeFriendFolder()
     {
-        if (!friendsOn) { Note(T("Turn on \"Let friends connect\" and press Save first."), true); return; }
-        string address = friendAddress, target = System.IO.Path.Combine(root, "game-for-friends");
-        int port = loginPort;
+        // From the file: what was just saved counts even before the server restarts.
+        LuaConfig config = new LuaConfig(configFile);
+        string address = config.Get("ip", "127.0.0.1"), target = System.IO.Path.Combine(root, "game-for-friends");
+        if (address == "127.0.0.1" || config.Get("bindOnlyGlobalAddress", "true") != "false") { Note(T("Turn on \"Let friends connect\" and press Save first."), true); return; }
+        int port = config.GetInt("loginProtocolPort", 7171), worldPort = config.GetInt("gameProtocolPort", 7172);
         Note(T("Making the game folder for friends..."), false);
         Job(() =>
         {
@@ -1587,7 +1733,7 @@ END//
             }
             File.WriteAllText(System.IO.Path.Combine(target, "READ ME.txt"),
                 "Antigas 7.4 - game folder to play on a friend's server\r\n\r\nOpen Antigas_gl.exe and log in with the account your friend gave you.\r\n" +
-                "The server is at " + address + " (ports " + port + " and " + gamePort + "). It only works while your friend's server is online.\r\n");
+                "The server is at " + address + " (ports " + port + " and " + worldPort + "). It only works while your friend's server is online.\r\n");
         }, error =>
         {
             if (error != null) { Note(T("Could not make the folder: {0}", error), true); return; }
@@ -1638,7 +1784,7 @@ END//
     void ShowWindow()
     {
         Window.Show();
-        if (Window.WindowState == WindowState.Minimized) Window.WindowState = WindowState.Normal;
+        if (Window.WindowState == WindowState.Minimized) Window.WindowState = wasMaximized ? WindowState.Maximized : WindowState.Normal;
         Window.Activate();
     }
 
@@ -1739,11 +1885,12 @@ END//
 
     void Job(Action work, Action<string> done)
     {
+        Interlocked.Increment(ref jobs);
         ThreadPool.QueueUserWorkItem(o =>
         {
             string error = null;
             try { work(); } catch (Exception problem) { error = problem.Message; }
-            UI(() => { try { done(error); } catch (Exception problem) { Crash(problem); } });
+            UI(() => { try { done(error); } catch (Exception problem) { Crash(problem); } finally { Interlocked.Decrement(ref jobs); } });
         });
     }
 
@@ -1775,7 +1922,7 @@ END//
                 if (Interlocked.Decrement(ref dbJobs) == 0 && dbStartedByJob)
                 {
                     dbStartedByJob = false;
-                    if (state == State.Stopped && !busy) { try { StopDatabase(); } catch { } }
+                    if (state == State.Stopped) { try { StopDatabase(); } catch { } }
                 }
             }
         }
@@ -1848,9 +1995,9 @@ END//
         BackupNote(T("Restoring {0}...", row.Name), false);
         RunBusy(() =>
         {
-            bool wasOn = PortOpen(dbPort);
+            bool wasOn;
             if (!File.Exists(System.IO.Path.Combine(dbData, "tibia74-schema-ok.txt"))) throw new Exception(T("The database does not exist yet. Press Start once to create it."));
-            StartDatabase();
+            lock (dbGate) { wasOn = PortOpen(dbPort) && !dbStartedByJob; StartDatabase(); dbStartedByJob = false; }
             try
             {
                 string before = System.IO.Path.Combine(backupDir, "before-restore-" + DateTime.Now.ToString("yyyy-MM-dd-HHmmss") + ".sql");
@@ -1870,7 +2017,7 @@ END//
             }
             finally
             {
-                if (!wasOn) { if (dbJobs > 0) dbStartedByJob = true; else StopDatabase(); }
+                if (!wasOn) lock (dbGate) { if (dbJobs > 0) dbStartedByJob = true; else StopDatabase(); }
             }
         }, () => { ListBackups(); chars.Clear(); BackupNote(T("Backup restored: {0}", row.Name), false); }, "The backup was not restored");
     }
@@ -1911,6 +2058,7 @@ END//
     void LoadChars(string doneNote)
     {
         if (doneNote == null) AccountNote(T("Reading the characters..."), false);
+        charsOld = false;
         bool online = state == State.Online;
         string noCharacter = T("(no character yet)");
         Job(() => WithDatabase(() =>
@@ -1942,6 +2090,7 @@ END//
             {
                 if (found.Count > 0) lock (towns) { towns.Clear(); towns.AddRange(found); }
                 int keep = editing != null ? editing.Id : 0;
+                string typed = acNumber.Text;
                 chars.Clear();
                 foreach (CharRow row in rows)
                 {
@@ -1949,6 +2098,7 @@ END//
                     chars.Add(row);
                 }
                 foreach (CharRow row in chars) if (keep != 0 && row.Id == keep) listChars.SelectedItem = row;
+                acNumber.Text = typed; // the account being typed stays
             });
         }), error =>
         {
@@ -2010,7 +2160,10 @@ END//
         ComboBoxItem townItem = chTown.SelectedItem as ComboBoxItem;
         TownRow town = townItem != null ? townItem.Tag as TownRow : null;
         bool online = state == State.Online, hiddenOnline = online && consoleOnline.Contains(row.Name);
-        StringBuilder sql = new StringBuilder("UPDATE players SET group_id = " + group + ", vocation = " + vocation);
+        // Only what was changed here: the rest may be newer in the database than in the list.
+        StringBuilder sql = new StringBuilder("UPDATE players SET id = id");
+        if (group != Math.Max(1, Math.Min(3, row.GroupId))) sql.Append(", group_id = " + group);
+        if (vocation != row.VocationId) sql.Append(", vocation = " + vocation);
         if (level != row.LevelValue || vocation != row.VocationId)
         {
             long experience; int health, mana, capacity;
@@ -2021,8 +2174,14 @@ END//
         if (town != null && town.Id != row.TownId)
             sql.Append(", town_id = " + town.Id + ", posx = " + town.X + ", posy = " + town.Y + ", posz = " + town.Z);
         sql.Append(" WHERE id = " + row.Id + ";\n");
+        if (vocation != row.VocationId)
+        {
+            // The promotion the server gives back at login follows the vocation chosen here.
+            sql.Append("DELETE FROM player_storage WHERE player_id = " + row.Id + " AND `key` = 30018;\n");
+            if (vocation > 4) sql.Append("INSERT INTO player_storage (player_id, `key`, value) VALUES (" + row.Id + ", 30018, 1);\n");
+        }
         // The rights of the account follow its strongest character.
-        sql.Append("UPDATE accounts a SET a.type = (SELECT CASE MAX(p.group_id) WHEN 3 THEN 5 WHEN 2 THEN 4 ELSE 1 END FROM players p WHERE p.account_id = a.id AND p.deleted = 0) WHERE a.id = " + row.AccountId + ";\n");
+        sql.Append("UPDATE accounts a SET a.type = (SELECT CASE MAX(p.group_id) WHEN 3 THEN 5 WHEN 2 THEN 4 ELSE IF(a.type > 3, 1, a.type) END FROM players p WHERE p.account_id = a.id AND p.deleted = 0) WHERE a.id = " + row.AccountId + ";\n");
         string name = row.Name;
         AccountNote(T("Saving {0}...", name), false);
         Job(() => WithDatabase(() =>
@@ -2042,6 +2201,7 @@ END//
         password = acPassword.Text;
         if (!Number(acNumber, 1, 99999999, out account)) { AccountNote(T("The account number must have only digits, up to 8."), true); acNumber.Focus(); return false; }
         if (needPassword && (password.Length < 1 || password.Trim() != password)) { AccountNote(T("Write the password, without spaces around it."), true); acPassword.Focus(); return false; }
+        if (needPassword && !Regex.IsMatch(password, "^[ -~]+$")) { AccountNote(T("Use only letters without accents, numbers and signs in the password: the game cannot send the others."), true); acPassword.Focus(); return false; }
         return true;
     }
 
@@ -2058,6 +2218,7 @@ END//
         {
             if (error != null) { AccountNote(error, true); return; }
             acPassword.Text = "";
+            editing = null; acNumber.Text = account.ToString(); // the next character goes in this account
             LoadChars(T("Account {0} created. Now give it a character below.", account));
         });
     }
@@ -2150,9 +2311,9 @@ END//
                     if (command == "kick") UI(PollPlayers);
                     return;
                 }
-                Say("warn", T("The server did not answer the command. It may be busy; try again."));
+                if (state == State.Online) Say("warn", T("The server did not answer the command. It may be busy; try again."));
             }
-            catch (Exception error) { Say("err", error.Message); }
+            catch (Exception error) { if (state == State.Online && !busy) Say("err", error.Message); } // not while it is stopping
         });
     }
 

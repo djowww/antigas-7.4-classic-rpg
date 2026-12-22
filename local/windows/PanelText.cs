@@ -81,6 +81,8 @@ static class Text
         P("Could not create the database (see logs\\database-install.log).", "Não foi possível criar o banco de dados (veja logs\\database-install.log).");
         P("Starting the database...", "Ligando o banco de dados...");
         P("The database did not start (see logs\\database.err).", "O banco de dados não ligou (veja logs\\database.err).");
+        P("The database closed by itself. Opening it again...", "O banco de dados fechou sozinho. Abrindo de novo...");
+        P("The database is back. Everything that was saved is there.", "O banco de dados voltou. Tudo o que estava salvo está lá.");
         P("Creating the game tables...", "Criando as tabelas do jogo...");
         P("The database already has tables but was not marked as ready. Nothing was deleted.", "O banco de dados já tem tabelas mas não estava marcado como pronto. Nada foi apagado.");
         P("Account 1 already exists with another password; the GOD account (1 / 1) was not created.", "A conta 1 já existe com outra senha; a conta GOD (1 / 1) não foi criada.");
@@ -117,7 +119,6 @@ static class Text
         P("The protection level must be a number from 0 to 999.", "O nível de proteção deve ser um número de 0 a 999.");
         P("The kills for a red skull must be a number from 1 to 999.", "As mortes para red skull devem ser um número de 1 a 999.");
         P("Write the time of the daily restart as HH:MM, like 05:00.", "Escreva a hora do reinício diário como HH:MM, por exemplo 05:00.");
-        P("Write the address your friends will use, like 192.168.0.10.", "Escreva o endereço que seus amigos vão usar, por exemplo 192.168.0.10.");
         P("127.0.0.1 only works on this computer. Write the address of this computer in the network.", "127.0.0.1 só funciona neste computador. Escreva o endereço deste computador na rede.");
         P("Could not save: {0}", "Não foi possível salvar: {0}");
         P("Saved. The server will use these settings when it starts.", "Salvo. O servidor vai usar estas configurações quando ligar.");
@@ -292,5 +293,11 @@ static class Text
         P("PVP-Enforced", "PVP-Enforced");
         P("OK", "OK");
         P("min", "min");
+        P("The server is online.", "O servidor está online.");
+        P("Closing the panel as soon as the work in progress ends.", "Fechando o painel assim que o trabalho em andamento terminar.");
+        P("Friends can connect, and accounts 1 (GOD) and 2 still have the passwords everyone knows. Change them in Accounts.", "Amigos podem conectar, e as contas 1 (GOD) e 2 ainda têm as senhas que todo mundo conhece. Troque-as em Contas.");
+        P("Use only letters without accents, numbers and signs in the password: the game cannot send the others.", "Use na senha só letras sem acento, números e sinais: o jogo não consegue enviar os outros.");
+        P("config.lua was changed outside the panel, so the form was read again. Check it and press Save if you change anything.", "O config.lua foi alterado fora do painel, então o formulário foi lido de novo. Confira e aperte Salvar se mudar algo.");
+        P("Write the address your friends will use as four numbers, like 192.168.0.10. A name does not work in this game.", "Escreva o endereço que seus amigos vão usar em quatro números, por exemplo 192.168.0.10. Um nome não funciona neste jogo.");
     }
 }

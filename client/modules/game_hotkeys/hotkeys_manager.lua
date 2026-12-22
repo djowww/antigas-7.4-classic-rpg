@@ -681,10 +681,15 @@ function removeHotkey()
   configValueChanged = true
   g_keyboard.unbindKeyPress(currentHotkeyLabel.keyCombo, boundCombosCallback[currentHotkeyLabel.keyCombo], gameRootPanel)
   boundCombosCallback[currentHotkeyLabel.keyCombo] = nil
-  -- The list focuses another key while this one is destroyed; keep that choice.
+  -- The list does not choose another key by itself: the next one takes its place.
   local removed = currentHotkeyLabel
+  local index = currentHotkeys:getChildIndex(removed)
   currentHotkeyLabel = nil
   removed:destroy()
+  local left = currentHotkeys:getChildCount()
+  if left > 0 then
+    currentHotkeys:focusChild(currentHotkeys:getChildByIndex(math.min(index, left)))
+  end
   updateHotkeyForm(true)
 end
 

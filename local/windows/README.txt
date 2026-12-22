@@ -1,5 +1,5 @@
-Antigas 7.4 - local package for Windows (no Docker)
-===================================================
+Antigas v4 - Antigas 7.4 on your computer (no Docker)
+====================================================
 
 1. Extract the whole zip to a folder of your own (Desktop or Documents, for example).
 2. Open Antigas.exe (two clicks). The server starts and the game opens by itself.
