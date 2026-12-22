@@ -90,12 +90,21 @@ class Door final : public Item
 
 		void onRemoved() final;
 
+		// id the map gives to this door, 0 when it is not part of the map
+		void setMapId(uint16_t id) {
+			mapId = id;
+		}
+		uint16_t getMapId() const {
+			return mapId;
+		}
+
 	protected:
 		void setHouse(House* house);
 
 	private:
 		House* house = nullptr;
 		std::unique_ptr<AccessList> accessList;
+		uint16_t mapId = 0;
 		friend class House;
 };
 

@@ -333,10 +333,6 @@ function setAmount(value)
   ask()
 end
 
-function changeAmount(delta)
-  setAmount(amount + delta)
-end
-
 function trade()
   if not selected or not npcId or not canTrade(selected, amount) then return end
   send(string.format('trade\t%d\t%d\t%d', npcId, selected.index, amount))

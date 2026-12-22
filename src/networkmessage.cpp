@@ -98,23 +98,6 @@ void NetworkMessage::addPosition(const Position& pos)
 	addByte(pos.z);
 }
 
-void NetworkMessage::addItem(uint16_t id, uint8_t count)
-{
-	const ItemType& it = Item::items[id];
-
-	if (it.disguise) {
-		add<uint16_t>(it.disguiseId);
-	} else {
-		add<uint16_t>(it.id);
-	}
-
-	if (it.stackable) {
-		addByte(count);
-	} else if (it.isSplash() || it.isFluidContainer()) {
-		addByte(getLiquidColor(count));
-	}
-}
-
 void NetworkMessage::addItem(const Item* item)
 {
 	const ItemType& it = Item::items[item->getID()];

@@ -84,10 +84,6 @@ class Dispatcher : public ThreadHolder<Dispatcher> {
 		void shutdown();
 		QueueMetricsSnapshot getQueueMetrics();
 
-		uint64_t getDispatcherCycle() const {
-			return dispatcherCycle;
-		}
-
 		void threadMain();
 
 	private:

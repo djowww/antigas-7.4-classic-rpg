@@ -467,7 +467,7 @@ Player* Game::getPlayerByGUID(const uint32_t& guid)
 ReturnValue Game::getPlayerByNameWildcard(const std::string& s, Player*& player)
 {
 	size_t strlen = s.length();
-	if (strlen == 0 || strlen > 20) {
+	if (strlen == 0 || strlen > NETWORKMESSAGE_PLAYERNAME_MAXLENGTH) {
 		return RETURNVALUE_PLAYERWITHTHISNAMEISNOTONLINE;
 	}
 
@@ -773,10 +773,12 @@ ReturnValue Game::internalMoveCreature(Creature* creature, Direction direction, 
 					internalCreatureTurn(creature, DIRECTION_NORTH);
 				}
 			}
-		} else {
-			//try go down
+		}
+
+		//try go down
+		if (currentPos.z != 7 && currentPos.z == destPos.z) {
 			Tile* tmpTile = map.getTile(destPos.x, destPos.y, destPos.z);
-			if (currentPos.z != 7 && (tmpTile == nullptr || (tmpTile->getGround() == nullptr && !tmpTile->hasFlag(TILESTATE_BLOCKSOLID)))) {
+			if (tmpTile == nullptr || (tmpTile->getGround() == nullptr && !tmpTile->hasFlag(TILESTATE_BLOCKSOLID))) {
 				tmpTile = map.getTile(destPos.x, destPos.y, destPos.z + 1);
 				if (tmpTile && tmpTile->hasHeight(3) && !tmpTile->hasFlag(TILESTATE_IMMOVABLEBLOCKSOLID)) {
 					destPos.z++;
@@ -2567,6 +2569,10 @@ void Game::playerWriteItem(uint32_t playerId, uint32_t windowTextId, const std::
 		return;
 	}
 
+	if (writeItem->getText() != text) {
+		closeTradeOfItem(writeItem);
+	}
+
 	if (!text.empty()) {
 		if (writeItem->getText() != text) {
 			writeItem->setText(text);
@@ -3011,6 +3017,24 @@ void Game::playerCloseTrade(uint32_t playerId)
 	internalCloseTrade(player);
 }
 
+void Game::closeTradeOfItem(Item* item)
+{
+	for (Cylinder* cylinder = item->getParent(); item; cylinder = cylinder->getParent()) {
+		auto it = tradeItems.find(item);
+		if (it != tradeItems.end()) {
+			if (Player* trader = getPlayerByID(it->second)) {
+				internalCloseTrade(trader);
+			}
+			return;
+		}
+
+		if (!cylinder) {
+			return;
+		}
+		item = cylinder->getItem();
+	}
+}
+
 void Game::internalCloseTrade(Player* player)
 {
 	Player* tradePartner = player->tradePartner;
@@ -3194,7 +3218,7 @@ void Game::playerSetFightModes(uint32_t playerId, fightMode_t fightMode, chaseMo
 
 void Game::playerRequestAddVip(uint32_t playerId, const std::string& name)
 {
-	if (name.length() > 20) {
+	if (name.length() > NETWORKMESSAGE_PLAYERNAME_MAXLENGTH) {
 		return;
 	}
 
@@ -3684,8 +3708,14 @@ void Game::checkCreatures(size_t index)
 		if (creature->creatureCheck) {
 			if (creature->getHealth() > 0) {
 				creature->onThink(EVENT_CREATURE_THINK_INTERVAL);
-				creature->onAttacking(EVENT_CREATURE_THINK_INTERVAL);
-				creature->executeConditions(EVENT_CREATURE_THINK_INTERVAL);
+				// onThink and onAttacking may take the creature out of the world (a kicked
+				// player is already saved): it must not attack or lose health after that.
+				if (!creature->isRemoved()) {
+					creature->onAttacking(EVENT_CREATURE_THINK_INTERVAL);
+				}
+				if (!creature->isRemoved()) {
+					creature->executeConditions(EVENT_CREATURE_THINK_INTERVAL);
+				}
 			} else {
 				creature->onDeath();
 			}

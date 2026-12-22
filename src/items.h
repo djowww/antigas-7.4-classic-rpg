@@ -279,7 +279,6 @@ class ItemType
 		bool isHorizontal = false;
 		bool isHangable = false;
 		bool allowDistRead = false;
-		bool lookThrough = false;
 		bool stopTime = false;
 		bool showCount = true;
 };

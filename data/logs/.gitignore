@@ -1,0 +1,3 @@
+# Ignore the logs of GM commands
+*
+!.gitignore

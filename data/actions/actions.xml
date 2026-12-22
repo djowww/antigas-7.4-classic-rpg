@@ -82,21 +82,6 @@
 	<action actionid="81" script="main/81.lua" />
 	<action actionid="82" script="main/82.lua" />
 	<action actionid="83" script="main/83.lua" />
-	<action actionid="2200" script="main/2200.lua" />
-	<action actionid="2201" script="main/2201.lua" />
-	<action actionid="2202" script="main/2202.lua" />
-	<action actionid="2203" script="main/2203.lua" />
-	<action actionid="2204" script="main/2204.lua" />
-	<action actionid="2206" script="main/2206.lua" />
-	<action actionid="2207" script="main/2207.lua" />
-	<action actionid="2208" script="main/2208.lua" />
-	<action actionid="2209" script="main/2209.lua" />
-	<action actionid="2210" script="main/2210.lua" />
-	<action actionid="2211" script="main/2211.lua" />
-	<action actionid="2212" script="main/2212.lua" />
-	<action actionid="2213" script="main/2213.lua" />
-	<action actionid="2214" script="main/2214.lua" />
-	<action actionid="2280" script="main/2280.lua" />
 
 	<!-- main Default Actions -->
 	<!-- Furniture packages (kits) from the furniture shops: unwrap inside your own house -->

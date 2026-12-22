@@ -27,7 +27,9 @@ def package(source, output):
                 continue
             if p.is_file() and p.suffix.lower() not in ('.log', '.key', '.pem', '.bak'):
                 files[p.relative_to(source).as_posix()] = p
-    for name in ('Antigas_gl.exe', 'Antigas_window.exe'):
+    # vcruntime140.dll (x86): a new Windows does not have it and the client does not open without it.
+    # dbghelp.dll: screen capture and anti-bot protection (client/window/capguard), as in the site's client.
+    for name in ('Antigas_gl.exe', 'Antigas_window.exe', 'dbghelp.dll', 'vcruntime140.dll'):
         p = source / name
         if not p.is_file():
             raise ValueError('Missing required client runtime: ' + name)

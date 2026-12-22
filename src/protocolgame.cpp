@@ -27,6 +27,7 @@
 #include "groundrarity.h"
 #include "walkpathparser.h"
 
+#include "networkguard.h"
 #include "outputmessage.h"
 
 #include "player.h"
@@ -296,6 +297,7 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 	version = msg.get<uint16_t>();
 
 	if (!Protocol::RSA_decrypt(msg)) {
+		NetworkGuard::getInstance().onBadRequest(getIP());
 		disconnect();
 		return;
 	}
@@ -381,6 +383,9 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 	AuthenticationResult gameAuthentication = IOLoginData::gameworldAuthentication(accountNumber, password, characterName);
 	const auto gameFailureDelay = getAccountAuthenticationFailureLimiter().processResult(accountNumber, gameAuthentication.status);
 	if (gameAuthentication.status != AuthenticationStatus::Success) {
+		if (gameAuthentication.status == AuthenticationStatus::InvalidCredentials) {
+			NetworkGuard::getInstance().onBadRequest(getIP());
+		}
 		sendAuthenticationFailure(gameAuthentication.status, gameFailureDelay);
 		return;
 	}
@@ -392,6 +397,7 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 		sendAuthenticationFailure(loginAuthentication.status, loginFailureDelay);
 		return;
 	}
+	NetworkGuard::getInstance().onLogin(getIP());
 	Account& account = loginAuthentication.account;
 	
 	//Update premium days
@@ -1990,18 +1996,6 @@ void ProtocolGame::sendTextWindow(uint32_t windowTextId, Item* item, uint16_t ma
 		}
 	}
 
-	writeToOutputBuffer(msg);
-}
-
-void ProtocolGame::sendTextWindow(uint32_t windowTextId, uint32_t itemId, const std::string& text)
-{
-	NetworkMessage msg;
-	msg.addByte(0x96);
-	msg.add<uint32_t>(windowTextId);
-	msg.addItem(itemId, 1);
-	msg.add<uint16_t>(text.size());
-	msg.addString(text);
-	msg.add<uint16_t>(0x00);
 	writeToOutputBuffer(msg);
 }
 

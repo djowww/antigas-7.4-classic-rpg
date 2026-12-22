@@ -382,46 +382,6 @@
 	<movevent event="AddItem" movementid="239" tileitem="1" script="data/custom/maptiles/teleport.lua" />
 	<movevent event="StepIn" movementid="249" script="main/249.lua" />
 	<movevent event="StepIn" movementid="250" script="main/250.lua" />
-	<movevent event="StepIn" movementid="1100" script="main/1100.lua" />
-	<movevent event="StepIn" movementid="1101" script="main/1101.lua" />
-	<movevent event="StepIn" movementid="1102" script="main/1102.lua" />
-	<movevent event="StepIn" movementid="1103" script="main/1103.lua" />
-	<movevent event="StepIn" movementid="1104" script="main/1104.lua" />
-	<movevent event="StepOut" movementid="1104" script="main/1104.lua" />
-	<movevent event="StepIn" movementid="1105" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1105" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1106" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1106" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1107" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1107" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1108" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1108" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1109" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1109" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1110" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1110" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1111" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1111" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1112" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1112" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1113" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1113" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1114" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1114" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1115" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1115" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1116" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1116" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1117" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1117" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1118" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1118" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1119" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1119" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1120" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1120" tileitem="1" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="StepIn" movementid="1121" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="1121" tileitem="1" script="data/custom/maptiles/teleport.lua" />
 
 
 
@@ -429,11 +389,7 @@
 
 
 
-	<movevent event="StepIn" movementid="2011" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="2011" tileitem="1" script="data/custom/maptiles/teleport.lua" />
 
-	<movevent event="StepIn" movementid="2012" script="data/custom/maptiles/teleport.lua" />
-	<movevent event="AddItem" movementid="2012" tileitem="1" script="data/custom/maptiles/teleport.lua" />
 
 	<!-- main Default Movements -->
 

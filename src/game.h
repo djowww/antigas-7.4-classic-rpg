@@ -347,6 +347,8 @@ class Game
 		
 		bool internalStartTrade(Player* player, Player* partner, Item* tradeItem);
 		void internalCloseTrade(Player* player);
+		// ends the trade in which this item, or a container around it, is offered
+		void closeTradeOfItem(Item* item);
 		bool playerBroadcastMessage(Player* player, const std::string& text) const;
 		void broadcastMessage(const std::string& text, MessageClasses type) const;
 

@@ -615,6 +615,18 @@ bool AreaSpawnEvent::configureRaidEvent(const pugi::xml_node& eventNode)
 	return true;
 }
 
+// Raid monsters that nobody killed leave at the end of the raid's lifetime.
+static void removeExpiredRaidMonster(uint32_t monsterId)
+{
+	Monster* monster = g_game.getMonsterByID(monsterId);
+	if (!monster || monster->isRemoved() || monster->getHealth() <= 0 || monster->isSummon()) {
+		return;
+	}
+
+	g_game.addMagicEffect(monster->getPosition(), CONST_ME_POFF);
+	g_game.removeCreature(monster);
+}
+
 bool AreaSpawnEvent::executeEvent()
 {
 	for (const MonsterSpawn& spawn : spawnList) {
@@ -639,13 +651,14 @@ bool AreaSpawnEvent::executeEvent()
 			}
 
 			if (!success) {
-				// The monster is gone: setting its lifetime below would write freed memory.
+				// The monster is gone: it must not be used below.
 				delete monster;
 				continue;
 			}
 
 			if (lifetime > 0) {
-				monster->lifetime = OTSYS_TIME() + lifetime;
+				// By event and not by onThink, which does not run while no player is near.
+				g_scheduler.addEvent(createSchedulerTask(lifetime, std::bind(&removeExpiredRaidMonster, monster->getID())));
 			}
 		}
 	}
