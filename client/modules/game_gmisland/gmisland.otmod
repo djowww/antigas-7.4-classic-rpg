@@ -1,0 +1,11 @@
+Module
+  name: game_gmisland
+  description: Text over the signs of the teleport halls of GM Island (staff)
+  author: Antigas
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1008
+  dependencies: [ game_interface ]
+  scripts: [ gmisland ]
+  @onLoad: init()
+  @onUnload: terminate()
