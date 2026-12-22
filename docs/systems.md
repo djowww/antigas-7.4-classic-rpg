@@ -276,4 +276,5 @@ Kept on purpose, even though nothing uses them today:
 
 - The TFS Lua API methods (`Player`, `Item`, `Creature`...) that no script calls: they are the toolbox for new scripts.
 - The GM-only monsters (Apocalypse, Ferumbras, Infernatil, Morgaroth, Gamemaster, Mimic), with no spawn on the map, for events.
+- The Windows package without Docker (`local/windows/`): server panel, patch and scripts that build `tfs.exe` and the zip of the local release. The panel talks to the running server through the table `panel_commands` of the local database, read by `data/custom/panel/globalevent.lua`, which the panel itself installs in the package; `Game.reloadScripts()` exists for its Reload scripts button.
 - The local package with Docker (`local/compose.yaml`, `local/Tibia74-Local.exe` and the `.dockerignore` in the root, which also serves the VPS builds), used by the test release.

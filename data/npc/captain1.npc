@@ -3,7 +3,7 @@
 
 Name = "Captain Bluebear"
 Outfit = (129,19-69-107-50)
-Home = [32310,32210,7]
+Home = [32312,32210,7]
 Radius = 2
 
 Behaviour = {

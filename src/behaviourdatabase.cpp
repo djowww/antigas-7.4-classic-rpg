@@ -73,6 +73,7 @@ bool BehaviourDatabase::loadBehaviour(ScriptReader& script)
 	NpcBehaviour* behaviour = new NpcBehaviour();
 
 	if (!loadConditions(script, behaviour)) {
+		delete behaviour;
 		return false;
 	}
 
@@ -1641,7 +1642,7 @@ void BehaviourDatabase::queueCustomer(uint32_t playerId, const std::string& mess
 {
 	std::lock_guard<std::recursive_mutex> lock(mutex);
 
-	for (NpcQueueEntry entry : queueList) {
+	for (const NpcQueueEntry& entry : queueList) {
 		if (entry.playerId == playerId) {
 			return;
 		}

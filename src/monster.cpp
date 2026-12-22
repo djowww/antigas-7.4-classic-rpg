@@ -740,7 +740,7 @@ void Monster::updateIdleStatus()
 			idle = false;
 		} else {
 			for (Condition* condition : conditions) {
-				if (condition->getType() >= CONDITION_ENERGY && condition->getType() <= CONDITION_ENERGY) {
+				if (condition->getType() == CONDITION_POISON || condition->getType() == CONDITION_FIRE || condition->getType() == CONDITION_ENERGY) {
 					// monsters with aggressive conditions never become idle
 					idle = false;
 					break;

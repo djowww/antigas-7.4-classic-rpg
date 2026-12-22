@@ -226,10 +226,6 @@ function terminate()
   _G.terminalLines = allLines
 end
 
-function hideButton()
-  --terminalButton:hide()
-end
-
 function popWindow()
   if poped then
     oldPos = terminalWindow:getPosition()
