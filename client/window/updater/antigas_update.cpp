@@ -7,6 +7,7 @@
 //   2. checks the ECDSA signature of the new client.files.json with the pinned release key
 //      (the same key and format as tools/ReleaseSigner "sign-files");
 //   3. checks the size and SHA-256 of every file of the new list, downloaded or already installed;
+//      (files that do not match are listed in repair.txt and the game downloads them again, once);
 //   4. only if everything matches, copies the files into the game folder (init.lua and
 //      client.files.json last, so an interrupted copy is simply done again next time),
 //      deletes files the new version no longer ships and opens the game again.
@@ -334,6 +335,24 @@ static void removeTree(const std::wstring& dir)
     RemoveDirectoryW(dir.c_str());
 }
 
+// Lists the files that failed the check, so the game downloads them again even when its own
+// list says they did not change (deleted by an antivirus, edited by the player...).
+// False if that was already tried for this version or the list could not be saved.
+static bool askRepair(const std::wstring& stage, long long version, const std::string& paths)
+{
+    const std::wstring file = stage + L"repair.txt";
+    const std::string header = "version=" + std::to_string(version) + "\n";
+    std::string before;
+    const bool tried = readAll(file, before, 8 << 20) && before.compare(0, header.size(), header) == 0;
+    const std::string text = header + paths;
+    HANDLE f = CreateFileW(file.c_str(), GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (f == INVALID_HANDLE_VALUE) return false;
+    DWORD written = 0;
+    const bool ok = WriteFile(f, text.data(), (DWORD)text.size(), &written, NULL) && written == text.size();
+    CloseHandle(f);
+    return ok && !tried;
+}
+
 // Leftovers of files that were in use during an earlier update.
 static void removeOldCopies(const std::wstring& gameDir)
 {
@@ -465,6 +484,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 
     // Check everything before touching the game folder.
     std::vector<std::pair<std::wstring, std::wstring>> copies; // staged -> target
+    std::string damaged, firstDamaged;
     for (const Entry& e : update.files) {
         std::wstring staged = nativePath(stage + L"files\\", e.path);
         std::wstring target = nativePath(gameDir, e.path);
@@ -473,8 +493,20 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
             if (fileSha256(staged, size) == e.sha256 && size == e.size) { copies.push_back({ staged, target }); continue; }
             note(L"staged file does not match: " + widen(e.path));
         }
-        if (fileSha256(target, size) != e.sha256 || size != e.size)
-            return fail(stage, L"A file of the update did not download correctly:\n" + widen(e.path), exe, gameDir);
+        if (fileSha256(target, size) != e.sha256 || size != e.size) {
+            note(L"missing or changed: " + widen(e.path));
+            if (firstDamaged.empty()) firstDamaged = e.path;
+            damaged += e.path + "\n";
+        }
+    }
+    if (!damaged.empty()) {
+        if (!askRepair(stage, update.version, damaged))
+            return fail(stage, L"A file of the update did not download correctly:\n" + widen(firstDamaged), exe, gameDir);
+        note(L"opening the game again to download these files");
+        writeLog(dataDir);
+        releaseMutex();
+        openGame(exe, gameDir);
+        return 0;
     }
     // init.lua carries APP_VERSION: copied last, so a copy cut in half is redone next time.
     std::stable_partition(copies.begin(), copies.end(), [&](const std::pair<std::wstring, std::wstring>& c) {

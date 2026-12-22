@@ -3,7 +3,8 @@
 --
 -- 1. Reads the signed file list of the latest client (Services.updater .. 'client.files.json').
 -- 2. If it is newer than APP_VERSION, downloads only the files whose SHA-256 differs from
---    the list that came with this client and stores them in the player's data folder
+--    the list that came with this client (plus the ones missing from the game folder and the
+--    ones the helper found damaged, STAGE/repair.txt) and stores them in the player's data folder
 --    (the client cannot write to its own folder).
 -- 3. Starts Antigas_update.exe and closes the game. The helper checks the signature of the
 --    new list and the SHA-256 of every file, copies them into the game folder and opens
@@ -99,6 +100,16 @@ end
 
 local function urlPath(path)
   return (path:gsub('[^%w%-%._~/]', function(c) return string.format('%%%02X', c:byte()) end))
+end
+
+-- Files the helper refused in the last attempt at this version (path in lower case -> true).
+local function readRepair(version)
+  local files = {}
+  if not g_resources.fileExists(STAGE .. '/repair.txt') then return files end
+  local ok, text = pcall(function() return g_resources.readFileContents(STAGE .. '/repair.txt') end)
+  if not ok or type(text) ~= 'string' or text:match('^version=(%d+)\n') ~= tostring(version) then return files end
+  for path in text:gmatch('[^\n]+') do files[path:lower()] = true end
+  return files
 end
 
 local function writeStaged(path, data)
@@ -201,13 +212,15 @@ local function onList(text, err)
     end
   end
 
+  local repair = readRepair(remote.version)
   local toGet = {}
   for _, file in ipairs(remote.files) do
     if type(file) ~= 'table' or not safePath(file.path) or type(file.size) ~= 'number' or type(file.sha256) ~= 'string' then
       return giveUp('invalid entry in the update list')
     end
     local have = current[file.path:lower()]
-    if not have or have.sha256 ~= file.sha256 or have.size ~= file.size then
+    if not have or have.sha256 ~= file.sha256 or have.size ~= file.size or
+       repair[file.path:lower()] or not g_resources.fileExists('/' .. file.path) then
       table.insert(toGet, file)
     end
   end
