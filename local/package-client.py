@@ -36,38 +36,13 @@ def package(source, output):
         files[name] = p
     if not any(k.endswith('.spr') for k in files) or not any(k.endswith('.dat') for k in files):
         raise ValueError('The supplied client must contain its DAT and SPR assets')
-    for p in (root / 'client/modules').rglob('*'):
-        if p.is_file():
-            files['modules/' + p.relative_to(root / 'client/modules').as_posix()] = p
+    # Everything in client/ of the repository goes over the base client: a new
+    # folder of images or modules needs no line of its own here.
+    for directory in ('data', 'modules'):
+        for p in sorted((root / 'client' / directory).rglob('*')):
+            if p.is_file():
+                files[p.relative_to(root / 'client').as_posix()] = p
     files['init.lua'] = root / 'client/init.lua'
-    # Fully explored minimap built by tools/generate/generate-minimap.py. The client
-    # loads data/minimap.otmm before the player's own minimap file.
-    files['data/minimap.otmm'] = root / 'client/data/minimap.otmm'
-    # Marks every player starts with, built by tools/generate/generate-minimap-markers.py.
-    files['data/minimap-markers.txt'] = root / 'client/data/minimap-markers.txt'
-    # Character screen sceneries built by tools/generate/generate-charselect-scenes.py.
-    for p in sorted((root / 'client/data/images/charselect').glob('*.png')):
-        files['data/images/charselect/' + p.name] = p
-    # Character screen light, buttons and title font built by tools/generate/generate-loading-images.py.
-    for p in sorted((root / 'client/data/fonts').glob('*')):
-        files['data/fonts/' + p.name] = p
-    for p in sorted((root / 'client/data/images/charselect/fx').glob('*.png')):
-        files['data/images/charselect/fx/' + p.name] = p
-    # Achievements trophy hall built by tools/generate/generate-achievement-hall.py.
-    for p in sorted((root / 'client/data/images/achievements').glob('*.png')):
-        files['data/images/achievements/' + p.name] = p
-    # Shop counter of the NPC trade window built by tools/generate/generate-npcshop-counter.py.
-    for p in sorted((root / 'client/data/images/npcshop').glob('*.png')):
-        files['data/images/npcshop/' + p.name] = p
-    # Houses window pictures built by tools/generate/generate-house-images.py.
-    for p in sorted((root / 'client/data/images/houses').glob('*.png')):
-        files['data/images/houses/' + p.name] = p
-    # Task board pictures built by tools/generate/generate-taskboard-images.py.
-    for p in sorted((root / 'client/data/images/taskboard').glob('*.png')):
-        files['data/images/taskboard/' + p.name] = p
-    # Medals of the reward board built by tools/generate/generate-wall-boards.py.
-    for p in sorted((root / 'client/data/images/dailyrewards').glob('*.png')):
-        files['data/images/dailyrewards/' + p.name] = p
     files['NOTICE.md'] = root / 'docs/NOTICE.md'
     # Root config.otml, remembered passwords, logs, updater and production launcher
     # are deliberately absent. The starter installs a fresh local public key.
