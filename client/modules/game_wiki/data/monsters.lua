@@ -154,8 +154,7 @@ return {monsters = {
 				{id = 3418, name = "Beholder Shield", r = 1, max = 1},
 				{id = 3065, name = "Wooden Wand", r = 1, max = 1},
 			}},
-		{name = "Black Knight", health = 1800, experience = 1600, manacost = 0, summon = false, convince = false, speed = 390, armor = 42, look = {type = 131, head = 95, body = 95, legs = 95, feet = 95}, total = 10, places = 2, spots = {
-				{x = 32778, y = 32242, z = 15, n = 9, area = "South-west of Venore, floor -8"},
+		{name = "Black Knight", health = 1800, experience = 1600, manacost = 0, summon = false, convince = false, speed = 390, armor = 42, look = {type = 131, head = 95, body = 95, legs = 95, feet = 95}, total = 1, places = 1, spots = {
 				{x = 32874, y = 31948, z = 11, n = 1, area = "North-west of Venore, floor -4"},
 			}, loot = {
 				{id = 3602, name = "Brown Bread", r = 4, max = 2},
@@ -375,9 +374,7 @@ return {monsters = {
 				{id = 3055, name = "Platinum Amulet", r = 1, max = 1},
 				{id = 3098, name = "Ring of Healing", r = 1, max = 1},
 			}},
-		{name = "Demon Skeleton", health = 400, experience = 240, manacost = 620, summon = true, convince = true, speed = 180, armor = 25, look = {type = 37, head = 0, body = 0, legs = 0, feet = 0}, total = 773, places = 67, spots = {
-				{x = 32882, y = 32308, z = 12, n = 68, area = "South of Venore, floor -5"},
-				{x = 32783, y = 32342, z = 10, n = 59, area = "South-west of Venore, floor -3"},
+		{name = "Demon Skeleton", health = 400, experience = 240, manacost = 620, summon = true, convince = true, speed = 180, armor = 25, look = {type = 37, head = 0, body = 0, legs = 0, feet = 0}, total = 645, places = 64, spots = {
 				{x = 32180, y = 31885, z = 15, n = 59, area = "South-west of Carlin, floor -8"},
 				{x = 33006, y = 32406, z = 10, n = 43, area = "West of Darashia, floor -3"},
 				{x = 32797, y = 31654, z = 14, n = 33, area = "Ab'Dendriel, floor -7"},
@@ -390,6 +387,8 @@ return {monsters = {
 				{x = 32307, y = 31947, z = 13, n = 21, area = "Isle of Solitude, floor -6"},
 				{x = 33028, y = 32428, z = 10, n = 18, area = "West of Darashia, floor -3"},
 				{x = 33172, y = 32666, z = 14, n = 18, area = "North of Ankrahmun, floor -7"},
+				{x = 33080, y = 32556, z = 14, n = 17, area = "South-west of Darashia, floor -7"},
+				{x = 32134, y = 31915, z = 14, n = 17, area = "South-west of Carlin, floor -7"},
 			}, loot = {
 				{id = 3031, name = "Gold Coin", r = 4, max = 45},
 				{id = 2920, name = "Torch", r = 4, max = 1},
@@ -410,15 +409,15 @@ return {monsters = {
 				{x = 32412, y = 32120, z = 15, n = 1, area = "North of Thais, floor -8"},
 				{x = 32180, y = 31949, z = 7, n = 1, area = "South-west of Carlin"},
 			}, loot = {}},
-		{name = "Dragon", health = 1000, experience = 700, manacost = 0, summon = false, convince = false, speed = 170, armor = 25, look = {type = 34, head = 0, body = 0, legs = 0, feet = 0}, total = 177, places = 43, spots = {
+		{name = "Dragon", health = 1000, experience = 700, manacost = 0, summon = false, convince = false, speed = 170, armor = 25, look = {type = 34, head = 0, body = 0, legs = 0, feet = 0}, total = 170, places = 43, spots = {
 				{x = 33081, y = 31655, z = 8, n = 18, area = "North-west of Edron, floor -1"},
 				{x = 33049, y = 32690, z = 5, n = 15, area = "North-west of Ankrahmun, floor +2"},
-				{x = 32805, y = 32342, z = 12, n = 15, area = "South-west of Venore, floor -5"},
 				{x = 33084, y = 32593, z = 6, n = 14, area = "South-west of Darashia, floor +1"},
 				{x = 32790, y = 32141, z = 6, n = 11, area = "West of Venore, floor +1"},
 				{x = 32274, y = 32480, z = 10, n = 9, area = "South of Thais, floor -3"},
 				{x = 32795, y = 32140, z = 8, n = 8, area = "West of Venore, floor -1"},
 				{x = 32841, y = 32143, z = 9, n = 8, area = "South-west of Venore, floor -2"},
+				{x = 32775, y = 32288, z = 10, n = 8, area = "South-west of Venore, floor -3"},
 				{x = 32477, y = 31612, z = 15, n = 8, area = "North-east of Carlin, floor -8"},
 				{x = 32252, y = 32489, z = 10, n = 7, area = "South-west of Thais, floor -3"},
 				{x = 32825, y = 32162, z = 5, n = 4, area = "South-west of Venore, floor +2"},
@@ -445,21 +444,21 @@ return {monsters = {
 				{id = 3297, name = "Serpent Sword", r = 1, max = 1},
 				{id = 3028, name = "Small Diamond", r = 1, max = 1},
 			}},
-		{name = "Dragon Lord", health = 1900, experience = 2100, manacost = 0, summon = false, convince = false, speed = 200, armor = 32, look = {type = 39, head = 0, body = 0, legs = 0, feet = 0}, total = 97, places = 19, spots = {
-				{x = 32791, y = 32334, z = 12, n = 26, area = "South-west of Venore, floor -5"},
-				{x = 32884, y = 32278, z = 15, n = 17, area = "South of Venore, floor -8"},
-				{x = 32867, y = 32234, z = 15, n = 12, area = "South-west of Venore, floor -8"},
-				{x = 32813, y = 32358, z = 12, n = 10, area = "South-west of Venore, floor -5"},
+		{name = "Dragon Lord", health = 1900, experience = 2100, manacost = 0, summon = false, convince = false, speed = 200, armor = 32, look = {type = 39, head = 0, body = 0, legs = 0, feet = 0}, total = 35, places = 17, spots = {
 				{x = 33089, y = 32586, z = 5, n = 7, area = "South-west of Darashia, floor +2"},
 				{x = 33081, y = 31647, z = 11, n = 4, area = "North-west of Edron, floor -4"},
 				{x = 33042, y = 32690, z = 4, n = 3, area = "North-west of Ankrahmun, floor +3"},
 				{x = 32236, y = 32493, z = 10, n = 3, area = "South-west of Thais, floor -3"},
 				{x = 32880, y = 32155, z = 9, n = 2, area = "South-west of Venore, floor -2"},
 				{x = 32429, y = 31709, z = 10, n = 2, area = "North-east of Carlin, floor -3"},
+				{x = 32776, y = 32286, z = 10, n = 2, area = "South-west of Venore, floor -3"},
 				{x = 32348, y = 32071, z = 12, n = 2, area = "North of Thais, floor -5"},
 				{x = 32215, y = 31905, z = 15, n = 2, area = "South-west of Carlin, floor -8"},
 				{x = 32797, y = 31558, z = 3, n = 1, area = "North-east of Ab'Dendriel, floor +4"},
 				{x = 32778, y = 32144, z = 5, n = 1, area = "West of Venore, floor +2"},
+				{x = 32788, y = 32141, z = 9, n = 1, area = "West of Venore, floor -2"},
+				{x = 32838, y = 32176, z = 9, n = 1, area = "South-west of Venore, floor -2"},
+				{x = 32354, y = 32095, z = 10, n = 1, area = "North of Thais, floor -3"},
 			}, loot = {
 				{id = 3583, name = "Dragon Ham", r = 4, max = 5},
 				{id = 3031, name = "Gold Coin", r = 4, max = 250},
@@ -676,17 +675,16 @@ return {monsters = {
 				{id = 2901, name = "Waterskin", r = 3, max = 1},
 				{id = 3350, name = "Bow", r = 2, max = 1},
 			}},
-		{name = "Fire Devil", health = 200, experience = 110, manacost = 530, summon = true, convince = true, speed = 180, armor = 13, look = {type = 40, head = 0, body = 0, legs = 0, feet = 0}, total = 88, places = 10, spots = {
+		{name = "Fire Devil", health = 200, experience = 110, manacost = 530, summon = true, convince = true, speed = 180, armor = 13, look = {type = 40, head = 0, body = 0, legs = 0, feet = 0}, total = 57, places = 9, spots = {
 				{x = 32568, y = 32086, z = 12, n = 27, area = "South-west of Kazordoon, floor -5"},
-				{x = 32871, y = 32274, z = 15, n = 23, area = "South-west of Venore, floor -8"},
 				{x = 32690, y = 32130, z = 10, n = 13, area = "South of Kazordoon, floor -3"},
-				{x = 32759, y = 32287, z = 14, n = 9, area = "South-west of Venore, floor -7"},
 				{x = 33258, y = 32837, z = 13, n = 7, area = "Ankrahmun, floor -6"},
 				{x = 33258, y = 32826, z = 13, n = 3, area = "Ankrahmun, floor -6"},
 				{x = 32265, y = 31923, z = 15, n = 3, area = "Isle of Solitude, floor -8"},
 				{x = 32186, y = 31862, z = 9, n = 1, area = "South-west of Carlin, floor -2"},
 				{x = 32592, y = 32062, z = 10, n = 1, area = "South-west of Kazordoon, floor -3"},
 				{x = 32411, y = 32232, z = 11, n = 1, area = "Thais, floor -4"},
+				{x = 32774, y = 32284, z = 11, n = 1, area = "South-west of Venore, floor -4"},
 			}, loot = {
 				{id = 3451, name = "Pitchfork", r = 4, max = 1},
 				{id = 3471, name = "Cleaver", r = 3, max = 1},
@@ -784,9 +782,8 @@ return {monsters = {
 				{id = 3432, name = "Ancient Shield", r = 1, max = 1},
 				{id = 3049, name = "Stealth Ring", r = 1, max = 1},
 			}},
-		{name = "Ghoul", health = 100, experience = 85, manacost = 450, summon = true, convince = true, speed = 144, armor = 8, look = {type = 18, head = 0, body = 0, legs = 0, feet = 0}, total = 886, places = 68, spots = {
+		{name = "Ghoul", health = 100, experience = 85, manacost = 450, summon = true, convince = true, speed = 144, armor = 8, look = {type = 18, head = 0, body = 0, legs = 0, feet = 0}, total = 813, places = 66, spots = {
 				{x = 33242, y = 32685, z = 12, n = 61, area = "North of Ankrahmun, floor -5"},
-				{x = 32868, y = 32285, z = 12, n = 60, area = "South-west of Venore, floor -5"},
 				{x = 32187, y = 31839, z = 9, n = 53, area = "West of Carlin, floor -2"},
 				{x = 32788, y = 31645, z = 14, n = 39, area = "Ab'Dendriel, floor -7"},
 				{x = 32994, y = 32399, z = 11, n = 36, area = "West of Darashia, floor -4"},
@@ -798,7 +795,8 @@ return {monsters = {
 				{x = 33355, y = 32746, z = 12, n = 23, area = "North-east of Ankrahmun, floor -5"},
 				{x = 33239, y = 32880, z = 13, n = 23, area = "Ankrahmun, floor -6"},
 				{x = 33320, y = 32564, z = 13, n = 22, area = "South-east of Darashia, floor -6"},
-				{x = 32781, y = 32344, z = 8, n = 20, area = "South-west of Venore, floor -1"},
+				{x = 32809, y = 31588, z = 6, n = 19, area = "North-east of Ab'Dendriel, floor +1"},
+				{x = 33303, y = 32560, z = 13, n = 19, area = "South-east of Darashia, floor -6"},
 			}, loot = {
 				{id = 3354, name = "Brass Helmet", r = 4, max = 1},
 				{id = 3031, name = "Gold Coin", r = 4, max = 30},
@@ -809,9 +807,7 @@ return {monsters = {
 				{id = 3114, name = "Skull", r = 2, max = 1},
 				{id = 3052, name = "Life Ring", r = 1, max = 1},
 			}},
-		{name = "Giant Spider", health = 1300, experience = 900, manacost = 0, summon = false, convince = false, speed = 240, armor = 30, look = {type = 38, head = 0, body = 0, legs = 0, feet = 0}, total = 71, places = 23, spots = {
-				{x = 32762, y = 32295, z = 14, n = 15, area = "South-west of Venore, floor -7"},
-				{x = 32854, y = 32337, z = 15, n = 14, area = "South of Venore, floor -8"},
+		{name = "Giant Spider", health = 1300, experience = 900, manacost = 0, summon = false, convince = false, speed = 240, armor = 30, look = {type = 38, head = 0, body = 0, legs = 0, feet = 0}, total = 43, places = 22, spots = {
 				{x = 32789, y = 32305, z = 7, n = 9, area = "South-west of Venore"},
 				{x = 32207, y = 31898, z = 14, n = 5, area = "South-west of Carlin, floor -7"},
 				{x = 32480, y = 31591, z = 10, n = 3, area = "North-east of Carlin, floor -3"},
@@ -824,6 +820,8 @@ return {monsters = {
 				{x = 32737, y = 32194, z = 5, n = 1, area = "South-west of Venore, floor +2"},
 				{x = 33032, y = 32356, z = 6, n = 1, area = "North-west of Darashia, floor +1"},
 				{x = 32770, y = 31977, z = 7, n = 1, area = "South-east of Kazordoon"},
+				{x = 32748, y = 32380, z = 7, n = 1, area = "South-west of Venore"},
+				{x = 32817, y = 32284, z = 8, n = 1, area = "South-west of Venore, floor -1"},
 			}, loot = {
 				{id = 3031, name = "Gold Coin", r = 4, max = 99},
 				{id = 3372, name = "Brass Legs", r = 3, max = 1},
@@ -1162,7 +1160,7 @@ return {monsters = {
 				{id = 3077, name = "Ankh", r = 1, max = 1},
 				{id = 3050, name = "Power Ring", r = 1, max = 1},
 			}},
-		{name = "Mummy", health = 240, experience = 150, manacost = 0, summon = false, convince = false, speed = 150, armor = 14, look = {type = 65, head = 0, body = 0, legs = 0, feet = 0}, total = 572, places = 37, spots = {
+		{name = "Mummy", health = 240, experience = 150, manacost = 0, summon = false, convince = false, speed = 150, armor = 14, look = {type = 65, head = 0, body = 0, legs = 0, feet = 0}, total = 560, places = 35, spots = {
 				{x = 33147, y = 32836, z = 10, n = 51, area = "Ankrahmun, floor -3"},
 				{x = 33364, y = 32698, z = 14, n = 43, area = "North-east of Ankrahmun, floor -7"},
 				{x = 33157, y = 32702, z = 13, n = 42, area = "North of Ankrahmun, floor -6"},
@@ -1561,7 +1559,7 @@ return {monsters = {
 				{id = 3033, name = "Small Amethyst", r = 1, max = 1},
 				{id = 3032, name = "Small Emerald", r = 1, max = 1},
 			}},
-		{name = "Scorpion", health = 45, experience = 45, manacost = 310, summon = true, convince = true, speed = 150, armor = 14, look = {type = 43, head = 0, body = 0, legs = 0, feet = 0}, total = 407, places = 67, spots = {
+		{name = "Scorpion", health = 45, experience = 45, manacost = 310, summon = true, convince = true, speed = 150, armor = 14, look = {type = 43, head = 0, body = 0, legs = 0, feet = 0}, total = 395, places = 65, spots = {
 				{x = 32226, y = 31915, z = 11, n = 46, area = "West of Isle of Solitude, floor -4"},
 				{x = 33048, y = 32442, z = 6, n = 30, area = "West of Darashia, floor +1"},
 				{x = 33075, y = 32451, z = 4, n = 18, area = "West of Darashia, floor +3"},
@@ -1613,7 +1611,7 @@ return {monsters = {
 				{id = 3367, name = "Viking Helmet", r = 3, max = 1},
 				{id = 3264, name = "Sword", r = 2, max = 1},
 			}},
-		{name = "Slime", health = 150, experience = 55, manacost = 0, summon = false, convince = false, speed = 120, armor = 3, look = {type = 19, head = 0, body = 0, legs = 0, feet = 0}, total = 258, places = 57, spots = {
+		{name = "Slime", health = 150, experience = 55, manacost = 0, summon = false, convince = false, speed = 120, armor = 3, look = {type = 19, head = 0, body = 0, legs = 0, feet = 0}, total = 252, places = 56, spots = {
 				{x = 33372, y = 32779, z = 13, n = 47, area = "North-east of Ankrahmun, floor -6"},
 				{x = 33342, y = 32704, z = 14, n = 34, area = "North-east of Ankrahmun, floor -7"},
 				{x = 32462, y = 31887, z = 14, n = 14, area = "South-east of Carlin, floor -7"},
@@ -1623,11 +1621,11 @@ return {monsters = {
 				{x = 33262, y = 32755, z = 13, n = 7, area = "North-east of Ankrahmun, floor -6"},
 				{x = 32982, y = 31732, z = 9, n = 6, area = "West of Edron, floor -2"},
 				{x = 32643, y = 32086, z = 9, n = 6, area = "South of Kazordoon, floor -2"},
-				{x = 32807, y = 32326, z = 14, n = 6, area = "South-west of Venore, floor -7"},
 				{x = 33272, y = 32585, z = 14, n = 6, area = "South-east of Darashia, floor -7"},
 				{x = 32436, y = 31891, z = 13, n = 6, area = "South-east of Carlin, floor -6"},
 				{x = 33101, y = 32109, z = 10, n = 5, area = "East of Venore, floor -3"},
 				{x = 33211, y = 32568, z = 14, n = 5, area = "South of Darashia, floor -7"},
+				{x = 31960, y = 31676, z = 9, n = 4, area = "West of Carlin, floor -2"},
 			}, loot = {}},
 		{name = "Snake", health = 15, experience = 10, manacost = 205, summon = true, convince = true, speed = 120, armor = 0, look = {type = 28, head = 0, body = 0, legs = 0, feet = 0}, total = 563, places = 76, spots = {
 				{x = 32004, y = 32188, z = 7, n = 41, area = "West of Rookgaard"},
@@ -1906,8 +1904,7 @@ return {monsters = {
 			}, loot = {
 				{id = 3577, name = "Meat", r = 4, max = 2},
 			}},
-		{name = "Witch", health = 300, experience = 120, manacost = 0, summon = false, convince = false, speed = 204, armor = 8, look = {type = 54, head = 0, body = 0, legs = 0, feet = 0}, total = 29, places = 12, spots = {
-				{x = 32780, y = 32232, z = 15, n = 10, area = "South-west of Venore, floor -8"},
+		{name = "Witch", health = 300, experience = 120, manacost = 0, summon = false, convince = false, speed = 204, armor = 8, look = {type = 54, head = 0, body = 0, legs = 0, feet = 0}, total = 19, places = 11, spots = {
 				{x = 32790, y = 31974, z = 7, n = 5, area = "East of Kazordoon"},
 				{x = 32751, y = 31951, z = 9, n = 3, area = "East of Kazordoon, floor -2"},
 				{x = 32846, y = 31919, z = 6, n = 2, area = "North-west of Venore, floor +1"},

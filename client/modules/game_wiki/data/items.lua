@@ -409,11 +409,6 @@ return {
 			{"sells", "Topsy", "Thais", 10, 1},
 			{"sells", "Xodet", "Thais", 10, 1},
 		}},
-	{id = 3423, name = "Blessed Shield", cat = "Shields", desc = "The shield grants divine protection", lines = {
-			{"Defense", "40"},
-			{"Weight", "68.00 oz"},
-			{"Quest", "Reward"},
-		}, drops = {}, npc = {}},
 	{id = 2869, name = "Blue Backpack", cat = "Containers", lines = {
 			{"Type", "Container"},
 			{"Slots", "20"},
@@ -2490,13 +2485,6 @@ return {
 			{"Green Djinn", 3},
 			{"Vampire", 3},
 		}, npc = {}},
-	{id = 3303, name = "Great Axe", cat = "Weapons", desc = "A masterpiece of a dwarven smith", lines = {
-			{"Type", "Axe, two-handed"},
-			{"Attack", "52"},
-			{"Defense", "22"},
-			{"Weight", "90.00 oz"},
-			{"Quest", "Reward"},
-		}, drops = {}, npc = {}},
 	{id = 3191, name = "Great Fireball Rune", cat = "Runes", lines = {
 			{"Charges", "2"},
 			{"Magic level", "4"},
@@ -3306,13 +3294,6 @@ return {
 			{"sells", "Haroun", "Darashia", 120, 1},
 			{"buys", "Haroun", "Darashia", 35, 1},
 		}},
-	{id = 3278, name = "Magic Longsword", cat = "Weapons", desc = "It's the magic Cyclopmania Sword", lines = {
-			{"Type", "Sword, two-handed"},
-			{"Attack", "55"},
-			{"Defense", "40"},
-			{"Weight", "43.00 oz"},
-			{"Quest", "Reward"},
-		}, drops = {}, npc = {}},
 	{id = 3366, name = "Magic Plate Armor", cat = "Armor", desc = "An enchanted gem glows on the plate armor +2% protection physical", lines = {
 			{"Type", "Armor"},
 			{"Armor", "17"},
@@ -5141,12 +5122,6 @@ return {
 				{type = 110, head = 0, body = 0, legs = 0, feet = 0},
 			},
 		}, npc = {}},
-	{id = 3549, name = "Soft Boots", cat = "Armor", lines = {
-			{"Type", "Boots"},
-			{"Effect", "Faster regeneration"},
-			{"Weight", "8.00 oz"},
-			{"Quest", "Reward"},
-		}, drops = {}, npc = {}},
 	{id = 3375, name = "Soldier Helmet", cat = "Armor", lines = {
 			{"Type", "Helmet"},
 			{"Armor", "5"},
@@ -5639,7 +5614,6 @@ return {
 			{"Attack", "49"},
 			{"Defense", "35"},
 			{"Weight", "125.00 oz"},
-			{"Quest", "Reward"},
 		}, drops = {
 			{
 				"Orshabaal",
