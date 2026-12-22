@@ -487,16 +487,6 @@
 		<vocation name="Elder Druid" />
 	</conjure>
 	
-	<conjure name="Blank Rune" words="adori blank" lvl="1" mana="50" soul="0" prem="1" conjureId="3147" blocking="false" conjureCount="1" needlearn="0" function="conjureRune">
-		<vocation name="Sorcerer" />
-		<vocation name="Knight" />
-		<vocation name="Druid" />
-		<vocation name="Paladin" />
-		<vocation name="Master Sorcerer" />
-		<vocation name="Elder Druid" />
-		<vocation name="Royal Paladin" />
-	</conjure>
-
 	<!-- House Spells -->
 	<instant name="House Spell" words="aleta sio" maglvl="0" selftarget="1" aggressive="0" function="editHouseGuest" />
 
