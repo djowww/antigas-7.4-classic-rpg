@@ -395,10 +395,6 @@ function openMonster(index)
 	end
 end
 
-function openMonsterByName(name)
-	if monsterByName[name] then openMonster(monsterByName[name]) end
-end
-
 -- Itempedia -------------------------------------------------------------
 
 local itemRows = {}
@@ -490,10 +486,6 @@ function openItem(index)
 	setTab('itempedia')
 	refreshItemList(true)
 	showItem(index)
-end
-
-function openItemByName(name)
-	if itemByName[name] then openItem(itemByName[name]) end
 end
 
 -- Hunting Guide ---------------------------------------------------------

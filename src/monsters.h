@@ -23,7 +23,6 @@
 #include "creature.h"
 
 #define MAX_LOOTCHANCE 1000
-#define MAX_STATICWALK 100
 
 struct LootBlock {
 	uint16_t id;
@@ -154,7 +153,6 @@ class MonsterType
 		bool isConvinceable = false;
 		bool isAttackable = true;
 		bool isHostile = true;
-		bool hiddenHealth = false;
 	};
 
 	public:

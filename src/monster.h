@@ -193,7 +193,6 @@ class Monster final : public Creature
 		int64_t nextDanceStepRound = 0;
 
 		uint32_t attackTicks = 0;
-		uint32_t targetTicks = 0;
 		uint32_t targetChangeTicks = 0;
 		int32_t legacyMeleeAttack = 0;
 		int32_t legacyMeleeSkill = 0;

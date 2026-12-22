@@ -1225,7 +1225,6 @@ class LuaEnvironment : public LuaScriptInterface
 		LuaEnvironment& operator=(const LuaEnvironment&) = delete;
 
 		bool initState();
-		bool reInitState();
 		bool closeState();
 
 		LuaScriptInterface* getTestInterface();

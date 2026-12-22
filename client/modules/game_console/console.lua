@@ -74,14 +74,12 @@ communicationWindow = nil
 ownPrivateName = nil
 messageHistory = {}
 currentMessageIndex = 0
-ignoreNpcMessages = false
 defaultTab = nil
 serverTab = nil
 violationsChannelId = nil
 violationWindow = nil
 violationReportTab = nil
 ignoredChannels = {}
-filters = {}
 
 floatingMode = false
 
@@ -877,25 +875,11 @@ function sendCurrentMessage()
   sendMessage(message)
 end
 
-function addFilter(filter)
-  table.insert(filters, filter)
-end
-
-function removeFilter(filter)
-  table.removevalue(filters, filter)
-end
-
 function sendMessage(message, tab)
   local tab = tab or getCurrentTab()
   if not tab then return end
   -- Loot is a personal server feed; never redirect typed text to public chat.
   if tab.channelId == 10 then return end
-
-  for k,func in pairs(filters) do
-    if func(message) then
-      return true
-    end
-  end
 
   -- when talking on server log, the message goes to default channel
   local name = tab:getText()
@@ -1038,10 +1022,6 @@ function getOwnPrivateTab()
   return getTab(ownPrivateName)
 end
 
-function setIgnoreNpcMessages(ignore)
-  ignoreNpcMessages = ignore
-end
-
 function navigateMessageHistory(step)
   if not isChatEnabled() then
     return
@@ -1081,8 +1061,6 @@ function onTalk(name, level, mode, message, channelId, creaturePos)
   end
 
   local isNpcMode = (mode == MessageModes.NpcFromStartBlock or mode == MessageModes.NpcFrom)
-
-  if ignoreNpcMessages and isNpcMode then return end
 
   speaktype = SpeakTypes[mode]
 
@@ -1372,10 +1350,6 @@ end
 function addWhitelistedPlayer(name)
   if isWhitelisted(name) then return end
   table.insert(communicationSettings.whitelistedPlayers, name)
-end
-
-function removeWhitelistedPlayer(name)
-  table.removevalue(communicationSettings.whitelistedPlayers, name)
 end
 
 function isIgnoringPrivate()

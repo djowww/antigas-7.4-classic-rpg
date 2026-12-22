@@ -11242,13 +11242,6 @@ bool LuaEnvironment::initState()
 	return true;
 }
 
-bool LuaEnvironment::reInitState()
-{
-	// TODO: get children, reload children
-	closeState();
-	return initState();
-}
-
 bool LuaEnvironment::closeState()
 {
 	if (!luaState) {

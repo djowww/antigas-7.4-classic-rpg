@@ -30,7 +30,6 @@ clearObjectButton = nil
 useOnSelf = nil
 useOnTarget = nil
 useWith = nil
-defaultComboKeys = nil
 perCharacter = true
 mouseGrabberWidget = nil
 useRadioGroup = nil
@@ -307,22 +306,12 @@ function onConfigChange()
 end
 
 function loadDefautComboKeys()
-  if not defaultComboKeys then
-    for i=1,12 do
-      addKeyCombo('F' .. i)
-    end
-    for i=1,4 do
-      addKeyCombo('Shift+F' .. i)
-    end
-  else
-    for keyCombo, keySettings in pairs(defaultComboKeys) do
-      addKeyCombo(keyCombo, keySettings)
-    end
+  for i=1,12 do
+    addKeyCombo('F' .. i)
   end
-end
-
-function setDefaultComboKeys(combo)
-  defaultComboKeys = combo
+  for i=1,4 do
+    addKeyCombo('Shift+F' .. i)
+  end
 end
 
 function onChooseItemMouseRelease(self, mousePosition, mouseButton)
@@ -598,7 +587,7 @@ function updateHotkeyLabel(hotkeyLabel)
     end
     hotkeyLabel:setText(text)
     if hotkeyLabel.autoSend then
-      hotkeyLabel:setColor(HotkeyColors.autoSend)
+      hotkeyLabel:setColor(HotkeyColors.textAutoSend)
     else
       hotkeyLabel:setColor(HotkeyColors.text)
     end
@@ -692,8 +681,11 @@ function removeHotkey()
   configValueChanged = true
   g_keyboard.unbindKeyPress(currentHotkeyLabel.keyCombo, boundCombosCallback[currentHotkeyLabel.keyCombo], gameRootPanel)
   boundCombosCallback[currentHotkeyLabel.keyCombo] = nil
-  currentHotkeyLabel:destroy()
+  -- The list focuses another key while this one is destroyed; keep that choice.
+  local removed = currentHotkeyLabel
   currentHotkeyLabel = nil
+  removed:destroy()
+  updateHotkeyForm(true)
 end
 
 function updateHotkeyAction()
