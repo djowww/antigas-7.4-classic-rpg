@@ -6,6 +6,7 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ### 2026-12-22
 
+- **New task board (client v159):** each hunting task shows the place of the map where the monster lives, the task in progress opens wide with the kills and a progress bar, and the Bounty Hunter tab lines up the wanted players with their outfits. Tasks, rewards and bounties stay the same.
 - **Respawn times of 7.7:** monsters come back with the times and the clock of the original 7.7 server: it starts when a monster dies, takes half to all of the time of that place (10 minutes for most) and brings back one monster of each kind at a time. Until now almost everything came back in about 90 seconds. More players online and the hunting night still make it faster.
 - **Raids:** raid monsters that nobody kills leave when the time of the raid ends. Until now they stayed on the map until the next restart.
 - **No more `adori blank`:** the spell that made blank runes did not exist in 7.4 and is gone. Blank runes are bought for 10 gold in the magic shops, as before.

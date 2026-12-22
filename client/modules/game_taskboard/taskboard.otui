@@ -6,13 +6,6 @@ TaskBoardTab < Button
     image-clip: 0 46 22 23
     color: #FFFFFF
 
-TaskPosterText < Label
-  font: verdana-11px-rounded
-  color: #FFFFFF
-  background-color: #2a1a0cc8
-  text-align: center
-  phantom: true
-
 TaskTracker < Label
   font: verdana-11px-rounded
   color: #FFFFFF
@@ -25,143 +18,230 @@ TaskTracker < Label
   phantom: true
   visible: false
 
-TaskPoster < UIWidget
-  size: 176 196
-  image-source: /images/taskboard/poster
-  image-smooth: false
+TaskText < Label
+  font: verdana-11px-rounded
+  color: #E4E0D2
+  height: 14
+  phantom: true
 
-  TaskPosterText
-    id: header
+TaskKills < Label
+  font: taskboard-3x
+  color: #FFFFFF
+  text-auto-resize: true
+  phantom: true
+
+TaskCoins < UIItem
+  size: 32 32
+  virtual: true
+  phantom: true
+
+// A hunting task: the place of the map where the monster lives, over a plate with the numbers.
+TaskScene < UIWidget
+  size: 202 270
+  background-color: #141415
+  border: 1 #0A0A0A
+
+  UIWidget
+    id: picture
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    margin-top: 11
-    margin-right: 3
-    height: 14
-    text: WANTED
+    height: 176
+    background-color: #2A2A2C
+    image-smooth: false
+    phantom: true
 
   UICreature
     id: creature
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-top: 32
+    anchors.centerIn: picture
     size: 64 64
+    old-scaling: true
     phantom: true
-
-  TaskPosterText
-    id: name
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 101
-    margin-right: 3
-    height: 14
-
-  UIItem
-    id: coin
-    anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 119
-    margin-left: 16
-    size: 20 20
-    virtual: true
-    phantom: true
-
-  TaskPosterText
-    id: gold
-    anchors.verticalCenter: coin.verticalCenter
-    anchors.left: coin.right
-    margin-left: 1
-    text-auto-resize: true
-    text-align: left
-
-  TaskPosterText
-    id: xp
-    anchors.verticalCenter: coin.verticalCenter
-    anchors.right: parent.right
-    margin-right: 19
-    text-auto-resize: true
-    text-align: right
-
-  UIProgressBar
-    id: bar
-    anchors.top: parent.top
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin: 144 17 0 14
-    height: 14
-    background-color: #8A2A1C
-    border: 1 #1c1d1b
-    background-border: 1
-    color: #FFFFFF
-    font: verdana-11px-rounded
-    text-align: center
     visible: false
+
+  UIWidget
+    id: shade
+    anchors.fill: picture
+    image-source: /images/taskboard/shade
+    phantom: true
+
+  UIWidget
+    id: line
+    anchors.top: picture.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 1
+    background-color: #060606
+    phantom: true
+
+// Task that can be taken, or the one in progress (wider).
+TaskOffer < TaskScene
+  TaskKills
+    id: kills
+    anchors.top: line.bottom
+    anchors.left: parent.left
+    margin-top: 5
+    margin-left: 10
+
+  TaskText
+    id: total
+    anchors.bottom: kills.bottom
+    anchors.left: kills.right
+    margin-bottom: 11
+    margin-left: 8
+    text-auto-resize: true
+    color: #B4B1A8
+
+  TaskText
+    id: name
+    anchors.top: line.bottom
+    anchors.right: parent.right
+    margin-top: 8
+    margin-right: 9
+    text-auto-resize: true
+
+  TaskText
+    id: xp
+    anchors.top: name.bottom
+    anchors.right: name.right
+    margin-top: 2
+    text-auto-resize: true
+    color: #B4B1A8
+
+  UIWidget
+    id: bar
+    anchors.top: line.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 48 10 0 10
+    height: 8
+    background-color: #3A3A3A
+    phantom: true
+    visible: false
+
+    UIWidget
+      id: fill
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 1 8
+      background-color: #A3352A
+      phantom: true
+
+  TaskCoins
+    id: coin
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    margin-bottom: 4
+    margin-left: 7
+
+  TaskText
+    id: gold
+    anchors.bottom: parent.bottom
+    anchors.left: coin.right
+    margin-bottom: 12
+    margin-left: 3
+    text-auto-resize: true
+    color: #E2C476
 
   Button
     id: action
     anchors.bottom: parent.bottom
-    anchors.horizontalCenter: parent.horizontalCenter
-    margin-bottom: 8
-    margin-right: 2
+    anchors.right: parent.right
+    margin-bottom: 9
+    margin-right: 9
     size: 86 20
     text: Take
 
-WantedCard < UIWidget
-  size: 180 62
-  image-source: /images/taskboard/card
-  image-smooth: false
+// The other two tasks while one is in progress.
+TaskIdle < TaskScene
+  width: 104
+
+  TaskText
+    id: kills
+    anchors.top: line.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 7
+    height: 30
+    font: taskboard-2x
+    text-align: center
+    color: #8F8D86
+
+  TaskText
+    id: name
+    anchors.top: kills.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    text-align: center
+    color: #8F8D86
+
+WantedPlayer < UIWidget
+  size: 103 270
 
   UICreature
     id: creature
     anchors.top: parent.top
-    anchors.left: parent.left
-    margin-top: 2
-    margin-left: 4
-    size: 52 52
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 70
+    size: 64 64
+    old-scaling: true
     phantom: true
 
-  TaskPosterText
+  TaskText
     id: name
     anchors.top: parent.top
-    anchors.left: creature.right
+    anchors.left: parent.left
     anchors.right: parent.right
-    margin: 6 6 0 4
-    height: 14
-    text-align: left
+    margin-top: 184
+    text-align: center
 
-  TaskPosterText
+  TaskText
     id: level
     anchors.top: name.bottom
-    anchors.left: name.left
-    anchors.right: name.right
-    height: 14
-    text-align: left
-    color: #E8D8B0
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    text-align: center
+    color: #B4B1A8
 
-  UIItem
+  TaskCoins
     id: coin
     anchors.top: level.bottom
-    anchors.left: name.left
-    margin-top: -3
-    margin-left: -3
-    size: 20 20
-    virtual: true
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: -2
+
+  TaskText
+    id: gold
+    anchors.top: coin.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 1
+    text-align: center
+    color: #E2C476
+
+  UIWidget
+    id: divider
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin-top: 177
+    size: 1 92
+    background-color: #343434
     phantom: true
 
-  TaskPosterText
-    id: gold
-    anchors.verticalCenter: coin.verticalCenter
-    anchors.left: coin.right
-    margin-left: 1
-    text-auto-resize: true
-    text-align: left
-    color: #FF9A80
+TaskSeal < UIWidget
+  size: 20 20
+  image-source: /images/taskboard/seals
+  image-clip: 0 0 20 20
+  image-smooth: false
+
+  $on:
+    image-clip: 20 0 20 20
 
 MainWindow
   id: taskBoardWindow
   text: Task board
-  size: 592 318
+  size: 652 376
   @onEscape: modules.game_taskboard.hide()
 
   TaskBoardTab
@@ -191,9 +271,7 @@ MainWindow
     anchors.top: tasksTab.bottom
     anchors.left: parent.left
     margin-top: 6
-    size: 560 212
-    image-source: /images/taskboard/board
-    image-smooth: false
+    size: 620 270
 
     UIWidget
       id: tasks
@@ -202,55 +280,70 @@ MainWindow
     UIWidget
       id: wanted
       anchors.fill: parent
+      background-color: #141415
+      border: 1 #0A0A0A
       visible: false
 
-    Label
-      id: empty
-      anchors.centerIn: parent
-      font: verdana-11px-rounded
-      color: #F2ECD8
-      text-auto-resize: true
-      text-align: center
-      phantom: true
+      UIWidget
+        id: lineup
+        anchors.top: parent.top
+        anchors.left: parent.left
+        size: 620 176
+        image-source: /images/taskboard/lineup
+        phantom: true
 
-  Label
-    id: status
+      UIWidget
+        id: list
+        anchors.fill: parent
+
+    UIWidget
+      id: empty
+      anchors.fill: parent
+      background-color: #141415
+      border: 1 #0A0A0A
+      visible: false
+
+      TaskKills
+        id: title
+        anchors.centerIn: parent
+        margin-bottom: 14
+
+      TaskText
+        id: text
+        anchors.top: title.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        text-align: center
+        color: #B4B1A8
+
+  UIWidget
+    id: footer
     anchors.top: board.bottom
     anchors.left: parent.left
-    margin-top: 12
-    text-auto-resize: true
-    color: #DDD8C6
+    anchors.right: parent.right
+    margin-top: 8
+    height: 26
 
-  UIWidget
+  TaskSeal
     id: pip1
-    anchors.verticalCenter: status.verticalCenter
-    anchors.left: status.right
-    margin-left: 8
-    size: 16 10
-    border: 1 #1c1d1b
-    background-color: #0D0D0D
+    anchors.verticalCenter: footer.verticalCenter
+    anchors.left: parent.left
 
-  UIWidget
+  TaskSeal
     id: pip2
-    anchors.verticalCenter: status.verticalCenter
+    anchors.verticalCenter: footer.verticalCenter
     anchors.left: pip1.right
-    margin-left: 4
-    size: 16 10
-    border: 1 #1c1d1b
-    background-color: #0D0D0D
+    margin-left: 3
 
-  UIWidget
+  TaskSeal
     id: pip3
-    anchors.verticalCenter: status.verticalCenter
+    anchors.verticalCenter: footer.verticalCenter
     anchors.left: pip2.right
-    margin-left: 4
-    size: 16 10
-    border: 1 #1c1d1b
-    background-color: #0D0D0D
+    margin-left: 3
 
   UIItem
     id: chest
-    anchors.verticalCenter: status.verticalCenter
+    anchors.verticalCenter: footer.verticalCenter
     anchors.left: pip3.right
     margin-left: 4
     size: 32 32
@@ -258,16 +351,49 @@ MainWindow
 
   Label
     id: timer
-    anchors.verticalCenter: status.verticalCenter
+    anchors.verticalCenter: footer.verticalCenter
     anchors.left: chest.right
-    margin-left: 14
+    margin-left: 10
+    text-auto-resize: true
+    color: #DDD8C6
+
+  Label
+    id: status
+    anchors.verticalCenter: footer.verticalCenter
+    anchors.left: parent.left
     text-auto-resize: true
     color: #DDD8C6
 
   Button
     id: closeButton
-    anchors.verticalCenter: status.verticalCenter
+    anchors.verticalCenter: footer.verticalCenter
     anchors.right: parent.right
     size: 70 22
     text: Close
     @onClick: modules.game_taskboard.hide()
+
+  Button
+    id: nextButton
+    anchors.verticalCenter: footer.verticalCenter
+    anchors.right: closeButton.left
+    margin-right: 10
+    size: 22 22
+    text: >
+    @onClick: modules.game_taskboard.turnPage(1)
+
+  Label
+    id: page
+    anchors.verticalCenter: footer.verticalCenter
+    anchors.right: nextButton.left
+    margin-right: 6
+    text-auto-resize: true
+    color: #DDD8C6
+
+  Button
+    id: previousButton
+    anchors.verticalCenter: footer.verticalCenter
+    anchors.right: page.left
+    margin-right: 6
+    size: 22 22
+    text: <
+    @onClick: modules.game_taskboard.turnPage(-1)
