@@ -1,0 +1,180 @@
+Panel
+  Label
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: parent.top
+    text-wrap: false
+    @onSetup: |
+      self:setText(tr("GPU: ") .. g_graphics.getRenderer())      
+
+  Label
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    text-wrap: false
+    @onSetup: |
+      self:setText(tr("Version: ") .. g_graphics.getVersion())
+
+  OptionCheckBox
+    id: vsync
+    !text: tr('Enable vertical synchronization')
+    !tooltip: tr('Matches the FPS to your monitor, without tearing.\nTurn it off to reach a higher FPS limit.')
+    @onSetup: |
+      if g_window.getPlatformType() == 'WIN32-EGL' then
+        self:setEnabled(false)
+        self:setText(tr('Enable vertical synchronization') .. " " .. tr('(OpenGL only)'))
+      end
+
+  OptionsBroder
+    anchors.top: vsync.top
+    anchors.left: vsync.left
+    anchors.right: vsync.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: dontStretchShrink
+    !text: tr("Don't stretch/shrink Game Window")
+
+  OptionsBroder
+    anchors.top: dontStretchShrink.top
+    anchors.left: dontStretchShrink.left
+    anchors.right: dontStretchShrink.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: enableLights
+    !text: tr('Enable lights')
+
+  OptionsBroder
+    anchors.top: enableLights.top
+    anchors.left: enableLights.left
+    anchors.right: enableLights.right
+    margin-top: -5
+    margin-left: -7
+
+  OptionCheckBox
+    id: fullscreen
+    !text: tr('Fullscreen')
+    tooltip: Ctrl+Shift+F
+
+  OptionsBroder
+    anchors.top: fullscreen.top
+    anchors.left: fullscreen.left
+    anchors.right: fullscreen.right
+    margin-top: -5
+    margin-left: -7
+
+  HorizontalSeparator
+    id: separator
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin: 5 5 5 5
+
+  Label
+    margin-top: 12
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    id: optimizationLevelLabel
+    !text: tr("Optimization level")
+    
+  ComboBox
+    id: optimizationLevel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 3
+    margin-right: 2
+    margin-left: 2
+    @onOptionChange: modules.client_options.setOption(self:getId(), self.currentIndex)
+    @onSetup: |
+      self:addOption("Automatic")
+      self:addOption("None")
+      self:addOption("Low")
+      self:addOption("Medium")
+      self:addOption("High")
+      self:addOption("Maximum")
+      
+  Label
+    id: frameRateLimitLabel
+    !text: tr('FPS limit')
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 12
+
+  ComboBox
+    id: frameRateLimit
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 3
+    margin-right: 2
+    margin-left: 2
+    !tooltip: tr('Pick the refresh rate of your monitor, or a lower value to save CPU and battery.')
+
+  Label
+    id: ambientLightLabel
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 6
+    @onSetup: |
+      local value = modules.client_options.getOption('ambientLight')
+      self:setText(tr('Ambient light: %s%%', value))
+
+  OptionScrollbar
+    id: ambientLight
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: prev.bottom
+    margin-top: 3
+    minimum: 0
+    maximum: 100
+
+  Label
+    margin-top: 5
+    width: 90
+    anchors.left: parent.left
+    anchors.top: frameRateLimit.bottom
+    id: leftPanelsLabel
+    !text: tr("Left panels")
+
+  Label
+    width: 90
+    anchors.left: prev.right
+    anchors.top: prev.top
+    id: rightPanelsLabel
+    !text: tr("Right panels")
+
+  ComboBox
+    id: leftPanels
+    anchors.left: leftPanelsLabel.left
+    anchors.right: leftPanelsLabel.right
+    anchors.top: leftPanelsLabel.bottom
+    margin-top: 3
+    margin-right: 20
+    @onOptionChange: modules.client_options.setOption(self:getId(), self.currentIndex)
+    @onSetup: |
+      self:addOption("0")
+      self:addOption("1")
+      self:addOption("2")
+      self:addOption("3")
+      self:addOption("4")
+
+  ComboBox
+    id: rightPanels
+    anchors.left: rightPanelsLabel.left
+    anchors.right: rightPanelsLabel.right
+    anchors.top: rightPanelsLabel.bottom
+    margin-top: 3
+    margin-right: 20
+    @onOptionChange: modules.client_options.setOption(self:getId(), self.currentIndex)
+    @onSetup: |
+      self:addOption("1")
+      self:addOption("2")
+      self:addOption("3")
+      self:addOption("4")
