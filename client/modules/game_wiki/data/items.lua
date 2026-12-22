@@ -109,7 +109,6 @@ return {
 			{"Defense", "6"},
 			{"Weight", "40.00 oz"},
 		}, drops = {
-			{"Bandit", 4},
 			{"Wild Warrior", 4},
 			{"Dwarf", 3},
 			{"Orc", 3},
@@ -675,7 +674,6 @@ return {
 			{"Weight", "80.00 oz"},
 		}, drops = {
 			{"Hunter", 3},
-			{"Bandit", 2},
 			{"Minotaur Archer", 2},
 			{"Minotaur Guard", 2},
 			{"Minotaur Mage", 2},
@@ -748,7 +746,6 @@ return {
 			{"Defense", "16"},
 			{"Weight", "60.00 oz"},
 		}, drops = {
-			{"Bandit", 3},
 			{"Elf", 3},
 			{"Skeleton", 3},
 			{"Stalker", 3},
@@ -1015,7 +1012,6 @@ return {
 			{"Armor", "2"},
 			{"Weight", "42.00 oz"},
 		}, drops = {
-			{"Bandit", 3},
 			{"Minotaur", 3},
 			{"Orc Berserker", 3},
 			{"Orc Shaman", 3},
@@ -1231,7 +1227,6 @@ return {
 		}, drops = {
 			{"Ghost", 3},
 			{"Minotaur Mage", 2},
-			{"Smuggler", 2},
 		}, npc = {}},
 	{id = 3177, name = "Convince Creature Rune", cat = "Runes", lines = {
 			{"Charges", "1"},
@@ -1869,8 +1864,6 @@ return {
 	{id = 3606, name = "Egg", cat = "Food", lines = {
 			{"Nutrition", "6"},
 			{"Weight", "0.30 oz"},
-		}, drops = {
-			{"Chicken", 2},
 		}, npc = {
 			{"sells", "Bonifacius", "Edron", 2, 1},
 			{"sells", "Imalas", "Carlin", 2, 1},
@@ -2157,7 +2150,6 @@ return {
 		}, drops = {
 			{"Amazon", 4},
 			{"Ancient Scarab", 4},
-			{"Bandit", 4},
 			{"Banshee", 4},
 			{"Behemoth", 4},
 			{"Beholder", 4},
@@ -2207,7 +2199,6 @@ return {
 			{"Rotworm", 4},
 			{"Scarab", 4},
 			{"Skeleton", 4},
-			{"Smuggler", 4},
 			{"Spider", 4},
 			{"Swamp Troll", 4},
 			{"Troll", 4},
@@ -2479,7 +2470,6 @@ return {
 			{"Rotworm", 4},
 			{"War Wolf", 4},
 			{"Orc Berserker", 3},
-			{"Smuggler", 3},
 		}, npc = {
 			{"sells", "Anerui", "Ab'Dendriel", 6, 1},
 			{"sells", "Lector", "Carlin", 6, 1},
@@ -2691,7 +2681,6 @@ return {
 		}, drops = {
 			{"Crypt Shambler", 2},
 			{"Demon Skeleton", 2},
-			{"Bandit", 1},
 			{"Wild Warrior", 1},
 		}, npc = {
 			{"sells", "Kroox", "Kazordoon", 390, 1},
@@ -2737,7 +2726,6 @@ return {
 		}, drops = {
 			{"Ghoul", 3},
 			{"Minotaur Mage", 3},
-			{"Smuggler", 3},
 		}, npc = {
 			{"sells", "Chephan", "Venore", 10, 1},
 		}},
@@ -2871,7 +2859,6 @@ return {
 			{"Hunter", 3},
 			{"Minotaur Archer", 3},
 			{"Minotaur Mage", 3},
-			{"Smuggler", 3},
 			{"Troll", 3},
 		}, npc = {
 			{"sells", "Aldo", "Venore", 12, 1},
@@ -2902,14 +2889,12 @@ return {
 			{"Armor", "1"},
 			{"Weight", "18.00 oz"},
 		}, drops = {
-			{"Bandit", 3},
 			{"Dwarf", 3},
 			{"Hunter", 3},
 			{"Minotaur", 3},
 			{"Minotaur Archer", 3},
 			{"Minotaur Guard", 3},
 			{"Minotaur Mage", 3},
-			{"Smuggler", 3},
 			{"Stalker", 3},
 			{"Vampire", 3},
 			{"Wild Warrior", 3},
@@ -3042,7 +3027,6 @@ return {
 		}, drops = {
 			{"Dragon", 4},
 			{"Skeleton", 4},
-			{"Bandit", 3},
 			{"Minotaur", 3},
 			{"Wild Warrior", 3},
 			{"Rotworm", 2},
@@ -3189,13 +3173,11 @@ return {
 			{"Rotworm", 4},
 			{"Scarab", 4},
 			{"Sheep", 4},
-			{"Smuggler", 4},
 			{"Valkyrie", 4},
 			{"War Wolf", 4},
 			{"Wild Warrior", 4},
 			{"Winter Wolf", 4},
 			{"Wolf", 4},
-			{"Bandit", 3},
 			{"Hero", 3},
 			{"Minotaur", 3},
 			{"Minotaur Archer", 3},
@@ -3203,7 +3185,6 @@ return {
 			{"Orc Leader", 3},
 			{"Orc Warrior", 3},
 			{"Troll", 3},
-			{"Chicken", 2},
 		}, npc = {
 			{"sells", "Lector", "Carlin", 3, 1},
 			{"sells", "Anerui", "Ab'Dendriel", 4, 1},
@@ -4367,7 +4348,6 @@ return {
 			{"Goblin", 3},
 			{"Mummy", 3},
 			{"Necromancer", 3},
-			{"Smuggler", 3},
 		}, npc = {
 			{"sells", "Dixi", "Rookgaard", 30, 1},
 			{"sells", "Norma", "Rookgaard", 30, 1},
@@ -5119,7 +5099,6 @@ return {
 			{"Weight", "35.00 oz"},
 		}, drops = {
 			{"Minotaur", 3},
-			{"Smuggler", 3},
 			{"Rotworm", 2},
 			{"Skeleton", 2},
 		}, npc = {
@@ -5274,7 +5253,6 @@ return {
 			{"Ghoul", 4},
 			{"Minotaur Mage", 4},
 			{"Skeleton", 4},
-			{"Smuggler", 4},
 			{"Amazon", 3},
 			{"Fire Devil", 3},
 			{"Hunter", 3},
@@ -5479,7 +5457,6 @@ return {
 			{"Weight", "85.00 oz"},
 		}, drops = {
 			{"Hero", 2},
-			{"Bandit", 1},
 			{"Wild Warrior", 1},
 		}, npc = {
 			{"buys", "Habdel", "Darashia", 470, 1},

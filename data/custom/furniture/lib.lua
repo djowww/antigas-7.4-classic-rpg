@@ -548,21 +548,6 @@ function F.onExtendedOpcode(player, opcode, buffer)
 	end
 end
 
--- data/world/map.otbm still has two backpacks of an old version in Thais whose ids
--- (5110, 5111) are the mailbox kit and the blackboard kit now: without this, every
--- restart would leave two free kits on the street.
-F.mapLeftovers = {{32380, 32198, 7, 5110}, {32380, 32199, 7, 5111}}
-
-function F.onStartup()
-	for _, entry in ipairs(F.mapLeftovers) do
-		local tile = Tile(Position(entry[1], entry[2], entry[3]))
-		local item = tile and not tile:getHouse() and tile:getItemById(entry[4])
-		if item then
-			item:remove()
-		end
-	end
-end
-
 -- A package inside this bag or backpack (or inside a bag in it).
 local function holdsKit(item, depth)
 	local container = ItemType(item:getId()):isContainer() and Container(item:getUniqueId())

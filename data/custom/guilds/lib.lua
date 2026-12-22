@@ -77,6 +77,24 @@ local function str(id, column)
 	return result.getDataString(id, column)
 end
 
+-- Whole number sent by a client, or `default`. The JSON may bring a text such as
+-- "nan" or "inf": tonumber() accepts both, nan passes every "a < b" check, and
+-- the query that receives it fails.
+local function integer(value, default)
+	value = tonumber(value)
+	if not value or value ~= value or value < -2147483648 or value > 2147483647 then
+		return default
+	end
+	return math.floor(value)
+end
+
+-- Text typed by a player, in the Latin-1 of the client. As a plain string an
+-- accented letter is not valid UTF-8 and the whole query fails: same solution as
+-- houseListLiteral() in src/iomapserialize.cpp.
+local function latin1(text)
+	return "CONVERT(UNHEX('" .. text:gsub(".", function(c) return string.format("%02X", c:byte()) end) .. "') USING latin1)"
+end
+
 function G.createTables()
 	db.query([[CREATE TABLE IF NOT EXISTS `guild_antigas` (
 		`guild_id` int(11) NOT NULL, `kind` tinyint NOT NULL DEFAULT 1,
@@ -180,7 +198,7 @@ end
 
 -- Reading --------------------------------------------------------------------
 
-local GUILD_COLUMNS = "g.`id`, g.`name`, g.`ownerid`, g.`creationdata`, a.`kind`, a.`crest`, a.`motto`, a.`level`, a.`xp`, a.`fund`, a.`dues`, a.`share`, a.`salary_officer`, a.`salary_soldier`, a.`recruiting`, a.`last_week`, (SELECT COUNT(*) FROM `guild_membership` m WHERE m.`guild_id` = g.`id`) AS `members`, (SELECT p.`name` FROM `players` p WHERE p.`id` = g.`ownerid`) AS `leader`"
+local GUILD_COLUMNS = "g.`id`, g.`name`, g.`ownerid`, g.`creationdata`, a.`kind`, a.`crest`, CAST(CONVERT(a.`motto` USING latin1) AS BINARY) AS `motto`, a.`level`, a.`xp`, a.`fund`, a.`dues`, a.`share`, a.`salary_officer`, a.`salary_soldier`, a.`recruiting`, a.`last_week`, (SELECT COUNT(*) FROM `guild_membership` m WHERE m.`guild_id` = g.`id`) AS `members`, (SELECT p.`name` FROM `players` p WHERE p.`id` = g.`ownerid`) AS `leader`"
 
 local function readGuild(id)
 	local level, inLevel = G.levelOf(int(id, "xp"))
@@ -512,6 +530,7 @@ function G.settleMember(player, guild)
 		elseif charge(player, guild.dues) then
 			db.query(string.format("UPDATE `guild_member_antigas` SET `dues_week` = %d, `missed` = 0, `donated` = `donated` + %d WHERE `player_id` = %d", week, guild.dues, guid))
 			db.query(string.format("UPDATE `guild_antigas` SET `fund` = `fund` + %d WHERE `guild_id` = %d", guild.dues, guild.id))
+			player:save()
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("You paid %s gold of weekly dues to %s.", gold(guild.dues), guild.name))
 		else
 			local missed = row.missed + 1
@@ -532,6 +551,7 @@ function G.settleMember(player, guild)
 		local placed = town and Economy.goldToDepot(player, row.pending, town:getId()) or 0
 		if placed > 0 then
 			db.query(string.format("UPDATE `guild_member_antigas` SET `salary_pending` = `salary_pending` - %d WHERE `player_id` = %d", placed, guid))
+			player:save()
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Your guild salary of %s gold is in your depot in %s.", gold(placed), town:getName()))
 		end
 	end
@@ -673,6 +693,7 @@ local function releasePending(guid)
 	local town = player and Economy.depotTown(player)
 	local placed = town and Economy.goldToDepot(player, pending, town:getId()) or 0
 	if placed > 0 then
+		player:save()
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Your guild salary of %s gold is in your depot in %s.", gold(placed), town:getName()))
 	end
 	if pending > placed then
@@ -697,6 +718,7 @@ local function payOwed(player)
 	else
 		db.query(string.format("UPDATE `guild_owed` SET `amount` = `amount` - %d WHERE `player_id` = %d", placed, guid))
 	end
+	player:save()
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("The %s gold of salary your former guild owed you is in your depot in %s.", gold(placed), town:getName()))
 end
 
@@ -742,6 +764,7 @@ end
 -- Requests of the client -------------------------------------------------------------
 
 local actions = {}
+local NOT_SAVED = "The guild could not be saved. Please try again later."
 
 function actions.open(player)
 	G.sendState(player)
@@ -772,13 +795,16 @@ function actions.found(player, request)
 		return false, string.format("Founding a guild costs %s gold, carried in coins.", gold(G.FOUND_COST))
 	end
 	local guid = player:getGuid()
-	local kind = math.floor(tonumber(request.kind) or 1)
+	local kind = integer(request.kind, 1)
 	if kind < 1 or kind > #G.KINDS then
 		kind = 1
 	end
+	local function refund()
+		player:addMoney(G.FOUND_COST)
+		return false, "The guild could not be created. Your gold was returned."
+	end
 	if not db.query(string.format("INSERT INTO `guilds` (`name`, `ownerid`, `creationdata`, `description`) VALUES (%s, %d, %d, '')", db.escapeString(name), guid, os.time())) then
-		Economy.goldToDepot(player, G.FOUND_COST, (Economy.depotTown(player) or player:getTown()):getId())
-		return false, "The guild could not be created. Your gold is in your depot."
+		return refund()
 	end
 	local guildId = rows("SELECT `id` FROM `guilds` WHERE `ownerid` = " .. guid, function(id) return int(id, "id") end)[1]
 	db.query("DELETE FROM `guild_ranks` WHERE `guild_id` = " .. guildId)
@@ -786,7 +812,13 @@ function actions.found(player, request)
 		db.query(string.format("INSERT INTO `guild_ranks` (`guild_id`, `name`, `level`) VALUES (%d, %s, %d)", guildId, db.escapeString(rankName), level))
 	end
 	db.query(string.format("INSERT INTO `guild_antigas` (`guild_id`, `kind`, `last_week`) VALUES (%d, %d, %d)", guildId, kind, G.week()))
-	addMember(G.get(guildId), guid, G.RANK.LEADER)
+	local guild = G.get(guildId)
+	if not guild or not addMember(guild, guid, G.RANK.LEADER) then
+		-- Half a guild would keep the name and stop this character from founding another.
+		db.query("DELETE FROM `guilds` WHERE `id` = " .. guildId)
+		return refund()
+	end
+	player:save()
 	G.log(guildId, player:getName() .. " founded the guild")
 	return true, name .. " was founded."
 end
@@ -806,7 +838,7 @@ function actions.apply(player, request)
 	if G.membership(player:getGuid()) then
 		return false, "Leave your guild first."
 	end
-	local guild = G.get(math.floor(tonumber(request.id) or 0))
+	local guild = G.get(integer(request.id, 0))
 	if not guild then
 		return false, "This guild no longer exists."
 	end
@@ -847,7 +879,7 @@ function actions.answer(player, request)
 	if not guild then
 		return false, problem
 	end
-	local guid = math.floor(tonumber(request.id) or 0)
+	local guid = integer(request.id, 0)
 	local name = rows(string.format("SELECT p.`name` FROM `guild_requests` q JOIN `players` p ON p.`id` = q.`player_id` WHERE q.`guild_id` = %d AND q.`player_id` = %d AND q.`invite` = 0", guild.id, guid),
 		function(id) return str(id, "name") end)[1]
 	if not name then
@@ -899,7 +931,7 @@ function actions.invite(player, request)
 end
 
 local function targetMember(guild, request)
-	local guid = math.floor(tonumber(request.id) or 0)
+	local guid = integer(request.id, 0)
 	local row = rows(string.format("SELECT p.`name`, r.`level` FROM `guild_membership` m JOIN `players` p ON p.`id` = m.`player_id` JOIN `guild_ranks` r ON r.`id` = m.`rank_id` WHERE m.`guild_id` = %d AND m.`player_id` = %d", guild.id, guid),
 		function(id) return {name = str(id, "name"), rank = int(id, "level")} end)[1]
 	if not row then
@@ -914,7 +946,7 @@ function actions.rank(player, request)
 		return false, problem
 	end
 	local guid, name, current = targetMember(guild, request)
-	local to = math.floor(tonumber(request.to) or 0)
+	local to = integer(request.to, 0)
 	if not guid or guid == player:getGuid() or to < G.RANK.RECRUIT or to > G.RANK.OFFICER or to == current then
 		return false, "This change is not possible."
 	end
@@ -962,13 +994,16 @@ function actions.leave(player)
 		if guild.fund > 0 and not town then
 			return false, "You need a home town with a depot to receive the guild fund."
 		end
+		releasePending(player:getGuid())
+		if not db.query("DELETE FROM `guilds` WHERE `id` = " .. guild.id) then
+			return false, NOT_SAVED
+		end
 		if guild.fund > 0 then
 			Economy.goldToDepot(player, guild.fund, town:getId())
+			player:save()
 		end
-		releasePending(player:getGuid())
 		player:setGuild(nil)
 		G.applyBonuses(player)
-		db.query("DELETE FROM `guilds` WHERE `id` = " .. guild.id)
 		if CharManage and CharManage.replaceInHouseLists then
 			CharManage.replaceInHouseLists("@" .. guild.name, nil)
 		end
@@ -1004,10 +1039,10 @@ function actions.crest(player, request)
 	end
 	local crest = {}
 	for i = 1, 6 do
-		local value = type(request.c) == "table" and math.floor(tonumber(request.c[i]) or 0) or 0
+		local value = type(request.c) == "table" and integer(request.c[i], 0) or 0
 		crest[i] = (value >= 1 and value <= G.CREST_MAX[i]) and value or guild.crest[i]
 	end
-	local kind = math.floor(tonumber(request.kind) or guild.kind)
+	local kind = integer(request.kind, guild.kind)
 	if kind < 1 or kind > #G.KINDS then
 		kind = guild.kind
 	end
@@ -1023,8 +1058,10 @@ function actions.crest(player, request)
 			return false, "There is already a guild with this name."
 		end
 	end
-	db.query(string.format("UPDATE `guild_antigas` SET `crest` = '%s', `kind` = %d, `motto` = %s, `recruiting` = %d WHERE `guild_id` = %d",
-		table.concat(crest, ","), kind, db.escapeString(motto), request.rec == false and 0 or 1, guild.id))
+	if not db.query(string.format("UPDATE `guild_antigas` SET `crest` = '%s', `kind` = %d, `motto` = %s, `recruiting` = %d WHERE `guild_id` = %d",
+			table.concat(crest, ","), kind, latin1(motto), request.rec == false and 0 or 1, guild.id)) then
+		return false, NOT_SAVED
+	end
 	if name ~= guild.name then
 		db.query(string.format("UPDATE `guilds` SET `name` = %s WHERE `id` = %d", db.escapeString(name), guild.id))
 		if CharManage and CharManage.replaceInHouseLists then
@@ -1041,7 +1078,7 @@ function actions.settings(player, request)
 		return false, problem
 	end
 	local function clamp(value, low, high, step, current)
-		value = tonumber(value)
+		value = integer(value)
 		if not value then
 			return current
 		end
@@ -1052,8 +1089,10 @@ function actions.settings(player, request)
 	local share = clamp(request.share, G.MIN_SHARE, G.MAX_SHARE, 5, guild.share)
 	local officer = clamp(request.so, 0, G.MAX_SALARY[3], 50, guild.so)
 	local soldier = clamp(request.ss, 0, G.MAX_SALARY[2], 50, guild.ss)
-	db.query(string.format("UPDATE `guild_antigas` SET `dues` = %d, `share` = %d, `salary_officer` = %d, `salary_soldier` = %d WHERE `guild_id` = %d",
-		dues, share, officer, soldier, guild.id))
+	if not db.query(string.format("UPDATE `guild_antigas` SET `dues` = %d, `share` = %d, `salary_officer` = %d, `salary_soldier` = %d WHERE `guild_id` = %d",
+			dues, share, officer, soldier, guild.id)) then
+		return false, NOT_SAVED
+	end
 	if dues ~= guild.dues or share ~= guild.share or officer ~= guild.so or soldier ~= guild.ss then
 		G.log(guild.id, string.format("New rules: dues %s gp, %d%% to XP, Officer %s gp, Soldier %s gp", gold(dues), share, gold(officer), gold(soldier)))
 	end
@@ -1065,7 +1104,7 @@ function actions.donate(player, request)
 	if not guild then
 		return false, problem
 	end
-	local amount = math.floor(tonumber(request.gold) or 0)
+	local amount = integer(request.gold, 0)
 	if amount < 1 or amount > G.MAX_DONATION then
 		return false, "Type how much gold to donate."
 	end
@@ -1075,7 +1114,11 @@ function actions.donate(player, request)
 	if player:getMoney() < amount or not player:removeMoney(amount) then
 		return false, "You do not carry that much gold."
 	end
-	db.query(string.format("UPDATE `guild_antigas` SET `fund` = `fund` + %d WHERE `guild_id` = %d", amount, guild.id))
+	if not db.query(string.format("UPDATE `guild_antigas` SET `fund` = `fund` + %d WHERE `guild_id` = %d", amount, guild.id)) then
+		player:addMoney(amount)
+		return false, "The donation could not be saved. Your gold was returned."
+	end
+	player:save()
 	db.query(string.format("UPDATE `guild_member_antigas` SET `donated` = `donated` + %d WHERE `player_id` = %d", amount, player:getGuid()))
 	G.log(guild.id, string.format("%s donated %s gp to the fund", player:getName(), gold(amount)))
 	return true, string.format("You donated %s gold to the fund.", gold(amount))
