@@ -50,6 +50,8 @@ G.BONUSES = {
 }
 G.requests = G.requests or {}
 G.remainder = G.remainder or {}
+-- Last time the members heard of an application, by "guild:player".
+G.notified = G.notified or {}
 
 local RESERVED = {"gm", "god", "admin", "tutor", "antigas", "gamemaster", "staff", "cipsoft", "tibia"}
 
@@ -259,8 +261,14 @@ function G.members(guildId)
 				voc = vocation and vocation:getName() or "", rank = int(id, "rank"),
 				donated = int(id, "donated"), missed = int(id, "missed"), seen = int(id, "lastlogin")}
 		end)
+	-- One pass over the players online, not one per member: a full guild with
+	-- hundreds of players online took milliseconds for every open of the window.
+	local online = {}
+	for _, player in ipairs(Game.getPlayers()) do
+		online[player:getGuid()] = player
+	end
 	for _, member in ipairs(list) do
-		local player = onlineByGuid(member.id)
+		local player = online[member.id]
 		if player and not player:isInGhostMode() then
 			member.on = true
 			member.level = player:getLevel()
@@ -825,7 +833,12 @@ function actions.apply(player, request)
 		return false, "You have too many applications open."
 	end
 	db.query(string.format("INSERT INTO `guild_requests` (`guild_id`, `player_id`, `invite`, `created`) VALUES (%d, %d, 0, %d)", guild.id, guid, os.time()))
-	tellGuild(guild.id, player:getName() .. " applied to join the guild.")
+	-- Applying and withdrawing over and over must not flood the members.
+	local key = guild.id .. ":" .. guid
+	if (G.notified[key] or 0) + 300 <= os.time() then
+		G.notified[key] = os.time()
+		tellGuild(guild.id, player:getName() .. " applied to join the guild.")
+	end
 	return true, "Application sent to " .. guild.name .. "."
 end
 
@@ -872,6 +885,10 @@ function actions.invite(player, request)
 	end
 	if G.membership(target.id) then
 		return false, target.name .. " is already in a guild."
+	end
+	if #rows(string.format("SELECT `player_id` FROM `guild_requests` WHERE `guild_id` = %d AND `player_id` = %d AND `invite` = 1", guild.id, target.id),
+		function(id) return 1 end) > 0 then
+		return false, target.name .. " was already invited."
 	end
 	db.query(string.format("INSERT INTO `guild_requests` (`guild_id`, `player_id`, `invite`, `created`) VALUES (%d, %d, 1, %d) ON DUPLICATE KEY UPDATE `invite` = 1", guild.id, target.id, os.time()))
 	local online = onlineByGuid(target.id)

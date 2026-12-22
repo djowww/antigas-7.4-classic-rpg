@@ -799,6 +799,13 @@ ReturnValue Game::internalMoveCreature(Creature* creature, Direction direction, 
 
 ReturnValue Game::internalMoveCreature(Creature& creature, Tile& toTile, uint32_t flags /*= 0*/)
 {
+	// A character saved by the disconnect protection rests inside the temple.
+	if (const Player* resting = creature.getPlayer()) {
+		if (resting->getTile()->hasFlag(TILESTATE_PROTECTIONZONE) && !toTile.hasFlag(TILESTATE_PROTECTIONZONE) && resting->mustRestAfterDisconnect()) {
+			return RETURNVALUE_YOUMUSTRESTINTHETEMPLE;
+		}
+	}
+
 	//check if we can move the creature to the destination
 	ReturnValue ret = toTile.queryAdd(0, creature, 1, flags);
 	if (ret != RETURNVALUE_NOERROR) {
@@ -1883,6 +1890,11 @@ ReturnValue Game::internalTeleport(Thing* thing, const Position& newPos, bool pu
 	}
 
 	if (Creature* creature = thing->getCreature()) {
+		const Player* resting = creature->getPlayer();
+		if (resting && resting->getTile()->hasFlag(TILESTATE_PROTECTIONZONE) && !toTile->hasFlag(TILESTATE_PROTECTIONZONE) && resting->mustRestAfterDisconnect()) {
+			return RETURNVALUE_YOUMUSTRESTINTHETEMPLE;
+		}
+
 		ReturnValue ret = toTile->queryAdd(0, *creature, 1, FLAG_NOLIMIT);
 		if (ret != RETURNVALUE_NOERROR) {
 			return ret;

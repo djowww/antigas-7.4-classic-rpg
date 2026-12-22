@@ -1857,6 +1857,8 @@ void LuaScriptInterface::registerFunctions()
 
 	registerMethod("Player", "getGuid", LuaScriptInterface::luaPlayerGetGuid);
 	registerMethod("Player", "getIp", LuaScriptInterface::luaPlayerGetIp);
+	registerMethod("Player", "getConnectionInfo", LuaScriptInterface::luaPlayerGetConnectionInfo);
+	registerMethod("Player", "setDeathProtected", LuaScriptInterface::luaPlayerSetDeathProtected);
 	registerMethod("Player", "getAccountId", LuaScriptInterface::luaPlayerGetAccountId);
 	registerMethod("Player", "getLastLoginSaved", LuaScriptInterface::luaPlayerGetLastLoginSaved);
 	registerMethod("Player", "getLastLogout", LuaScriptInterface::luaPlayerGetLastLogout);
@@ -6542,6 +6544,46 @@ int LuaScriptInterface::luaPlayerGetIp(lua_State* L)
 	Player* player = getUserdata<Player>(L, 1);
 	if (player) {
 		lua_pushnumber(L, player->getIP());
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaPlayerGetConnectionInfo(lua_State* L)
+{
+	// player:getConnectionInfo()
+	const Player* player = getUserdata<const Player>(L, 1);
+	if (!player) {
+		lua_pushnil(L);
+		return 1;
+	}
+	const Player::ConnectionInfo info = player->getConnectionInfo();
+	lua_createtable(L, 0, 10);
+	setField(L, "silentMs", info.silentMs);
+	setField(L, "pool", info.pool);
+	setField(L, "maxPool", info.maxPool);
+	setField(L, "netDamage", info.netDamage);
+	setField(L, "reconnects", info.reconnects);
+	setField(L, "reconnectedAt", info.reconnectedAt);
+	pushBoolean(L, info.closed);
+	lua_setfield(L, -2, "closed");
+	pushBoolean(L, info.wasHit);
+	lua_setfield(L, -2, "wasHit");
+	pushBoolean(L, info.playerDamage);
+	lua_setfield(L, -2, "playerDamage");
+	pushBoolean(L, player->isPzLocked());
+	lua_setfield(L, -2, "pzLocked");
+	return 1;
+}
+
+int LuaScriptInterface::luaPlayerSetDeathProtected(lua_State* L)
+{
+	// player:setDeathProtected(value)
+	Player* player = getUserdata<Player>(L, 1);
+	if (player) {
+		player->setDeathProtected(getBoolean(L, 2));
+		pushBoolean(L, true);
 	} else {
 		lua_pushnil(L);
 	}

@@ -1,7 +1,7 @@
 -- CONFIG
 APP_NAME = "Tibia 7.4 Local"
 g_app.setName("Tibia 7.4 Local")
-APP_VERSION = 150        -- Antigas 7.4 client release
+APP_VERSION = 155        -- Antigas 7.4 client release
 SERVER_VERSION = 772
 -- Keep mount fields enabled for protocol compatibility, but hide mount UI/actions.
 MOUNTS_ENABLED = false
@@ -37,7 +37,7 @@ Servers = {
 --  OTClientV8Websocket = "wss://otclient.ovh:3000/",
 --  OTClientV8proxy = "http://otclient.ovh/api/login.php?proxy=1",
 --  OTClientV8ClassicWithFeatures = "otclient.ovh:7171:1099:25:30:80:90",
- OTClientV8Classic = "127.0.0.1:17173:772"
+ OTClientV8Classic = "127.0.0.1:7171:772"
 }
 
 USE_NEW_ENERGAME = false -- uses entergamev2 based on websockets instead of entergame
@@ -137,9 +137,8 @@ end
   --g_modules.ensureModuleLoaded("crash_reporter")
 --end
 
--- run updater, must use data.zip
-if type(Services.updater) == 'string' and Services.updater:len() > 4
-  and g_resources.isLoadedFromArchive() and g_modules.getModule("updater") then
+-- run updater (modules/updater): brings the client to the published version, then loads the game
+if type(Services.updater) == 'string' and Services.updater:len() > 4 and g_modules.getModule("updater") then
   g_modules.ensureModuleLoaded("updater")
   return Updater.init(loadModules)
 end

@@ -1,0 +1,11 @@
+Module
+  name: updater
+  description: Keeps the client on the published version (runs before the other modules)
+  author: Antigas
+  reloadable: false
+  scripts: [ updater ]
+  dependencies: [ client_locales, client_styles ]
+  @onUnload: Updater.terminate()
+
+  load-later:
+    - client_background

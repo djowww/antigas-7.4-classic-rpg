@@ -73,7 +73,7 @@ Reference: [`store/creature.lua`](../data/custom/store/creature.lua).
 
 ## Task board and Bounty Hunter
 
-A task board hangs in every depot (Thais, Carlin, Kazordoon, Ab'Dendriel, both depots of Venore, Edron, Darashia, Ankrahmun and Port Hope; in Ab'Dendriel it is a sign) and sparkles blue every 3 seconds. Using it opens the **Task board** window.
+A task board hangs in every depot (Thais, Carlin, Kazordoon, Ab'Dendriel, both depots of Venore, Edron, Darashia and Ankrahmun; in Ab'Dendriel it is a sign) and sparkles blue every 3 seconds. Using it opens the **Task board** window.
 
 - The board draws 3 hunting tasks for the character's level range: Novice (1 to 19), Adept (20 to 39), Expert (40 to 69) or Master (70 and up). Each task asks for 15 to 60 kills of one monster, and the task just finished is never drawn again right away.
 - Taking or dropping a task needs the character within 3 tiles of a board. There is one task at a time, and dropping it loses the progress.
@@ -115,7 +115,6 @@ Houses have no "!" commands. The right-click menu of a house door offers **Buy h
 - **Rent:** from the second week on, the weekly rent (a quarter of the monthly rent in `houses.xml`) is taken from the depot of the house's town. When it is missing, a warning letter arrives in that depot once a day, and after 7 warnings the house is freed. Paying clears the warnings.
 - **Moving out:** with Leave house, or when the house is lost, the items inside go to the owner's depot.
 - **Transfer:** the house changes owner when a house transfer document is traded.
-- Port Hope houses are not offered, because no ship or road reached the town in 7.4.
 
 The furniture shops of the towns sell furniture as light **kits**. A kit only becomes furniture inside a house, used by its owner or a subowner: lying on the floor it is built where it lies, and from a bag it is built on the tile the character faces. Kits never go on the floor outside a house, not even inside a bag lying on the street, and built furniture stays inside the house. The owner and subowners turn kit furniture back into its kit with **Wrap** on the right-click menu. Furniture that blocks the way must leave the doors free, and kits cannot go on stairs, holes or ladders. When the house changes hands, the kit furniture goes to the owner's depot as kits; furniture placed by the map stays with the house. The Store sells the dustbin, blackboard, mailbox and home depot kits; the home depot opens the depot of the house's town.
 
@@ -123,7 +122,7 @@ References: [`houses/lib.lua`](../data/custom/houses/lib.lua), [`furniture/lib.l
 
 ## Tournament Camp and training grounds
 
-The Tournament Camp, north of Thais and west of the road to the north gate, has training dummies (Target Dummy, Sparring Dummy and Archery Target), three archery lanes and straw mats around a fire. Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia, Ankrahmun and Port Hope have a training ground with the same ring of straw mats, a flag and a sign, but no dummies, because the town guards attack every monster.
+The Tournament Camp, north of Thais and west of the road to the north gate, has training dummies (Target Dummy, Sparring Dummy and Archery Target), three archery lanes and straw mats around a fire. Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia and Ankrahmun have a training ground with the same ring of straw mats, a flag and a sign, but no dummies, because the town guards attack every monster.
 
 - **Online,** the dummies only measure damage: they give no skill, never die and report every hit to the attacker ("Damage test" in the client).
 - **Offline,** skills are trained: use a straw mat, pick sword, axe, club, distance or magic level, and log out there. While the character is away, the picked skill and shielding advance at half the pace of hitting a monster every turn (magic level at half the mana the character would regenerate).
@@ -149,7 +148,7 @@ References: [`guilds/lib.lua`](../data/custom/guilds/lib.lua), `Guild::setLevel`
 
 ## City guards
 
-The guards of the towns attack monsters that come into town, so monsters cannot be lured there. There are 11 guards from the original map (Rookgaard, Thais, Carlin, Ab'Dendriel, Edron, Port Hope and Kazordoon) and 7 City Guards added in Thais, Carlin and Venore; Darashia and Ankrahmun have none.
+The guards of the towns attack monsters that come into town, so monsters cannot be lured there. There are 10 guards from the original map (Rookgaard, Thais, Carlin, Ab'Dendriel, Edron and Kazordoon) and 7 City Guards added in Thais, Carlin and Venore; Darashia and Ankrahmun have none.
 
 - A guard hits the closest monster within 7 tiles east-west and 5 tiles north-south that it can see, every 2 seconds, for 3% to 5% of the monster's maximum health (at least 10), ignoring armor.
 - Guards never attack players, player summons or NPCs, nor monsters on protection zones or monsters that spawn within 12 tiles of the guard (the ones that live there).
@@ -207,7 +206,7 @@ References: [`src/loot.cpp`](../src/loot.cpp) and [`loot/chatchannel.lua`](../da
 
 ## Exploration chests
 
-Each region has a hidden chest: Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun, Rookgaard and Port Hope. Every time the server starts, the chest of each region is placed at one of a few possible hiding spots, in corners off the beaten path and away from houses and protected areas.
+Each region has a hidden chest: Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun and Rookgaard. Every time the server starts, the chest of each region is placed at one of a few possible hiding spots, in corners off the beaten path and away from houses and protected areas.
 
 When opening a chest, the player picks one of three prizes in the **Exploration** window:
 
@@ -237,7 +236,20 @@ References: [`skills.otui`](../client/modules/game_skills/skills.otui) and [`ski
 
 The server watches for patterns of automated play and warns the staff when a character seems to use a bot. No punishment is automatic: the staff decides. The criteria are not documented publicly.
 
-The official launcher takes part with the **Guardian**. Before opening the game it checks the client files against the signed list of the version (`client.files.json`), looks for known bot programs and asks the server for a session token, which the client presents when logging in and the launcher renews every minute. Logging in without the launcher, closing the launcher during the game or playing with changed files adds points to the same staff alert. The launcher runs on the player's computer and can be bypassed, so the server never trusts it alone; `requireLauncher` in [`guardian/lib.lua`](../data/custom/guardian/lib.lua) can refuse logins without the launcher.
+The client itself and the official launcher take part with the **Guardian**. The client DLL (`client/window/capguard`, shipped as `dbghelp.dll`) asks the server for a session token as soon as the game opens, renews it every minute and leaves it in `guardian-<pid>.session`; the module `game_guardian` presents it after login. The launcher, when used, also checks the client files against the signed list of the version (`client.files.json`) and looks for known bot programs; its session goes first and its findings add points to the staff alert. With `requireLauncher` in [`guardian/lib.lua`](../data/custom/guardian/lib.lua) (off until the players have client v151) the server drops, about a minute after login, players whose client never sent a valid token: another client, or the official one without its DLL. Staff is never dropped.
+
+## Disconnect protection
+
+A character killed by monsters while its connection was down loses nothing: experience, skills, magic level, items and the Amulet of Loss are kept. The server cannot tell a pulled cable from a failed connection, so all these rules must hold:
+
+- the client was silent for 5 seconds or more; closing the game does not count;
+- when the silence began the character had 40% or more of its health (mana included under magic shield), had not lost more than 25% in the 10 seconds before, and was already in the fight;
+- no damage from a player or a player's summon in the last minute, no PZ lock and no skull;
+- the account is 7 days old and has 20 hours of play, did not use the protection in the last 7 days and did not lose the connection more than 3 times in the week.
+
+When 5 or more accounts lose the connection within a minute it was a general failure: it counts against nobody. A protected character rests in the temple for 30 minutes, counted from the moment the connection failed. Staff sees every case with `/drops [name]` and in `data/reports/disconnect.log`.
+
+References: [`disconnect/lib.lua`](../data/custom/disconnect/lib.lua) and `Player::getConnectionInfo` in [`player.cpp`](../src/player.cpp).
 
 ## Combat and legacy content
 

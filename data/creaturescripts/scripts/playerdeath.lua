@@ -4,12 +4,14 @@ local maxDeathRecords = 15
 function onDeath(player, corpse, killer, mostDamageKiller, unjustified, mostDamageUnjustified)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You are dead.")
 
-	-- restart blessings values
-	player:setStorageValue(101,0)
-	player:setStorageValue(102,0)
-	player:setStorageValue(103,0)
-	player:setStorageValue(104,0)
-	player:setStorageValue(105,0)
+	-- restart blessings values (kept by the disconnect protection)
+	if not DisconnectGuard.protected[player:getId()] then
+		player:setStorageValue(101,0)
+		player:setStorageValue(102,0)
+		player:setStorageValue(103,0)
+		player:setStorageValue(104,0)
+		player:setStorageValue(105,0)
+	end
 	
 	if not deathListEnabled then
 		return

@@ -20,9 +20,9 @@ killsMonthBanishment = 20
 
 ip = "127.0.0.1"
 bindOnlyGlobalAddress = false
-loginProtocolPort = 17173
-gameProtocolPort = 17174
-statusProtocolPort = 17173
+loginProtocolPort = 7171
+gameProtocolPort = 7172
+statusProtocolPort = 7171
 maxPlayers = 2000
 -- 0 selects maxPlayers + 256 (or 4096 when maxPlayers is unlimited).
 maxConnections = 0

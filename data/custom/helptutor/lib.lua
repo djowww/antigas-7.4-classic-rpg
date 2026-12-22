@@ -319,7 +319,7 @@ HelpTutor.topics = {
 		weak = {"explore", "explorar", "chest", "bau", "cofre"},
 		help = "each region hides one exploration chest, moved on every server start.",
 		pm = {
-			"Each region (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun, Rookgaard and Port Hope) hides one chest in a quiet corner, at a new spot on every server start.",
+			"Each region (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun and Rookgaard) hides one chest in a quiet corner, at a new spot on every server start.",
 			"Opening it lets you pick gold, more mana or more health, once per character.",
 		},
 	},
@@ -338,7 +338,7 @@ HelpTutor.topics = {
 		help = "captains at the harbours sail between towns; they are marked on the minimap.",
 		pm = {
 			"Talk to a captain at the harbour: say hi, then the town name. If that captain does not sail there, ask for passage to see the towns they serve. Boats, carpets, shops and depots are marked on the minimap.",
-			"As in 7.4, no captain sails to Port Hope.",
+			"As in 7.4, there is no Port Hope: the colony was only founded in a later version.",
 		},
 	},
 	{
@@ -1158,13 +1158,14 @@ local function answer(cid, text)
 		end
 		return
 	end
-	-- A topic answered a moment ago gets a shorter line, so the channel does not
-	-- repeat itself; the player is always answered in both places.
+	-- A topic answered a moment ago gets a shorter line that only the player who
+	-- asked sees, so the channel does not fill up when many players ask the same
+	-- thing at once; the player is always answered in both places.
 	local now = os.time()
 	local reply = HelpTutor.localize(topic, lang)
 	local last = HelpTutor.lastTopic[reply.help]
 	if last and now - last < HELP_TUTOR_REPEAT_INTERVAL then
-		HelpTutor.sendToChannel(player:getName() .. ", " .. texts.same .. " " .. texts.details)
+		player:sendChannelMessage(HELP_TUTOR_NAME, player:getName() .. ", " .. texts.same .. " " .. texts.details, TALKTYPE_CHANNEL_O, HELP_TUTOR_CHANNEL)
 	else
 		HelpTutor.lastTopic[reply.help] = now
 		HelpTutor.sendToChannel(player:getName() .. ", " .. reply.help .. " " .. texts.details)

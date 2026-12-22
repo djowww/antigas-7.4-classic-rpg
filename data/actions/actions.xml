@@ -7,8 +7,6 @@
 	<action actionid="3" script="main/3.lua" />
 	<action actionid="4" script="main/4.lua" />
 	<action actionid="5" script="main/5.lua" />
-	<action actionid="6" script="main/6.lua" />
-	<action actionid="7" script="main/7.lua" />
 	<action actionid="8" script="main/8.lua" />
 	<action actionid="9" script="main/9.lua" />
 	<action actionid="10" script="main/10.lua" />
@@ -45,7 +43,6 @@
 	<action actionid="41" script="main/41.lua" />
 	<action actionid="42" script="main/42.lua" />
 	<action actionid="43" script="main/43.lua" />
-	<action actionid="44" script="main/44.lua" />
 	<action actionid="45" script="main/45.lua" />
 	<action actionid="46" script="main/46.lua" />
 	<action actionid="47" script="main/47.lua" />

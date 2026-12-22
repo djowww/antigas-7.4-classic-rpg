@@ -17,6 +17,8 @@
 	<globalevent type="startup" name="CampTraining" script="data/custom/camp/globalevent.lua" />
 	<globalevent type="startup" name="RashidSpawn" script="RashidSpawn.lua" />	
 	<globalevent name="SpawnRaid" interval="60000" script="raids.lua"/>
+	<globalevent type="startup" name="DisconnectGuardTables" script="data/custom/disconnect/globalevent.lua"/>
+	<globalevent name="DisconnectGuard" interval="2000" script="data/custom/disconnect/globalevent.lua"/>
 	<globalevent name="BotDetector" interval="60000" script="data/custom/botdetector/globalevent.lua"/>
 	<globalevent name="HuntNight" interval="10000" script="data/custom/huntrules/globalevent.lua"/>
 	<globalevent type="startup" name="CityLightsStartup" script="data/custom/citylights/globalevent.lua"/>

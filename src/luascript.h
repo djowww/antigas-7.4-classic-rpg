@@ -779,6 +779,8 @@ class LuaScriptInterface
 
 		static int luaPlayerGetGuid(lua_State* L);
 		static int luaPlayerGetIp(lua_State* L);
+		static int luaPlayerGetConnectionInfo(lua_State* L);
+		static int luaPlayerSetDeathProtected(lua_State* L);
 		static int luaPlayerGetAccountId(lua_State* L);
 		static int luaPlayerGetLastLoginSaved(lua_State* L);
 		static int luaPlayerGetLastLogout(lua_State* L);
