@@ -296,6 +296,7 @@
 32526,31838,5,14,Subida
 33254,31840,5,6,Comida: Luna
 33106,31849,5,15,Descida
+32626,31917,5,11,Runas e fluidos: Etzel
 32177,31926,5,14,Subida
 32180,31926,5,15,Descida
 32191,31932,5,15,Descida
@@ -1430,6 +1431,7 @@
 32142,32386,7,15,Descida
 32419,32387,7,15,Descida
 33222,32390,7,13,Troca de moedas: Muzir
+33221,32408,7,11,Runas e fluidos: Shalmar
 32996,32412,7,15,Descida
 32336,32413,7,14,Subida
 32336,32414,7,14,Subida

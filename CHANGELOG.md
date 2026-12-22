@@ -6,6 +6,7 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ### 2026-12-21
 
+- **Magic shops (client v157):** Etzel in Kazordoon and Shalmar in Darashia sell runes and fluids again, and the backpack of mana fluid is back in the 9 magic shops. The client update now repairs a lost or damaged file by itself.
 - **Busy servers:** the Guilds window of a full guild opens faster when many players are online; applying and withdrawing again and again, or inviting someone twice, no longer floods the guild with messages; when many players ask the Antigas Tutor the same thing at once, its short "same answer as above" line goes only to the player who asked, so the Help channel stays readable.
 - A house door shows the new name of its owner right after a rename, without waiting for a restart.
 - **Disconnect protection:** a character killed by monsters while its player's connection is down loses nothing (experience, skills, items or Amulet of Loss), once every 7 days per account. It does not count when the game was closed, when the character was already low on health or losing the fight, when a player took part, or on new accounts; afterwards the character rests 30 minutes in the temple. Details in [`docs/systems.md`](docs/systems.md#disconnect-protection).

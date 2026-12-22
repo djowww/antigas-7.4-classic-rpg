@@ -494,7 +494,7 @@ night: Elves are children of light and darkness. The night is ours too.
 
 [etzel]
 Magic is not for the lazy or the impatient.
-Runes? Ask my brother Sigurd next door. <cough>
+Runes? Fluids? I have them all here. <cough>
 night: Great power brings great responsibility, young one.
 
 [eva]
@@ -1226,7 +1226,7 @@ night: Don't challenge the arena monsters if you are inexperienced!
 
 [shalmar]
 I teach magic spells to the worthy.
-Asima sells the magic goods now. My ears... what did you say?
+Runes and fluids for sale. My ears... what did you say?
 night: Nothing important happens outside your own soul.
 
 [shanar]
