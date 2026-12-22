@@ -180,12 +180,10 @@ class Creature : virtual public Thing
 			return false;
 		}
 
-		int32_t getWalkDelay(Direction dir) const;
 		int32_t getWalkDelay() const;
 		int64_t getTimeSinceLastMove() const;
 
 		int64_t getEventStepTicks() const;
-		int64_t getStepDuration(Direction dir) const;
 		int64_t getStepDuration(bool forAnimation = false) const;
 		virtual int32_t getStepSpeed() const {
 			return getSpeed();
@@ -498,7 +496,6 @@ class Creature : virtual public Thing
 		Creature* master = nullptr;
 		Creature* followCreature = nullptr;
 
-		uint64_t lastWalkUpdate = 0;
 		uint64_t lastStep = 0;
 		uint32_t referenceCounter = 0;
 		uint32_t id = 0;

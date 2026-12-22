@@ -23,13 +23,12 @@
 #include "server.h"
 #include "scheduler.h"
 #include "configmanager.h"
-#include "ban.h"
+#include "networkguard.h"
 #include "game.h"
 
 extern ConfigManager g_config;
 extern Game g_game;
 extern Dispatcher g_dispatcher;
-Ban g_bans;
 
 ServiceManager::ServiceManager()
 {
@@ -64,6 +63,8 @@ void ServiceManager::run()
 	ConnectionManager::getInstance().configureAdmission(
 	        static_cast<std::size_t>(g_config.getNumber(ConfigManager::MAX_CONNECTIONS)),
 	        static_cast<std::size_t>(g_config.getNumber(ConfigManager::MAX_CONNECTIONS_PER_IP)));
+	ConnectionManager::getInstance().configureWaiting(
+	        static_cast<std::size_t>(g_config.getNumber(ConfigManager::MAX_WAITING_CONNECTIONS)));
 	io_service.run();
 }
 
@@ -149,9 +150,9 @@ void ServicePort::onAccept(Connection_ptr connection, const boost::system::error
 		connection->getSocket().set_option(boost::asio::ip::tcp::no_delay(true), noDelayError);
 
 		auto remote_ip = connection->getIP();
-		// Do not consume per-IP limiter state for a socket rejected by the active-connection caps.
-		if (remote_ip != 0 && ConnectionManager::getInstance().tryAdmitConnection(connection, remote_ip) &&
-		        g_bans.acceptConnection(remote_ip)) {
+		if (!NetworkGuard::getInstance().allowConnection(remote_ip)) {
+			connection->reject();
+		} else if (ConnectionManager::getInstance().tryAdmitConnection(connection, remote_ip)) {
 			Service_ptr service = services.front();
 			if (service->is_single_socket()) {
 				connection->accept(service->make_protocol(connection));
@@ -159,7 +160,8 @@ void ServicePort::onAccept(Connection_ptr connection, const boost::system::error
 				connection->accept();
 			}
 		} else {
-			connection->close(Connection::FORCE_CLOSE);
+			++NetworkGuard::getInstance().counters.crowded;
+			connection->reject();
 		}
 
 		accept();
@@ -175,6 +177,7 @@ void ServicePort::onAccept(Connection_ptr connection, const boost::system::error
 			error == boost::system::errc::too_many_files_open_in_system ||
 			error == boost::asio::error::no_buffer_space || error == boost::asio::error::no_memory;
 		if (outOfResources && acceptor && acceptor->is_open()) {
+			ConnectionManager::getInstance().closeWaiting(64);
 			static uint32_t retries = 0;
 			if (retries++ % 200 == 0) {
 				std::cout << "[ServicePort::onAccept] " << error.message() << ", retrying accept in 100 ms" << std::endl;

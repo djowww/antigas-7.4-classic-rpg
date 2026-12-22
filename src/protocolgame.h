@@ -172,13 +172,13 @@ class ProtocolGame final : public Protocol
 		void sendAnimatedText(const Position& pos, uint8_t color, const std::string& text);
         
 		void sendCreatureShield(const Creature* creature);
+		void sendGuildEmblem(const Player* otherPlayer);
 		void sendCreatureSkull(const Creature* creature);
 
 		void sendTradeItemRequest(const std::string& traderName, const Item* item, bool ack);
 		void sendCloseTrade();
 
 		void sendTextWindow(uint32_t windowTextId, Item* item, uint16_t maxlen, bool canWrite);
-		void sendTextWindow(uint32_t windowTextId, uint32_t itemId, const std::string& text);
 		void sendHouseWindow(uint32_t windowTextId, const std::string& text);
 		void sendOutfitWindow();
 
@@ -307,7 +307,8 @@ class ProtocolGame final : public Protocol
 			g_dispatcher.addTask(createTask(delay, std::bind(function, &g_game, std::forward<Args>(args)...)));
 		}
 
-		std::unordered_set<uint32_t> knownCreatureSet;
+		// creatures the client keeps in memory and the guild emblem it has for each
+		std::unordered_map<uint32_t, GuildEmblems_t> knownCreatures;
 		Player* player = nullptr;
 
 		uint32_t eventConnect = 0;

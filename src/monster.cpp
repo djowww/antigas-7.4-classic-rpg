@@ -740,7 +740,7 @@ void Monster::updateIdleStatus()
 			idle = false;
 		} else {
 			for (Condition* condition : conditions) {
-				if (condition->getType() >= CONDITION_ENERGY && condition->getType() <= CONDITION_ENERGY) {
+				if (condition->getType() == CONDITION_POISON || condition->getType() == CONDITION_FIRE || condition->getType() == CONDITION_ENERGY) {
 					// monsters with aggressive conditions never become idle
 					idle = false;
 					break;
@@ -756,6 +756,8 @@ void Monster::updateIdleStatus()
 
 void Monster::onAddCondition(ConditionType_t type)
 {
+	Creature::onAddCondition(type);
+
 	if (type == CONDITION_FIRE || type == CONDITION_ENERGY || type == CONDITION_POISON) {
 		updateMapCache();
 	}
@@ -799,11 +801,7 @@ void Monster::onThink(uint32_t interval)
 			return;
 		}
 	}
-/*if (!isInSpawnRange(position) || (lifetime > 0 && (OTSYS_TIME() >= lifetime))) {
-		// Despawn creatures if they are out of their spawn zone
-		g_game.removeCreature(this);
-		g_game.addMagicEffect(getPosition(), CONST_ME_POFF);
-	} else {*/
+	// Lured monsters do not vanish far from their spawn: that rule only came with 7.5.
 	updateIdleStatus();
 
 	if (!isIdle) {

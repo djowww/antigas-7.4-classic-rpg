@@ -3719,11 +3719,25 @@ PartyShields_t Player::getPartyShield(const Player* player) const
 		return SHIELD_WHITEYELLOW;
 	}
 
-	//if (player->party) {
-		//return SHIELD_GRAY;
-	//}
+	// member of another party
+	if (player->party) {
+		return SHIELD_GRAY;
+	}
 
 	return SHIELD_NONE;
+}
+
+GuildEmblems_t Player::getGuildEmblem(const Player* player) const
+{
+	if (!player || !player->guild) {
+		return GUILDEMBLEM_NONE;
+	}
+
+	const bool isLeader = player->guildRank && player->guildRank->level == GUILD_RANK_LEADER;
+	if (player->guild == guild) {
+		return isLeader ? GUILDEMBLEM_MEMBER_LEADER : GUILDEMBLEM_MEMBER;
+	}
+	return isLeader ? GUILDEMBLEM_OTHER_LEADER : GUILDEMBLEM_OTHER;
 }
 
 bool Player::isInviting(const Player* player) const
@@ -3863,6 +3877,11 @@ void Player::setGuild(Guild* guild)
 	}
 
 	Guild* oldGuild = this->guild;
+	if (oldGuild) {
+		// Leave the guild channel first: it can only be found while the player is in
+		// the guild. Without this a removed member kept reading the guild chat.
+		sendClosePrivate(CHANNEL_GUILD);
+	}
 
 	this->guildNick.clear();
 	this->guild = nullptr;
@@ -3875,6 +3894,7 @@ void Player::setGuild(Guild* guild)
 			if (oldGuild) {
 				oldGuild->removeMember(this);
 			}
+			g_game.updateGuildEmblem(this);
 			return;
 		}
 
@@ -3887,6 +3907,13 @@ void Player::setGuild(Guild* guild)
 		oldGuild->removeMember(this);
 	}
 	onGuildBonusChanged();
+	g_game.updateGuildEmblem(this);
+}
+
+void Player::setGuildRank(const GuildRank* newGuildRank)
+{
+	guildRank = newGuildRank;
+	g_game.updateGuildEmblem(this);
 }
 
 void Player::onGuildBonusChanged()

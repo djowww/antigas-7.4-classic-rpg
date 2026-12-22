@@ -28,8 +28,6 @@ services:
     ports:
       - "127.0.0.1:7171:7171"
       - "127.0.0.1:7172:7172"
-      # Login port of the client in release local-test-v3; remove with the next release.
-      - "127.0.0.1:17173:7171"
     volumes:
       - local-keys:/local-state
     environment:

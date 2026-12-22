@@ -58,7 +58,8 @@ function terminate()
   disconnect(LocalPlayer, {
     onPositionChange = onPositionChange,
     onWalk = onWalk,
-    onWalkFinish = onWalkFinish
+    onWalkFinish = onWalkFinish,
+    onCancelWalk = onCancelWalk
   })
   removeEvent(autoWalkEvent)
   stopSmartWalk()
@@ -240,14 +241,12 @@ function smartWalk(dir, ticks)
 end
 
 function canChangeFloorDown(pos)
-  pos.z = pos.z + 1
-  toTile = g_map.getTile(pos)
+  local toTile = g_map.getTile({x = pos.x, y = pos.y, z = pos.z + 1})
   return toTile and toTile:hasElevation(3)
 end
 
 function canChangeFloorUp(pos)
-  pos.z = pos.z - 1
-  toTile = g_map.getTile(pos)
+  local toTile = g_map.getTile({x = pos.x, y = pos.y, z = pos.z - 1})
   return toTile and toTile:isWalkable()
 end
 

@@ -656,10 +656,6 @@ function CharacterList.onGameShown()
   if entering then entering.ready = true end
 end
 
-function CharacterList.isLoading()
-  return entering ~= nil
-end
-
 function CharacterList.switchCharacter(step)
   if entering then return end
   if not characterList or characterList:getChildCount() < 2 then return end

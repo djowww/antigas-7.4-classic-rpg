@@ -129,6 +129,40 @@ local function hidden(house)
 	return town and H.HIDDEN_TOWNS[town:getId()] or false
 end
 
+-- The list is the same for everyone and only the owners change while the server
+-- runs: the text is kept and built again when an owner (or its name) is another.
+local listOwners, listChunks
+local function houseChunks()
+	local houses, owners = Game.getHouses(), {}
+	local same = listOwners ~= nil and #listOwners == #houses
+	for index, house in ipairs(houses) do
+		local guid = house:getOwnerGuid()
+		owners[index] = guid > 0 and guid .. (H.ownerNames[guid] or "") or 0
+		same = same and listOwners[index] == owners[index]
+	end
+	if same then
+		return listChunks
+	end
+
+	local chunks, chunk, size = {}, {}, 0
+	for _, house in ipairs(houses) do
+		if not hidden(house) then
+			local line = H.line(house)
+			if size + #line + 1 > H.CHUNK and #chunk > 0 then
+				chunks[#chunks + 1] = table.concat(chunk, "\n")
+				chunk, size = {}, 0
+			end
+			chunk[#chunk + 1] = line
+			size = size + #line + 1
+		end
+	end
+	if #chunk > 0 then
+		chunks[#chunks + 1] = table.concat(chunk, "\n")
+	end
+	listOwners, listChunks = owners, chunks
+	return chunks
+end
+
 function H.sync(player)
 	loadOwnerNames()
 	H.send(player, "R|" .. H.mine(player))
@@ -140,22 +174,8 @@ function H.sync(player)
 	end
 	H.send(player, table.concat(towns, "\n"))
 
-	local chunk, size = {}, 0
-	for _, house in ipairs(Game.getHouses()) do
-		if hidden(house) then
-			goto continue
-		end
-		local line = H.line(house)
-		if size + #line + 1 > H.CHUNK and #chunk > 0 then
-			H.send(player, table.concat(chunk, "\n"))
-			chunk, size = {}, 0
-		end
-		chunk[#chunk + 1] = line
-		size = size + #line + 1
-		::continue::
-	end
-	if #chunk > 0 then
-		H.send(player, table.concat(chunk, "\n"))
+	for _, text in ipairs(houseChunks()) do
+		H.send(player, text)
 	end
 end
 

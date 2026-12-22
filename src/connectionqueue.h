@@ -20,6 +20,9 @@ namespace ConnectionOutputQueue {
 	// The process-wide cap limits retained queue buffers to about 512 MiB.
 	enum : std::size_t {
 		MAX_PENDING_MESSAGES = 64,
+		// Always available, so that clients that stop reading cannot use up the
+		// total and get everybody else disconnected.
+		RESERVED_PENDING_MESSAGES = 4,
 		MAX_TOTAL_PENDING_MESSAGES = 8192
 	};
 
@@ -41,6 +44,11 @@ namespace ConnectionOutputQueue {
 		}
 
 		auto& total = totalPendingMessages();
+		if (connectionPendingMessages < RESERVED_PENDING_MESSAGES) {
+			total.fetch_add(1, std::memory_order_acq_rel);
+			return true;
+		}
+
 		std::size_t current = total.load(std::memory_order_relaxed);
 		while (current < MAX_TOTAL_PENDING_MESSAGES) {
 			if (total.compare_exchange_weak(current, current + 1,

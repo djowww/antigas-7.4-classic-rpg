@@ -1,0 +1,592 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Antigas 7.4 Server" Width="1180" Height="760" MinWidth="1040" MinHeight="640"
+        Background="#F3F3F3" Foreground="#1B1B1B" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#005FB8"/>
+    <SolidColorBrush x:Key="Dim" Color="#5F5F5F"/>
+    <FontFamily x:Key="Mono">Cascadia Mono, Consolas, Courier New</FontFamily>
+
+    <Style x:Key="Btn" TargetType="Button">
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#D1D1D1"/>
+      <Setter Property="Foreground" Value="#1B1B1B"/>
+      <Setter Property="Padding" Value="16,7"/>
+      <Setter Property="Margin" Value="8,0,0,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#1B1B1B"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="#8A8A8A"/>
+                <Setter TargetName="b" Property="Background" Value="#F6F6F6"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#E3E3E3"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="BtnPrimary" TargetType="Button" BasedOn="{StaticResource Btn}">
+      <Setter Property="Background" Value="#005FB8"/>
+      <Setter Property="BorderBrush" Value="#005FB8"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="nav"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" CornerRadius="6" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="14,8">
+              <Grid>
+                <Border x:Name="bar" Width="3" CornerRadius="2" Background="#005FB8" HorizontalAlignment="Left" Margin="-13,1,0,1" Visibility="Collapsed"/>
+                <ContentPresenter/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#EAEAEA"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#E6E6E6"/>
+                <Setter TargetName="bar" Property="Visibility" Value="Visible"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#1B1B1B"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#E3E3E3"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="16,14"/>
+    </Style>
+    <Style x:Key="H2" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,8"/>
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#5F5F5F"/>
+    </Style>
+    <Style x:Key="Num" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="28"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Hint" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#5F5F5F"/>
+      <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+
+    <Style x:Key="In" TargetType="TextBox">
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="Background" Value="#FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#B0B0B0"/>
+      <Setter Property="Width" Value="110"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#005FB8"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="InWide" TargetType="TextBox" BasedOn="{StaticResource In}">
+      <Setter Property="Width" Value="250"/>
+    </Style>
+
+    <Style x:Key="Tog" TargetType="CheckBox">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="t" Width="40" Height="20" CornerRadius="10" Background="#FFFFFF" BorderBrush="#767676" BorderThickness="1">
+              <Ellipse x:Name="k" Width="12" Height="12" Fill="#5F5F5F" HorizontalAlignment="Left" Margin="3,0,3,0"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="t" Property="Background" Value="#005FB8"/>
+                <Setter TargetName="t" Property="BorderBrush" Value="#005FB8"/>
+                <Setter TargetName="k" Property="Fill" Value="#FFFFFF"/>
+                <Setter TargetName="k" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="t" Property="BorderBrush" Value="#1B1B1B"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Seg" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="worldType"/>
+      <Setter Property="Margin" Value="4,0,0,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="b" Background="#FFFFFF" BorderBrush="#B0B0B0" BorderThickness="1" CornerRadius="4" Padding="11,6">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="b" Property="Background" Value="#005FB8"/>
+                <Setter TargetName="b" Property="BorderBrush" Value="#005FB8"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#1B1B1B"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Rows" TargetType="ListViewItem">
+      <Setter Property="Foreground" Value="#1B1B1B"/>
+      <Setter Property="Padding" Value="4,5"/>
+    </Style>
+    <Style TargetType="GridViewColumnHeader">
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="8,5"/>
+      <Setter Property="Foreground" Value="#5F5F5F"/>
+    </Style>
+    <DataTemplate x:Key="PlayerSmall">
+      <Border BorderBrush="#EEEEEE" BorderThickness="0,0,0,1" Padding="0,6">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding Info}" Foreground="#5F5F5F"/>
+          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+      </Border>
+    </DataTemplate>
+    <DataTemplate x:Key="ErrorSmall">
+      <StackPanel Margin="0,0,0,10">
+        <TextBlock Text="{Binding Title}" Foreground="{Binding Brush}" TextWrapping="Wrap" MaxHeight="58" TextTrimming="CharacterEllipsis"/>
+        <TextBlock Text="{Binding Time}" Style="{StaticResource Hint}"/>
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="ErrorFull">
+      <StackPanel Margin="4,7">
+        <TextBlock Text="{Binding Title}" Foreground="{Binding Brush}" TextWrapping="Wrap" FontFamily="{StaticResource Mono}" FontSize="13"/>
+        <TextBlock Text="{Binding Detail}" Foreground="#5F5F5F" TextWrapping="Wrap" FontFamily="{StaticResource Mono}" FontSize="12"/>
+      </StackPanel>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="220"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Navigation -->
+    <DockPanel Margin="10,18,10,18">
+      <TextBlock DockPanel.Dock="Top" Text="Antigas 7.4 Server" FontWeight="SemiBold" Margin="14,4,0,14"/>
+      <TextBlock DockPanel.Dock="Bottom" x:Name="navFoot" Style="{StaticResource Hint}" Margin="14,0,0,0" TextWrapping="Wrap"/>
+      <StackPanel>
+        <RadioButton x:Name="navOverview" Style="{StaticResource Nav}" Content="Overview" IsChecked="True"/>
+        <RadioButton x:Name="navConsole" Style="{StaticResource Nav}" Content="Console"/>
+        <RadioButton x:Name="navPlayers" Style="{StaticResource Nav}">
+          <DockPanel><TextBlock x:Name="badgePlayers" DockPanel.Dock="Right" Foreground="#5F5F5F" FontWeight="Normal"/><TextBlock Text="Players"/></DockPanel>
+        </RadioButton>
+        <RadioButton x:Name="navAccounts" Style="{StaticResource Nav}" Content="Accounts"/>
+        <RadioButton x:Name="navErrors" Style="{StaticResource Nav}">
+          <DockPanel><TextBlock x:Name="badgeErrors" DockPanel.Dock="Right" Foreground="#B3261E" FontWeight="SemiBold"/><TextBlock Text="Errors"/></DockPanel>
+        </RadioButton>
+        <RadioButton x:Name="navHealth" Style="{StaticResource Nav}" Content="Health"/>
+        <RadioButton x:Name="navBackups" Style="{StaticResource Nav}" Content="Backups"/>
+        <RadioButton x:Name="navLogs" Style="{StaticResource Nav}" Content="Log files"/>
+        <RadioButton x:Name="navSettings" Style="{StaticResource Nav}" Content="Settings"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Main -->
+    <Grid Grid.Column="1" Margin="12,20,26,22">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <DockPanel Margin="0,0,0,14">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button x:Name="btnStart" Style="{StaticResource BtnPrimary}" Content="Start"/>
+          <Button x:Name="btnStop" Style="{StaticResource Btn}" Content="Stop"/>
+          <Button x:Name="btnRestart" Style="{StaticResource Btn}" Content="Restart"/>
+          <Button x:Name="btnGame" Style="{StaticResource Btn}" Content="Open game"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock x:Name="pageTitle" Text="Overview" FontSize="26" FontWeight="SemiBold" VerticalAlignment="Center"/>
+          <Border x:Name="statusBadge" CornerRadius="12" Padding="12,3" Margin="12,4,0,0" VerticalAlignment="Center" Background="#E6E6E6">
+            <TextBlock x:Name="statusText" Text="Stopped" FontWeight="SemiBold" FontSize="13" Foreground="#3B3B3B"/>
+          </Border>
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Overview and Console share the console -->
+      <Grid x:Name="pageMain" Grid.Row="1">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <UniformGrid x:Name="cardsRow" Grid.ColumnSpan="2" Columns="4" Margin="-7,0,-7,14">
+          <Border Style="{StaticResource Card}" Margin="7,0">
+            <StackPanel><TextBlock Text="Players online" Style="{StaticResource Label}"/>
+              <StackPanel Orientation="Horizontal"><TextBlock x:Name="cardPlayers" Text="0" Style="{StaticResource Num}"/><TextBlock x:Name="cardPlayersMax" Style="{StaticResource Label}" VerticalAlignment="Bottom" Margin="6,0,0,6"/></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="7,0">
+            <StackPanel><TextBlock Text="Running for" Style="{StaticResource Label}"/><StackPanel Orientation="Horizontal"><TextBlock x:Name="cardUptime" Text="00:00:00" Style="{StaticResource Num}"/><TextBlock x:Name="cardHealth" Style="{StaticResource Label}" VerticalAlignment="Bottom" Margin="8,0,0,6"/></StackPanel></StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="7,0">
+            <StackPanel><TextBlock Text="Errors" Style="{StaticResource Label}"/>
+              <StackPanel Orientation="Horizontal"><TextBlock x:Name="cardErrors" Text="0" Style="{StaticResource Num}"/><TextBlock x:Name="cardWarnings" Style="{StaticResource Label}" VerticalAlignment="Bottom" Margin="6,0,0,6"/></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}" Margin="7,0">
+            <StackPanel><TextBlock Text="Last save" Style="{StaticResource Label}"/><TextBlock x:Name="cardSave" Text="None yet" Style="{StaticResource Num}"/></StackPanel>
+          </Border>
+        </UniformGrid>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="16,14,6,10">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,10,6">
+              <Button x:Name="btnCopyLog" DockPanel.Dock="Right" Style="{StaticResource Btn}" Padding="10,3" FontSize="12.5" Content="Copy all"/>
+              <CheckBox x:Name="chkFollow" DockPanel.Dock="Right" IsChecked="True" Content="Follow new lines" VerticalAlignment="Center" FontSize="12.5" Foreground="#5F5F5F"/>
+              <TextBlock Text="Console" Style="{StaticResource H2}" Margin="0"/>
+            </DockPanel>
+            <DockPanel x:Name="consoleTools" DockPanel.Dock="Top" Margin="0,0,10,8" Visibility="Collapsed">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <RadioButton x:Name="fltAll" Style="{StaticResource Seg}" GroupName="logFilter" Content="All" IsChecked="True"/>
+                <RadioButton x:Name="fltErrors" Style="{StaticResource Seg}" GroupName="logFilter" Content="Errors"/>
+                <RadioButton x:Name="fltPlayers" Style="{StaticResource Seg}" GroupName="logFilter" Content="Logins"/>
+                <RadioButton x:Name="fltPanel" Style="{StaticResource Seg}" GroupName="logFilter" Content="Panel"/>
+              </StackPanel>
+              <TextBlock Text="Search" VerticalAlignment="Center" Foreground="#5F5F5F" Margin="0,0,8,0"/>
+              <TextBox x:Name="txtSearch" Style="{StaticResource In}" Width="NaN" Margin="0,0,10,0" MaxLength="80" AutomationProperties.Name="Search the console"/>
+            </DockPanel>
+            <DockPanel x:Name="commandRow" DockPanel.Dock="Bottom" Margin="0,8,10,0" Visibility="Collapsed">
+              <Button x:Name="btnRestartSoon" DockPanel.Dock="Right" Style="{StaticResource Btn}" Padding="12,6" Content="Restart in 5 min"/>
+              <Button x:Name="btnReload" DockPanel.Dock="Right" Style="{StaticResource Btn}" Padding="12,6" Content="Reload scripts"/>
+              <Button x:Name="btnSaveNow" DockPanel.Dock="Right" Style="{StaticResource Btn}" Padding="12,6" Content="Save now"/>
+              <Button x:Name="btnBroadcast" DockPanel.Dock="Right" Style="{StaticResource Btn}" Padding="12,6" Content="Send to everyone"/>
+              <TextBox x:Name="txtBroadcast" Style="{StaticResource In}" Width="NaN" MaxLength="200" AutomationProperties.Name="Message to every player online"/>
+            </DockPanel>
+            <RichTextBox x:Name="consoleBox" IsReadOnly="True" IsReadOnlyCaretVisible="False" BorderThickness="0" Background="Transparent" Padding="0"
+                         FontFamily="{StaticResource Mono}" FontSize="12.5" Foreground="#2B2B2B"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsDocumentEnabled="False"
+                         AutomationProperties.Name="Server console"/>
+          </DockPanel>
+        </Border>
+
+        <Grid x:Name="sideCol" Grid.Row="1" Grid.Column="1" Width="290" Margin="14,0,0,0">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+          </Grid.RowDefinitions>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+            <StackPanel>
+              <TextBlock Text="Players online" Style="{StaticResource H2}"/>
+              <TextBlock x:Name="sidePlayersEmpty" Text="Nobody is online." Style="{StaticResource Label}"/>
+              <ItemsControl x:Name="sidePlayers" ItemTemplate="{StaticResource PlayerSmall}"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="1" Style="{StaticResource Card}">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Text="Last errors" Style="{StaticResource H2}"/>
+              <TextBlock DockPanel.Dock="Top" x:Name="sideErrorsEmpty" Text="No errors so far." Style="{StaticResource Label}"/>
+              <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsControl x:Name="sideErrors" ItemTemplate="{StaticResource ErrorSmall}"/></ScrollViewer>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </Grid>
+
+      <!-- Players -->
+      <Border x:Name="pagePlayers" Grid.Row="1" Style="{StaticResource Card}" Visibility="Collapsed">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button x:Name="btnKick" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Disconnect selected"/>
+            <TextBlock x:Name="playersNote" Style="{StaticResource Label}" VerticalAlignment="Center" Text="The list updates every 5 seconds while the server is online."/>
+          </DockPanel>
+          <ListView x:Name="listPlayers" ItemContainerStyle="{StaticResource Rows}" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Players online">
+            <ListView.View>
+              <GridView>
+                <GridViewColumn Header="Name" Width="330" DisplayMemberBinding="{Binding Name}"/>
+                <GridViewColumn Header="Level" Width="100" DisplayMemberBinding="{Binding Level}"/>
+                <GridViewColumn Header="Vocation" Width="180" DisplayMemberBinding="{Binding Vocation}"/>
+                <GridViewColumn Header="Group" Width="140" DisplayMemberBinding="{Binding Group}"/>
+              </GridView>
+            </ListView.View>
+          </ListView>
+        </DockPanel>
+      </Border>
+
+      <!-- Errors -->
+      <Border x:Name="pageErrors" Grid.Row="1" Style="{StaticResource Card}" Visibility="Collapsed">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button x:Name="btnClearErrors" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Clear list"/>
+            <Button x:Name="btnCopyErrors" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Copy all"/>
+            <TextBlock x:Name="errorsNote" Style="{StaticResource Label}" VerticalAlignment="Center" Text="Errors and warnings the server printed since it started, newest first."/>
+          </DockPanel>
+          <ListBox x:Name="listErrors" BorderThickness="0" Background="Transparent" ItemTemplate="{StaticResource ErrorFull}"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Errors and warnings"/>
+        </DockPanel>
+      </Border>
+
+      <!-- Accounts and characters -->
+      <Grid x:Name="pageAccounts" Grid.Row="1" Visibility="Collapsed">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+        <Border Style="{StaticResource Card}">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+              <Button x:Name="btnRefreshChars" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Refresh"/>
+              <TextBlock x:Name="accountsNote" Style="{StaticResource Label}" VerticalAlignment="Center" TextWrapping="Wrap" Text="Select a character to edit it."/>
+            </DockPanel>
+            <ListView x:Name="listChars" ItemContainerStyle="{StaticResource Rows}" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Characters">
+              <ListView.View>
+                <GridView>
+                  <GridViewColumn Header="Character" Width="190" DisplayMemberBinding="{Binding Name}"/>
+                  <GridViewColumn Header="Account" Width="70" DisplayMemberBinding="{Binding Account}"/>
+                  <GridViewColumn Header="Level" Width="55" DisplayMemberBinding="{Binding Level}"/>
+                  <GridViewColumn Header="Vocation" Width="120" DisplayMemberBinding="{Binding Vocation}"/>
+                  <GridViewColumn Header="Group" Width="90" DisplayMemberBinding="{Binding Group}"/>
+                </GridView>
+              </ListView.View>
+            </ListView>
+          </DockPanel>
+        </Border>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Margin="14,0,-8,0" Padding="0,0,8,0">
+          <StackPanel>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+              <StackPanel>
+                <TextBlock Text="Selected character" Style="{StaticResource H2}"/>
+                <TextBlock x:Name="chName" Style="{StaticResource Label}" Margin="0,0,0,4" TextWrapping="Wrap"/>
+                <DockPanel Margin="0,4"><TextBox x:Name="chLevel" DockPanel.Dock="Right" Style="{StaticResource In}" Width="150" MaxLength="4" AutomationProperties.Name="Level"/><TextBlock Text="Level" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,4"><ComboBox x:Name="chVocation" DockPanel.Dock="Right" Width="150" Padding="8,5" AutomationProperties.Name="Vocation"/><TextBlock Text="Vocation" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,4"><ComboBox x:Name="chTown" DockPanel.Dock="Right" Width="150" Padding="8,5" AutomationProperties.Name="Town"/><TextBlock Text="Town" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,4"><ComboBox x:Name="chGroup" DockPanel.Dock="Right" Width="150" Padding="8,5" AutomationProperties.Name="Group"/><TextBlock Text="Group" VerticalAlignment="Center"/></DockPanel>
+                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,8" TextWrapping="Wrap" Text="The character must be out of the game. A new town also moves it to the temple of that town. GOD gives the whole account GOD rights."/>
+                <Button x:Name="btnSaveChar" Style="{StaticResource BtnPrimary}" Margin="0" HorizontalAlignment="Right" Content="Save character"/>
+              </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+              <StackPanel>
+                <TextBlock Text="Account" Style="{StaticResource H2}"/>
+                <DockPanel Margin="0,4"><TextBox x:Name="acNumber" DockPanel.Dock="Right" Style="{StaticResource In}" Width="150" MaxLength="9" AutomationProperties.Name="Account number"/><TextBlock Text="Account number" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,4"><TextBox x:Name="acPassword" DockPanel.Dock="Right" Style="{StaticResource In}" Width="150" MaxLength="30" AutomationProperties.Name="Password"/><TextBlock Text="Password" VerticalAlignment="Center"/></DockPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                  <Button x:Name="btnSetPassword" Style="{StaticResource Btn}" Margin="0" Content="Change password" Padding="10,7"/>
+                  <Button x:Name="btnCreateAccount" Style="{StaticResource Btn}" Content="Create account" Padding="10,7"/>
+                </StackPanel>
+                <Border BorderBrush="#EEEEEE" BorderThickness="0,1,0,0" Margin="0,14,0,0" Padding="0,10,0,0">
+                  <StackPanel>
+                    <TextBlock Text="New character in this account" Margin="0,0,0,4"/>
+                    <DockPanel Margin="0,4"><TextBox x:Name="ncName" DockPanel.Dock="Right" Style="{StaticResource In}" Width="150" MaxLength="25" AutomationProperties.Name="New character name"/><TextBlock Text="Name" VerticalAlignment="Center"/></DockPanel>
+                    <DockPanel Margin="0,4"><ComboBox x:Name="ncVocation" DockPanel.Dock="Right" Width="150" Padding="8,5" AutomationProperties.Name="Vocation of the new character"/><TextBlock Text="Vocation" VerticalAlignment="Center"/></DockPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,8" TextWrapping="Wrap" Text="No vocation starts at level 1 in Rookgaard. The others start at level 8 in Thais."/>
+                    <Button x:Name="btnCreateChar" Style="{StaticResource Btn}" Margin="0" HorizontalAlignment="Right" Content="Create character"/>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+
+      <!-- Health -->
+      <Grid x:Name="pageHealth" Grid.Row="1" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top"><TextBlock x:Name="healthPlayers" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Players online, last hour" Style="{StaticResource H2}"/></DockPanel>
+            <Canvas x:Name="chartPlayers" ClipToBounds="True"/>
+          </DockPanel>
+        </Border>
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,0,0,14">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top"><TextBlock x:Name="healthCpu" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Processor used by the server" Style="{StaticResource H2}"/></DockPanel>
+            <Canvas x:Name="chartCpu" ClipToBounds="True"/>
+          </DockPanel>
+        </Border>
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+          <DockPanel>
+            <DockPanel DockPanel.Dock="Top"><TextBlock x:Name="healthMem" DockPanel.Dock="Right" FontWeight="SemiBold"/><TextBlock Text="Memory used by the server" Style="{StaticResource H2}"/></DockPanel>
+            <Canvas x:Name="chartMem" ClipToBounds="True"/>
+          </DockPanel>
+        </Border>
+      </Grid>
+
+      <!-- Backups -->
+      <Border x:Name="pageBackups" Grid.Row="1" Style="{StaticResource Card}" Visibility="Collapsed">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button x:Name="btnOpenBackups" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Open folder"/>
+            <Button x:Name="btnRestore" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Restore selected"/>
+            <Button x:Name="btnBackupNow" DockPanel.Dock="Right" Style="{StaticResource BtnPrimary}" Content="Back up now"/>
+            <TextBlock x:Name="backupsNote" Style="{StaticResource Label}" VerticalAlignment="Center" TextWrapping="Wrap" Text="A backup holds every account, character, house and item."/>
+          </DockPanel>
+          <ListView x:Name="listBackups" ItemContainerStyle="{StaticResource Rows}" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Backups">
+            <ListView.View>
+              <GridView>
+                <GridViewColumn Header="Backup" Width="380" DisplayMemberBinding="{Binding Name}"/>
+                <GridViewColumn Header="Size" Width="110" DisplayMemberBinding="{Binding Size}"/>
+                <GridViewColumn Header="Made on" Width="200" DisplayMemberBinding="{Binding Modified}"/>
+              </GridView>
+            </ListView.View>
+          </ListView>
+        </DockPanel>
+      </Border>
+
+      <!-- Log files -->
+      <Border x:Name="pageLogs" Grid.Row="1" Style="{StaticResource Card}" Visibility="Collapsed">
+        <DockPanel>
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button x:Name="btnOpenLogFolder" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Open logs folder"/>
+            <Button x:Name="btnOpenLog" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Open selected"/>
+            <TextBlock Style="{StaticResource Label}" VerticalAlignment="Center" Text="Everything the console shows is also saved here, one file per day."/>
+          </DockPanel>
+          <ListView x:Name="listLogs" ItemContainerStyle="{StaticResource Rows}" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Log files">
+            <ListView.View>
+              <GridView>
+                <GridViewColumn Header="File" Width="330" DisplayMemberBinding="{Binding Name}"/>
+                <GridViewColumn Header="Size" Width="110" DisplayMemberBinding="{Binding Size}"/>
+                <GridViewColumn Header="Last change" Width="200" DisplayMemberBinding="{Binding Modified}"/>
+              </GridView>
+            </ListView.View>
+          </ListView>
+        </DockPanel>
+      </Border>
+
+      <!-- Settings -->
+      <Grid x:Name="pageSettings" Grid.Row="1" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="*"/>
+          <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-8,0" Padding="0,0,8,0">
+          <Grid Margin="-7,0,-7,0" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <StackPanel>
+              <Border Style="{StaticResource Card}" Margin="7,0,7,14">
+              <StackPanel>
+                <TextBlock Text="World" Style="{StaticResource H2}"/>
+                <DockPanel Margin="0,5"><TextBox x:Name="setName" DockPanel.Dock="Right" Style="{StaticResource InWide}" MaxLength="40" AutomationProperties.Name="World name"/><TextBlock Text="World name" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5">
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <RadioButton x:Name="setNoPvp" Style="{StaticResource Seg}" Content="No-PVP"/>
+                    <RadioButton x:Name="setPvp" Style="{StaticResource Seg}" Content="PVP"/>
+                    <RadioButton x:Name="setEnforced" Style="{StaticResource Seg}" Content="PVP-Enforced"/>
+                  </StackPanel>
+                  <TextBlock Text="World type" VerticalAlignment="Center"/>
+                </DockPanel>
+                <DockPanel Margin="0,5"><TextBox x:Name="setMaxPlayers" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="5" AutomationProperties.Name="Max players"/><TextBlock Text="Max players" VerticalAlignment="Center"/></DockPanel>
+                <TextBlock Text="Message of the day" Margin="0,5,0,4"/>
+                <TextBox x:Name="setMotd" Style="{StaticResource In}" Width="NaN" MaxLength="200" AutomationProperties.Name="Message of the day"/>
+              </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="7,0,7,14">
+              <StackPanel>
+                <TextBlock Text="Network" Style="{StaticResource H2}"/>
+                <DockPanel Margin="0,5"><TextBox x:Name="setLoginPort" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="5" AutomationProperties.Name="Login port"/><StackPanel><TextBlock Text="Login port"/><TextBlock Text="Default 7171. The game of this folder follows it." Style="{StaticResource Hint}" TextWrapping="Wrap"/></StackPanel></DockPanel>
+                <DockPanel Margin="0,5"><TextBox x:Name="setGamePort" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="5" AutomationProperties.Name="Game port"/><StackPanel><TextBlock Text="Game port"/><TextBlock Text="Default 7172" Style="{StaticResource Hint}" TextWrapping="Wrap"/></StackPanel></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setFriends" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Let friends connect"/><StackPanel><TextBlock Text="Let friends connect"/><TextBlock Text="Off: the server only answers on this computer." Style="{StaticResource Hint}" TextWrapping="Wrap"/></StackPanel></DockPanel>
+                <DockPanel Margin="0,5"><TextBox x:Name="setFriendAddress" DockPanel.Dock="Right" Style="{StaticResource In}" Width="150" MaxLength="60" AutomationProperties.Name="Address your friends use"/><TextBlock Text="Address your friends use" VerticalAlignment="Center"/></DockPanel>
+                <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,8" TextWrapping="Wrap" Text="On the same network use the address of this computer, already filled in. Over the internet use your public address and forward both ports in the router. Windows may ask to allow the server through the firewall. Change the passwords of accounts 1 and 2 first: everyone knows them, and account 1 is the GOD."/>
+                <Button x:Name="btnFriendFolder" Style="{StaticResource Btn}" Margin="0" HorizontalAlignment="Right" Content="Make a game folder for friends"/>
+              </StackPanel>
+              </Border>
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <Border Style="{StaticResource Card}" Margin="7,0,7,14">
+              <StackPanel>
+                <TextBlock Text="Rates" Style="{StaticResource H2}"/>
+                <DockPanel Margin="0,5"><TextBlock DockPanel.Dock="Right" Text="x" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBox x:Name="setExp" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="4" AutomationProperties.Name="Experience"/><TextBlock Text="Experience" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><TextBlock DockPanel.Dock="Right" Text="x" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBox x:Name="setSkill" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="4" AutomationProperties.Name="Skill"/><TextBlock Text="Skill" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><TextBlock DockPanel.Dock="Right" Text="x" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBox x:Name="setMagic" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="4" AutomationProperties.Name="Magic level"/><TextBlock Text="Magic level" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><TextBlock DockPanel.Dock="Right" Text="x" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBox x:Name="setLoot" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="4" AutomationProperties.Name="Loot"/><TextBlock Text="Loot" VerticalAlignment="Center"/></DockPanel>
+                <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0" Text="1 is the original Tibia 7.4 pace. Whole numbers from 1 to 1000."/>
+              </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="7,0,7,14">
+              <StackPanel>
+                <TextBlock Text="Gameplay" Style="{StaticResource H2}"/>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setLearnSpells" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Spells must be learned"/><StackPanel><TextBlock Text="Spells must be learned"/><TextBlock Text="On, players buy each spell from the NPCs. Off, they know all the spells of their vocation." Style="{StaticResource Hint}" TextWrapping="Wrap"/></StackPanel></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setPremium" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Free premium for everyone"/><TextBlock Text="Free premium for everyone" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><TextBlock DockPanel.Dock="Right" Text="%" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBox x:Name="setDeath" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="3" AutomationProperties.Name="Loss on death"/><TextBlock Text="Loss on death" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><TextBlock DockPanel.Dock="Right" Text="s" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBox x:Name="setPz" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="4" AutomationProperties.Name="Fight lock after an attack"/><TextBlock Text="Fight lock after an attack" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><TextBlock DockPanel.Dock="Right" Text="min" VerticalAlignment="Center" Margin="6,0,0,0"/><TextBox x:Name="setIdle" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="4" AutomationProperties.Name="Disconnect idle players after"/><TextBlock Text="Disconnect idle players after" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><TextBox x:Name="setProtection" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="3" AutomationProperties.Name="Protection level"/><StackPanel><TextBlock Text="Protection level"/><TextBlock Text="Players below it cannot be attacked." Style="{StaticResource Hint}" TextWrapping="Wrap"/></StackPanel></DockPanel>
+                <DockPanel Margin="0,5"><TextBox x:Name="setRedSkull" DockPanel.Dock="Right" Style="{StaticResource In}" MaxLength="3" AutomationProperties.Name="Kills in a day for a red skull"/><TextBlock Text="Kills in a day for a red skull" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><ComboBox x:Name="setRent" DockPanel.Dock="Right" Width="110" Padding="8,5" AutomationProperties.Name="House rent"/><TextBlock Text="House rent" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setOneChar" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="One character online per account"/><TextBlock Text="One character online per account" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setShowLoot" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Show the loot of monsters"/><TextBlock Text="Show the loot of monsters" VerticalAlignment="Center"/></DockPanel>
+              </StackPanel>
+              </Border>
+              <Border Style="{StaticResource Card}" Margin="7,0,7,14">
+              <StackPanel>
+                <TextBlock Text="Panel" Style="{StaticResource H2}"/>
+                <DockPanel Margin="0,5">
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <RadioButton x:Name="setLangEn" Style="{StaticResource Seg}" GroupName="lang" Content="English"/>
+                    <RadioButton x:Name="setLangPt" Style="{StaticResource Seg}" GroupName="lang" Content="Português"/>
+                  </StackPanel>
+                  <TextBlock Text="Language" VerticalAlignment="Center"/>
+                </DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setOpenGame" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Open the game when the server is ready"/><TextBlock Text="Open the game when the server is ready" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setAutoStart" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Start the server when this panel opens"/><TextBlock Text="Start the server when this panel opens" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setTray" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Minimize to the icon next to the clock"/><TextBlock Text="Minimize to the icon next to the clock" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setNotify" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Warn me about errors and when the server closes"/><TextBlock Text="Warn me about errors and when the server closes" VerticalAlignment="Center"/></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setAutoBackup" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Back up when the server starts"/><StackPanel><TextBlock Text="Back up when the server starts"/><TextBlock Text="Keeps the last 10." Style="{StaticResource Hint}" TextWrapping="Wrap"/></StackPanel></DockPanel>
+                <DockPanel Margin="0,5"><CheckBox x:Name="setDailyRestart" DockPanel.Dock="Right" Style="{StaticResource Tog}" VerticalAlignment="Center" Margin="10,0,0,0" AutomationProperties.Name="Restart every day"/><TextBox x:Name="setDailyTime" DockPanel.Dock="Right" Style="{StaticResource In}" Width="70" MaxLength="5" AutomationProperties.Name="Time of the daily restart"/><StackPanel><TextBlock Text="Restart every day at"/><TextBlock Text="Players are warned 5 minutes before." Style="{StaticResource Hint}"/></StackPanel></DockPanel>
+              </StackPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+        <DockPanel Grid.Row="1" Margin="0,6,0,0">
+          <Button x:Name="btnSaveStart" DockPanel.Dock="Right" Style="{StaticResource BtnPrimary}" Content="Save and start server"/>
+          <Button x:Name="btnSave" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Save"/>
+          <Button x:Name="btnDefaults" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Restore defaults"/>
+          <Button x:Name="btnOpenConfig" DockPanel.Dock="Right" Style="{StaticResource Btn}" Content="Open config.lua"/>
+          <TextBlock x:Name="settingsNote" Style="{StaticResource Label}" VerticalAlignment="Center" TextWrapping="Wrap" Text="Saved to server\config.lua. Changes apply the next time the server starts."/>
+        </DockPanel>
+      </Grid>
+    </Grid>
+
+    <!-- Dialog -->
+    <Grid x:Name="overlay" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.ControlTabNavigation="Cycle" Grid.ColumnSpan="2" Background="#66000000" Visibility="Collapsed">
+      <Border Style="{StaticResource Card}" Width="460" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="dlgTitle" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+          <TextBlock x:Name="dlgText" TextWrapping="Wrap" Margin="0,10,0,20"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="dlgCancel" Style="{StaticResource Btn}" Content="Cancel"/>
+            <Button x:Name="dlgOk" Style="{StaticResource BtnPrimary}" Content="OK"/>
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

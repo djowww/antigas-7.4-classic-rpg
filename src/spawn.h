@@ -24,6 +24,8 @@
 #include "position.h"
 #include "callbackgeneration.h"
 
+#include <limits>
+
 class Monster;
 class MonsterType;
 class Npc;
@@ -31,8 +33,6 @@ class Npc;
 struct spawnBlock_t {
 	Position pos;
 	MonsterType* mType;
-	int64_t lastSpawn;
-	uint32_t interval;
 	Direction direction;
 };
 
@@ -69,7 +69,7 @@ class Spawn
 		Position centerPos;
 		int32_t radius;
 
-		uint32_t interval = 60000;
+		uint32_t interval = std::numeric_limits<uint32_t>::max();
 		uint32_t checkSpawnEvent = 0;
 		CallbackGeneration callbackGeneration;
 
