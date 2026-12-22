@@ -183,7 +183,7 @@ D.addBook2({
 	{key = 'vUnbreakable', name = 'Unbreakable', kind = 'vet', arg = 'ironWill', target = 500},
 	{key = 'vTireless', name = 'Tireless', kind = 'vet', arg = 'disciplined', target = 200},
 	{key = 'vLandlord', name = 'Landlord', kind = 'vet', arg = 'homeowner', target = 180},
-	{key = 'vMasterNaturalist', name = 'Master Naturalist', kind = 'vet', arg = 'naturalist', target = 88},
+	{key = 'vMasterNaturalist', name = 'Master Naturalist', kind = 'vet', arg = 'naturalist', target = 87},
 	-- Hall XII: fates and roads
 	{key = 'promoted', name = 'Promoted', kind = 'misc', arg = 'promoted', target = 1},
 	{key = 'knight50', name = 'Knight of Renown', kind = 'misc', arg = 'voc4', target = 50},

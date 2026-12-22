@@ -174,6 +174,8 @@ References: [`achievements/lib.lua`](../data/custom/achievements/lib.lua), [`ach
 
 The Bestiary keeps kill counters per monster and character. The data is kept on the server and sent to the client to show the catalog and the progress. Monsters summoned by players do not count.
 
+The catalog lists only creatures with enough spawns on the map: one that needs more than 100 hours of nonstop hunting for the 1,000 kills stays out, like the Black Knight, and so do bosses and creatures that only come in raids.
+
 Each completed Bestiary entry gives a permanent bonus of **0.2% experience**. The server controls the counters and the total of completed entries.
 
 In the client, the Bestiary is a tab of the **Game Wiki** (Wiki button of the inventory), next to the Itempedia and the Hunting Guide. The data of these tabs is generated from the server files by a maintainer script (outside the repository): locations from `spawns.xml`, the monsters' loot, item attributes from `items.otb`/`items.xml` and what the NPCs buy and sell. It is generated again after changes to spawns, monsters, items or NPCs.
