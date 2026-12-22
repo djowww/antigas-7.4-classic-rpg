@@ -26,7 +26,6 @@ The custom systems have not used a bank since December 8, 2026 either: Market, t
 
 - The official corrections listed do not certify the historical origin of the map, the spawns or the ground objects.
 - The rent is weekly in the reference settings (`houseRentPeriod = "weekly"`) and comes from the depot of the house's town; after 7 warnings without payment the house is freed. The announcement of the [bank in 7.9](https://www.tibia.com/news/?id=437&subtopic=newsarchive) proves that charging the bank came later, but it does not certify the amounts or deadlines of the 7.4 rent; the weekly period and the price by size are choices of this server.
-- The Explorer Society keeps its missions, requirements, storages and ranks, including Plant Collection and the other area missions.
 - Throwing knives and small stones keep their existing behavior, because no earlier algorithm was documented well enough to rebuild it. Formulas and values without proof are not presented as official 7.4 numbers either.
 - Full compatibility of the client and the protocol with 7.4 was not certified. The `ADDRESS` shortcuts to the destinations kept and the ids and prices of the furniture sold directly were not historically certified by these sources either.
 
