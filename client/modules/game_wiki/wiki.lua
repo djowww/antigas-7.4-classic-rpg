@@ -426,6 +426,8 @@ local function showItem(index)
 			setCreaturePreview(row.creature, monsters[target].look, 32)
 			row:setTooltip('Open ' .. drop[1] .. ' in the Bestiary.')
 			row.onClick = function() openMonster(target) end
+		elseif drop[3] then -- a boss, which has no Bestiary page
+			setCreaturePreview(row.creature, drop[3], 32)
 		end
 		row.name:setText(drop[1])
 		row.info:setText(RARITY[drop[2]] or '')

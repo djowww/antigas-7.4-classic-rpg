@@ -2574,7 +2574,7 @@ return {
 			{"Scorpion", 8},
 			{"Giant Spider", 4},
 		}},
-	{name = "Behemoth", area = "North of Edron, floor -7", x = 33258, y = 31665, z = 14, exp = 2500, gp = 139, n = 3, K = {100, 168}, P = {80, 148}, S = {80, 148}, D = {80, 148}, party = {60, 192}, mon = {
+	{name = "Behemoth", area = "North of Edron, floor -7", x = 33258, y = 31665, z = 14, exp = 2500, gp = 140, n = 3, K = {100, 168}, P = {80, 148}, S = {80, 148}, D = {80, 148}, party = {60, 192}, mon = {
 			{"Hunter", 3},
 			{"Behemoth", 3},
 			{"Demon Skeleton", 2},
@@ -2594,7 +2594,7 @@ return {
 			{"Stone Golem", 5},
 			{"Elf Arcanist", 1},
 		}},
-	{name = "Demon", area = "North-east of Edron, floor -7", x = 33319, y = 31591, z = 14, exp = 6000, gp = 241, n = 8, K = {146, 246}, P = {126, 226}, S = {126, 226}, D = {126, 226}, party = {94, 294}, mon = {
+	{name = "Demon", area = "North-east of Edron, floor -7", x = 33319, y = 31591, z = 14, exp = 6000, gp = 244, n = 8, K = {146, 246}, P = {126, 226}, S = {126, 226}, D = {126, 226}, party = {94, 294}, mon = {
 			{"Demon", 8},
 			{"Banshee", 8},
 			{"Fire Elemental", 4},
