@@ -126,6 +126,16 @@ bool ConfigManager::load()
 		return false;
 	}
 	integer[MAX_CONNECTIONS_PER_IP] = std::min(configuredMaxConnectionsPerIP, integer[MAX_CONNECTIONS]);
+	integer[MAX_WAITING_CONNECTIONS] = getGlobalNumber(L, "maxWaitingConnections", 512);
+	integer[CONNECTION_BURST_PER_IP] = getGlobalNumber(L, "connectionBurstPerIP", 40);
+	integer[CONNECTIONS_PER_SECOND_PER_IP] = getGlobalNumber(L, "connectionsPerSecondPerIP", 3);
+	integer[NEW_REQUESTS_PER_SECOND] = getGlobalNumber(L, "newRequestsPerSecond", 300);
+	if (integer[MAX_WAITING_CONNECTIONS] <= 0 || integer[CONNECTION_BURST_PER_IP] <= 0 ||
+	        integer[CONNECTIONS_PER_SECOND_PER_IP] <= 0 || integer[NEW_REQUESTS_PER_SECOND] <= 0) {
+		std::cout << "[ConfigManager::load] maxWaitingConnections, connectionBurstPerIP, connectionsPerSecondPerIP and newRequestsPerSecond must be positive." << std::endl;
+		lua_close(L);
+		return false;
+	}
 	integer[PZ_LOCKED] = getGlobalNumber(L, "pzLocked", 60000);
 	integer[DEFAULT_DESPAWNRANGE] = getGlobalNumber(L, "deSpawnRange", 2);
 	integer[DEFAULT_DESPAWNRADIUS] = getGlobalNumber(L, "deSpawnRadius", 50);

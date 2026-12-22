@@ -87,14 +87,18 @@ std::string Guardian::issue(uint32_t ip, uint16_t launcherVersion, uint16_t clie
 	while (!recent.empty() && now - recent.front() > 60 * 1000) {
 		recent.pop_front();
 	}
-	if (recent.size() >= MAX_ISSUES_PER_MINUTE || sessions.size() >= MAX_SESSIONS) {
+	if (recent.size() >= MAX_ISSUES_PER_MINUTE) {
 		return std::string();
 	}
 
 	// One computer rarely needs more than a few launchers: reuse the oldest slot.
 	size_t sameIp = 0;
 	auto oldest = sessions.end();
+	auto oldestUnused = sessions.end();
 	for (auto it = sessions.begin(); it != sessions.end(); ++it) {
+		if (it->second.playerId == 0 && (oldestUnused == sessions.end() || it->second.lastBeatAt < oldestUnused->second.lastBeatAt)) {
+			oldestUnused = it;
+		}
 		if (it->second.ip != ip) {
 			continue;
 		}
@@ -105,6 +109,13 @@ std::string Guardian::issue(uint32_t ip, uint16_t launcherVersion, uint16_t clie
 	}
 	if (sameIp >= MAX_SESSIONS_PER_IP && oldest != sessions.end()) {
 		sessions.erase(oldest);
+	} else if (sessions.size() >= MAX_SESSIONS) {
+		// A flood of tokens must not keep real clients out: the oldest session
+		// that no character uses gives its place.
+		if (oldestUnused == sessions.end()) {
+			return std::string();
+		}
+		sessions.erase(oldestUnused);
 	}
 
 	std::string token = randomToken();

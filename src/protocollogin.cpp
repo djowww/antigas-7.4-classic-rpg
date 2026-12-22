@@ -21,6 +21,7 @@
 
 #include "protocollogin.h"
 
+#include "networkguard.h"
 #include "outputmessage.h"
 #include "tasks.h"
 
@@ -91,6 +92,15 @@ bool loadCharacterDetails(uint32_t accountId, std::map<std::string, CharacterDet
 	return true;
 }
 
+void reportAuthentication(uint32_t ip, AuthenticationStatus status)
+{
+	if (status == AuthenticationStatus::Success) {
+		NetworkGuard::getInstance().onLogin(ip);
+	} else if (status == AuthenticationStatus::InvalidCredentials) {
+		NetworkGuard::getInstance().onBadRequest(ip);
+	}
+}
+
 // Rename or delete one character of the account from the character list
 // (data/custom/charmanage/lib.lua). The Lua function returns "" when it did
 // it, or the message for the player.
@@ -158,6 +168,7 @@ void ProtocolLogin::characterAction(uint32_t accountNumber, const std::string& p
 	// that follows checks it again and is what the client shows.
 	AuthenticationResult authentication = IOLoginData::loginserverAuthentication(accountNumber, password);
 	const auto failureDelay = getAccountAuthenticationFailureLimiter().processResult(accountNumber, authentication.status);
+	reportAuthentication(getIP(), authentication.status);
 	if (authentication.status != AuthenticationStatus::Success) {
 		const std::string message = authenticationFailureMessage(authentication.status);
 		if (failureDelay.count() > 0) {
@@ -198,6 +209,7 @@ void ProtocolLogin::getCharacterList(uint32_t accountNumber, const std::string& 
 
 	AuthenticationResult authentication = IOLoginData::loginserverAuthentication(accountNumber, password);
 	const auto failureDelay = getAccountAuthenticationFailureLimiter().processResult(accountNumber, authentication.status);
+	reportAuthentication(getIP(), authentication.status);
 	if (authentication.status != AuthenticationStatus::Success) {
 		const std::string message = authenticationFailureMessage(authentication.status);
 		if (failureDelay.count() > 0) {
@@ -317,6 +329,7 @@ void ProtocolLogin::onRecvFirstMessage(NetworkMessage& msg)
 	
 	const auto rsaStart = msg.getBufferPosition();
 	if (!Protocol::RSA_decrypt(msg)) {
+		NetworkGuard::getInstance().onBadRequest(getIP());
 		disconnect();
 		return;
 	}

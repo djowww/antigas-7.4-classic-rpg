@@ -27,6 +27,7 @@
 #include "luacallwatchdog.h"
 #include "botdetector.h"
 #include "guardian.h"
+#include "networkguard.h"
 #include "chat.h"
 #include "commands.h"
 #include "player.h"
@@ -891,6 +892,7 @@ void LuaScriptInterface::registerFunctions()
 {
 	BotDetector::registerLua(luaState);
 	Guardian::registerLua(luaState);
+	NetworkGuard::registerLua(luaState);
 	//getPlayerFlagValue(cid, flag)
 	lua_register(luaState, "getPlayerFlagValue", LuaScriptInterface::luaGetPlayerFlagValue);
 
