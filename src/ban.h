@@ -19,8 +19,6 @@
 #ifndef FS_BAN_H_CADB975222D745F0BDA12D982F1006E3
 #define FS_BAN_H_CADB975222D745F0BDA12D982F1006E3
 
-#include "connectionattemptlimiter.h"
-
 struct BanInfo {
 	std::string bannedBy;
 	std::string reason;
@@ -31,15 +29,6 @@ enum class BanLookupResult {
 	Clear,
 	Banned,
 	Error,
-};
-
-class Ban
-{
-	public:
-		bool acceptConnection(uint32_t clientip);
-
-	protected:
-		ConnectionAttemptLimiter connectionAttempts;
 };
 
 class IOBan

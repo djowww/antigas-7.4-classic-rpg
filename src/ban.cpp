@@ -21,10 +21,6 @@
 #include "ban.h"
 #include "database.h"
 #include "databasetasks.h"
-bool Ban::acceptConnection(uint32_t clientip)
-{
-	return connectionAttempts.allow(clientip, ConnectionAttemptLimiter::getMonotonicTimeMs());
-}
 
 BanLookupResult IOBan::lookupAccountBan(uint32_t accountId, BanInfo& banInfo)
 {

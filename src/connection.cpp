@@ -22,6 +22,7 @@
 #include "configmanager.h"
 #include "connection.h"
 #include "connectionqueue.h"
+#include "networkguard.h"
 #include "outputmessage.h"
 #include "protocol.h"
 #include "remotelogratelimiter.h"
@@ -43,14 +44,81 @@ Connection_ptr ConnectionManager::createConnection(boost::asio::io_service& io_s
 
 bool ConnectionManager::tryAdmitConnection(const Connection_ptr& connection, uint32_t remoteIP)
 {
-	std::lock_guard<std::mutex> lockClass(connectionManagerLock);
-	if (connections.find(connection) == connections.end() || connection->admitted || !connectionAdmission.tryAcquire(remoteIP)) {
-		return false;
+	const bool known = NetworkGuard::getInstance().isKnown(remoteIP);
+	std::vector<Connection_ptr> replaced;
+	{
+		std::lock_guard<std::mutex> lockClass(connectionManagerLock);
+		if (connections.find(connection) == connections.end() || connection->admitted) {
+			return false;
+		}
+
+		// A real client sends its first packet at once. When there is no room,
+		// the connection silent for longest gives its place to the new one.
+		if (!waiting.empty() && (connectionAdmission.isFull() || (!known && waiting.size() >= maxWaiting))) {
+			replaced.push_back(waiting.front());
+			connectionAdmission.release(replaced.back()->remoteIP);
+			replaced.back()->admitted = false;
+			stopWaiting(replaced.back());
+		}
+
+		if (connectionAdmission.tryAcquire(remoteIP)) {
+			connection->remoteIP = remoteIP;
+			connection->admitted = true;
+			if (!known) {
+				connection->waitingPosition = waiting.insert(waiting.end(), connection);
+				connection->isWaiting = true;
+			}
+		}
 	}
 
-	connection->remoteIP = remoteIP;
-	connection->admitted = true;
-	return true;
+	rejectAll(replaced);
+	return connection->admitted;
+}
+
+void ConnectionManager::stopWaiting(const Connection_ptr& connection)
+{
+	if (connection->isWaiting) {
+		waiting.erase(connection->waitingPosition);
+		connection->isWaiting = false;
+	}
+}
+
+void ConnectionManager::onFirstPacket(const Connection_ptr& connection)
+{
+	std::lock_guard<std::mutex> lockClass(connectionManagerLock);
+	stopWaiting(connection);
+}
+
+void ConnectionManager::closeWaiting(std::size_t count)
+{
+	std::vector<Connection_ptr> oldest;
+	{
+		std::lock_guard<std::mutex> lockClass(connectionManagerLock);
+		for (auto it = waiting.begin(); it != waiting.end() && oldest.size() < count; ++it) {
+			oldest.push_back(*it);
+		}
+	}
+	rejectAll(oldest);
+}
+
+void ConnectionManager::rejectAll(const std::vector<Connection_ptr>& rejected)
+{
+	for (const auto& connection : rejected) {
+		++NetworkGuard::getInstance().counters.silent;
+		connection->reject();
+	}
+}
+
+void ConnectionManager::configureWaiting(std::size_t newMaxWaiting)
+{
+	std::lock_guard<std::mutex> lockClass(connectionManagerLock);
+	maxWaiting = newMaxWaiting;
+}
+
+ConnectionManager::Usage ConnectionManager::getUsage()
+{
+	std::lock_guard<std::mutex> lockClass(connectionManagerLock);
+	return {connectionAdmission.getActiveConnections(), connectionAdmission.getMaxConnections(), waiting.size()};
 }
 
 void ConnectionManager::configureAdmission(std::size_t maxConnections, std::size_t maxConnectionsPerIP)
@@ -67,6 +135,7 @@ void ConnectionManager::releaseConnection(const Connection_ptr& connection)
 		connection->admitted = false;
 	}
 
+	stopWaiting(connection);
 	connections.erase(connection);
 }
 
@@ -78,7 +147,9 @@ void ConnectionManager::closeAll()
 		for (const auto& connection : connections) {
 			connection->remoteIP = 0;
 			connection->admitted = false;
+			connection->isWaiting = false;
 		}
+		waiting.clear();
 		connectionAdmission.clear();
 		connectionsToClose.swap(connections);
 	}
@@ -130,6 +201,19 @@ void Connection::close(bool force)
 	}
 }
 
+void Connection::reject()
+{
+	{
+		std::lock_guard<std::recursive_mutex> lockClass(connectionLock);
+		boost::system::error_code error;
+		socket.set_option(boost::asio::socket_base::linger(true, 0), error);
+		// Close here: the shutdown in closeSocket() would start the normal goodbye.
+		socket.close(error);
+		readTimer.cancel();
+	}
+	close(FORCE_CLOSE);
+}
+
 void Connection::closeSocket()
 {
 	if (socket.is_open()) {
@@ -170,6 +254,7 @@ Connection::~Connection()
 
 void Connection::accept(Protocol_ptr protocol)
 {
+	std::lock_guard<std::recursive_mutex> lockClass(connectionLock);
 	this->protocol = protocol;
 	g_dispatcher.addTask(createTask(std::bind(&Protocol::onConnect, protocol)));
 
@@ -180,7 +265,8 @@ void Connection::accept()
 {
 	std::lock_guard<std::recursive_mutex> lockClass(connectionLock);
 	try {
-		readTimer.expires_from_now(boost::posix_time::seconds(static_cast<long>(Connection::read_timeout)));
+		// Covers the whole first packet, however slowly the client sends it.
+		readTimer.expires_from_now(boost::posix_time::seconds(static_cast<long>(Connection::first_packet_timeout)));
 		readTimer.async_wait(std::bind(&Connection::handleTimeout, std::weak_ptr<Connection>(shared_from_this()), std::placeholders::_1));
 
 		// Read size of the first packet
@@ -196,7 +282,9 @@ void Connection::accept()
 void Connection::parseHeader(const boost::system::error_code& error)
 {
 	std::lock_guard<std::recursive_mutex> lockClass(connectionLock);
-	readTimer.cancel();
+	if (receivedFirst) {
+		readTimer.cancel();
+	}
 
 	if (error) {
 		close(FORCE_CLOSE);
@@ -225,15 +313,17 @@ void Connection::parseHeader(const boost::system::error_code& error)
 	}
 
 	uint16_t size = msg.getLengthHeader();
-	if (size == 0 || size >= NETWORKMESSAGE_MAXSIZE - 16) {
+	if (size == 0 || size >= NETWORKMESSAGE_MAXSIZE - 16 || (!receivedFirst && size > MAX_FIRST_PACKET_LENGTH)) {
 		close(FORCE_CLOSE);
 		return;
 	}
 
 	try {
-		readTimer.expires_from_now(boost::posix_time::seconds(static_cast<long>(Connection::read_timeout)));
-		readTimer.async_wait(std::bind(&Connection::handleTimeout, std::weak_ptr<Connection>(shared_from_this()),
-		                                    std::placeholders::_1));
+		if (receivedFirst) {
+			readTimer.expires_from_now(boost::posix_time::seconds(static_cast<long>(Connection::read_timeout)));
+			readTimer.async_wait(std::bind(&Connection::handleTimeout, std::weak_ptr<Connection>(shared_from_this()),
+			                                    std::placeholders::_1));
+		}
 
 		// Read packet content
 		msg.setLength(size + NetworkMessage::HEADER_LENGTH);
@@ -260,11 +350,19 @@ void Connection::parsePacket(const boost::system::error_code& error)
 	if (!receivedFirst) {
 		// First message received
 		receivedFirst = true;
+		ConnectionManager::getInstance().onFirstPacket(shared_from_this());
+
+		const uint32_t ip = getIP();
+		if (!NetworkGuard::getInstance().allowRequest(ip)) {
+			reject();
+			return;
+		}
 
 		if (!protocol) {
 			// Game protocol has already been created at this point
 			protocol = service_port->make_protocol(msg, shared_from_this());
 			if (!protocol) {
+				NetworkGuard::getInstance().onBadRequest(ip);
 				close(FORCE_CLOSE);
 				return;
 			}
