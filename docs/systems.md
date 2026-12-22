@@ -166,7 +166,9 @@ The panel highlights goals that are close and rewards that are pending. When a g
 
 The deeds of halls IV to XII (`deeds.lua`, 108 of one tier each) only give the trophy. Most read what other systems already keep (Bestiary kills, quest and chest storages, the raid bits, the counters of halls II and III); their account record is `achdeedb_<account id>` in `server_config`, apart from the record of halls II and III because the column holds 256 characters. Clients send `rooms = 12` to receive them; older clients only get halls I to III.
 
-References: [`achievements/lib.lua`](../data/custom/achievements/lib.lua) and [`achievements/creature.lua`](../data/custom/achievements/creature.lua).
+Every completed achievement gives a title (`titles.lua`). The player wears one, or none, chosen in **Title** in the Trophy Hall; the choice is kept per character in storage 17811 and shows on look, after the name. A title is the name of the achievement, or the `title` of the deed when the name does not read as a title. The client sends `setTitle` with the id of the achievement, and the server only accepts completed ones.
+
+References: [`achievements/lib.lua`](../data/custom/achievements/lib.lua), [`achievements/titles.lua`](../data/custom/achievements/titles.lua) and [`achievements/creature.lua`](../data/custom/achievements/creature.lua).
 
 ## Bestiary
 

@@ -76,6 +76,18 @@ HallRoom < Button
     color: #e2bd55
     border: 1 #e2bd55
 
+HallTitle < UIWidget
+  height: 18
+  font: verdana-11px-rounded
+  color: #DDD8C6
+  text-align: left
+  text-offset: 6 0
+  focusable: false
+  $hover:
+    background-color: #ffffff1c
+  $on:
+    color: #e2bd55
+
 HallPlaque < Panel
   anchors.top: parent.top
   anchors.left: parent.left
@@ -91,7 +103,7 @@ MainWindow
   padding-left: 7
   padding-right: 7
   padding-bottom: 7
-  @onEscape: modules.game_achievements.hide()
+  @onEscape: modules.game_achievements.escape()
 
   UIWidget
     id: hall
@@ -140,9 +152,9 @@ MainWindow
 
   Label
     id: message
-    anchors.top: rankIcon.bottom
+    anchors.top: parent.top
     anchors.left: rankIcon.left
-    margin-top: 4
+    margin-top: 66
     size: 420 14
     color: #AAA99E
     text: Connect to the game to view your achievement progress.
@@ -322,3 +334,64 @@ MainWindow
     font: verdana-11px-rounded
     tooltip: Close
     @onClick: modules.game_achievements.hide()
+
+  Button
+    id: titleButton
+    anchors.top: parent.top
+    anchors.left: rankIcon.left
+    margin-top: 42
+    size: 240 20
+    font: verdana-11px-rounded
+    color: #e2bd55
+    text: Title: none
+    visible: false
+    tooltip: Choose the title others see when they look at you.
+    @onClick: modules.game_achievements.toggleTitles()
+
+  HallPlaque
+    id: titlePanel
+    anchors.left: rankIcon.left
+    margin-top: 66
+    size: 260 380
+    padding: 8
+    visible: false
+
+    Label
+      id: heading
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 120 16
+      font: verdana-11px-rounded
+      color: #e2bd55
+      text: Titles
+      text-align: left
+
+    Label
+      id: count
+      anchors.top: parent.top
+      anchors.right: parent.right
+      size: 90 16
+      font: verdana-11px-rounded
+      color: #AAA99E
+      text-align: right
+
+    ScrollablePanel
+      id: list
+      anchors.top: heading.bottom
+      anchors.left: parent.left
+      anchors.right: scroll.left
+      anchors.bottom: parent.bottom
+      margin-top: 6
+      margin-right: 3
+      vertical-scrollbar: scroll
+      layout:
+        type: verticalBox
+
+    VerticalScrollBar
+      id: scroll
+      anchors.top: heading.bottom
+      anchors.bottom: parent.bottom
+      anchors.right: parent.right
+      margin-top: 6
+      step: 36
+      pixels-scroll: true
