@@ -13,9 +13,9 @@ An open-source MMORPG server inspired by Tibia 7.4, with systems of its own. Thi
 
 ## Play now
 
-The official server is online. Create an account on the [site](https://tibia74.tech/index.php?jogar=1#criar-conta), download the [launcher](https://tibia74.tech/index.php?jogar=1#download) and log in. The [player guide](https://tibia74.tech/wiki.php#guia) covers the first steps.
+The official server is online. Create an account on the [site](https://tibia74.tech/index.php?jogar=1#criar-conta), download the [client](https://tibia74.tech/index.php?jogar=1#download), unzip it and open `Antigas_gl.exe`. The [player guide](https://tibia74.tech/wiki.php#guia) covers the first steps.
 
-The launcher downloads the client, checks the signatures and keeps everything up to date. It needs Windows and an OpenGL graphics card.
+The client updates itself when it opens and checks the signature of each release. It needs Windows and an OpenGL graphics card. It closes while a bot or macro program (AutoHotkey, for example) is open.
 
 ## What is different
 
@@ -32,7 +32,10 @@ The launcher downloads the client, checks the signatures and keeps everything up
 - **Info window:** game time and hunting night, rates, frags, bounties and creature fatigue in one window, in place of the old `!` commands.
 - **Night Watch character screen:** your character stands in the temple of its home town, under the light of the game clock.
 - **Borderless client:** fullscreen without the Windows title bar, with three small buttons (minimize, window mode, exit) and a stone-and-gold plate for ping and FPS.
-- **Trophy Hall:** achievements shown as a hall of three rooms with pedestals that improve with each goal, and the ranks on the back wall. Achievements give a trophy, a furniture package or +0.1% experience for the whole account, and so do the level and skill marks (up to +6% in all). Each one completes once per account, and kills or sales between characters on the same connection do not count.
+- **Trophy Hall:** achievements shown as a hall of twelve rooms with pedestals that improve with each goal, and the ranks on the back wall. Achievements give a trophy, a furniture package or +0.1% experience for the whole account, and so do the level and skill marks (up to +6% in all). Each one completes once per account, and kills or sales between characters on the same connection do not count.
+- **Guilds:** a window to find, found and manage a guild, with crest, ranks, salaries, a gold fund and levels that give bonuses to every member.
+- **Antigas Tutor:** answers questions in the Help channel, in English, Portuguese or Spanish.
+- **Disconnect protection:** a character killed by monsters while its connection is down loses nothing, once every 7 days per account.
 - **Item rarity:** five tiers with small bonuses (1% to 5% health, mana or resistance, +1 to +3 skill, attack or defense, +1 to +5 speed, with a cap per character), a colored aura behind the slot, a small glint over rare items on the ground and a **Loot** channel colored by rarity.
 - **NPC shop and speech:** a shop window behind the NPC's counter; what you buy goes straight into your backpacks, and NPCs talk on their own (rumors and quest hints).
 - **Market and Store:** buy and sell offers in Gold and Antigas Coins, and a three-column Store that sells only utilities, backpacks, toys and house items for points, nothing that gives an edge. Both only open inside a protection zone.
@@ -71,22 +74,22 @@ Taken with the project's client on the test server (December 2026).
 
 ## What's new
 
-Since the last local release (December 8 to 19):
+In **Antigas v4**, since local-test-v3 (December 8 to 22):
 
-- **No bank, as in 7.4:** Market, tasks, bounties and houses use the coins in your backpack and the depot; old bank balances became coins in the depot.
-- **Store** in three columns with utility items only, and **Store and Market only inside a protection zone.**
-- **Furniture shops** are back, with furniture in packages that unpack inside your house.
-- **Bestiary diary** with undiscovered creatures as shadows, and the **Hunting Guide** as a list and detail page.
-- **24 new achievements** in rooms II and III of the Trophy Hall, and level, skill and achievement goals that give experience to the whole account.
-- **Rare items** with small real bonuses and a small glint on the ground.
-- **Houses** priced by size (400 gp per sqm) and every shop, boat and depot marked on the minimap.
-- **One reward per connection** on the daily board, the Bounty Hunter and PvP achievements, against farming with a second account.
-- **Offline training in every town:** straw mats next to the depot or temple of Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia and Ankrahmun, and the skill you gained shows in the Server Log.
-- **Client v131 to v138:** loot on screen (optional), Create Account inside the client, Options > Interface with minimap marks and your own health and mana bars, Discord Rich Presence, a sky-arc clock on the character screen, and a backpack bought with no backpack on goes straight to its slot.
-- **Original map:** floors 11 and 12 of the minotaur tower east of Darashia are back.
-- **Antigas Map Editor and Item Editor** for developers (see [below](#map-and-item-editors)).
-- **Closer to 7.4:** Paralyze, drunk and illusion no longer work on immune monsters such as Demon and Dragon Lord, and you can wear only one shield at a time.
-- Several rounds of bug hunting with up to 150 test players: the Tournament Camp and the Market list no longer freeze the server, and saves of houses, trades and characters are safer.
+- **Windows package without Docker**, with the server, the database, the client, the map and item editors and the **Antigas Console**, the server panel.
+- **Map with 7.4 content only:** Port Hope, Tiquanda, Banuta and the Dark Cathedral are gone, and the map was compared with one recorded in the 7.4 era.
+- **Guilds** window, **Antigas Tutor** in the Help channel and **disconnect protection.**
+- **Trophy Hall** with twelve rooms: 24 and then 108 new achievements.
+- **Hunting Guide** as a list and a page for each hunt, with **How to get there**, and the **Bestiary diary** with undiscovered creatures as shadows.
+- **Rename and delete characters** in the character list, and Create Account inside the client.
+- **The client updates itself** and has its own protection against bots, macros and screen capture.
+- **No bank, as in 7.4:** Market, tasks, bounties and houses use the coins in your backpack and the depot.
+- **Store** in three columns with utility items only; Store and Market only open inside a protection zone.
+- **Furniture shops** are back, and **houses** are priced by size (400 gp per sqm).
+- **Offline training** next to the depot or temple of Carlin, Kazordoon, Ab'Dendriel, Venore, Edron, Darashia and Ankrahmun, besides the Tournament Camp.
+- **Closer to 7.4:** spawns and combat formulas follow the original game more closely, Paralyze no longer works on immune monsters and you can wear only one shield at a time.
+- **Standard Tibia ports**, 7171 and 7172.
+- Several rounds of bug hunting with up to 150 test players.
 
 The full history is in the [CHANGELOG](CHANGELOG.md) (entries up to December 18, 2026 are in Portuguese).
 
