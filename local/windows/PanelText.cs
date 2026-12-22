@@ -262,6 +262,8 @@ static class Text
         P("1 is the original Tibia 7.4 pace. Whole numbers from 1 to 1000.", "1 é o ritmo original do Tibia 7.4. Números inteiros de 1 a 1000.");
         P("Gameplay", "Jogo");
         P("Free premium for everyone", "Premium grátis para todos");
+        P("Spells must be learned", "Magias precisam ser aprendidas");
+        P("On, players buy each spell from the NPCs. Off, they know all the spells of their vocation.", "Ligado, os jogadores compram cada magia nos NPCs. Desligado, já sabem todas as da vocação.");
         P("Loss on death", "Perda ao morrer");
         P("Fight lock after an attack", "Trava de combate após um ataque");
         P("Disconnect idle players after", "Desconectar jogadores parados após");

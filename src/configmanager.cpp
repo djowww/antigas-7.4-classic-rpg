@@ -100,6 +100,7 @@ bool ConfigManager::load()
 	boolean[EMOTE_SPELLS] = getGlobalBoolean(L, "emoteSpells", false);
 	boolean[ONLY_INVITED_CAN_MOVE_HOUSE_ITEMS] = getGlobalBoolean(L, "onlyInvitedCanMoveHouseItems", true);
 	boolean[BLOCK_LOGIN] = getGlobalBoolean(L, "blockLogin", false);
+	boolean[NEED_LEARN_SPELLS] = getGlobalBoolean(L, "needLearnSpells", true);
 
 	string[DEFAULT_PRIORITY] = getGlobalString(L, "defaultPriority", "high");
 	string[SERVER_NAME] = getGlobalString(L, "serverName", "");

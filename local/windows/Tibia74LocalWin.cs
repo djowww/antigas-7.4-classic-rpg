@@ -247,7 +247,7 @@ class Panel
     FrameworkElement pageAccounts, pageHealth, pageBackups, consoleTools, commandRow;
     TextBox txtSearch, txtBroadcast, chLevel, acNumber, acPassword, ncName, setPz, setIdle, setProtection, setRedSkull, setFriendAddress, setDailyTime;
     ComboBox chVocation, chTown, chGroup, ncVocation, setRent;
-    CheckBox setOneChar, setShowLoot, setFriends, setTray, setNotify, setAutoBackup, setDailyRestart;
+    CheckBox setOneChar, setLearnSpells, setShowLoot, setFriends, setTray, setNotify, setAutoBackup, setDailyRestart;
     ListView listChars, listBackups, listPlayers;
     Canvas chartPlayers, chartCpu, chartMem;
     TextBlock pageTitle, statusText, navFoot, badgePlayers, badgeErrors, cardPlayers, cardPlayersMax, cardUptime, cardErrors, cardWarnings, cardSave,
@@ -359,7 +359,7 @@ class Panel
         setDailyTime = Get<TextBox>("setDailyTime");
         chVocation = Get<ComboBox>("chVocation"); chTown = Get<ComboBox>("chTown"); chGroup = Get<ComboBox>("chGroup"); ncVocation = Get<ComboBox>("ncVocation");
         setRent = Get<ComboBox>("setRent");
-        setOneChar = Get<CheckBox>("setOneChar"); setShowLoot = Get<CheckBox>("setShowLoot"); setFriends = Get<CheckBox>("setFriends"); setTray = Get<CheckBox>("setTray");
+        setOneChar = Get<CheckBox>("setOneChar"); setLearnSpells = Get<CheckBox>("setLearnSpells"); setShowLoot = Get<CheckBox>("setShowLoot"); setFriends = Get<CheckBox>("setFriends"); setTray = Get<CheckBox>("setTray");
         setNotify = Get<CheckBox>("setNotify"); setAutoBackup = Get<CheckBox>("setAutoBackup"); setDailyRestart = Get<CheckBox>("setDailyRestart");
         listChars = Get<ListView>("listChars"); listBackups = Get<ListView>("listBackups"); listPlayers = Get<ListView>("listPlayers");
         chartPlayers = Get<Canvas>("chartPlayers"); chartCpu = Get<Canvas>("chartCpu"); chartMem = Get<Canvas>("chartMem");
@@ -1581,6 +1581,7 @@ END//
         if (setRent.Items.Count == 0) foreach (string name in RentNames) setRent.Items.Add(T(name));
         setRent.SelectedIndex = rent < 0 ? 0 : rent;
         setOneChar.IsChecked = config.Get("onePlayerOnlinePerAccount", "true") == "true";
+        setLearnSpells.IsChecked = config.Get("needLearnSpells", "true") == "true";
         setShowLoot.IsChecked = config.Get("showMonsterLoot", "true") == "true";
         string ip = config.Get("ip", "127.0.0.1");
         bool friends = ip != "127.0.0.1" && config.Get("bindOnlyGlobalAddress", "true") == "false";
@@ -1691,6 +1692,7 @@ END//
             config.Set("killsDayRedSkull", redSkull.ToString());
             config.SetString("houseRentPeriod", RentValues[setRent.SelectedIndex < 0 ? 2 : setRent.SelectedIndex]);
             config.Set("onePlayerOnlinePerAccount", setOneChar.IsChecked == true ? "true" : "false");
+            config.Set("needLearnSpells", setLearnSpells.IsChecked == true ? "true" : "false");
             config.Set("showMonsterLoot", setShowLoot.IsChecked == true ? "true" : "false");
             // The database never leaves this computer, whatever the server answers on.
             config.SetString("ip", friends ? address : "127.0.0.1");
