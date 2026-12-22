@@ -46,6 +46,9 @@ extern Actions actions;
 extern CreatureEvents* g_creatureEvents;
 extern Chat* g_chat;
 
+// Extended opcode of the client module game_guildemblem.
+static constexpr uint8_t OPCODE_GUILD_EMBLEM = 145;
+
 void ProtocolGame::release()
 {
 	//dispatcher thread
@@ -680,7 +683,7 @@ void ProtocolGame::GetFloorDescription(NetworkMessage& msg, int32_t x, int32_t y
 
 void ProtocolGame::checkCreatureAsKnown(uint32_t id, bool& known, uint32_t& removedKnown)
 {
-	auto result = knownCreatureSet.insert(id);
+	auto result = knownCreatures.emplace(id, GUILDEMBLEM_NONE);
 	if (!result.second) {
 		known = true;
 		return;
@@ -688,25 +691,25 @@ void ProtocolGame::checkCreatureAsKnown(uint32_t id, bool& known, uint32_t& remo
 
 	known = false;
 
-	if (knownCreatureSet.size() > 150) {
+	if (knownCreatures.size() > 150) {
 		// Look for a creature to remove
-		for (auto it = knownCreatureSet.begin(), end = knownCreatureSet.end(); it != end; ++it) {
-			Creature* creature = g_game.getCreatureByID(*it);
+		for (auto it = knownCreatures.begin(), end = knownCreatures.end(); it != end; ++it) {
+			Creature* creature = g_game.getCreatureByID(it->first);
 			if (!canSee(creature)) {
-				removedKnown = *it;
-				knownCreatureSet.erase(it);
+				removedKnown = it->first;
+				knownCreatures.erase(it);
 				return;
 			}
 		}
 
 		// Bad situation. Let's just remove anyone.
-		auto it = knownCreatureSet.begin();
-		if (*it == id) {
+		auto it = knownCreatures.begin();
+		if (it->first == id) {
 			++it;
 		}
 
-		removedKnown = *it;
-		knownCreatureSet.erase(it);
+		removedKnown = it->first;
+		knownCreatures.erase(it);
 	} else {
 		removedKnown = 0;
 	}
@@ -1149,6 +1152,32 @@ void ProtocolGame::sendCreatureShield(const Creature* creature)
 	msg.addByte(0x91);
 	msg.add<uint32_t>(creature->getID());
 	msg.addByte(player->getPartyShield(creature->getPlayer()));
+	writeToOutputBuffer(msg);
+}
+
+void ProtocolGame::sendGuildEmblem(const Player* otherPlayer)
+{
+	// The 7.72 protocol only carries the emblem of a creature the client does not
+	// know yet (AddCreature), so later changes go through an extended opcode.
+	if (!otclientV8 || !otherPlayer) {
+		return;
+	}
+
+	auto it = knownCreatures.find(otherPlayer->getID());
+	if (it == knownCreatures.end()) {
+		return;
+	}
+
+	const GuildEmblems_t emblem = player->getGuildEmblem(otherPlayer);
+	if (it->second == emblem) {
+		return;
+	}
+	it->second = emblem;
+
+	NetworkMessage msg;
+	msg.addByte(0x32);
+	msg.addByte(OPCODE_GUILD_EMBLEM);
+	msg.addString(std::to_string(otherPlayer->getID()) + ' ' + std::to_string(static_cast<int>(emblem)));
 	writeToOutputBuffer(msg);
 }
 
@@ -2102,6 +2131,8 @@ void ProtocolGame::AddCreature(NetworkMessage& msg, const Creature* creature, bo
 	const Player* otherPlayer = creature->getPlayer();
 
 	if (known) {
+		// it may have changed while the creature was out of sight
+		sendGuildEmblem(otherPlayer);
 		msg.add<uint16_t>(0x62);
 		msg.add<uint32_t>(creature->getID());
 	} else {
@@ -2130,6 +2161,11 @@ void ProtocolGame::AddCreature(NetworkMessage& msg, const Creature* creature, bo
 
 	msg.addByte(player->getSkullClient(creature));
 	msg.addByte(player->getPartyShield(otherPlayer));
+	if (otclientV8 && !known) { // GameCreatureEmblems
+		const GuildEmblems_t emblem = player->getGuildEmblem(otherPlayer);
+		knownCreatures[creature->getID()] = emblem;
+		msg.addByte(emblem);
+	}
 	msg.addByte(player->canWalkthroughEx(creature) ? 0x00 : 0x01);
 }
 
@@ -2425,6 +2461,7 @@ void ProtocolGame::sendFeatures()
 	features[GameExtendedOpcode] = true;
 	features[GameNewWalking] = true;
 	features[GameChangeMapAwareRange] = true;
+	features[GameCreatureEmblems] = true; // guild emblem in AddCreature
 	features[GameEnvironmentEffect] = false; // disable it, useless
 
 	if(features.empty())

@@ -309,7 +309,7 @@ function doCreatureFitFilters(creature)
     return false
   elseif hideSkulls and creature:isPlayer() and creature:getSkull() == SkullNone then
     return false
-  elseif hideParty and creature:getShield() > ShieldWhiteBlue then
+  elseif hideParty and creature:getShield() > ShieldWhiteBlue and creature:getShield() ~= ShieldGray then
     return false
   end
 

@@ -22,6 +22,9 @@
 
 class Player;
 
+// Level of the Leader rank (data/custom/guilds, G.RANK).
+constexpr uint8_t GUILD_RANK_LEADER = 4;
+
 struct GuildRank {
 	uint32_t id;
 	std::string name;

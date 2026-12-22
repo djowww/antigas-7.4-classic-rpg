@@ -28,7 +28,7 @@ Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds th
 | Tournament Camp and the training grounds of the towns | `camp/` | `game_camptraining` | 141 |
 | Daily rewards | `dailyrewards/` | `game_dailyrewards` | 142 |
 | Furniture kits | `furniture/` | `game_furniture` | 143 |
-| Guilds | `guilds/` and [`src/guild.cpp`](../src/guild.cpp) | `game_guilds` | 144 |
+| Guilds | `guilds/` and [`src/guild.cpp`](../src/guild.cpp) | `game_guilds` (window, 144) and `game_guildemblem` (emblem beside the name, 145) | 144 and 145 |
 | Loot, experience and supply analyzers | [`data/lib/core/analyzersLib.lua`](../data/lib/core/analyzersLib.lua) | `game_analyzers` and `game_lootstatistics`, from the base client (outside this repository) | 120 to 123 |
 
 Server-only systems, with no window of their own:
@@ -143,6 +143,7 @@ The shield icon of the icon bar (next to Achievements) opens the **Guilds** wind
 - **Levels:** level N to N+1 costs N x 100,000 XP, up to level 40. A guild starts with 10 member slots and each level opens 2 more.
 - **Passive bonuses,** one every 4 levels, for every member: 4 regeneration +5%, 8 capacity +5%, 12 experience +2%, 16 food lasts 10% longer, 20 5% less loss on death, 24 skill and magic level training +3%, 28 +3% gold in monster loot, 32 experience +4%, 36 +5 speed, 40 golden crest frame and regeneration +10%.
 - **No skull between members:** attacking or killing a member of the same guild gives no skull and no unjustified kill. The damage is dealt as usual.
+- **Emblem beside the name:** everyone sees a small banner next to the characters of a guild, gold for the viewer's own guild and silver for the others; the Leader's is larger, purple and crowned. The server decides it in `Player::getGuildEmblem` and sends it with each new creature; later changes go through opcode 145. The party shields use the same place: yellow for the leader, blue for the members, half white for an invitation and grey for players of another party.
 - The **Fief** tab is reserved for the future capture of towns.
 
 References: [`guilds/lib.lua`](../data/custom/guilds/lib.lua), `Guild::setLevel` in [`src/guild.cpp`](../src/guild.cpp) and `Player::isAttackJustified` in [`src/player.cpp`](../src/player.cpp).

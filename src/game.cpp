@@ -4507,6 +4507,24 @@ void Game::updatePlayerShield(Player* player)
 	}
 }
 
+void Game::updateGuildEmblem(Player* player)
+{
+	if (player->isRemoved() || !player->getTile()) {
+		return;
+	}
+
+	// The emblem tells the viewer's own guild apart, so both sides may change.
+	SpectatorVec list;
+	map.getSpectators(list, player->getPosition(), true, true);
+	for (Creature* spectator : list) {
+		Player* viewer = spectator->getPlayer();
+		viewer->sendGuildEmblem(player);
+		if (viewer != player) {
+			player->sendGuildEmblem(viewer);
+		}
+	}
+}
+
 void Game::updatePremium(Account& account)
 {
 	bool save = false;

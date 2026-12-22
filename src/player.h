@@ -205,9 +205,7 @@ class Player final : public Creature, public Cylinder
 		const GuildRank* getGuildRank() const {
 			return guildRank;
 		}
-		void setGuildRank(const GuildRank* newGuildRank) {
-			guildRank = newGuildRank;
-		}
+		void setGuildRank(const GuildRank* newGuildRank);
 
 
 		const std::string& getGuildNick() const {
@@ -255,6 +253,7 @@ class Player final : public Creature, public Cylinder
 			return party;
 		}
 		PartyShields_t getPartyShield(const Player* player) const;
+		GuildEmblems_t getGuildEmblem(const Player* player) const;
 		bool isInviting(const Player* player) const;
 		bool isPartner(const Player* player) const;
 		void sendPlayerPartyIcons(Player* player);
@@ -736,6 +735,11 @@ class Player final : public Creature, public Cylinder
 		void sendCreatureLight(const Creature* creature) {
 			if (client) {
 				client->sendCreatureLight(creature);
+			}
+		}
+		void sendGuildEmblem(const Player* player) {
+			if (client) {
+				client->sendGuildEmblem(player);
 			}
 		}
 		void sendCreatureShield(const Creature* creature) {

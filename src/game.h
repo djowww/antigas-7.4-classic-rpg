@@ -436,6 +436,7 @@ class Game
 		void changeLight(const Creature* creature);
 		void updateCreatureSkull(const Creature* player);
 		void updatePlayerShield(Player* player);
+		void updateGuildEmblem(Player* player);
 
 		GameState_t getGameState() const;
 		void setGameState(GameState_t newState);
