@@ -1,8 +1,4 @@
 function onStartup()
-	-- Old map objects whose ids are furniture kits now (see data/custom/furniture/lib.lua).
-	if Furniture then
-		Furniture.onStartup()
-	end
 	-- Door texts of the free houses and the house save after the rent of the boot.
 	if HouseMenu then
 		HouseMenu.onStartup()

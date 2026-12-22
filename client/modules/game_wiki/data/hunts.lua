@@ -916,13 +916,6 @@ return {
 			{"Poison Spider", 11},
 			{"Minotaur", 3},
 		}},
-	{name = "Smuggler", area = "East of Thais", x = 32632, y = 32348, z = 7, exp = 48, gp = 6, n = 14, K = {9, 27}, P = {9, 27}, S = {9, 27}, D = {9, 27}, mon = {
-			{"Smuggler", 14},
-			{"Wolf", 8},
-			{"Poison Spider", 6},
-			{"Orc Rider", 4},
-			{"War Wolf", 3},
-		}},
 	{name = "Orc Warrior", area = "East of Thais, floor -5", x = 32586, y = 32203, z = 12, exp = 50, gp = 22, n = 3, K = {10, 29}, P = {10, 29}, S = {10, 29}, D = {10, 29}, mon = {
 			{"Minotaur", 6},
 			{"Orc", 4},
@@ -1113,13 +1106,6 @@ return {
 			{"Amazon", 4},
 			{"Snake", 4},
 			{"Rat", 3},
-		}},
-	{name = "Bandit", area = "East of Thais", x = 32626, y = 32308, z = 7, exp = 65, gp = 14, n = 11, K = {11, 31}, P = {11, 31}, S = {11, 31}, D = {11, 31}, mon = {
-			{"Wild Warrior", 16},
-			{"Bandit", 11},
-			{"Poison Spider", 6},
-			{"Wolf", 5},
-			{"Wasp", 3},
 		}},
 	{name = "Minotaur Archer", area = "North-east of Carlin, floor -4", x = 32437, y = 31646, z = 11, exp = 65, gp = 16, n = 5, K = {11, 31}, P = {11, 31}, S = {11, 31}, D = {11, 31}, mon = {
 			{"Minotaur Archer", 5},
