@@ -66,6 +66,14 @@ class BedItem final : public Item
 
 		BedItem* getNextBedItem() const;
 
+		// id the map gives to this bed, 0 when it is not part of the map
+		void setMapId(uint16_t id) {
+			mapId = id;
+		}
+		uint16_t getMapId() const {
+			return mapId;
+		}
+
 	protected:
 		void updateAppearance(const Player* player);
 		void regeneratePlayer(Player* player) const;
@@ -75,6 +83,7 @@ class BedItem final : public Item
 		House* house = nullptr;
 		uint64_t sleepStart;
 		uint32_t sleeperGUID;
+		uint16_t mapId = 0;
 };
 
 #endif

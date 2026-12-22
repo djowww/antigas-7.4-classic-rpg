@@ -78,6 +78,7 @@ void ScriptEnvironment::resetEnv()
 	callbackId = 0;
 	timerEvent = false;
 	interface = nullptr;
+	curNpc = nullptr;
 	localMap.clear();
 	tempResults.clear();
 
