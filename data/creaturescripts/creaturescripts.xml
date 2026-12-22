@@ -33,6 +33,7 @@
 	<event type="logout" name="AchievementsLogout" script="data/custom/achievements/creature.lua"/>
 	<event type="login" name="FirstItems" script="firstitems.lua"/>
 	<event type="login" name="GmIslandLogin" script="data/custom/gmisland/creature.lua"/>
+	<event type="extendedopcode" name="GmIslandLabels" script="data/custom/gmisland/creature.lua"/>
 	<event type="preparedeath" name="DisconnectGuard" script="data/custom/disconnect/creature.lua"/>
 	<event type="death" name="PlayerDeath" script="playerdeath.lua"/>
 	<event type="death" name="Bounty" script="data/custom/bounty/creature.lua"/>

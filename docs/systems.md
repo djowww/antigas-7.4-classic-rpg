@@ -19,7 +19,7 @@ Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds th
 | Food and regeneration in the Skills window | `regenstatus/` | `game_skills` | 131 |
 | Exploration chests | `exploration/` | `game_exploration` | 132 |
 | GM commands (`!commands`, `/ghost`) | `gmtools/` | `game_gmcommands` and `game_walking` | 134 and 133 |
-| GM Island (staff: `/gmisland`, teleports to every hunt and quest chest) | `gmisland/` and the island in `data/world/map.otbm` (x 33570-33660, y 31270-31350) | - | - |
+| GM Island (staff: `/gmisland`, teleports to every hunt and quest chest, each with a sign) | `gmisland/` and the island in `data/world/map.otbm` (x 33570-33660, y 31270-31375) | `game_gmisland` | 147 |
 | Bot detection | `botdetector/` | `game_humancheck` and `game_botinspect` | 138 and 135 |
 | Guardian (launcher session) | `guardian/` | `game_guardian` | 136 |
 | Houses | `houses/` | `game_houses` | 137 |
