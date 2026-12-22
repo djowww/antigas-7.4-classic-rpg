@@ -219,7 +219,7 @@ HelpTutor.translations = {
 		["exploration"] = {
 			help = "cada região esconde um baú de exploração, que muda de lugar quando o servidor inicia.",
 			pm = {
-				"Cada região (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun, Rookgaard e Port Hope) esconde um baú em um canto quieto, em um lugar novo cada vez que o servidor inicia.",
+				"Cada região (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun e Rookgaard) esconde um baú em um canto quieto, em um lugar novo cada vez que o servidor inicia.",
 				"Ao abrir, você escolhe gold, mais mana ou mais vida, uma vez por personagem.",
 			},
 		},
@@ -233,7 +233,7 @@ HelpTutor.translations = {
 			help = "os capitães dos portos levam de uma cidade a outra; eles estão marcados no minimapa.",
 			pm = {
 				"Fale com um capitão no porto: diga hi e depois o nome da cidade. Se ele não for para lá, diga passage para ver as cidades que ele atende. Barcos, tapetes, lojas e depots estão marcados no minimapa.",
-				"Como no 7.4, nenhum capitão vai para Port Hope.",
+				"Como no 7.4, Port Hope não existe: a colônia só foi fundada em uma versão posterior.",
 			},
 		},
 		["depot"] = {
@@ -625,7 +625,7 @@ HelpTutor.translations = {
 		["exploration"] = {
 			help = "cada región esconde un cofre de exploración, que cambia de lugar cuando el servidor inicia.",
 			pm = {
-				"Cada región (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun, Rookgaard y Port Hope) esconde un cofre en un rincón tranquilo, en un lugar nuevo cada vez que el servidor inicia.",
+				"Cada región (Thais, Carlin, Kazordoon, Ab'Dendriel, Edron, Darashia, Venore, Ankrahmun y Rookgaard) esconde un cofre en un rincón tranquilo, en un lugar nuevo cada vez que el servidor inicia.",
 				"Al abrirlo eliges gold, más mana o más vida, una vez por personaje.",
 			},
 		},
@@ -639,7 +639,7 @@ HelpTutor.translations = {
 			help = "los capitanes de los puertos llevan de una ciudad a otra; están marcados en el minimapa.",
 			pm = {
 				"Habla con un capitán en el puerto: di hi y luego el nombre de la ciudad. Si no va allí, di passage para ver las ciudades que atiende. Barcos, alfombras, tiendas y depots están marcados en el minimapa.",
-				"Como en 7.4, ningún capitán va a Port Hope.",
+				"Como en 7.4, Port Hope no existe: la colonia solo se fundó en una versión posterior.",
 			},
 		},
 		["depot"] = {

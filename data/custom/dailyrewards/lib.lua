@@ -28,7 +28,6 @@ DailyRewards = {
 		{town = "Edron", position = Position(33160, 31809, 8), item = 5368},
 		{town = "Darashia", position = Position(33204, 32462, 8), item = 5368},
 		{town = "Ankrahmun", position = Position(33124, 32836, 7), item = 5367},
-		{town = "Port Hope", position = Position(32625, 32736, 7), item = 5367},
 	},
 	-- Experience from monsters that fills the silver seal, per level range of the task board.
 	experience = {2000, 20000, 60000, 150000},

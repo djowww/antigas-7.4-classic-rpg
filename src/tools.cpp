@@ -944,6 +944,9 @@ const char* getReturnMessage(ReturnValue value)
 		case RETURNVALUE_YOUMAYNOTLOGOUTDURINGAFIGHT:
 			return "You may not logout during or immediately after a fight!";
 
+		case RETURNVALUE_YOUMUSTRESTINTHETEMPLE:
+			return "Your connection failed during a hunt. Rest in the temple before you leave.";
+
 		case RETURNVALUE_DIRECTPLAYERSHOOT:
 			return "You are not allowed to shoot directly on players.";
 

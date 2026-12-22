@@ -52,6 +52,7 @@ void ProtocolGame::release()
 		LootTracker::resetSession(*player);
 		GroundRarity::resetSession(*player);
 		player->client.reset();
+		player->onClientReleased();
 		player->decrementReferenceCounter();
 		player = nullptr;
 	}
@@ -234,6 +235,7 @@ void ProtocolGame::connect(uint32_t playerId, OperatingSystem_t operatingSystem)
 	player->isConnecting = false;
 
 	player->client = getThis();
+	player->onClientConnected();
 	LootTracker::resetSession(*player);
 	GroundRarity::resetSession(*player);
 	sendAddCreature(player, player->getPosition(), 0, false);
@@ -428,6 +430,8 @@ void ProtocolGame::parsePacket(NetworkMessage& msg)
 
 		return;
 	}
+
+	player->onClientPacket();
 
 	//a dead player can not performs actions
 	if (player->isRemoved() || player->getHealth() <= 0) {

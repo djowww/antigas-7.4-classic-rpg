@@ -61,10 +61,17 @@ function GmIsland.onStepIn(creature, item, position, fromPosition)
 	GmIsland.send(player, Position(rule.to.x, rule.to.y, rule.to.z), rule.name)
 end
 
--- A player without access never stays on the island (summoned by staff,
--- saved there, a position changed in the database...).
+-- Staff always logs in on GM Island. A player without access never stays on
+-- the island (summoned by staff, saved there, a position changed in the
+-- database...).
 function GmIsland.onLogin(player)
-	if GmIsland.isStaff(player) or not GmIsland.inArea(player:getPosition()) then
+	if GmIsland.isStaff(player) then
+		if not GmIsland.inArea(player:getPosition()) then
+			player:teleportTo(GmIsland.ARRIVAL, true)
+		end
+		return
+	end
+	if not GmIsland.inArea(player:getPosition()) then
 		return
 	end
 	local temple = player:getTown():getTemplePosition()

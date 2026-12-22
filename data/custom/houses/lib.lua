@@ -120,9 +120,9 @@ function H.line(house)
 		clean(H.ownerName(house))}, "|")
 end
 
--- Towns no ship or road reaches in 7.4 (Port Hope routes are commented out in
--- the captains): their houses cannot be reached, so they are not offered.
-H.HIDDEN_TOWNS = {[13] = true}
+-- Towns whose houses are not offered (none: Port Hope left the map, it is not
+-- part of 7.4).
+H.HIDDEN_TOWNS = {}
 
 local function hidden(house)
 	local town = house:getTown()

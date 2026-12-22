@@ -25,9 +25,9 @@ be started on Linux with `docker compose up -d --build --wait` in this folder.
 
 ## Addresses and data
 
-- Login: **127.0.0.1:17173**, protocol **772** with the classic 7.4 presentation.
-- Game: **127.0.0.1:17174**. These ports avoid conflicts with other installations
-  that already use 7171–7175.
+- Login: **127.0.0.1:7171**, protocol **772** with the classic 7.4 presentation.
+- Game: **127.0.0.1:7172**. These are the usual Tibia ports, so another Tibia server
+  open on the same computer has to be closed first.
 - Database: only on the private Compose network, with no port published on the computer.
 - The demo account and the database credentials are public and only meant for this
   test environment. Do not use this profile to host a public server.
@@ -44,7 +44,7 @@ updater. Use the ready account to explore the local server.
 
 Open Docker Desktop and make sure Linux mode works. Run
 `docker compose logs --tail 60` in this folder (`local/`) to see the diagnosis.
-If ports 17173/17174 are already taken, stop the installation that uses them
+If ports 7171/7172 are already taken, stop the installation that uses them
 before starting this one. You do not need to stop other Docker projects.
 
 To start only the server, without opening the client:

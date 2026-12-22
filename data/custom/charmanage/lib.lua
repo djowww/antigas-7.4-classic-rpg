@@ -195,6 +195,12 @@ function C.rename(accountId, oldName, newName)
 		HouseMenu.ownerNames[character.id] = name
 	end
 	C.replaceInHouseLists(character.name, name)
+	-- The doors of its house say who owns it: same owner, the new name.
+	for _, house in ipairs(Game.getHouses()) do
+		if house:getOwnerGuid() == character.id then
+			house:setOwnerGuid(character.id, false)
+		end
+	end
 	print(string.format("[CharManage] %s (guid %d, account %d) renamed to %s (%s).", character.name, character.id, accountId, name, free and "free" or "scroll"))
 	return ""
 end

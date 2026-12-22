@@ -22,7 +22,6 @@ CITY_GUARDS = {
 	{name = "Elf Guard", pos = Position(32642, 31709, 6)},        -- Ab'Dendriel
 	{name = "Falk", pos = Position(33190, 31777, 7)},             -- Edron, porto
 	{name = "Daniel Steelsoul", pos = Position(33191, 31795, 7)}, -- Edron, castelo
-	{name = "Clark", pos = Position(32636, 32796, 7)},            -- Port Hope
 	{name = "Duria", pos = Position(32617, 31938, 8)},            -- Kazordoon
 	{name = "Tulf", pos = Position(32586, 31928, 3)},             -- Kazordoon, palacio
 	-- Guardas novos (data/npc/cityguard.npc, posicoes no spawns.xml).

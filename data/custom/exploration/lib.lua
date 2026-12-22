@@ -27,7 +27,6 @@ ExplorationChests = {
 		{name = "Edron", spots = {Position(33145, 31813, 7), Position(33216, 31883, 7), Position(33188, 31902, 7), Position(33303, 31742, 7)}},
 		{name = "Darashia", spots = {Position(33101, 32347, 7), Position(33201, 32308, 7), Position(33310, 32341, 7), Position(33138, 32516, 7)}},
 		{name = "Ankrahmun", spots = {Position(33058, 32851, 7), Position(33256, 32808, 7), Position(33234, 32789, 7)}},
-		{name = "Port Hope", spots = {Position(32623, 32902, 7), Position(32627, 32625, 7), Position(32629, 32868, 7), Position(32560, 32679, 7)}},
 	},
 	-- Kept when "/reload global" runs this file again: the chests stay on the map,
 	-- and with an empty list every claim answered "too far away" until the restart.

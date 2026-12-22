@@ -50,7 +50,6 @@ return {
 			{"Defense", "27"},
 			{"Weight", "61.00 oz"},
 		}, drops = {
-			{"Nightmare", 2},
 			{"Ghost", 1},
 		}, npc = {
 			{"sells", "Alesar", "Darashia", 5000, 1},
@@ -68,7 +67,6 @@ return {
 	{id = 3077, name = "Ankh", cat = "Other", lines = {
 			{"Weight", "4.20 oz"},
 		}, drops = {
-			{"Dark Monk", 1},
 			{"Monk", 1},
 		}, npc = {
 			{"buys", "Yaman", "Darashia", 100, 1},
@@ -101,7 +99,6 @@ return {
 			{"sells", "Galuna", "Thais", 2, 1},
 			{"sells", "Irea", "Ab'Dendriel", 2, 1},
 			{"sells", "Perac", "Carlin", 2, 1},
-			{"sells", "Perod", "Port Hope", 2, 1},
 			{"sells", "Willard", "Edron", 2, 1},
 			{"sells", "Xed", "Venore", 2, 1},
 			{"sells", "Timur", "Thais", 3, 1},
@@ -118,7 +115,6 @@ return {
 			{"Orc", 3},
 			{"Minotaur", 2},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 20, 1},
 			{"sells", "Dixi", "Rookgaard", 20, 1},
 			{"sells", "Memech", "Ankrahmun", 20, 1},
 			{"sells", "Norma", "Rookgaard", 20, 1},
@@ -128,7 +124,6 @@ return {
 			{"sells", "Turvy", "Thais", 20, 1},
 			{"sells", "Uzgod", "Kazordoon", 20, 1},
 			{"sells", "Willard", "Edron", 20, 1},
-			{"buys", "Brengus", "Port Hope", 7, 1},
 			{"buys", "Dixi", "Rookgaard", 7, 1},
 			{"buys", "Memech", "Ankrahmun", 7, 1},
 			{"buys", "Norma", "Rookgaard", 7, 1},
@@ -171,7 +166,6 @@ return {
 			{"Weight", "8.00 oz"},
 		}, drops = {
 			{"Dwarf Geomancer", 4},
-			{"Dark Monk", 3},
 			{"Monk", 3},
 			{"Orc Shaman", 3},
 		}, npc = {
@@ -197,16 +191,6 @@ return {
 			{"Type", "Armor"},
 			{"Weight", "25.00 oz"},
 		}, drops = {}, npc = {}},
-	{id = 2795, name = "Bamboo Drawer Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bamboo drawer.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 20, 1},
-		}},
-	{id = 2788, name = "Bamboo Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bamboo table.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 25, 1},
-		}},
 	{id = 5094, name = "Bamboo Wardrobe Kit", cat = "Other", desc = "Use it inside your own house to unwrap the bamboo wardrobe.", lines = {
 			{"Weight", "5.00 oz"},
 		}, drops = {}, npc = {
@@ -224,14 +208,9 @@ return {
 	{id = 3587, name = "Banana", cat = "Food", lines = {
 			{"Nutrition", "8"},
 			{"Weight", "1.80 oz"},
-		}, drops = {
-			{"Kongra", 4},
-			{"Merlkin", 4},
-			{"Sibang", 4},
-		}, npc = {
+		}, drops = {}, npc = {
 			{"sells", "Bonifacius", "Edron", 2, 1},
 			{"sells", "Brasith", "Ab'Dendriel", 2, 1},
-			{"sells", "Hairycles", "Port Hope", 2, 1},
 			{"sells", "Imalas", "Carlin", 2, 1},
 			{"sells", "Omur", "Darashia", 3, 1},
 			{"sells", "Jezzara", "Ankrahmun", 5, 1},
@@ -280,7 +259,6 @@ return {
 			{"sells", "Rowenna", "Carlin", 235, 1},
 			{"sells", "Ulrik", "Thais", 235, 1},
 			{"sells", "Uzgod", "Kazordoon", 235, 1},
-			{"buys", "Brengus", "Port Hope", 80, 1},
 			{"buys", "Memech", "Ankrahmun", 80, 1},
 			{"buys", "Romella", "Venore", 80, 1},
 			{"buys", "Sam", "Thais", 80, 1},
@@ -300,7 +278,6 @@ return {
 			{"Demon Skeleton", 2},
 			{"Dwarf Guard", 2},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 350, 1},
 			{"sells", "Habdel", "Darashia", 350, 1},
 			{"sells", "Memech", "Ankrahmun", 350, 1},
 			{"sells", "Romella", "Venore", 350, 1},
@@ -310,7 +287,6 @@ return {
 			{"sells", "Ulrik", "Thais", 350, 1},
 			{"sells", "Uzgod", "Kazordoon", 350, 1},
 			{"sells", "Willard", "Edron", 350, 1},
-			{"buys", "Brengus", "Port Hope", 120, 1},
 			{"buys", "Memech", "Ankrahmun", 120, 1},
 			{"buys", "Romella", "Venore", 120, 1},
 			{"buys", "Sam", "Thais", 120, 1},
@@ -325,14 +301,12 @@ return {
 			{"Weight", "62.00 oz"},
 		}, drops = {
 			{"Dwarf Guard", 3},
-			{"Assassin", 2},
 			{"Cyclops", 2},
 			{"Demon Skeleton", 2},
 			{"Gargoyle", 2},
 			{"Minotaur Guard", 2},
 			{"Orc Rider", 2},
 		}, npc = {
-			{"buys", "Brengus", "Port Hope", 95, 1},
 			{"buys", "Hardek", "Thais", 95, 1},
 			{"buys", "Memech", "Ankrahmun", 95, 1},
 			{"buys", "Sam", "Thais", 95, 1},
@@ -384,7 +358,6 @@ return {
 		}, drops = {
 			{"Behemoth", 3},
 			{"Bonebeast", 3},
-			{"Dworc Voodoomaster", 3},
 		}, npc = {}},
 	{id = 2785, name = "Big Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the big table.", lines = {
 			{"Weight", "5.00 oz"},
@@ -425,7 +398,6 @@ return {
 			{"Vampire", 2},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 560, 1},
-			{"sells", "Gail", "Port Hope", 560, 1},
 			{"sells", "Hanna", "Thais", 560, 1},
 			{"sells", "Ishina", "Darashia", 560, 1},
 			{"sells", "Iwan", "Edron", 560, 1},
@@ -433,7 +405,6 @@ return {
 			{"sells", "Tesha", "Ankrahmun", 560, 1},
 			{"sells", "Tezila", "Kazordoon", 560, 1},
 			{"buys", "Briasol", "Ab'Dendriel", 280, 1},
-			{"buys", "Gail", "Port Hope", 280, 1},
 			{"buys", "Hanna", "Thais", 280, 1},
 			{"buys", "Ishina", "Darashia", 280, 1},
 			{"buys", "Iwan", "Edron", 280, 1},
@@ -473,13 +444,12 @@ return {
 			{"Stalker", 3},
 		}, npc = {
 			{"sells", "Alexander", "Edron", 10, 1},
-			{"sells", "Asima", "Darashia", 10, 1},
+			{"sells", "Etzel", "Kazordoon", 10, 1},
 			{"sells", "Fenech", "Ankrahmun", 10, 1},
 			{"sells", "Frans", "Venore", 10, 1},
 			{"sells", "Rachel", "Carlin", 10, 1},
+			{"sells", "Shalmar", "Darashia", 10, 1},
 			{"sells", "Shiriel", "Ab'Dendriel", 10, 1},
-			{"sells", "Sigurd", "Kazordoon", 10, 1},
-			{"sells", "Tandros", "Port Hope", 10, 1},
 			{"sells", "Topsy", "Thais", 10, 1},
 			{"sells", "Xodet", "Thais", 10, 1},
 		}},
@@ -567,7 +537,6 @@ return {
 			{"sells", "Galuna", "Thais", 3, 1},
 			{"sells", "Irea", "Ab'Dendriel", 3, 1},
 			{"sells", "Perac", "Carlin", 3, 1},
-			{"sells", "Perod", "Port Hope", 3, 1},
 			{"sells", "Willard", "Edron", 3, 1},
 			{"sells", "Xed", "Venore", 3, 1},
 			{"sells", "Timur", "Thais", 4, 1},
@@ -579,7 +548,6 @@ return {
 			{"Bonebeast", 4},
 			{"Crypt Shambler", 4},
 			{"Skeleton", 4},
-			{"Dworc Voodoomaster", 3},
 			{"Goblin", 3},
 		}, npc = {}},
 	{id = 3337, name = "Bone Club", cat = "Weapons", lines = {
@@ -597,7 +565,6 @@ return {
 		}, drops = {
 			{"Bonebeast", 2},
 			{"Crypt Shambler", 2},
-			{"Dworc Fleshhunter", 2},
 		}, npc = {}},
 	{id = 3338, name = "Bone Sword", cat = "Weapons", lines = {
 			{"Type", "Sword, one-handed"},
@@ -612,14 +579,12 @@ return {
 		}, drops = {
 			{"Dragon Lord", 3},
 			{"Priestess", 3},
-			{"Serpent Spawn", 3},
 			{"Blue Djinn", 2},
 			{"Ghost", 2},
 			{"Green Djinn", 2},
 			{"Orc Shaman", 2},
 		}, npc = {
 			{"sells", "Gorn", "Thais", 15, 1},
-			{"sells", "Perod", "Port Hope", 15, 1},
 			{"sells", "Shiantis", "Venore", 15, 1},
 			{"sells", "Thomas", "Edron", 15, 1},
 		}},
@@ -643,9 +608,7 @@ return {
 			{"Weight", "7.50 oz"},
 		}, drops = {
 			{"Black Knight", 1},
-			{"Hydra", 1},
 			{"Necromancer", 1},
-			{"Nightmare", 1},
 		}, npc = {}},
 	{id = 3246, name = "Boots of Waterwalking", cat = "Armor", desc = "(This item has 5 charges left)", lines = {
 			{"Type", "Boots"},
@@ -663,7 +626,6 @@ return {
 			{"sells", "Gorn", "Thais", 3, 1},
 			{"sells", "Halif", "Darashia", 3, 1},
 			{"sells", "Nezil", "Kazordoon", 3, 1},
-			{"sells", "Perod", "Port Hope", 3, 1},
 		}},
 	{id = 3350, name = "Bow", cat = "Distance", lines = {
 			{"Type", "Two-handed"},
@@ -680,7 +642,6 @@ return {
 			{"sells", "Edoch", "Darashia", 400, 1},
 			{"sells", "Galuna", "Thais", 400, 1},
 			{"sells", "Perac", "Carlin", 400, 1},
-			{"sells", "Perod", "Port Hope", 400, 1},
 			{"sells", "Willard", "Edron", 400, 1},
 			{"sells", "Xed", "Venore", 400, 1},
 			{"buys", "Timur", "Thais", 130, 1},
@@ -722,7 +683,6 @@ return {
 			{"Wild Warrior", 2},
 		}, npc = {
 			{"sells", "Azil", "Darashia", 450, 1},
-			{"sells", "Brengus", "Port Hope", 450, 1},
 			{"sells", "Cornelia", "Carlin", 450, 1},
 			{"sells", "Kroox", "Kazordoon", 450, 1},
 			{"sells", "Memech", "Ankrahmun", 450, 1},
@@ -731,7 +691,6 @@ return {
 			{"sells", "Turvy", "Thais", 450, 1},
 			{"sells", "Willard", "Edron", 450, 1},
 			{"sells", "Yanni", "Venore", 450, 1},
-			{"buys", "Brengus", "Port Hope", 150, 1},
 			{"buys", "Dixi", "Rookgaard", 150, 1},
 			{"buys", "Memech", "Ankrahmun", 150, 1},
 			{"buys", "Norma", "Rookgaard", 150, 1},
@@ -775,7 +734,6 @@ return {
 			{"Orc Warlord", 3},
 			{"Orc Leader", 2},
 			{"Stalker", 2},
-			{"Tarantula", 2},
 		}, npc = {
 			{"sells", "Azil", "Darashia", 195, 1},
 			{"sells", "Cornelia", "Carlin", 195, 1},
@@ -812,7 +770,6 @@ return {
 			{"Nutrition", "10"},
 			{"Weight", "5.00 oz"},
 		}, drops = {
-			{"Dark Monk", 4},
 			{"Monk", 4},
 			{"Elf Arcanist", 3},
 			{"Warlock", 3},
@@ -822,7 +779,6 @@ return {
 			{"sells", "Tokel", "Thais", 3, 1},
 			{"sells", "Willie", "Rookgaard", 3, 1},
 			{"sells", "Boozer", "Venore", 4, 1},
-			{"sells", "Clyde", "Port Hope", 4, 1},
 			{"sells", "Frodo", "Thais", 4, 1},
 			{"sells", "Maria", "Venore", 4, 1},
 			{"sells", "Maryza", "Kazordoon", 4, 1},
@@ -861,7 +817,6 @@ return {
 			{"Charges", "200"},
 			{"Weight", "5.00 oz"},
 		}, drops = {
-			{"Dworc Venomsniper", 1},
 			{"Minotaur", 1},
 			{"Vampire", 1},
 		}, npc = {
@@ -906,7 +861,6 @@ return {
 	{id = 2885, name = "Brown Flask", cat = "Other", lines = {
 			{"Weight", "3.00 oz"},
 		}, drops = {
-			{"Dark Monk", 3},
 			{"Monk", 3},
 		}, npc = {}},
 	{id = 3725, name = "Brown Mushroom", cat = "Food", lines = {
@@ -926,7 +880,6 @@ return {
 			{"sells", "Gorn", "Thais", 4, 1},
 			{"sells", "Halif", "Darashia", 4, 1},
 			{"sells", "Nezil", "Kazordoon", 4, 1},
-			{"sells", "Perod", "Port Hope", 4, 1},
 		}},
 	{id = 3553, name = "Bunnyslippers", cat = "Armor", lines = {
 			{"Type", "Boots"},
@@ -982,7 +935,6 @@ return {
 		}, drops = {
 			{"Witch", 4},
 			{"Ghost", 3},
-			{"Lizard Snakecharmer", 3},
 		}, npc = {
 			{"sells", "Rudolph", "Edron", 9, 1},
 		}},
@@ -1029,7 +981,6 @@ return {
 			{"Weight", "100.00 oz"},
 		}, drops = {
 			{"Dwarf Soldier", 3},
-			{"Lizard Sentinel", 3},
 			{"Minotaur", 3},
 			{"Orc Berserker", 3},
 			{"Orc Shaman", 3},
@@ -1038,7 +989,6 @@ return {
 			{"Minotaur Guard", 2},
 		}, npc = {
 			{"sells", "Azil", "Darashia", 200, 1},
-			{"sells", "Brengus", "Port Hope", 200, 1},
 			{"sells", "Cornelia", "Carlin", 200, 1},
 			{"sells", "Kroox", "Kazordoon", 200, 1},
 			{"sells", "Memech", "Ankrahmun", 200, 1},
@@ -1047,7 +997,6 @@ return {
 			{"sells", "Turvy", "Thais", 200, 1},
 			{"sells", "Willard", "Edron", 200, 1},
 			{"sells", "Yanni", "Venore", 200, 1},
-			{"buys", "Brengus", "Port Hope", 70, 1},
 			{"buys", "Memech", "Ankrahmun", 70, 1},
 			{"buys", "Sam", "Thais", 70, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 70, 1},
@@ -1071,11 +1020,9 @@ return {
 			{"Orc Berserker", 3},
 			{"Orc Shaman", 3},
 			{"Wild Warrior", 3},
-			{"Sibang", 2},
 			{"Valkyrie", 2},
 		}, npc = {
 			{"sells", "Azil", "Darashia", 52, 1},
-			{"sells", "Brengus", "Port Hope", 52, 1},
 			{"sells", "Cornelia", "Carlin", 52, 1},
 			{"sells", "Dixi", "Rookgaard", 52, 1},
 			{"sells", "Kroox", "Kazordoon", 52, 1},
@@ -1087,7 +1034,6 @@ return {
 			{"sells", "Turvy", "Thais", 52, 1},
 			{"sells", "Willard", "Edron", 52, 1},
 			{"sells", "Yanni", "Venore", 52, 1},
-			{"buys", "Brengus", "Port Hope", 17, 1},
 			{"buys", "Memech", "Ankrahmun", 17, 1},
 			{"buys", "Sam", "Thais", 17, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 17, 1},
@@ -1110,7 +1056,6 @@ return {
 			{"Minotaur Mage", 2},
 		}, npc = {
 			{"sells", "Azil", "Darashia", 80, 1},
-			{"sells", "Brengus", "Port Hope", 80, 1},
 			{"sells", "Cornelia", "Carlin", 80, 1},
 			{"sells", "Kroox", "Kazordoon", 80, 1},
 			{"sells", "Memech", "Ankrahmun", 80, 1},
@@ -1119,7 +1064,6 @@ return {
 			{"sells", "Turvy", "Thais", 80, 1},
 			{"sells", "Willard", "Edron", 80, 1},
 			{"sells", "Yanni", "Venore", 80, 1},
-			{"buys", "Brengus", "Port Hope", 25, 1},
 			{"buys", "Memech", "Ankrahmun", 25, 1},
 			{"buys", "Sam", "Thais", 25, 1},
 			{"buys", "Turvy", "Thais", 25, 1},
@@ -1152,7 +1096,6 @@ return {
 			{"sells", "Tokel", "Thais", 5, 1},
 			{"sells", "Willie", "Rookgaard", 5, 1},
 			{"sells", "Boozer", "Venore", 6, 1},
-			{"sells", "Clyde", "Port Hope", 6, 1},
 			{"sells", "Frodo", "Thais", 6, 1},
 			{"sells", "Maria", "Venore", 6, 1},
 			{"sells", "Maryza", "Kazordoon", 6, 1},
@@ -1196,7 +1139,6 @@ return {
 	{id = 3471, name = "Cleaver", cat = "Other", lines = {
 			{"Weight", "6.60 oz"},
 		}, drops = {
-			{"Dworc Fleshhunter", 3},
 			{"Fire Devil", 3},
 		}, npc = {
 			{"sells", "Chephan", "Venore", 15, 1},
@@ -1247,7 +1189,6 @@ return {
 		}, drops = {
 			{"Cyclops", 1},
 			{"Gargoyle", 1},
-			{"Kongra", 1},
 		}, npc = {
 			{"sells", "Haroun", "Darashia", 500, 1},
 			{"buys", "Haroun", "Darashia", 100, 1},
@@ -1282,12 +1223,6 @@ return {
 			{"buys", "Hardek", "Thais", 1, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 1, 1},
 		}},
-	{id = 3589, name = "Coconut", cat = "Food", lines = {
-			{"Nutrition", "18"},
-			{"Weight", "4.80 oz"},
-		}, drops = {
-			{"Sibang", 4},
-		}, npc = {}},
 	{id = 3292, name = "Combat Knife", cat = "Weapons", lines = {
 			{"Type", "Sword, one-handed"},
 			{"Attack", "8"},
@@ -1295,7 +1230,6 @@ return {
 			{"Weight", "8.70 oz"},
 		}, drops = {
 			{"Ghost", 3},
-			{"Assassin", 2},
 			{"Minotaur Mage", 2},
 			{"Smuggler", 2},
 		}, npc = {}},
@@ -1388,7 +1322,6 @@ return {
 			{"sells", "Edoch", "Darashia", 500, 1},
 			{"sells", "Galuna", "Thais", 500, 1},
 			{"sells", "Perac", "Carlin", 500, 1},
-			{"sells", "Perod", "Port Hope", 500, 1},
 			{"sells", "Willard", "Edron", 500, 1},
 			{"sells", "Xed", "Venore", 500, 1},
 			{"sells", "Talphion", "Kazordoon", 1150, 1},
@@ -1504,7 +1437,6 @@ return {
 			{"sells", "Chephan", "Venore", 2, 1},
 			{"sells", "Gorn", "Thais", 2, 1},
 			{"sells", "Halif", "Darashia", 2, 1},
-			{"sells", "Perod", "Port Hope", 2, 1},
 			{"sells", "Sarina", "Carlin", 3, 1},
 		}},
 	{id = 3267, name = "Dagger", cat = "Weapons", lines = {
@@ -1520,7 +1452,6 @@ return {
 			{"Valkyrie", 4},
 			{"Goblin", 3},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 5, 1},
 			{"sells", "Dixi", "Rookgaard", 5, 1},
 			{"sells", "Gamel", "Thais", 5, 1},
 			{"sells", "Habdel", "Darashia", 5, 1},
@@ -1534,7 +1465,6 @@ return {
 			{"sells", "Turvy", "Thais", 5, 1},
 			{"sells", "Uzgod", "Kazordoon", 5, 1},
 			{"sells", "Willard", "Edron", 5, 1},
-			{"buys", "Brengus", "Port Hope", 2, 1},
 			{"buys", "Dixi", "Rookgaard", 2, 1},
 			{"buys", "Memech", "Ankrahmun", 2, 1},
 			{"buys", "Norma", "Rookgaard", 2, 1},
@@ -1604,7 +1534,6 @@ return {
 			{"Nutrition", "6"},
 			{"Weight", "0.10 oz"},
 		}, drops = {
-			{"Carniphila", 3},
 			{"Warlock", 2},
 		}, npc = {}},
 	{id = 3421, name = "Dark Shield", cat = "Shields", lines = {
@@ -1634,7 +1563,6 @@ return {
 			{"Duration", "20 min"},
 			{"Weight", "12.00 oz"},
 		}, drops = {
-			{"Lizard Snakecharmer", 4},
 			{"Minotaur Mage", 4},
 		}, npc = {}},
 	{id = 4007, name = "Dead Wolf", cat = "Containers", lines = {
@@ -1692,7 +1620,6 @@ return {
 		}, drops = {
 			{"Lich", 4},
 			{"Banshee", 3},
-			{"Lizard Snakecharmer", 3},
 		}, npc = {}},
 	{id = 3105, name = "Dirty Fur", cat = "Other", lines = {
 			{"Weight", "2.00 oz"},
@@ -1719,7 +1646,6 @@ return {
 			{"sells", "Gorn", "Thais", 12, 1},
 			{"sells", "Halif", "Darashia", 12, 1},
 			{"sells", "Nezil", "Kazordoon", 12, 1},
-			{"sells", "Perod", "Port Hope", 12, 1},
 			{"sells", "Sarina", "Carlin", 12, 1},
 			{"sells", "Shiantis", "Venore", 12, 1},
 			{"sells", "Thomas", "Edron", 12, 1},
@@ -1830,7 +1756,6 @@ return {
 			{"Weight", "114.00 oz"},
 		}, drops = {
 			{"Dragon Lord", 1},
-			{"Serpent Spawn", 1},
 		}, npc = {}},
 	{id = 3416, name = "Dragon Shield", cat = "Shields", lines = {
 			{"Defense", "31"},
@@ -1962,12 +1887,6 @@ return {
 			{"sells", "Haroun", "Darashia", 500, 1},
 			{"buys", "Haroun", "Darashia", 100, 1},
 		}},
-	{id = 3005, name = "Elven Brooch", cat = "Other", lines = {
-			{"Weight", "0.90 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Angus", "Port Hope", 50, 1},
-			{"sells", "Mortimer", "Carlin", 50, 1},
-		}},
 	{id = 3401, name = "Elven Legs", cat = "Armor", lines = {
 			{"Type", "Legs"},
 			{"Armor", "4"},
@@ -2002,7 +1921,6 @@ return {
 			{"Weight", "0.80 oz"},
 		}, drops = {
 			{"Dragon Lord", 3},
-			{"Serpent Spawn", 2},
 			{"Warlock", 2},
 		}, npc = {
 			{"sells", "Yaman", "Darashia", 2000, 1},
@@ -2060,7 +1978,6 @@ return {
 		}, drops = {
 			{"Dragon Lord", 1},
 			{"Hero", 1},
-			{"Serpent Spawn", 1},
 		}, npc = {
 			{"buys", "Hardek", "Thais", 1000, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 1000, 1},
@@ -2085,7 +2002,6 @@ return {
 			{"Nutrition", "12"},
 			{"Weight", "5.20 oz"},
 		}, drops = {
-			{"Crab", 4},
 			{"Orc Leader", 4},
 			{"Swamp Troll", 4},
 			{"Frost Troll", 3},
@@ -2114,7 +2030,6 @@ return {
 			{"sells", "Nezil", "Kazordoon", 150, 1},
 			{"sells", "Norma", "Rookgaard", 150, 1},
 			{"sells", "Obi", "Rookgaard", 150, 1},
-			{"sells", "Perod", "Port Hope", 150, 1},
 			{"sells", "Sarina", "Carlin", 150, 1},
 			{"sells", "Timur", "Thais", 170, 1},
 			{"sells", "Lubo", "Thais", 175, 1},
@@ -2176,10 +2091,7 @@ return {
 			{"Attack", "24"},
 			{"Defense", "14"},
 			{"Weight", "68.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Angus", "Port Hope", 250, 1},
-			{"sells", "Mortimer", "Carlin", 250, 1},
-		}},
+		}, drops = {}, npc = {}},
 	{id = 3281, name = "Giant Sword", cat = "Weapons", desc = "This sword has been forged by ancient giants", lines = {
 			{"Type", "Sword, two-handed"},
 			{"Attack", "46"},
@@ -2245,7 +2157,6 @@ return {
 		}, drops = {
 			{"Amazon", 4},
 			{"Ancient Scarab", 4},
-			{"Assassin", 4},
 			{"Bandit", 4},
 			{"Banshee", 4},
 			{"Behemoth", 4},
@@ -2254,11 +2165,7 @@ return {
 			{"Blue Djinn", 4},
 			{"Bonebeast", 4},
 			{"Bug", 4},
-			{"Carniphila", 4},
 			{"Cave Rat", 4},
-			{"Centipede", 4},
-			{"Crab", 4},
-			{"Crocodile", 4},
 			{"Crypt Shambler", 4},
 			{"Cyclops", 4},
 			{"Demon", 4},
@@ -2269,9 +2176,6 @@ return {
 			{"Dwarf Geomancer", 4},
 			{"Dwarf Guard", 4},
 			{"Dwarf Soldier", 4},
-			{"Dworc Fleshhunter", 4},
-			{"Dworc Venomsniper", 4},
-			{"Dworc Voodoomaster", 4},
 			{"Efreet", 4},
 			{"Elder Beholder", 4},
 			{"Elf Scout", 4},
@@ -2282,22 +2186,15 @@ return {
 			{"Goblin", 4},
 			{"Green Djinn", 4},
 			{"Hero", 4},
-			{"Hydra", 4},
-			{"Kongra", 4},
 			{"Larva", 4},
 			{"Lich", 4},
-			{"Lizard Sentinel", 4},
-			{"Lizard Snakecharmer", 4},
-			{"Lizard Templar", 4},
 			{"Marid", 4},
-			{"Merlkin", 4},
 			{"Minotaur", 4},
 			{"Minotaur Archer", 4},
 			{"Minotaur Guard", 4},
 			{"Minotaur Mage", 4},
 			{"Mummy", 4},
 			{"Necromancer", 4},
-			{"Nightmare", 4},
 			{"Orc", 4},
 			{"Orc Berserker", 4},
 			{"Orc Leader", 4},
@@ -2309,22 +2206,16 @@ return {
 			{"Rat", 4},
 			{"Rotworm", 4},
 			{"Scarab", 4},
-			{"Serpent Spawn", 4},
-			{"Sibang", 4},
 			{"Skeleton", 4},
 			{"Smuggler", 4},
 			{"Spider", 4},
 			{"Swamp Troll", 4},
-			{"Tarantula", 4},
-			{"Terror Bird", 4},
 			{"Troll", 4},
 			{"Valkyrie", 4},
 			{"Warlock", 4},
 			{"Wild Warrior", 4},
-			{"Dark Monk", 3},
 			{"Monk", 3},
 			{"Orc Warlord", 3},
-			{"Spit Nettle", 3},
 			{"Stalker", 3},
 			{"Stone Golem", 3},
 			{"Vampire", 3},
@@ -2342,7 +2233,6 @@ return {
 		}, drops = {}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 6600, 1},
 			{"sells", "Carina", "Venore", 6600, 1},
-			{"sells", "Gail", "Port Hope", 6600, 1},
 			{"sells", "Hanna", "Thais", 6600, 1},
 			{"sells", "Ishina", "Darashia", 6600, 1},
 			{"sells", "Iwan", "Edron", 6600, 1},
@@ -2388,7 +2278,6 @@ return {
 			{"Weight", "4.70 oz"},
 		}, drops = {
 			{"Dragon Lord", 2},
-			{"Serpent Spawn", 2},
 		}, npc = {}},
 	{id = 3306, name = "Golden Sickle", cat = "Weapons", lines = {
 			{"Type", "Axe, one-handed"},
@@ -2397,12 +2286,6 @@ return {
 			{"Weight", "19.50 oz"},
 		}, drops = {
 			{"Demon", 2},
-		}, npc = {}},
-	{id = 3066, name = "Golden Wand", cat = "Other", lines = {
-			{"Weight", "43.00 oz"},
-		}, drops = {
-			{"Serpent Spawn", 2},
-			{"Lizard Snakecharmer", 1},
 		}, npc = {}},
 	{id = 3592, name = "Grapes", cat = "Food", lines = {
 			{"Nutrition", "9"},
@@ -2438,8 +2321,6 @@ return {
 			{"Elf Arcanist", 3},
 			{"Green Djinn", 3},
 			{"Vampire", 3},
-			{"Spit Nettle", 2},
-			{"Carniphila", 1},
 		}, npc = {}},
 	{id = 3303, name = "Great Axe", cat = "Weapons", desc = "A masterpiece of a dwarven smith", lines = {
 			{"Type", "Axe, two-handed"},
@@ -2488,7 +2369,6 @@ return {
 			{"Weight", "0.10 oz"},
 		}, drops = {
 			{"Dragon Lord", 3},
-			{"Serpent Spawn", 3},
 			{"Bonebeast", 2},
 			{"Necromancer", 2},
 		}, npc = {}},
@@ -2510,7 +2390,6 @@ return {
 	{id = 3072, name = "Green Spellwand", cat = "Other", lines = {
 			{"Weight", "23.00 oz"},
 		}, drops = {
-			{"Merlkin", 2},
 			{"Orc Shaman", 2},
 		}, npc = {}},
 	{id = 2647, name = "Green Tapestry", cat = "Other", lines = {
@@ -2577,9 +2456,7 @@ return {
 			{"Black Knight", 3},
 			{"Orc Berserker", 3},
 			{"Cyclops", 1},
-			{"Lizard Sentinel", 1},
 		}, npc = {
-			{"buys", "Brengus", "Port Hope", 400, 1},
 			{"buys", "Memech", "Ankrahmun", 400, 1},
 			{"buys", "Romella", "Venore", 400, 1},
 			{"buys", "Sam", "Thais", 400, 1},
@@ -2594,19 +2471,12 @@ return {
 			{"Weight", "20.00 oz"},
 		}, drops = {
 			{"Bear", 4},
-			{"Carniphila", 4},
-			{"Crocodile", 4},
 			{"Cyclops", 4},
 			{"Deer", 4},
-			{"Elephant", 4},
 			{"Gargoyle", 4},
-			{"Hydra", 4},
 			{"Lion", 4},
-			{"Nightmare", 4},
-			{"Panda", 4},
 			{"Polar Bear", 4},
 			{"Rotworm", 4},
-			{"Tiger", 4},
 			{"War Wolf", 4},
 			{"Orc Berserker", 3},
 			{"Smuggler", 3},
@@ -2615,7 +2485,6 @@ return {
 			{"sells", "Lector", "Carlin", 6, 1},
 			{"sells", "Billy", "Rookgaard", 8, 1},
 			{"sells", "Boozer", "Venore", 8, 1},
-			{"sells", "Clyde", "Port Hope", 8, 1},
 			{"sells", "Frodo", "Thais", 8, 1},
 			{"sells", "James", "Edron", 8, 1},
 			{"sells", "Maria", "Venore", 8, 1},
@@ -2647,7 +2516,6 @@ return {
 		}, drops = {
 			{"Troll", 3},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 8, 1},
 			{"sells", "Dixi", "Rookgaard", 8, 1},
 			{"sells", "Memech", "Ankrahmun", 8, 1},
 			{"sells", "Norma", "Rookgaard", 8, 1},
@@ -2656,7 +2524,6 @@ return {
 			{"sells", "Sam", "Thais", 8, 1},
 			{"sells", "Turvy", "Thais", 8, 1},
 			{"sells", "Willard", "Edron", 8, 1},
-			{"buys", "Brengus", "Port Hope", 4, 1},
 			{"buys", "Dixi", "Rookgaard", 4, 1},
 			{"buys", "Memech", "Ankrahmun", 4, 1},
 			{"buys", "Norma", "Rookgaard", 4, 1},
@@ -2833,11 +2700,6 @@ return {
 			{"buys", "Kroox", "Kazordoon", 145, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 145, 1},
 		}},
-	{id = 2781, name = "Ivory Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the ivory chair.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 25, 1},
-		}},
 	{id = 3561, name = "Jacket", cat = "Armor", lines = {
 			{"Type", "Armor"},
 			{"Armor", "1"},
@@ -2856,7 +2718,6 @@ return {
 		}, drops = {}, npc = {
 			{"sells", "Chephan", "Venore", 10, 1},
 			{"sells", "Gorn", "Thais", 10, 1},
-			{"sells", "Perod", "Port Hope", 10, 1},
 		}},
 	{id = 3300, name = "Katana", cat = "Weapons", lines = {
 			{"Type", "Sword, one-handed"},
@@ -2874,7 +2735,6 @@ return {
 			{"Defense", "5"},
 			{"Weight", "4.20 oz"},
 		}, drops = {
-			{"Assassin", 3},
 			{"Ghoul", 3},
 			{"Minotaur Mage", 3},
 			{"Smuggler", 3},
@@ -2887,7 +2747,6 @@ return {
 			{"Weight", "120.00 oz"},
 		}, drops = {
 			{"Black Knight", 2},
-			{"Hydra", 2},
 			{"Giant Spider", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 5000, 1},
@@ -2911,7 +2770,6 @@ return {
 		}, drops = {
 			{"Black Knight", 2},
 			{"Giant Spider", 1},
-			{"Nightmare", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 5000, 1},
 			{"buys", "Hardek", "Thais", 375, 1},
@@ -2935,7 +2793,6 @@ return {
 	{id = 2914, name = "Lamp", cat = "Other", lines = {
 			{"Weight", "30.00 oz"},
 		}, drops = {
-			{"Dark Monk", 3},
 			{"Monk", 3},
 			{"Orc Berserker", 3},
 		}, npc = {
@@ -2961,10 +2818,6 @@ return {
 			{"Weight", "60.00 oz"},
 		}, drops = {
 			{"Amazon", 4},
-			{"Dark Monk", 3},
-			{"Dworc Fleshhunter", 3},
-			{"Dworc Venomsniper", 3},
-			{"Dworc Voodoomaster", 3},
 			{"Goblin", 3},
 			{"Monk", 3},
 		}, npc = {
@@ -2973,14 +2826,12 @@ return {
 			{"sells", "Norma", "Rookgaard", 25, 1},
 			{"sells", "Obi", "Rookgaard", 25, 1},
 			{"sells", "Azil", "Darashia", 35, 1},
-			{"sells", "Brengus", "Port Hope", 35, 1},
 			{"sells", "Cornelia", "Carlin", 35, 1},
 			{"sells", "Memech", "Ankrahmun", 35, 1},
 			{"sells", "Sam", "Thais", 35, 1},
 			{"sells", "Shanar", "Ab'Dendriel", 35, 1},
 			{"sells", "Turvy", "Thais", 35, 1},
 			{"sells", "Willard", "Edron", 35, 1},
-			{"buys", "Brengus", "Port Hope", 12, 1},
 			{"buys", "Memech", "Ankrahmun", 12, 1},
 			{"buys", "Sam", "Thais", 12, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 12, 1},
@@ -3016,7 +2867,6 @@ return {
 			{"Armor", "1"},
 			{"Weight", "22.00 oz"},
 		}, drops = {
-			{"Crocodile", 3},
 			{"Goblin", 3},
 			{"Hunter", 3},
 			{"Minotaur Archer", 3},
@@ -3026,7 +2876,6 @@ return {
 		}, npc = {
 			{"sells", "Aldo", "Venore", 12, 1},
 			{"sells", "Azil", "Darashia", 12, 1},
-			{"sells", "Brengus", "Port Hope", 12, 1},
 			{"sells", "Cornelia", "Carlin", 12, 1},
 			{"sells", "Dixi", "Rookgaard", 12, 1},
 			{"sells", "Memech", "Ankrahmun", 12, 1},
@@ -3036,7 +2885,6 @@ return {
 			{"sells", "Shanar", "Ab'Dendriel", 12, 1},
 			{"sells", "Turvy", "Thais", 12, 1},
 			{"sells", "Willard", "Edron", 12, 1},
-			{"buys", "Brengus", "Port Hope", 4, 1},
 			{"buys", "Memech", "Ankrahmun", 4, 1},
 			{"buys", "Sam", "Thais", 4, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 4, 1},
@@ -3055,7 +2903,6 @@ return {
 			{"Weight", "18.00 oz"},
 		}, drops = {
 			{"Bandit", 3},
-			{"Crocodile", 3},
 			{"Dwarf", 3},
 			{"Hunter", 3},
 			{"Minotaur", 3},
@@ -3090,15 +2937,11 @@ return {
 	{id = 3061, name = "Life Crystal", cat = "Other", lines = {
 			{"Weight", "2.50 oz"},
 		}, drops = {
-			{"Dark Monk", 2},
 			{"Elf Arcanist", 2},
-			{"Lizard Snakecharmer", 2},
 			{"Monk", 2},
 			{"Banshee", 1},
 			{"Dragon", 1},
 			{"Dragon Lord", 1},
-			{"Hydra", 1},
-			{"Serpent Spawn", 1},
 		}, npc = {
 			{"buys", "Alexander", "Edron", 85, 1},
 			{"buys", "Haroun", "Darashia", 50, 1},
@@ -3106,15 +2949,14 @@ return {
 	{id = 2874, fluid = 11, name = "Life Fluid", cat = "Other", lines = {
 			{"Weight", "1.80 oz"},
 		}, drops = {}, npc = {
-			{"sells", "Asima", "Darashia", 60, 1},
 			{"sells", "Digger", "Venore", 60, 1},
+			{"sells", "Etzel", "Kazordoon", 60, 1},
 			{"sells", "Hyacinth", "Rookgaard", 60, 1},
 			{"sells", "Mehkesh", "Ankrahmun", 60, 1},
 			{"sells", "Rachel", "Carlin", 60, 1},
 			{"sells", "Sandra", "Edron", 60, 1},
+			{"sells", "Shalmar", "Darashia", 60, 1},
 			{"sells", "Shiriel", "Ab'Dendriel", 60, 1},
-			{"sells", "Sigurd", "Kazordoon", 60, 1},
-			{"sells", "Tandros", "Port Hope", 60, 1},
 			{"sells", "Topsy", "Thais", 60, 1},
 			{"sells", "Xodet", "Thais", 60, 1},
 		}},
@@ -3124,9 +2966,7 @@ return {
 			{"Duration", "20 min"},
 			{"Weight", "0.80 oz"},
 		}, drops = {
-			{"Serpent Spawn", 2},
 			{"Ghoul", 1},
-			{"Lizard Snakecharmer", 1},
 		}, npc = {
 			{"sells", "Alexander", "Edron", 900, 1},
 			{"sells", "Yaman", "Darashia", 900, 1},
@@ -3205,10 +3045,8 @@ return {
 			{"Bandit", 3},
 			{"Minotaur", 3},
 			{"Wild Warrior", 3},
-			{"Centipede", 2},
 			{"Rotworm", 2},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 90, 1},
 			{"sells", "Gamel", "Thais", 90, 1},
 			{"sells", "Habdel", "Darashia", 90, 1},
 			{"sells", "Memech", "Ankrahmun", 90, 1},
@@ -3218,7 +3056,6 @@ return {
 			{"sells", "Turvy", "Thais", 90, 1},
 			{"sells", "Uzgod", "Kazordoon", 90, 1},
 			{"sells", "Willard", "Edron", 90, 1},
-			{"buys", "Brengus", "Port Hope", 30, 1},
 			{"buys", "Dixi", "Rookgaard", 30, 1},
 			{"buys", "Memech", "Ankrahmun", 30, 1},
 			{"buys", "Norma", "Rookgaard", 30, 1},
@@ -3246,14 +3083,12 @@ return {
 			{"sells", "Romella", "Venore", 35, 1},
 			{"sells", "Shanar", "Ab'Dendriel", 35, 1},
 			{"sells", "Gorn", "Thais", 40, 1},
-			{"sells", "Perod", "Port Hope", 40, 1},
 		}},
 	{id = 3046, name = "Magic Light Wand", cat = "Other", lines = {
 			{"Weight", "15.00 oz"},
 		}, drops = {
 			{"Ancient Scarab", 3},
 			{"Dwarf Geomancer", 3},
-			{"Merlkin", 3},
 			{"Mummy", 3},
 		}, npc = {
 			{"sells", "Haroun", "Darashia", 120, 1},
@@ -3315,14 +3150,13 @@ return {
 	{id = 2874, fluid = 10, name = "Mana Fluid", cat = "Other", lines = {
 			{"Weight", "1.80 oz"},
 		}, drops = {}, npc = {
-			{"sells", "Asima", "Darashia", 100, 1},
 			{"sells", "Digger", "Venore", 100, 1},
+			{"sells", "Etzel", "Kazordoon", 100, 1},
 			{"sells", "Mehkesh", "Ankrahmun", 100, 1},
 			{"sells", "Rachel", "Carlin", 100, 1},
 			{"sells", "Sandra", "Edron", 100, 1},
+			{"sells", "Shalmar", "Darashia", 100, 1},
 			{"sells", "Shiriel", "Ab'Dendriel", 100, 1},
-			{"sells", "Sigurd", "Kazordoon", 100, 1},
-			{"sells", "Tandros", "Port Hope", 100, 1},
 			{"sells", "Topsy", "Thais", 100, 1},
 			{"sells", "Xodet", "Thais", 100, 1},
 		}},
@@ -3339,21 +3173,16 @@ return {
 			{"Bear", 4},
 			{"Behemoth", 4},
 			{"Black Sheep", 4},
-			{"Carniphila", 4},
-			{"Crocodile", 4},
 			{"Cyclops", 4},
 			{"Deer", 4},
-			{"Elephant", 4},
 			{"Gargoyle", 4},
 			{"Hyaena", 4},
-			{"Hydra", 4},
 			{"Larva", 4},
 			{"Lion", 4},
 			{"Orc", 4},
 			{"Orc Rider", 4},
 			{"Orc Spearman", 4},
 			{"Orc Warlord", 4},
-			{"Panda", 4},
 			{"Pig", 4},
 			{"Polar Bear", 4},
 			{"Rabbit", 4},
@@ -3361,8 +3190,6 @@ return {
 			{"Scarab", 4},
 			{"Sheep", 4},
 			{"Smuggler", 4},
-			{"Terror Bird", 4},
-			{"Tiger", 4},
 			{"Valkyrie", 4},
 			{"War Wolf", 4},
 			{"Wild Warrior", 4},
@@ -3377,14 +3204,12 @@ return {
 			{"Orc Warrior", 3},
 			{"Troll", 3},
 			{"Chicken", 2},
-			{"Skunk", 2},
 		}, npc = {
 			{"sells", "Lector", "Carlin", 3, 1},
 			{"sells", "Anerui", "Ab'Dendriel", 4, 1},
 			{"sells", "Billy", "Rookgaard", 5, 1},
 			{"sells", "Bonifacius", "Edron", 5, 1},
 			{"sells", "Boozer", "Venore", 5, 1},
-			{"sells", "Clyde", "Port Hope", 5, 1},
 			{"sells", "Frodo", "Thais", 5, 1},
 			{"sells", "James", "Edron", 5, 1},
 			{"sells", "Maria", "Venore", 5, 1},
@@ -3405,15 +3230,12 @@ return {
 	{id = 3436, name = "Medusa Shield", cat = "Shields", lines = {
 			{"Defense", "33"},
 			{"Weight", "58.00 oz"},
-		}, drops = {
-			{"Hydra", 1},
-		}, npc = {}},
+		}, drops = {}, npc = {}},
 	{id = 3593, name = "Melon", cat = "Food", lines = {
 			{"Nutrition", "20"},
 			{"Weight", "9.50 oz"},
 		}, drops = {
 			{"Elf Arcanist", 4},
-			{"Sibang", 3},
 		}, npc = {
 			{"sells", "Bonifacius", "Edron", 8, 1},
 			{"sells", "Brasith", "Ab'Dendriel", 8, 1},
@@ -3480,7 +3302,6 @@ return {
 			{"Elder Beholder", 3},
 			{"Ghost", 3},
 			{"Gargoyle", 2},
-			{"Lizard Templar", 1},
 		}, npc = {
 			{"sells", "Habdel", "Darashia", 430, 1},
 			{"sells", "Rowenna", "Carlin", 430, 1},
@@ -3488,7 +3309,6 @@ return {
 			{"buys", "Habdel", "Darashia", 100, 1},
 			{"buys", "Rowenna", "Carlin", 100, 1},
 			{"buys", "Uzgod", "Kazordoon", 100, 1},
-			{"buys", "Brengus", "Port Hope", 90, 1},
 			{"buys", "Memech", "Ankrahmun", 90, 1},
 			{"buys", "Romella", "Venore", 90, 1},
 			{"buys", "Sam", "Thais", 90, 1},
@@ -3500,7 +3320,6 @@ return {
 		}, drops = {}, npc = {
 			{"sells", "Chephan", "Venore", 4, 1},
 			{"sells", "Gorn", "Thais", 4, 1},
-			{"sells", "Perod", "Port Hope", 4, 1},
 		}},
 	{id = 3078, name = "Mysterious Fetish", cat = "Other", lines = {
 			{"Weight", "4.90 oz"},
@@ -3544,7 +3363,6 @@ return {
 			{"Defense", "10"},
 			{"Weight", "80.00 oz"},
 		}, drops = {
-			{"Lizard Sentinel", 2},
 			{"Orc Rider", 2},
 			{"Stalker", 2},
 		}, npc = {}},
@@ -3553,8 +3371,6 @@ return {
 			{"Weight", "1.10 oz"},
 		}, drops = {
 			{"Hunter", 4},
-			{"Sibang", 4},
-			{"Merlkin", 2},
 		}, npc = {
 			{"sells", "Bonifacius", "Edron", 5, 1},
 			{"sells", "Omur", "Darashia", 7, 1},
@@ -3648,7 +3464,6 @@ return {
 			{"sells", "Gorn", "Thais", 8, 1},
 			{"sells", "Halif", "Darashia", 8, 1},
 			{"sells", "Nezil", "Kazordoon", 8, 1},
-			{"sells", "Perod", "Port Hope", 8, 1},
 			{"sells", "Sarina", "Carlin", 8, 1},
 			{"sells", "Shiantis", "Venore", 8, 1},
 			{"sells", "Thomas", "Edron", 8, 1},
@@ -3726,7 +3541,6 @@ return {
 			{"sells", "Halif", "Darashia", 50, 1},
 			{"sells", "Nelliem", "Venore", 50, 1},
 			{"sells", "Nezil", "Kazordoon", 50, 1},
-			{"sells", "Perod", "Port Hope", 50, 1},
 			{"sells", "Sarina", "Carlin", 50, 1},
 			{"buys", "Beatrice", "Edron", 15, 1},
 		}},
@@ -3768,7 +3582,6 @@ return {
 			{"sells", "Chephan", "Venore", 6, 1},
 			{"sells", "Gorn", "Thais", 6, 1},
 			{"sells", "Halif", "Darashia", 6, 1},
-			{"sells", "Perod", "Port Hope", 6, 1},
 			{"sells", "Sarina", "Carlin", 6, 1},
 		}},
 	{id = 3357, name = "Plate Armor", cat = "Armor", lines = {
@@ -3782,13 +3595,10 @@ return {
 			{"Giant Spider", 3},
 			{"Orc Warlord", 3},
 			{"Behemoth", 2},
-			{"Kongra", 2},
-			{"Lizard Templar", 2},
 			{"Orc Leader", 2},
 			{"Valkyrie", 1},
 		}, npc = {
 			{"sells", "Kroox", "Kazordoon", 1200, 1},
-			{"buys", "Brengus", "Port Hope", 400, 1},
 			{"buys", "Memech", "Ankrahmun", 400, 1},
 			{"buys", "Sam", "Thais", 400, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 400, 1},
@@ -3818,9 +3628,7 @@ return {
 		}, drops = {
 			{"Minotaur", 4},
 			{"Orc Leader", 3},
-			{"Assassin", 2},
 			{"Cyclops", 2},
-			{"Tarantula", 2},
 		}, npc = {
 			{"sells", "Azil", "Darashia", 125, 1},
 			{"sells", "Cornelia", "Carlin", 125, 1},
@@ -3848,7 +3656,6 @@ return {
 			{"Ammunition", "Arrow"},
 			{"Weight", "0.80 oz"},
 		}, drops = {
-			{"Dworc Venomsniper", 3},
 			{"Elf Scout", 3},
 		}, npc = {}},
 	{id = 3173, name = "Poison Bomb Rune", cat = "Runes", lines = {
@@ -3864,9 +3671,6 @@ return {
 		}, drops = {
 			{"Warlock", 3},
 			{"Banshee", 2},
-			{"Dworc Fleshhunter", 2},
-			{"Dworc Venomsniper", 2},
-			{"Dworc Voodoomaster", 2},
 			{"Mummy", 2},
 			{"Orc Warrior", 1},
 		}, npc = {
@@ -3931,9 +3735,7 @@ return {
 			{"Ammunition", "Bolt"},
 			{"Weight", "0.90 oz"},
 		}, drops = {
-			{"Nightmare", 4},
 			{"Dragon Lord", 3},
-			{"Serpent Spawn", 3},
 		}, npc = {}},
 	{id = 3050, name = "Power Ring", cat = "Jewelry", lines = {
 			{"Type", "Ring"},
@@ -3942,8 +3744,6 @@ return {
 			{"Weight", "0.80 oz"},
 		}, drops = {
 			{"Stone Golem", 3},
-			{"Dark Monk", 1},
-			{"Kongra", 1},
 			{"Monk", 1},
 		}, npc = {
 			{"sells", "Haroun", "Darashia", 100, 1},
@@ -3959,7 +3759,6 @@ return {
 			{"sells", "Gorn", "Thais", 10, 1},
 			{"sells", "Halif", "Darashia", 10, 1},
 			{"sells", "Nezil", "Kazordoon", 10, 1},
-			{"sells", "Perod", "Port Hope", 10, 1},
 			{"sells", "Shiantis", "Venore", 10, 1},
 		}},
 	{id = 3084, name = "Protection Amulet", cat = "Jewelry", lines = {
@@ -3968,7 +3767,6 @@ return {
 			{"Charges", "250"},
 			{"Weight", "5.50 oz"},
 		}, drops = {
-			{"Kongra", 2},
 			{"Orc Warlord", 2},
 			{"Valkyrie", 2},
 		}, npc = {
@@ -4032,7 +3830,6 @@ return {
 		}, drops = {
 			{"Frost Troll", 3},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 15, 1},
 			{"sells", "Dixi", "Rookgaard", 15, 1},
 			{"sells", "Habdel", "Darashia", 15, 1},
 			{"sells", "Memech", "Ankrahmun", 15, 1},
@@ -4045,7 +3842,6 @@ return {
 			{"sells", "Turvy", "Thais", 15, 1},
 			{"sells", "Uzgod", "Kazordoon", 15, 1},
 			{"sells", "Willard", "Edron", 15, 1},
-			{"buys", "Brengus", "Port Hope", 5, 1},
 			{"buys", "Dixi", "Rookgaard", 5, 1},
 			{"buys", "Memech", "Ankrahmun", 5, 1},
 			{"buys", "Norma", "Rookgaard", 5, 1},
@@ -4184,7 +3980,6 @@ return {
 			{"Duration", "7 min"},
 			{"Weight", "0.80 oz"},
 		}, drops = {
-			{"Hydra", 2},
 			{"Lich", 2},
 			{"Banshee", 1},
 			{"Demon", 1},
@@ -4268,7 +4063,6 @@ return {
 			{"sells", "Nezil", "Kazordoon", 50, 1},
 			{"sells", "Norma", "Rookgaard", 50, 1},
 			{"sells", "Obi", "Rookgaard", 50, 1},
-			{"sells", "Perod", "Port Hope", 50, 1},
 			{"sells", "Sarina", "Carlin", 50, 1},
 			{"sells", "Lubo", "Thais", 60, 1},
 			{"sells", "Timur", "Thais", 65, 1},
@@ -4370,8 +4164,6 @@ return {
 			{"Weight", "48.00 oz"},
 		}, drops = {
 			{"Dragon Lord", 1},
-			{"Hydra", 1},
-			{"Serpent Spawn", 1},
 		}, npc = {}},
 	{id = 3016, name = "Ruby Necklace", cat = "Jewelry", lines = {
 			{"Type", "Amulet"},
@@ -4381,7 +4173,6 @@ return {
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 3560, 1},
 			{"sells", "Carina", "Venore", 3560, 1},
-			{"sells", "Gail", "Port Hope", 3560, 1},
 			{"sells", "Hanna", "Thais", 3560, 1},
 			{"sells", "Ishina", "Darashia", 3560, 1},
 			{"sells", "Iwan", "Edron", 3560, 1},
@@ -4403,7 +4194,6 @@ return {
 			{"sells", "Norma", "Rookgaard", 25, 1},
 			{"sells", "Obi", "Rookgaard", 25, 1},
 			{"sells", "Rowenna", "Carlin", 25, 1},
-			{"sells", "Brengus", "Port Hope", 35, 1},
 			{"sells", "Memech", "Ankrahmun", 35, 1},
 			{"sells", "Romella", "Venore", 35, 1},
 			{"sells", "Sam", "Thais", 35, 1},
@@ -4411,7 +4201,6 @@ return {
 			{"sells", "Turvy", "Thais", 35, 1},
 			{"sells", "Uzgod", "Kazordoon", 35, 1},
 			{"sells", "Willard", "Edron", 35, 1},
-			{"buys", "Brengus", "Port Hope", 12, 1},
 			{"buys", "Dixi", "Rookgaard", 12, 1},
 			{"buys", "Memech", "Ankrahmun", 12, 1},
 			{"buys", "Norma", "Rookgaard", 12, 1},
@@ -4440,7 +4229,6 @@ return {
 			{"Weight", "6.00 oz"},
 		}, drops = {
 			{"Ghost", 4},
-			{"Dark Monk", 3},
 			{"Elf Arcanist", 3},
 			{"Elf Scout", 3},
 			{"Monk", 3},
@@ -4458,7 +4246,6 @@ return {
 			{"Weight", "105.00 oz"},
 		}, drops = {
 			{"Dwarf Guard", 3},
-			{"Lizard Sentinel", 3},
 			{"Necromancer", 3},
 			{"Stone Golem", 3},
 			{"Ghoul", 2},
@@ -4511,7 +4298,6 @@ return {
 	{id = 2815, name = "Scroll", cat = "Other", desc = "It is rewriteable", lines = {
 			{"Weight", "0.50 oz"},
 		}, drops = {
-			{"Dark Monk", 4},
 			{"Elf Arcanist", 4},
 			{"Hero", 4},
 			{"Monk", 4},
@@ -4525,7 +4311,6 @@ return {
 			{"sells", "Nezil", "Kazordoon", 5, 1},
 			{"sells", "Norma", "Rookgaard", 5, 1},
 			{"sells", "Obi", "Rookgaard", 5, 1},
-			{"sells", "Perod", "Port Hope", 5, 1},
 			{"sells", "Sarina", "Carlin", 5, 1},
 			{"sells", "Shiantis", "Venore", 5, 1},
 			{"sells", "Thomas", "Edron", 5, 1},
@@ -4548,7 +4333,6 @@ return {
 			{"sells", "Beatrice", "Edron", 50, 1},
 			{"sells", "Gorn", "Thais", 50, 1},
 			{"sells", "Halif", "Darashia", 50, 1},
-			{"sells", "Perod", "Port Hope", 50, 1},
 			{"sells", "Sarina", "Carlin", 50, 1},
 			{"buys", "Beatrice", "Edron", 12, 1},
 		}},
@@ -4567,8 +4351,6 @@ return {
 			{"Weight", "0.20 oz"},
 		}, drops = {
 			{"Ghost", 3},
-			{"Spit Nettle", 3},
-			{"Carniphila", 2},
 		}, npc = {}},
 	{id = 3417, name = "Shield of Honour", cat = "Shields", desc = "A mighty shield warded by the gods of Tibia", lines = {
 			{"Defense", "33"},
@@ -4583,7 +4365,6 @@ return {
 			{"Dragon", 4},
 			{"Cyclops", 3},
 			{"Goblin", 3},
-			{"Lizard Templar", 3},
 			{"Mummy", 3},
 			{"Necromancer", 3},
 			{"Smuggler", 3},
@@ -4591,7 +4372,6 @@ return {
 			{"sells", "Dixi", "Rookgaard", 30, 1},
 			{"sells", "Norma", "Rookgaard", 30, 1},
 			{"sells", "Obi", "Rookgaard", 30, 1},
-			{"buys", "Brengus", "Port Hope", 10, 1},
 			{"buys", "Dixi", "Rookgaard", 10, 1},
 			{"buys", "Memech", "Ankrahmun", 10, 1},
 			{"buys", "Norma", "Rookgaard", 10, 1},
@@ -4620,7 +4400,6 @@ return {
 			{"sells", "Bashira", "Ab'Dendriel", 50, 1},
 			{"sells", "Beatrice", "Edron", 50, 1},
 			{"sells", "Gorn", "Thais", 50, 1},
-			{"sells", "Perod", "Port Hope", 50, 1},
 			{"sells", "Sarina", "Carlin", 50, 1},
 			{"buys", "Beatrice", "Edron", 8, 1},
 		}},
@@ -4694,9 +4473,6 @@ return {
 			{"Bonebeast", 4},
 			{"Valkyrie", 4},
 			{"Vampire", 3},
-			{"Dworc Fleshhunter", 2},
-			{"Dworc Venomsniper", 2},
-			{"Dworc Voodoomaster", 2},
 			{"Ghoul", 2},
 		}, npc = {}},
 	{id = 3324, name = "Skull Staff", cat = "Weapons", desc = "The staff longs for death", lines = {
@@ -4710,19 +4486,11 @@ return {
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 6000, 1},
 		}},
-	{id = 3207, name = "Skull of Ratha", cat = "Other", lines = {
-			{"Weight", "21.80 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Angus", "Port Hope", 250, 1},
-			{"sells", "Mortimer", "Carlin", 250, 1},
-		}},
 	{id = 3738, name = "Sling Herb", cat = "Other", lines = {
 			{"Weight", "0.90 oz"},
 		}, drops = {
 			{"Elf Arcanist", 3},
 			{"Priestess", 3},
-			{"Spit Nettle", 3},
-			{"Carniphila", 1},
 		}, npc = {}},
 	{id = 3033, name = "Small Amethyst", cat = "Other", lines = {
 			{"Weight", "0.10 oz"},
@@ -4731,12 +4499,9 @@ return {
 			{"Behemoth", 2},
 			{"Dwarf Guard", 1},
 			{"Fire Devil", 1},
-			{"Lizard Snakecharmer", 1},
-			{"Merlkin", 1},
 			{"Scarab", 1},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 400, 1},
-			{"sells", "Gail", "Port Hope", 400, 1},
 			{"sells", "Hanna", "Thais", 400, 1},
 			{"sells", "Ishina", "Darashia", 400, 1},
 			{"sells", "Iwan", "Edron", 400, 1},
@@ -4744,7 +4509,6 @@ return {
 			{"sells", "Tesha", "Ankrahmun", 400, 1},
 			{"sells", "Tezila", "Kazordoon", 400, 1},
 			{"buys", "Briasol", "Ab'Dendriel", 200, 1},
-			{"buys", "Gail", "Port Hope", 200, 1},
 			{"buys", "Hanna", "Thais", 200, 1},
 			{"buys", "Ishina", "Darashia", 200, 1},
 			{"buys", "Iwan", "Edron", 200, 1},
@@ -4775,14 +4539,11 @@ return {
 	{id = 3028, name = "Small Diamond", cat = "Other", lines = {
 			{"Weight", "0.10 oz"},
 		}, drops = {
-			{"Assassin", 1},
 			{"Crypt Shambler", 1},
 			{"Dragon", 1},
-			{"Lizard Sentinel", 1},
 			{"Valkyrie", 1},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 600, 1},
-			{"sells", "Gail", "Port Hope", 600, 1},
 			{"sells", "Hanna", "Thais", 600, 1},
 			{"sells", "Ishina", "Darashia", 600, 1},
 			{"sells", "Iwan", "Edron", 600, 1},
@@ -4790,7 +4551,6 @@ return {
 			{"sells", "Tesha", "Ankrahmun", 600, 1},
 			{"sells", "Tezila", "Kazordoon", 600, 1},
 			{"buys", "Briasol", "Ab'Dendriel", 300, 1},
-			{"buys", "Gail", "Port Hope", 300, 1},
 			{"buys", "Hanna", "Thais", 300, 1},
 			{"buys", "Ishina", "Darashia", 300, 1},
 			{"buys", "Iwan", "Edron", 300, 1},
@@ -4805,11 +4565,9 @@ return {
 			{"Efreet", 3},
 			{"Green Djinn", 2},
 			{"Ancient Scarab", 1},
-			{"Lizard Templar", 1},
 			{"Scarab", 1},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 500, 1},
-			{"sells", "Gail", "Port Hope", 500, 1},
 			{"sells", "Hanna", "Thais", 500, 1},
 			{"sells", "Ishina", "Darashia", 500, 1},
 			{"sells", "Iwan", "Edron", 500, 1},
@@ -4817,7 +4575,6 @@ return {
 			{"sells", "Tesha", "Ankrahmun", 500, 1},
 			{"sells", "Tezila", "Kazordoon", 500, 1},
 			{"buys", "Briasol", "Ab'Dendriel", 250, 1},
-			{"buys", "Gail", "Port Hope", 250, 1},
 			{"buys", "Hanna", "Thais", 250, 1},
 			{"buys", "Ishina", "Darashia", 250, 1},
 			{"buys", "Iwan", "Edron", 250, 1},
@@ -4900,7 +4657,6 @@ return {
 			{"Hunter", 1},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 500, 1},
-			{"sells", "Gail", "Port Hope", 500, 1},
 			{"sells", "Hanna", "Thais", 500, 1},
 			{"sells", "Ishina", "Darashia", 500, 1},
 			{"sells", "Iwan", "Edron", 500, 1},
@@ -4908,7 +4664,6 @@ return {
 			{"sells", "Tesha", "Ankrahmun", 500, 1},
 			{"sells", "Tezila", "Kazordoon", 500, 1},
 			{"buys", "Briasol", "Ab'Dendriel", 250, 1},
-			{"buys", "Gail", "Port Hope", 250, 1},
 			{"buys", "Hanna", "Thais", 250, 1},
 			{"buys", "Ishina", "Darashia", 250, 1},
 			{"buys", "Iwan", "Edron", 250, 1},
@@ -4920,15 +4675,12 @@ return {
 			{"Weight", "0.10 oz"},
 		}, drops = {
 			{"Dragon Lord", 3},
-			{"Hydra", 3},
 			{"Marid", 3},
-			{"Serpent Spawn", 3},
 			{"Blue Djinn", 2},
 			{"Warlock", 2},
 			{"Dwarf Geomancer", 1},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 500, 1},
-			{"sells", "Gail", "Port Hope", 500, 1},
 			{"sells", "Hanna", "Thais", 500, 1},
 			{"sells", "Ishina", "Darashia", 500, 1},
 			{"sells", "Iwan", "Edron", 500, 1},
@@ -4936,7 +4688,6 @@ return {
 			{"sells", "Tesha", "Ankrahmun", 500, 1},
 			{"sells", "Tezila", "Kazordoon", 500, 1},
 			{"buys", "Briasol", "Ab'Dendriel", 250, 1},
-			{"buys", "Gail", "Port Hope", 250, 1},
 			{"buys", "Hanna", "Thais", 250, 1},
 			{"buys", "Ishina", "Darashia", 250, 1},
 			{"buys", "Iwan", "Edron", 250, 1},
@@ -4950,7 +4701,6 @@ return {
 			{"Weight", "3.60 oz"},
 		}, drops = {
 			{"Goblin", 4},
-			{"Sibang", 4},
 			{"Gargoyle", 3},
 			{"Stone Golem", 3},
 		}, npc = {}},
@@ -5049,10 +4799,8 @@ return {
 			{"Orc Spearman", 4},
 			{"Troll", 4},
 			{"Valkyrie", 4},
-			{"Lizard Sentinel", 3},
 			{"Orc Shaman", 3},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 10, 1},
 			{"sells", "Dixi", "Rookgaard", 10, 1},
 			{"sells", "Habdel", "Darashia", 10, 1},
 			{"sells", "Memech", "Ankrahmun", 10, 1},
@@ -5065,7 +4813,6 @@ return {
 			{"sells", "Turvy", "Thais", 10, 1},
 			{"sells", "Uzgod", "Kazordoon", 10, 1},
 			{"sells", "Willard", "Edron", 10, 1},
-			{"buys", "Brengus", "Port Hope", 3, 1},
 			{"buys", "Dixi", "Rookgaard", 3, 1},
 			{"buys", "Memech", "Ankrahmun", 3, 1},
 			{"buys", "Norma", "Rookgaard", 3, 1},
@@ -5088,14 +4835,13 @@ return {
 			{"Banshee", 1},
 			{"Dwarf Geomancer", 1},
 		}, npc = {
-			{"sells", "Asima", "Darashia", 150, 1},
+			{"sells", "Etzel", "Kazordoon", 150, 1},
 			{"sells", "Fenech", "Ankrahmun", 150, 1},
 			{"sells", "Frans", "Venore", 150, 1},
 			{"sells", "Muriel", "Thais", 150, 1},
 			{"sells", "Rachel", "Carlin", 150, 1},
+			{"sells", "Shalmar", "Darashia", 150, 1},
 			{"sells", "Shiriel", "Ab'Dendriel", 150, 1},
-			{"sells", "Sigurd", "Kazordoon", 150, 1},
-			{"sells", "Tandros", "Port Hope", 150, 1},
 			{"sells", "Thomas", "Edron", 150, 1},
 			{"sells", "Topsy", "Thais", 150, 1},
 			{"sells", "Xodet", "Thais", 150, 1},
@@ -5140,7 +4886,6 @@ return {
 			{"Weight", "38.00 oz"},
 		}, drops = {
 			{"Lich", 4},
-			{"Dark Monk", 3},
 			{"Elf Arcanist", 3},
 			{"Monk", 3},
 			{"Orc Shaman", 3},
@@ -5187,18 +4932,14 @@ return {
 		}, drops = {
 			{"Black Knight", 3},
 			{"Giant Spider", 3},
-			{"Assassin", 2},
 			{"Dragon", 2},
 			{"Dwarf Guard", 2},
-			{"Lizard Templar", 2},
-			{"Tarantula", 2},
 			{"Gargoyle", 1},
 		}, npc = {
 			{"sells", "Kroox", "Kazordoon", 580, 1},
 			{"buys", "Azil", "Darashia", 293, 1},
 			{"buys", "Cornelia", "Carlin", 293, 1},
 			{"buys", "Kroox", "Kazordoon", 293, 1},
-			{"buys", "Brengus", "Port Hope", 190, 1},
 			{"buys", "Memech", "Ankrahmun", 190, 1},
 			{"buys", "Sam", "Thais", 190, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 190, 1},
@@ -5213,11 +4954,9 @@ return {
 			{"Dragon", 3},
 			{"Elder Beholder", 3},
 			{"Stone Golem", 3},
-			{"Assassin", 2},
 			{"Beholder", 2},
 			{"Wild Warrior", 2},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 240, 1},
 			{"sells", "Kroox", "Kazordoon", 240, 1},
 			{"sells", "Memech", "Ankrahmun", 240, 1},
 			{"sells", "Sam", "Thais", 240, 1},
@@ -5226,7 +4965,6 @@ return {
 			{"sells", "Ulrik", "Thais", 240, 1},
 			{"sells", "Willard", "Edron", 240, 1},
 			{"sells", "Yanni", "Venore", 240, 1},
-			{"buys", "Brengus", "Port Hope", 80, 1},
 			{"buys", "Memech", "Ankrahmun", 80, 1},
 			{"buys", "Sam", "Thais", 80, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 80, 1},
@@ -5246,16 +4984,10 @@ return {
 			{"Weight", "7.00 oz"},
 		}, drops = {
 			{"Banshee", 1},
-			{"Hydra", 1},
 			{"Warlock", 1},
 		}, npc = {
 			{"sells", "Haroun", "Darashia", 5000, 1},
 			{"buys", "Haroun", "Darashia", 500, 1},
-		}},
-	{id = 2786, name = "Stone Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the stone table.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 30, 1},
 		}},
 	{id = 3319, name = "Stonecutter Axe", cat = "Weapons", desc = "You feel the power of this mighty axe", lines = {
 			{"Type", "Axe, one-handed"},
@@ -5270,7 +5002,6 @@ return {
 		}, drops = {
 			{"Dragon Lord", 1},
 			{"Lich", 1},
-			{"Serpent Spawn", 1},
 			{"Vampire", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 500, 1},
@@ -5279,7 +5010,6 @@ return {
 			{"Weight", "2.00 oz"},
 		}, drops = {
 			{"Behemoth", 1},
-			{"Dworc Voodoomaster", 1},
 		}, npc = {}},
 	{id = 3045, name = "Strange Talisman", cat = "Jewelry", lines = {
 			{"Type", "Amulet"},
@@ -5388,14 +5118,11 @@ return {
 			{"Defense", "12"},
 			{"Weight", "35.00 oz"},
 		}, drops = {
-			{"Lizard Templar", 3},
 			{"Minotaur", 3},
 			{"Smuggler", 3},
-			{"Centipede", 2},
 			{"Rotworm", 2},
 			{"Skeleton", 2},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 85, 1},
 			{"sells", "Habdel", "Darashia", 85, 1},
 			{"sells", "Memech", "Ankrahmun", 85, 1},
 			{"sells", "Romella", "Venore", 85, 1},
@@ -5405,7 +5132,6 @@ return {
 			{"sells", "Turvy", "Thais", 85, 1},
 			{"sells", "Uzgod", "Kazordoon", 85, 1},
 			{"sells", "Willard", "Edron", 85, 1},
-			{"buys", "Brengus", "Port Hope", 25, 1},
 			{"buys", "Dixi", "Rookgaard", 25, 1},
 			{"buys", "Memech", "Ankrahmun", 25, 1},
 			{"buys", "Norma", "Rookgaard", 25, 1},
@@ -5492,7 +5218,6 @@ return {
 			{"Range", "7"},
 			{"Weight", "5.00 oz"},
 		}, drops = {
-			{"Dworc Venomsniper", 3},
 			{"Orc Leader", 3},
 			{"Stalker", 3},
 		}, npc = {
@@ -5513,7 +5238,6 @@ return {
 			{"Demon Skeleton", 3},
 			{"Crypt Shambler", 2},
 		}, npc = {
-			{"sells", "Brengus", "Port Hope", 50, 1},
 			{"sells", "Habdel", "Darashia", 50, 1},
 			{"sells", "Memech", "Ankrahmun", 50, 1},
 			{"sells", "Willard", "Edron", 50, 1},
@@ -5531,7 +5255,6 @@ return {
 			{"Weight", "0.90 oz"},
 		}, drops = {
 			{"Giant Spider", 1},
-			{"Tarantula", 1},
 		}, npc = {
 			{"sells", "Yaman", "Darashia", 2000, 1},
 			{"buys", "Yaman", "Darashia", 100, 1},
@@ -5547,16 +5270,12 @@ return {
 	{id = 2920, name = "Torch", cat = "Other", lines = {
 			{"Weight", "5.00 oz"},
 		}, drops = {
-			{"Assassin", 4},
 			{"Demon Skeleton", 4},
 			{"Ghoul", 4},
 			{"Minotaur Mage", 4},
 			{"Skeleton", 4},
 			{"Smuggler", 4},
 			{"Amazon", 3},
-			{"Dworc Fleshhunter", 3},
-			{"Dworc Venomsniper", 3},
-			{"Dworc Voodoomaster", 3},
 			{"Fire Devil", 3},
 			{"Hunter", 3},
 			{"Orc Rider", 3},
@@ -5573,7 +5292,6 @@ return {
 			{"sells", "Nezil", "Kazordoon", 2, 1},
 			{"sells", "Norma", "Rookgaard", 2, 1},
 			{"sells", "Obi", "Rookgaard", 2, 1},
-			{"sells", "Perod", "Port Hope", 2, 1},
 			{"sells", "Sarina", "Carlin", 2, 1},
 			{"sells", "Shiantis", "Venore", 2, 1},
 			{"sells", "Lubo", "Thais", 3, 1},
@@ -5584,7 +5302,6 @@ return {
 			{"Weight", "82.00 oz"},
 		}, drops = {
 			{"Dragon Lord", 1},
-			{"Serpent Spawn", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 8000, 1},
 		}},
@@ -5603,11 +5320,6 @@ return {
 			{"sells", "Vera", "Carlin", 7, 1},
 			{"sells", "Yoem", "Edron", 7, 1},
 		}},
-	{id = 2809, name = "Trunk Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the trunk chair.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 20, 1},
-		}},
 	{id = 2794, name = "Trunk Kit", cat = "Other", desc = "Use it inside your own house to unwrap the trunk.", lines = {
 			{"Weight", "5.00 oz"},
 		}, drops = {}, npc = {
@@ -5623,25 +5335,10 @@ return {
 			{"sells", "Vera", "Carlin", 10, 1},
 			{"sells", "Yoem", "Edron", 10, 1},
 		}},
-	{id = 2810, name = "Trunk Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the trunk table.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 20, 1},
-		}},
 	{id = 3668, name = "Tulip", cat = "Other", lines = {
 			{"Weight", "0.50 oz"},
 		}, drops = {}, npc = {
 			{"sells", "Luna", "Edron", 9, 1},
-		}},
-	{id = 2780, name = "Tusk Chair Kit", cat = "Other", desc = "Use it inside your own house to unwrap the tusk chair.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 25, 1},
-		}},
-	{id = 2787, name = "Tusk Table Kit", cat = "Other", desc = "Use it inside your own house to unwrap the tusk table.", lines = {
-			{"Weight", "5.00 oz"},
-		}, drops = {}, npc = {
-			{"sells", "Zaidal", "Port Hope", 25, 1},
 		}},
 	{id = 3130, name = "Twigs", cat = "Other", lines = {
 			{"Weight", "2.10 oz"},
@@ -5671,7 +5368,6 @@ return {
 			{"sells", "Habdel", "Darashia", 950, 1},
 			{"sells", "Rowenna", "Carlin", 950, 1},
 			{"sells", "Uzgod", "Kazordoon", 950, 1},
-			{"buys", "Brengus", "Port Hope", 450, 1},
 			{"buys", "Memech", "Ankrahmun", 450, 1},
 			{"buys", "Romella", "Venore", 450, 1},
 			{"buys", "Sam", "Thais", 450, 1},
@@ -5775,9 +5471,7 @@ return {
 			{"Attack", "20"},
 			{"Defense", "10"},
 			{"Weight", "61.50 oz"},
-		}, drops = {
-			{"Nightmare", 1},
-		}, npc = {}},
+		}, drops = {}, npc = {}},
 	{id = 3279, name = "War Hammer", cat = "Weapons", lines = {
 			{"Type", "Club, two-handed"},
 			{"Attack", "45"},
@@ -5818,7 +5512,6 @@ return {
 			{"Weight", "68.00 oz"},
 		}, drops = {
 			{"Black Knight", 3},
-			{"Hydra", 2},
 			{"Orc Leader", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 5000, 1},
@@ -5836,7 +5529,6 @@ return {
 			{"sells", "Gorn", "Thais", 20, 1},
 			{"sells", "Halif", "Darashia", 20, 1},
 			{"sells", "Nezil", "Kazordoon", 20, 1},
-			{"sells", "Perod", "Port Hope", 20, 1},
 			{"sells", "Sarina", "Carlin", 20, 1},
 			{"sells", "Shiantis", "Venore", 20, 1},
 			{"buys", "Beatrice", "Edron", 6, 1},
@@ -5884,7 +5576,6 @@ return {
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 990, 1},
 			{"sells", "Carina", "Venore", 990, 1},
-			{"sells", "Gail", "Port Hope", 990, 1},
 			{"sells", "Hanna", "Thais", 990, 1},
 			{"sells", "Ishina", "Darashia", 990, 1},
 			{"sells", "Iwan", "Edron", 990, 1},
@@ -5914,7 +5605,6 @@ return {
 			{"Lich", 2},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 320, 1},
-			{"sells", "Gail", "Port Hope", 320, 1},
 			{"sells", "Hanna", "Thais", 320, 1},
 			{"sells", "Ishina", "Darashia", 320, 1},
 			{"sells", "Iwan", "Edron", 320, 1},
@@ -5922,7 +5612,6 @@ return {
 			{"sells", "Tesha", "Ankrahmun", 320, 1},
 			{"sells", "Tezila", "Kazordoon", 320, 1},
 			{"buys", "Briasol", "Ab'Dendriel", 160, 1},
-			{"buys", "Gail", "Port Hope", 160, 1},
 			{"buys", "Hanna", "Thais", 160, 1},
 			{"buys", "Ishina", "Darashia", 160, 1},
 			{"buys", "Iwan", "Edron", 160, 1},
@@ -6001,7 +5690,6 @@ return {
 			{"Beholder", 2},
 		}, npc = {
 			{"sells", "Azil", "Darashia", 15, 1},
-			{"sells", "Brengus", "Port Hope", 15, 1},
 			{"sells", "Cornelia", "Carlin", 15, 1},
 			{"sells", "Dixi", "Rookgaard", 15, 1},
 			{"sells", "Memech", "Ankrahmun", 15, 1},
@@ -6012,7 +5700,6 @@ return {
 			{"sells", "Turvy", "Thais", 15, 1},
 			{"sells", "Willard", "Edron", 15, 1},
 			{"sells", "Yanni", "Venore", 15, 1},
-			{"buys", "Brengus", "Port Hope", 5, 1},
 			{"buys", "Memech", "Ankrahmun", 5, 1},
 			{"buys", "Sam", "Thais", 5, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 5, 1},
@@ -6034,7 +5721,6 @@ return {
 	{id = 3065, name = "Wooden Wand", cat = "Other", lines = {
 			{"Weight", "26.05 oz"},
 		}, drops = {
-			{"Lizard Snakecharmer", 2},
 			{"Beholder", 1},
 		}, npc = {}},
 	{id = 2866, name = "Yellow Backpack", cat = "Containers", lines = {
@@ -6048,7 +5734,6 @@ return {
 			{"Weight", "0.30 oz"},
 		}, drops = {
 			{"Elf Arcanist", 1},
-			{"Lizard Snakecharmer", 1},
 		}, npc = {}},
 	{id = 2397, name = "Yellow Pillow", cat = "Other", lines = {
 			{"Weight", "16.00 oz"},

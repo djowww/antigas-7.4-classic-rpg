@@ -9,7 +9,6 @@ local raids = {
 
 	--Terça-Feira
 	['Tuesday'] = {
-		['16:00'] = {raidName = 'panther'},
 		['18:00'] = {raidName = 'horses'}
 	},
 
@@ -43,7 +42,6 @@ local raids = {
 
 	--Domingo
 	['Sunday'] = {
-		['23:00'] = {raidName = 'panther'},
 		['18:00'] = {raidName = 'horses'}
 	},
 

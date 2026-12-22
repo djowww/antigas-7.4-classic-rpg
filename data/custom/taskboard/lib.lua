@@ -31,7 +31,6 @@ TaskBoard = {
 		{town = "Edron", position = Position(33160, 31801, 8), item = 5366},
 		{town = "Darashia", position = Position(33204, 32458, 8), item = 5366},
 		{town = "Ankrahmun", position = Position(33122, 32836, 7), item = 5365},
-		{town = "Port Hope", position = Position(32623, 32736, 7), item = 5365},
 	},
 	BOARD_ITEMS = {[2597] = true, [2598] = true, [2602] = true, [2605] = true, [2012] = true, [5365] = true, [5366] = true},
 	ranges = {
@@ -85,8 +84,8 @@ TaskBoard = {
 		{name = "Dragon Lord", kills = 30, ranges = {4}},
 		{name = "Behemoth", kills = 30, ranges = {4}},
 		{name = "Warlock", kills = 20, ranges = {4}},
-		{name = "Hydra", kills = 30, ranges = {4}},
-		{name = "Serpent Spawn", kills = 25, ranges = {4}},
+		{name = "Hydra", kills = 30, ranges = {}}, -- not in the 7.4 map: never offered, the line keeps its index
+		{name = "Serpent Spawn", kills = 25, ranges = {}}, -- not in the 7.4 map: never offered, the line keeps its index
 		{name = "Demon", kills = 15, ranges = {4}},
 	},
 	-- Bonus of the third task of the day, per level range: {item id, weight}.

@@ -852,7 +852,7 @@ void Player::sendPing()
 	int64_t timeNow = OTSYS_TIME();
 
 	bool hasLostConnection = false;
-	if ((timeNow - lastPing) >= 5000) {
+	if ((timeNow - lastPing) >= 2000) { // the disconnect protection has to notice a silent client in 5 s
 		lastPing = timeNow;
 		if (client) {
 			client->sendPing();
@@ -1473,7 +1473,11 @@ void Player::drainHealth(Creature* attacker, int32_t damage)
 
 void Player::drainMana(Creature* attacker, int32_t manaLoss)
 {
+	const int32_t oldMana = mana;
 	Creature::drainMana(attacker, manaLoss);
+	if (hasCondition(CONDITION_MANASHIELD)) {
+		addHealthChange(static_cast<int32_t>(mana) - oldMana);
+	}
 	sendStats();
 }
 
@@ -1781,7 +1785,25 @@ void Player::death(Creature* lastHitCreature)
 {
 	loginPosition = town->getTemplePosition();
 
-	if (skillLoss) {
+	if (deathProtected) {
+		// Disconnect protection: nothing is lost; the character is removed right after this.
+		auto it = conditions.begin(), end = conditions.end();
+		while (it != end) {
+			Condition* condition = *it;
+			if (condition->isPersistent()) {
+				it = conditions.erase(it);
+
+				condition->endCondition(this);
+				onEndCondition(condition->getType());
+				delete condition;
+			} else {
+				++it;
+			}
+		}
+		health = healthMax;
+		mana = manaMax;
+		updateBaseSpeed();
+	} else if (skillLoss) {
 		//Magic level loss
 		uint64_t sumMana = 0;
 		uint64_t lostMana = 0;
@@ -3233,8 +3255,90 @@ bool Player::isAttackable() const
 
 void Player::changeHealth(int32_t healthChange, bool sendHealthChange/* = true*/)
 {
+	const int32_t oldHealth = health;
 	Creature::changeHealth(healthChange, sendHealthChange);
+	addHealthChange(health - oldHealth);
 	sendStats();
+}
+
+static const int64_t CONNECTION_FIGHT_MS = 10000;  // how much of the fight before the silence is looked at
+static const int64_t CONNECTION_CLOSED_MS = 7000;  // a connection that ends sooner was closed by the client
+
+void Player::addHealthChange(int32_t change)
+{
+	if (change == 0) {
+		return;
+	}
+	// Only the seconds before the last packet matter: what comes after it is kept
+	// until the client answers again.
+	const int64_t now = OTSYS_TIME();
+	const int64_t oldest = (lastClientPacket != 0 ? lastClientPacket : now) - CONNECTION_FIGHT_MS;
+	while (!healthChanges.empty() && healthChanges.front().first < oldest) {
+		healthChanges.pop_front();
+	}
+	if (healthChanges.size() < 1024) {
+		healthChanges.emplace_back(now, change);
+	}
+}
+
+void Player::onClientConnected()
+{
+	closedByClient = false;
+	++reconnects;
+	reconnectedAt = time(nullptr);
+	onClientPacket();
+}
+
+void Player::onClientPacket()
+{
+	const bool manaShield = hasCondition(CONDITION_MANASHIELD);
+	lastClientPacket = OTSYS_TIME();
+	poolAtLastPacket = health + (manaShield ? static_cast<int32_t>(mana) : 0);
+	maxPoolAtLastPacket = getMaxHealth() + (manaShield ? static_cast<int32_t>(getMaxMana()) : 0);
+}
+
+void Player::onClientReleased()
+{
+	// Closing the game ends the connection at once. When the network fails the
+	// server only sees silence, and the connection ends much later.
+	closedByClient = OTSYS_TIME() - lastClientPacket < CONNECTION_CLOSED_MS;
+}
+
+Player::ConnectionInfo Player::getConnectionInfo() const
+{
+	const int64_t now = OTSYS_TIME();
+	ConnectionInfo info = {};
+	info.silentMs = lastClientPacket != 0 ? now - lastClientPacket : 0;
+	info.closed = closedByClient;
+	info.pool = poolAtLastPacket;
+	info.maxPool = maxPoolAtLastPacket;
+	info.reconnects = reconnects;
+	info.reconnectedAt = reconnectedAt;
+	for (const auto& entry : healthChanges) {
+		if (entry.first >= lastClientPacket - CONNECTION_FIGHT_MS && entry.first <= lastClientPacket) {
+			info.netDamage -= entry.second;
+			info.wasHit = info.wasHit || entry.second < 0;
+		}
+	}
+	for (const auto& entry : damageMap) {
+		if (now - entry.second.ticks > 60000) {
+			continue;
+		}
+		const Creature* attacker = g_game.getCreatureByID(entry.first);
+		// Player ids start at 0x10000000 and the ones of monsters at 0x40000000.
+		const bool isPlayer = entry.first != id && entry.first >= 0x10000000 && entry.first < 0x40000000;
+		if (isPlayer || (attacker && attacker->getMaster() && attacker->getMaster()->getPlayer())) {
+			info.playerDamage = true;
+			break;
+		}
+	}
+	return info;
+}
+
+bool Player::mustRestAfterDisconnect() const
+{
+	int32_t until;
+	return !group->access && getStorageValue(STORAGE_DISCONNECT_REST, until) && until > time(nullptr);
 }
 
 void Player::changeMana(int32_t manaChange)

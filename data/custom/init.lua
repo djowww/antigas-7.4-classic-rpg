@@ -36,6 +36,9 @@ dofile('data/custom/botdetector/lib.lua')
 -- Launcher sessions (Guardian): what the official launcher reports, read by the bot detector.
 dofile('data/custom/guardian/lib.lua')
 
+-- Disconnect protection: a failed connection during a hunt does not cost the death.
+dofile('data/custom/disconnect/lib.lua')
+
 -- Automatic tutor of the Help channel and its 1 minute cooldown.
 dofile('data/custom/helptutor/lib.lua')
 

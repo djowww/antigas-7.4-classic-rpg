@@ -71,16 +71,6 @@ Sit down, traveller. Shall I tell you the story of the Fields of Glory?
 Keep away from Marlene. Trust me. *grin*
 night: Stories sound best under the stars. Ask me for one.
 
-[angelina]
-The monks of the humble path are impostors. Do not trust their promises.
-Their cult looks for the poor and the angry. Beware.
-night: I can still hear their chants in the dark...
-
-[angus]
-The Explorer Society always needs brave members. Ask me about missions.
-Our researchers wait for reports from fellow explorers.
-night: An astral bridge between our bases... what a time to be alive.
-
 [apparition]
 ...cold... so cold...
 ...remember me...
@@ -105,11 +95,6 @@ night: Shadows are a girl's best friend. Just saying.
 The fire purges all. The soul departs with the smoke.
 Vases and amphoras, the perfect vessels for dusty remains.
 night: Death works at night too. So do I.
-
-[asima]
-Life and mana fluids, runes and spellbooks. Shalmar teaches, I sell.
-Poor Shalmar, his ears get worse every day.
-night: Hunting at night? Take extra mana fluids, it pays off.
 
 [asrak]
 Rage is the legacy of Blog. Control is the way of the Mooh'Tah.
@@ -199,11 +184,6 @@ Ikem pashak porak, bata, dora!
 Ba goshak maruk?
 night: Burka, burka... grofa.
 
-[blindprophet]
-Holy banana speaks to me in dreams.
-Me guard forbidden land behind great palisade.
-night: In dark, the lizards plot. Ape people must be on guard.
-
 [blood]
 HAIL TO KING TIBIANUS!
 Evil has many faces. Not all are as easy to recognize as Ferumbras.
@@ -243,16 +223,6 @@ night: Why did the troll cross the road? To get to the other night! Hehe.
 Fruits and herbs, grown and gathered in harmony with nature.
 Venore's traders are suspiciously friendly. I don't trust them.
 night: The forest whispers at night. Few humans listen.
-
-[brengus]
-Weapons and armor! The jungle is no place for the unprepared.
-I miss Venore, but there is profit to earn here.
-night: The jungle does not sleep. Buy a good shield before you go out.
-
-[brewster]
-<hicks> The gods bless you. Probably.
-Venore's best thing is its brewery. <hicks>
-night: This jungle is a taste of hell. <hicks> Especially at night.
 
 [briasol]
 I exchange money and craft jewels. Thais pays well for them.
@@ -324,12 +294,6 @@ Wedding rings, golden amulets and ruby necklaces!
 The most beautiful jewels of the lands, right here.
 night: A jewel shines brightest in candle light.
 
-[charles]
-The Poodle is the proudest ship on all oceans!
-I know every major harbour in this world.
-Funny to see a tough dwarf turn green on the first breeze.
-night: I would explore this jungle, if only my duties allowed it.
-
 [chatterbone]
 ... runes... mighty stones... buy them...
 ... they build a new city... Carlin shall be its name...
@@ -364,16 +328,6 @@ night: Parcels need a label! Write the name and town on it.
 Welcome to Tibia! Ask me if you need help or healing.
 Visit Seymour in the academy and ask him about a mission.
 night: Rest your soul. The gods watch over Rookgaard at night.
-
-[clark]
-Law and order in Port Hope. Lord Seamus is ill, so I am in charge.
-The jungle is our first and foremost enemy.
-night: Stay inside the palisade at night. The jungle has teeth.
-
-[clyde]
-Welcome! Sit down and have a drink.
-They call it Port Hope. I haven't given up hope yet.
-night: The tavern is full when the jungle gets dark.
 
 [cobra]
 Hisssss... You bear not the mark of the cobra?
@@ -540,7 +494,7 @@ night: Elves are children of light and darkness. The night is ours too.
 
 [etzel]
 Magic is not for the lazy or the impatient.
-Runes? Ask my brother Sigurd next door. <cough>
+Runes? Fluids? I have them all here. <cough>
 night: Great power brings great responsibility, young one.
 
 [eva]
@@ -577,11 +531,6 @@ night: I watch the gate. Even at night.
 Runes and spellbooks for the pyramid's visitors.
 Scarabs are dangerous. I stay away from them, and so should you.
 night: Hunting scarabs at night? Brave or stupid. Buy runes either way.
-
-[ferks]
-Port Hope's bank. Order and prosperity, that's what we bring.
-Exchange your coins here. Don't carry your gold into the jungle.
-night: The jungle steals gold faster than any thief.
 
 [ferryman1]
 The Nordic Tibia Ferries! To Senja, Folda and Vega.
@@ -623,11 +572,6 @@ night: The Hut is full when the hunters come back. Grab a seat!
 Malor is free again! The war is not over.
 One day all djinn will be reunited. I have not given up hope.
 night: Ashta'daramai is a gift of Daraman. We guard it day and night.
-
-[gail]
-Gems and jewellery, bought and sold.
-This continent is a challenge and an opportunity at the same time.
-night: Gems look best by candle light. Have a look.
 
 [galuna]
 Bows, crossbows and ammunition! Paladins, come here.
@@ -690,12 +634,6 @@ I have travelled the Jakundaf desert for years.
 Fighting is an art. Know it and you will be strong.
 night: The desert hides many secrets. Most of them bite.
 
-[hairycles]
-Me great wizard. Me great doctor. Me know many plants.
-Snakemen evil. Spartaky chased them away from city.
-Kongra very angry very fast. Better climb on highest tree.
-night: Jungle dangerous at night. Me hear lizards.
-
 [halif]
 Torches, ropes, shovels and oil, o seeker of enlightenment.
 Everything for the brave traveller, o wisest of customers.
@@ -720,11 +658,6 @@ night: Mal'ouquah is a hotbed of vice. Especially at night.
 Keep moving. The castle is watched.
 No trouble near the king's castle.
 night: Night watch at the castle. Nothing gets in.
-
-[helor]
-Paladins serve the will of the gods, even on this continent.
-The jungle corrupts the weak. Stay strong.
-night: The jungle is always lurking. At night it gets closer.
 
 [hl]
 I buy armor and weapons. No questions asked.
@@ -765,11 +698,6 @@ night: The forest is mine at night. Be quiet and you may stay.
 Food! Have a look at my blackboard.
 The Ghostlands? Don't even talk about them.
 night: Hunting tonight? Don't go hungry. Buy some food.
-
-[imbul]
-Need a passage to the other end of the city? Ask me.
-We already lost many settlers to the jungle. Who is next?
-night: Nobody walks through the jungle at night. Take my boat.
 
 [irea]
 Bows, arrows, crossbows and bolts. Some spells too.
@@ -934,16 +862,6 @@ Royal postdwarf, and damned proud of it, jawoll!
 Kevin Postner is persistent as a dwarf. A worthy leader.
 night: Depot never closes. Neither does Lokur, jawoll.
 
-[lorbas]
-We monks of the humble path live in humility and poverty.
-The great cathedral fell on the day of doom. The will of the gods.
-night: Join us, friend. The humble path is open to all. Hehe.
-
-[lorek]
-A passage to the other end of the city? Just ask.
-I hope the guards protect us from the beasts out there.
-night: I won't walk the jungle at night. My boat is safer.
-
 [loria]
 I care for magic, not for money.
 The lake is named after my master, Alatar the Sage.
@@ -1037,11 +955,6 @@ An oasis for the thirsty, home of shadow and relaxation.
 Foolish adventurers seek Excalibug in the haunted ruins of Drefia.
 night: Travellers tell their best tales at night. Sit and listen.
 
-[mortimer]
-The Explorer Society is always looking for new members.
-Our researchers in Port Hope need test results from fellow explorers.
-night: An astral bridge between our bases, imagine that!
-
 [morun]
 Peace in Darashia. Keep your blade sheathed.
 The caliph's law is kept by us.
@@ -1061,11 +974,6 @@ night: Magic does not need daylight. Study, apprentice.
 I watch over the caliph's fortune. I can change money for you too.
 Wealth must not taint the soul. Mine is still clean, I hope.
 night: Carry crystal, not heaps of gold. The desert has thieves.
-
-[myra]
-The academy of Edron sent me here. Not by choice.
-I am working on a spell to destroy plant life. This jungle needs it.
-night: Even the jungle sleeps... no, it doesn't.
 
 [nahbob]
 Call me Bob. Nobody likes Nah'bob.
@@ -1122,11 +1030,6 @@ night: Hyacinth won't share his life fluid profits. Greedy druid!
 Gems and pearls bought and sold. Great assortment!
 Small diamonds, sapphires, rubies, emeralds, amethysts.
 night: Found gems on your night hunt? I buy them.
-
-[oldadall]
-I was a sailor in my youth. Now I ferry people across town.
-Edron is not the lovely isle people think. Ancient evil lies beneath it.
-night: The jungle is for the young and daring. I stay here, especially at night.
 
 [olddragon]
 Who disturbs my rest...
@@ -1190,11 +1093,6 @@ Bows, crossbows and ammunition! Best marksman in the land.
 I went to the Ghostlands once. I got out before the illusions drove me mad.
 night: Night hunting? Take more arrows than you think you need.
 
-[perod]
-General goods, crucial for exploring the jungle.
-Got lost in Kazordoon a dozen times before I knew my way.
-night: Rope, torch, machete. Never enter the jungle at night without them.
-
 [phillip]
 Knowledge is free in my school.
 In some dungeons a bright mind serves you better than a blade.
@@ -1250,11 +1148,6 @@ night: Mourn your mortal flesh, pilgrim. The night reminds us.
 Shh! The walls have ears!
 Fa'hradin turned me into a rat. 'Nobody will recognise you', he said!
 night: Spying is easier at night. Fewer cats, too.
-
-[ray]
-Mail and depots for the colony of Port Hope.
-Rumours speak of stone tablets about Excalibug in the ancient lizard ruins.
-night: Talk to the colonists and keep your ears open.
 
 [razan]
 The skill makes a fighter strong, not the weapon.
@@ -1333,7 +1226,7 @@ night: Don't challenge the arena monsters if you are inexperienced!
 
 [shalmar]
 I teach magic spells to the worthy.
-Asima sells the magic goods now. My ears... what did you say?
+Runes and fluids for sale. My ears... what did you say?
 night: Nothing important happens outside your own soul.
 
 [shanar]
@@ -1366,11 +1259,6 @@ night: Elven magic is older than the night itself.
 I oversee the mines. Our trolls work, we profit.
 Humans are more annoying than our trolls.
 night: The mines never sleep. The trolls do, lazy creatures.
-
-[sigurd]
-Life and mana fluids, runes and spellbooks!
-My brother Etzel studies, I sell. Good deal.
-night: Runes for the night hunt, jawoll!
 
 [simon]
 A coin for poor Simon? The poorest human on the continent!
@@ -1442,11 +1330,6 @@ night: Even bad news can be good news, if you play your cards well.
 I AM THE CHIEF TECHNOMANCER!
 LET THE ORCS COME, I AM WORKING ON A LITTLE SURPRISE! <chuckles madly>
 night: NIGHT? DOWN HERE? NO SUCH THING!
-
-[tandros]
-Runes, life fluids and mana fluids. Items of magic power!
-The jungle eats mana. Stock up.
-night: Night hunts burn runes fast. Buy more.
 
 [tesha]
 Gems and jewelry, bought and sold.
@@ -1558,16 +1441,6 @@ I teach some basic spells. Old Muriel taught me.
 The king spent a lot of money on our library.
 night: Studying late again. Magic doesn't learn itself.
 
-[uso]
-There IS gold out there. I feel it in my old bones, jawoll.
-I train knights in my spare time so my old body won't rust.
-night: The jungle is horrible at night. But the gold is still there, jawoll.
-
-[ustan]
-The jungle is vibrant with life. So much to learn!
-I teach spells to druids. My studies are not cheap.
-night: The jungle sounds different at night. Fascinating.
-
 [uzgod]
 Me sell weapons! You want buy?
 Me small, but very big muscles me have, jawoll.
@@ -1673,11 +1546,6 @@ night: A peaceful island, a cosy house. What else do you need?
 We are into home improvement. No chatting allowed.
 Allen wants to be one of us. Ha.
 night: No tables today. Come back tomorrow.
-
-[zaidal]
-Bamboo furniture! And I buy elephant tusks for my tusk tables.
-You call it a jungle, I call it furniture in the making.
-night: The jungle at night is full of furniture... and teeth.
 
 [zebron]
 Care for a game? I gamble now and then. Mostly then.

@@ -42,12 +42,12 @@ D.MAX_TIERS = 5
 -- The order is part of the saved data (account record and storages): new deeds go at the end.
 -- reward per tier: 'xp' (+0.1% XP, whole account), 'trophy' or a furniture kit {kit = item id, name = ...}.
 D.list = {
-	{key = 'wayfarer', name = 'Wayfarer', targets = {10}, rewards = {'xp'}},
+	{key = 'wayfarer', name = 'Wayfarer', targets = {9}, rewards = {'xp'}},
 	{key = 'oldSalt', name = 'Old Salt', targets = {8}, rewards = {'trophy'}},
 	{key = 'rookie', name = 'Rookie No More', targets = {1}, rewards = {'trophy'}},
 	{key = 'treasure', name = 'Treasure Seeker', targets = {1, 5, 10}, rewards = {'xp', 'xp', 'xp'}},
 	{key = 'bookworm', name = 'Bookworm', targets = {25, 100}, rewards = {'xp', {'xp', kit = 5092, name = 'a bookcase kit'}}},
-	{key = 'naturalist', name = 'Naturalist', targets = {10, 50, 100}, rewards = {'xp', 'xp', 'xp'}},
+	{key = 'naturalist', name = 'Naturalist', targets = {10, 50, 90}, rewards = {'xp', 'xp', 'xp'}},
 	{key = 'demonbane', name = 'Demonbane', targets = {1}, rewards = {'trophy'}},
 	{key = 'nightHunter', name = 'Night Hunter', targets = {1000}, rewards = {'trophy'}},
 	{key = 'raidBreaker', name = 'Raid Breaker', targets = {3, 10}, rewards = {'trophy', 'xp'}},
@@ -109,13 +109,13 @@ D.addBook2({
 	{key = 'slayDragonLord', name = 'Dragon Lord Slayer', kind = 'slay', arg = 'Dragon Lord', target = 200},
 	{key = 'slayGiantSpider', name = 'Spider Bane', kind = 'slay', arg = 'Giant Spider', target = 200},
 	{key = 'slayBehemoth', name = 'Behemoth Hunter', kind = 'slay', arg = 'Behemoth', target = 100},
-	{key = 'slayHydra', name = 'Hydra Tamer', kind = 'slay', arg = 'Hydra', target = 100},
+	{key = 'slayHydra', name = 'Flame Queller', kind = 'slay', arg = 'Fire Elemental', target = 100},
 	{key = 'slayWarlock', name = 'Warlock Bane', kind = 'slay', arg = 'Warlock', target = 50},
 	{key = 'slayBlackKnight', name = 'Black Knight\'s End', kind = 'slay', arg = 'Black Knight', target = 50},
 	{key = 'slayHero', name = 'Hero Hunter', kind = 'slay', arg = 'Hero', target = 200},
 	{key = 'slayLich', name = 'Lich Bane', kind = 'slay', arg = 'Lich', target = 100},
-	{key = 'slaySerpentSpawn', name = 'Serpent Spawn Slayer', kind = 'slay', arg = 'Serpent Spawn', target = 50},
-	{key = 'slayNightmare', name = 'Nightmare\'s End', kind = 'slay', arg = 'Nightmare', target = 50},
+	{key = 'slaySerpentSpawn', name = 'Priestess Bane', kind = 'slay', arg = 'Priestess', target = 100},
+	{key = 'slayNightmare', name = 'Gargoyle Breaker', kind = 'slay', arg = 'Gargoyle', target = 200},
 	{key = 'slayAncientScarab', name = 'Scarab Lord', kind = 'slay', arg = 'Ancient Scarab', target = 200},
 	-- Hall VII: raids and invasions
 	{key = 'raidOrshabaal', name = 'Orshabaal Repelled', kind = 'raid', arg = 'edronorshabaal', target = 1},
@@ -133,10 +133,10 @@ D.addBook2({
 	-- Hall VIII: stories of the world
 	{key = 'qBlueDjinn', name = 'Friend of the Marid', kind = 'quest', arg = {'blue-djinn'}, target = 1},
 	{key = 'qGreenDjinn', name = 'Friend of the Efreet', kind = 'quest', arg = {'green-djinn'}, target = 1},
-	{key = 'qApeCity', name = 'Friend of the Apes', kind = 'quest', arg = {'ape-city'}, target = 1},
+	{key = 'qApeCity', name = 'Behemoth\'s Hoard', kind = 'chest', arg = {mode = 'any', keys = {166, 167, 168, 169}}, target = 1},
 	{key = 'qBanshee', name = 'The Banshee\'s Trial', kind = 'quest', arg = {'banshee'}, target = 1},
-	{key = 'qExplorers', name = 'Explorer Society', kind = 'quest', arg = {'explorers'}, target = 1},
-	{key = 'qErrands', name = 'Explorer\'s Errands', kind = 'quest', arg = {'explorer-hammer', 'explorer-skull'}, target = 1},
+	{key = 'qExplorers', name = 'Fire Axe', kind = 'chest', arg = {mode = 'all', keys = {122}}, target = 1},
+	{key = 'qErrands', name = 'Dwarven Armor', kind = 'chest', arg = {mode = 'all', keys = {290}}, target = 1},
 	{key = 'qOldDragon', name = 'The Old Dragon', kind = 'quest', arg = {'old-dragon'}, target = 1},
 	{key = 'qPostman', name = 'Archpostman', kind = 'quest', arg = {'postman'}, target = 1},
 	{key = 'qWhiteRaven', name = 'White Raven Monastery', kind = 'quest', arg = {'white-raven'}, target = 1},
@@ -181,7 +181,7 @@ D.addBook2({
 	{key = 'vUnbreakable', name = 'Unbreakable', kind = 'vet', arg = 'ironWill', target = 500},
 	{key = 'vTireless', name = 'Tireless', kind = 'vet', arg = 'disciplined', target = 200},
 	{key = 'vLandlord', name = 'Landlord', kind = 'vet', arg = 'homeowner', target = 180},
-	{key = 'vMasterNaturalist', name = 'Master Naturalist', kind = 'vet', arg = 'naturalist', target = 122},
+	{key = 'vMasterNaturalist', name = 'Master Naturalist', kind = 'vet', arg = 'naturalist', target = 91},
 	-- Hall XII: fates and roads
 	{key = 'promoted', name = 'Promoted', kind = 'misc', arg = 'promoted', target = 1},
 	{key = 'knight50', name = 'Knight of Renown', kind = 'misc', arg = 'voc4', target = 50},
@@ -382,7 +382,7 @@ end
 
 -- ------------------------------------------------------------ places
 
-D.TEMPLE_TOWNS = {"Rookgaard", "Thais", "Carlin", "Kazordoon", "Ab'Dendriel", "Venore", "Edron", "Darashia", "Ankrahmun", "Port Hope"}
+D.TEMPLE_TOWNS = {"Rookgaard", "Thais", "Carlin", "Kazordoon", "Ab'Dendriel", "Venore", "Edron", "Darashia", "Ankrahmun"}
 D.TEMPLE_RADIUS = 4
 local temples
 
@@ -401,12 +401,13 @@ local function templeList()
 end
 
 -- Arrival tiles of the paid travel (boats, ships, the steamship, carpets and the ferries), from data/npc.
+-- {0, 0, 0} keeps the bit of an arrival that left the map with Port Hope.
 D.PORTS = {
-	{32313, 32212, 7}, {32390, 31821, 7}, {32734, 31663, 7}, {32958, 32022, 7}, {32530, 32784, 6},
+	{32313, 32212, 7}, {32390, 31821, 7}, {32734, 31663, 7}, {32958, 32022, 7}, {0, 0, 0},
 	{33181, 31764, 7}, {33292, 32481, 7}, {33091, 32881, 7}, {33288, 31956, 7}, {33326, 32154, 5},
 	{32204, 31755, 7}, {32188, 31953, 7}, {32025, 31692, 7}, {32048, 31582, 7}, {32126, 31667, 7},
 	{32236, 31677, 7}, {32658, 31957, 15}, {33309, 31989, 15}, {33269, 32441, 6}, {33193, 31784, 3},
-	{32535, 31837, 4}, {32558, 32780, 7}, {32628, 32771, 7}, {32679, 32777, 7},
+	{32535, 31837, 4}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
 }
 D.PORT_RADIUS = 2
 
