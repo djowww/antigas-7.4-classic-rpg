@@ -370,6 +370,11 @@
 		<vocation name="Elder Druid" />
 	</conjure>
 
+	<conjure name="Envenom" words="adevo res pox" lvl="7" mana="100" soul="0" prem="1" reagentId="3147" conjureId="3179" conjureCount="3" needlearn="0" function="conjureRune">
+		<vocation name="Druid" />
+		<vocation name="Elder Druid" />
+	</conjure>
+
 	<conjure name="Poisonbomb" words="adevo mas pox" lvl="8" mana="130" soul="0" prem="1" reagentId="3147" conjureId="3173" conjureCount="6" needlearn="0" function="conjureRune">
 		<vocation name="Druid" />
 		<vocation name="Elder Druid" />
