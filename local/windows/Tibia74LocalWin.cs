@@ -543,10 +543,11 @@ class Panel
         if (ticks % 2 == 0) SampleHealth();
         if (!busy) WatchDatabase();
         TimeSpan time;
-        if (dailyRestart && restartAt == null && lastDaily != now.Date && TimeSpan.TryParseExact(dailyTime, "hh\\:mm", CultureInfo.InvariantCulture, out time))
+        if (dailyRestart && restartAt == null && TimeSpan.TryParseExact(dailyTime, "hh\\:mm", CultureInfo.InvariantCulture, out time))
         {
             DateTime target = now.Date + time;
-            if (now >= target.AddMinutes(-5) && now < target) { lastDaily = now.Date; ScheduleRestart(target); restartIsDaily = restartAt != null; }
+            if (target <= now) target = target.AddDays(1); // 00:00 to 00:04: the warning starts on the day before
+            if (lastDaily != target.Date && now >= target.AddMinutes(-5)) { lastDaily = target.Date; ScheduleRestart(target); restartIsDaily = restartAt != null; }
         }
         if (restartAt != null)
         {
