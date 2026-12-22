@@ -5946,7 +5946,7 @@
 	<spawn centerx="32356" centery="32209" centerz="7" radius="1">
 		<npc name="frodo" x="0" y="0" z="7" spawntime="60" direction="2" />
 	</spawn>
-	<spawn centerx="32310" centery="32210" centerz="7" radius="1">
+	<spawn centerx="32312" centery="32210" centerz="7" radius="1">
 		<npc name="captain1" x="0" y="0" z="7" spawntime="60" direction="2" />
 	</spawn>
 	<spawn centerx="32621" centery="32210" centerz="7" radius="4">

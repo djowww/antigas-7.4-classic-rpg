@@ -3,7 +3,42 @@
 This mode creates an independent installation. No account, password, private key
 or progress of the public server comes with the package.
 
-## Windows: getting started
+## Windows without Docker (from local-test-v4)
+
+This package arrives with the release local-test-v4. Until then, use Docker as described below.
+
+1. Download **Tibia74-Local-Windows.zip** from the release and extract the whole zip.
+2. Open **Antigas.exe**. The server starts (the first time it also creates the database) and
+   the game opens by itself. Log in with **`2` / `2`** or, as GOD,
+   **`1` / `1`**.
+
+The package has the server compiled for Windows, a portable MariaDB (port **3317**, only on
+this computer) and the client, all in the folder `files`. Antigas.exe is also the server panel,
+and the only way to open this server. In English or Portuguese, it shows the console (with search and filters), the players online, the last errors
+and the use of processor and memory; creates and edits accounts and characters; backs up and
+restores the database; sends messages, saves, disconnects a player, reloads the scripts and
+restarts with a warning. Its Settings page changes the world name, rates, ports and more
+(`files\server\config.lua`), and has the switch that lets friends connect: while it is off, the server
+only answers on 127.0.0.1. Closing the game leaves the server on: **Stop**, or closing the panel,
+saves and stops the server and the database. Progress is kept in `files\database`.
+**Editors\Map Editor.exe** opens the map of this server (`files\server\data`), and its **Antigas > Item Editor**
+menu edits the items: stop the server first and press Start again to see the changes. The client
+has the protections of the public one: screen captures of its window come out black, and it closes
+while a known bot or macro program is open. The RSA key is generated on the first start. It does not share
+characters with the Docker mode below, and only one of the two can be open at a time.
+
+To make the package again (Visual Studio, CMake, Ninja and vcpkg are needed):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File local/windows/build/build-server.ps1 -Vcpkg C:\vcpkg -BuildDir C:\antigas-build
+powershell -ExecutionPolicy Bypass -File local/windows/package.ps1 -ServerExe C:\antigas-build\out\tfs.exe -ClientZip Tibia74-Local-Client.zip -MariaDbZip mariadb-11.4.14-winx64.zip -Vcpkg C:\vcpkg -Output Tibia74-Local-Windows.zip
+```
+
+`local/windows/build/windows.patch` has the few changes the server needs to compile on Windows
+with a current Boost, and makes `tfs.exe` ask for the panel when it is opened by itself. It is
+applied to a copy; `src/` stays the same.
+
+## Windows with Docker
 
 1. Install and open **Docker Desktop**, in Linux containers mode. It is what runs
    the Linux server and the database on Windows.

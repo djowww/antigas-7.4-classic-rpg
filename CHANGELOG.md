@@ -4,6 +4,11 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ## On the official server
 
+### 2026-12-22
+
+- **Map fixes:** Captain Bluebear, in Thais, stands on the deck again instead of on the railing; the tree of key 5010, near Venore, can be reached; the mail sign no longer lists Port Hope; a black hole under Edron was closed, and the last remains of Banuta, Dark Cathedral and Tiquanda were removed.
+- **Local package without Docker (arrives with the release local-test-v4):** the server, the database and the client in one zip for Windows; open `Antigas.exe` and the server starts and the game opens by itself. It is also the **Antigas Console**, the server panel: console, players online, accounts and characters, backups, messages, restarts and world settings, in English and Portuguese. The Map Editor and the Item Editor come with it.
+
 ### 2026-12-21
 
 - **Magic shops (client v157):** Etzel in Kazordoon and Shalmar in Darashia sell runes and fluids again, and the backpack of mana fluid is back in the 9 magic shops. The client update now repairs a lost or damaged file by itself.

@@ -28,6 +28,7 @@
 #include "botdetector.h"
 #include "guardian.h"
 #include "chat.h"
+#include "commands.h"
 #include "player.h"
 #include "game.h"
 #include "protocolstatus.h"
@@ -1609,6 +1610,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Game", "createTile", LuaScriptInterface::luaGameCreateTile);
 
 	registerMethod("Game", "startRaid", LuaScriptInterface::luaGameStartRaid);
+	registerMethod("Game", "reloadScripts", LuaScriptInterface::luaGameReloadScripts);
 
 	// Variant
 	registerClass("Variant", "", LuaScriptInterface::luaVariantCreate);
@@ -3620,6 +3622,15 @@ int LuaScriptInterface::luaGameStartRaid(lua_State* L)
 	g_game.raids.setRunning(raid);
 	raid->startRaid();
 	lua_pushnumber(L, RETURNVALUE_NOERROR);
+	return 1;
+}
+
+int LuaScriptInterface::luaGameReloadScripts(lua_State* L)
+{
+	// Game.reloadScripts()
+	// Runs after the current script ends: a reload frees the scripts in use.
+	g_dispatcher.addTask(createTask(reloadScripts));
+	pushBoolean(L, true);
 	return 1;
 }
 

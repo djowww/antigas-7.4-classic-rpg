@@ -539,6 +539,7 @@ class LuaScriptInterface
 		static int luaGameCreateTile(lua_State* L);
 
 		static int luaGameStartRaid(lua_State* L);
+		static int luaGameReloadScripts(lua_State* L);
 
 		// Variant
 		static int luaVariantCreate(lua_State* L);

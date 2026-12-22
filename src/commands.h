@@ -66,6 +66,10 @@ struct Command {
 	bool log;
 };
 
+// Loads the script files again without closing the server. Dispatcher thread only,
+// and never from inside a script: use Game.reloadScripts() in Lua.
+void reloadScripts();
+
 struct s_defcommands {
 	const char* name;
 	CommandFunc f;

@@ -94,6 +94,8 @@ The full history is in the [CHANGELOG](CHANGELOG.md) (entries up to December 18,
 
 Download the [local package for Windows](https://github.com/djowww/antigas-7.4-classic-rpg/releases/tag/local-test-v3), extract it and open **Tibia74-Local.exe**, with Docker Desktop installed. The package includes the client; when you use the repository instead, open `local/Tibia74-Local.exe`, which downloads the client and checks it by SHA-256. The starter's code is in [`local/launcher/Tibia74Local.cs`](local/launcher/Tibia74Local.cs).
 
+The next local release (local-test-v4) runs **without Docker**: `Tibia74-Local-Windows.zip` has the server compiled for Windows, the database and the client; extract it and open **Antigas.exe**, and the server starts and the game opens by itself. Antigas.exe is also the server panel (Antigas Console), and the Map Editor and the Item Editor come in the same package. Its source is in [`local/windows`](local/windows).
+
 | Account | Password | Character |
 | --- | --- | --- |
 | `2` | `2` | `Sample Rookgaard` (level 1), `Sample Knight`/`Paladin`/`Sorcerer`/`Druid` (level 8), `Sample Elite Knight`/`Royal Paladin`/`Master Sorcerer`/`Elder Druid` (level 20) |
@@ -113,6 +115,7 @@ See the [local environment guide](local/README.md) for requirements, persistence
 | `data/` | Base 7.4 Lua scripts, NPCs, monsters, items, XML definitions and map. |
 | `data/custom/` | The project's own systems, one folder each (`market/`, `taskboard/`, `achievements/`...) with its `lib.lua` and the scripts the XML files register. |
 | `client/` | Modules, layouts, images and styles of the project's client, and the borderless window helper (`client/window`). Not a full OTClient distribution. |
+| `local/windows/` | Windows package without Docker: server panel, Windows build of the server and the script that makes the zip. |
 | `local/` | Localhost environment with Docker: `compose.yaml`, empty database (`schema.sql`, Market tables included), test accounts, the server configuration (`config.lua`) and the client starter (`Tibia74-Local.exe`). |
 | `tools/editors/` | Antigas Map Editor (Remere's Map Editor 3.7 patched for this server) and Item Editor, see [editors](docs/dev-tools.md). |
 | `docs/` | Build, systems and component guides, contribution guide and license notices. |
