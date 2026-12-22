@@ -46,6 +46,7 @@ class ConfigManager
 			EMOTE_SPELLS,
 			ONLY_INVITED_CAN_MOVE_HOUSE_ITEMS,
 			BLOCK_LOGIN,
+			NEED_LEARN_SPELLS,
 
 			LAST_BOOLEAN_CONFIG /* this must be the last one */
 		};

@@ -28,6 +28,7 @@
 #include "botdetector.h"
 #include "guardian.h"
 #include "chat.h"
+#include "commands.h"
 #include "player.h"
 #include "game.h"
 #include "protocolstatus.h"
@@ -77,6 +78,7 @@ void ScriptEnvironment::resetEnv()
 	callbackId = 0;
 	timerEvent = false;
 	interface = nullptr;
+	curNpc = nullptr;
 	localMap.clear();
 	tempResults.clear();
 
@@ -1501,6 +1503,7 @@ void LuaScriptInterface::registerFunctions()
 	registerEnumIn("configKeys", ConfigManager::REMOVE_RUNE_CHARGES)
 	registerEnumIn("configKeys", ConfigManager::EXPERIENCE_FROM_PLAYERS)
 	registerEnumIn("configKeys", ConfigManager::FREE_PREMIUM)
+	registerEnumIn("configKeys", ConfigManager::NEED_LEARN_SPELLS)
 	registerEnumIn("configKeys", ConfigManager::REPLACE_KICK_ON_LOGIN)
 	registerEnumIn("configKeys", ConfigManager::ALLOW_CLONES)
 	registerEnumIn("configKeys", ConfigManager::ONLY_INVITED_CAN_MOVE_HOUSE_ITEMS)
@@ -1609,6 +1612,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Game", "createTile", LuaScriptInterface::luaGameCreateTile);
 
 	registerMethod("Game", "startRaid", LuaScriptInterface::luaGameStartRaid);
+	registerMethod("Game", "reloadScripts", LuaScriptInterface::luaGameReloadScripts);
 
 	// Variant
 	registerClass("Variant", "", LuaScriptInterface::luaVariantCreate);
@@ -3620,6 +3624,15 @@ int LuaScriptInterface::luaGameStartRaid(lua_State* L)
 	g_game.raids.setRunning(raid);
 	raid->startRaid();
 	lua_pushnumber(L, RETURNVALUE_NOERROR);
+	return 1;
+}
+
+int LuaScriptInterface::luaGameReloadScripts(lua_State* L)
+{
+	// Game.reloadScripts()
+	// Runs after the current script ends: a reload frees the scripts in use.
+	g_dispatcher.addTask(createTask(reloadScripts));
+	pushBoolean(L, true);
 	return 1;
 }
 
@@ -11229,13 +11242,6 @@ bool LuaEnvironment::initState()
 
 	runningEventId = EVENT_ID_USER;
 	return true;
-}
-
-bool LuaEnvironment::reInitState()
-{
-	// TODO: get children, reload children
-	closeState();
-	return initState();
 }
 
 bool LuaEnvironment::closeState()

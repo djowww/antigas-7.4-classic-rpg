@@ -255,6 +255,8 @@ References: [`disconnect/lib.lua`](../data/custom/disconnect/lib.lua) and `Playe
 
 The [combat formulas](combat-formulas.md) describe the calculations of the core and where they plug in. Spell scripts and monster definitions can set their own values.
 
+With `needLearnSpells = true` in `config.lua` (the default) a character casts a spell only after learning it from an NPC (`TeachSpell` in `data/npc`, saved in `player_spells`). With `false` everyone casts the spells of their vocation, and the NPCs answer that the spell is already known. The magic level is asked in both cases. The name of a spell in `spells.xml` must be the one the NPCs use.
+
 The Tusker systems (NPCs, tasks and the `!tasks` command), the old bounty hunter by command (`!hunt`; the Bounty Hunter tab of the task board is another system), the custom automatic collection of empty vials (`!vial`) and the legacy critical damage chance were removed. Using vials as usual and the NPC dialogs to buy, use or sell vials are still available.
 
 [`src/tasks.cpp`](../src/tasks.cpp) implements the server's internal task queues and does not depend on the NPC task system.
@@ -276,4 +278,5 @@ Kept on purpose, even though nothing uses them today:
 
 - The TFS Lua API methods (`Player`, `Item`, `Creature`...) that no script calls: they are the toolbox for new scripts.
 - The GM-only monsters (Apocalypse, Ferumbras, Infernatil, Morgaroth, Gamemaster, Mimic), with no spawn on the map, for events.
+- The Windows package without Docker (`local/windows/`): server panel, patch and scripts that build `tfs.exe` and the zip of the local release. The panel talks to the running server through the table `panel_commands` of the local database, read by `data/custom/panel/globalevent.lua`, which the panel itself installs in the package; `Game.reloadScripts()` exists for its Reload scripts button.
 - The local package with Docker (`local/compose.yaml`, `local/Tibia74-Local.exe` and the `.dockerignore` in the root, which also serves the VPS builds), used by the test release.

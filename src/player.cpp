@@ -3863,6 +3863,11 @@ void Player::setGuild(Guild* guild)
 	}
 
 	Guild* oldGuild = this->guild;
+	if (oldGuild) {
+		// Leave the guild channel first: it can only be found while the player is in
+		// the guild. Without this a removed member kept reading the guild chat.
+		sendClosePrivate(CHANNEL_GUILD);
+	}
 
 	this->guildNick.clear();
 	this->guild = nullptr;

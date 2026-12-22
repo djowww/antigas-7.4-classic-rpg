@@ -10,6 +10,8 @@ local window, button
 local filling = false
 local refreshEvent, pzEvent
 local pzEnd
+local pzAsked = 0
+local PZ_ASK_SECONDS = 5
 
 local function send(text)
   local protocol = g_game.getProtocolGame()
@@ -109,6 +111,11 @@ local function fill(data)
   filling = false
 end
 
+local function askPz()
+  pzAsked = os.time()
+  send('pz')
+end
+
 -- The seconds left of the PZ lock go into the tooltip of the PZ icon.
 local function pzIcon()
   local inventory = modules.game_inventory
@@ -122,13 +129,20 @@ local function pzTick()
   if not icon or not pzEnd then return end
   local left = math.max(0, pzEnd - os.time())
   icon:setTooltip(tr('You may not logout or enter a protection zone') .. '\n' .. tr('%d seconds left', left))
-  if left > 0 then pzEvent = scheduleEvent(pzTick, 1000) end
+  -- Every hit restarts the lock and the icon does not change: ask again now and then.
+  local player = g_game.getLocalPlayer()
+  if player and bit32.band(player:getStates(), PlayerStates.PzBlock) ~= 0 then
+    if os.time() - pzAsked >= PZ_ASK_SECONDS then askPz() end
+  elseif left == 0 then
+    return
+  end
+  pzEvent = scheduleEvent(pzTick, 1000)
 end
 
 local function onStatesChange(localPlayer, now, old)
   if bit32.band(now or 0, PlayerStates.PzBlock) ~= 0 then
     -- The fight timer restarts on every hit: ask again a moment later.
-    scheduleEvent(function() send('pz') end, 200)
+    scheduleEvent(askPz, 200)
   else
     pzEnd = nil
   end

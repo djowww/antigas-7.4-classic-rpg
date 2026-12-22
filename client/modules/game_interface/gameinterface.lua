@@ -9,7 +9,6 @@ countWindow = nil
 logoutWindow = nil
 exitWindow = nil
 bottomSplitter = nil
-limitedZoom = false
 hookedMenuOptions = {}
 lastDirTime = g_clock.millis()
 
@@ -236,13 +235,8 @@ function show()
   g_window.setTitle(name .. ' - ' .. g_app.getName())
   
   addEvent(function()
-    if not limitedZoom or g_game.isGM() then
-      gameMapPanel:setMaxZoomOut(513)
-      gameMapPanel:setLimitVisibleRange(false)
-    else
-      gameMapPanel:setMaxZoomOut(11)
-      gameMapPanel:setLimitVisibleRange(true)
-    end
+    gameMapPanel:setMaxZoomOut(513)
+    gameMapPanel:setLimitVisibleRange(false)
   end)
 end
 
@@ -596,15 +590,6 @@ function startTradeWith(thing)
   selectedThing = thing
   mouseGrabberWidget:grabMouse()
   g_mouse.pushCursor('target')
-end
-
-function isMenuHookCategoryEmpty(category)
-  if category then
-    for _,opt in pairs(category) do
-      if opt then return false end
-    end
-  end
-  return true
 end
 
 function addMenuHook(category, name, callback, condition, shortcut)
@@ -1002,18 +987,6 @@ function getLeftPanel()
   return getRightPanel()
 end
 
-function getContainerPanel()
-  local containerPanel = g_settings.getNumber("containerPanel")
-  if containerPanel >= 5 then
-    containerPanel = containerPanel - 4
-    return gameRightPanels:getChildByIndex(math.min(containerPanel, gameRightPanels:getChildCount()))
-  end
-  if gameLeftPanels:getChildCount() == 0 then
-    return getRightPanel()
-  end
-  return gameLeftPanels:getChildByIndex(math.min(containerPanel, gameLeftPanels:getChildCount()))
-end
-
 local function addRightPanel()
   if gameRightPanels:getChildCount() >= 4 then
     return
@@ -1167,10 +1140,6 @@ function refreshViewMode()
   updateSize()
 end
 
-function limitZoom()
-  limitedZoom = true
-end
-
 function onViewportRange(width, height)
   -- OTCv8 sends the range excluding the extra east/south buffer tiles.
   if type(width) ~= 'number' or type(height) ~= 'number' then return end
@@ -1279,115 +1248,3 @@ function updateSize()
   gameMapPanel:setMarginRight(extraMargin) ]]
 end
 
-function setupLeftActions()
-  if not g_app.isMobile() then return end
-  for _, widget in ipairs(gameLeftActions:getChildren()) do
-    widget.image:setChecked(false)
-    widget.lastClicked = 0
-    widget.onClick = function()
-      if widget.image:isChecked() then
-        widget.image:setChecked(false)
-        if widget.doubleClickAction and widget.lastClicked + 200 > g_clock.millis() then
-          widget.doubleClickAction()
-        end
-        return
-      end
-      resetLeftActions()
-      widget.image:setChecked(true)
-      widget.lastClicked = g_clock.millis()
-    end
-  end
-  if gameLeftActions.use then
-    gameLeftActions.use.doubleClickAction = function()
-      local player = g_game.getLocalPlayer()
-      local dir = player:getDirection()
-      local usePos = player:getPrewalkingPosition(true)
-      if dir == North then
-        usePos.y = usePos.y - 1
-      elseif dir == East then
-        usePos.x = usePos.x + 1
-      elseif dir == South then
-        usePos.y = usePos.y + 1
-      elseif dir == West then
-        usePos.x = usePos.x - 1
-      end
-      local tile = g_map.getTile(usePos)
-      if not tile then return end
-      local thing = tile:getTopUseThing()
-      if thing then
-        g_game.use(thing)
-      end
-    end
-  end
-  if gameLeftActions.attack then
-    gameLeftActions.attack.doubleClickAction = function()
-      local battlePanel = modules.game_battle.battlePanel
-      local attackedCreature = g_game.getAttackingCreature()
-      local child = battlePanel:getFirstChild()
-      if child and (not child.creature or not child:isOn()) then
-        child = nil
-      end
-      if child then
-        g_game.attack(child.creature)
-      else
-        g_game.attack(nil)
-      end
-    end
-  end
-  if gameLeftActions.follow then
-    gameLeftActions.follow.doubleClickAction = function()
-      local battlePanel = modules.game_battle.battlePanel
-      local attackedCreature = g_game.getAttackingCreature()
-      local child = battlePanel:getFirstChild()
-      if child and (not child.creature or not child:isOn()) then
-        child = nil
-      end
-      if child then
-        g_game.follow(child.creature)
-      else
-        g_game.follow(nil)
-      end
-    end
-  end
-  if gameLeftActions.look then
-    gameLeftActions.look.doubleClickAction = function()
-      local battlePanel = modules.game_battle.battlePanel
-      local attackedCreature = g_game.getAttackingCreature()
-      local child = battlePanel:getFirstChild()
-      if child and (not child.creature or child:isHidden()) then
-        child = nil
-      end
-      if child then
-        g_game.look(child.creature)
-      end
-    end
-  end  
-  if not gameLeftActions.chat then return end
-  gameLeftActions.chat.onClick = function()
-    if gameBottomPanel:getHeight() <= 5 then
-      gameBottomPanel:setHeight(90)
-    else
-      gameBottomPanel:setHeight(0)    
-    end
-  end
-end
-
-function resetLeftActions()
-  for _, widget in ipairs(gameLeftActions:getChildren()) do
-    widget.image:setChecked(false)
-    widget.lastClicked = 0
-  end
-end
-
-function getLeftAction()
-  for _, widget in ipairs(gameLeftActions:getChildren()) do
-    if widget.image:isChecked() then
-      return widget:getId()
-    end
-  end
-  return ""
-end
-
-function isChatVisible()
-  return gameBottomPanel:getHeight() >= 5
-end

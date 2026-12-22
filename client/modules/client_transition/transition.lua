@@ -140,10 +140,6 @@ function Transition.terminate()
   Transition = nil
 end
 
-function Transition.isBusy()
-  return overlay ~= nil and overlay:isVisible()
-end
-
 function Transition.fadeThrough(fn, outTime)
   if not overlay then
     if fn then fn() end

@@ -105,8 +105,8 @@ function terminate()
     onPositionChange = onPlayerPositionChange
   })
   disconnect(Creature, {
-    onAppear = onCreatureAppear,
-    onDisappear = onCreatureDisappear
+    onAppear = updateSquare,
+    onDisappear = updateSquare
   })  
   disconnect(g_game, { 
     onAttackingCreatureChange = updateSquare,
@@ -135,10 +135,7 @@ end
 
 function getSortType()
   local settings = g_settings.getNode('BattleList')
-  if not settings then
-    return 'name'
-  end
-  return settings['sortType']
+  return settings and settings['sortType'] or 'name'
 end
 
 function setSortType(state)
@@ -151,10 +148,7 @@ end
 
 function getSortOrder()
   local settings = g_settings.getNode('BattleList')
-  if not settings then
-    return 'asc'
-  end
-  return settings['sortOrder']
+  return settings and settings['sortOrder'] or 'asc'
 end
 
 function setSortOrder(state)
@@ -167,10 +161,6 @@ end
 
 function isSortAsc()
     return getSortOrder() == 'asc'
-end
-
-function isSortDesc()
-    return getSortOrder() == 'desc'
 end
 
 -- Filters start hidden; they only show after the player opens them with the
@@ -232,6 +222,7 @@ end
 function updateBattleList() 
   removeEvent(updateEvent)
 	updateEvent = scheduleEvent(updateBattleList, 100)
+  -- The attack hotkeys read these rows, so they follow the map even with the window closed.
   checkCreatures()
 end
 

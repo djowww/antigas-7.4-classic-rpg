@@ -3,14 +3,20 @@
 -- the second tab lists the bounties on player killers.
 local OPCODE = 140
 local GOLD_COIN, CHEST = 3031, 2472
-local POSTER_X, POSTER_Y, POSTER_STEP = 10, 8, 182
-local CARD_X, CARD_Y, CARD_STEP_X, CARD_STEP_Y = 6, 7, 184, 67
-local DONE_COLOR, TODO_COLOR = '#B08A20', '#0D0D0D'
+local COIN_PILE = 100 -- drawn as the big pile
+-- Pictures of the hunting places, one per monster: 398x176 in colour and, to the
+-- right of it, the middle of the same picture in grey (104 wide) for idle tasks.
+local SCENES = '/images/taskboard/scenes/'
+local SCENE_WIDTH, SCENE_HEIGHT = 398, 176
+local OFFER_WIDTH, IDLE_WIDTH, GAP = 202, 104, 7
+local WANTED_WIDTH, WANTED_PER_PAGE = 103, 6
+local ONLINE_COLOR, OFFLINE_COLOR = '#8FD07A', '#E4E0D2'
 
 local window
 local state
 local wanted
 local tab = 'tasks'
+local wantedPage = 1
 local timerEvent
 local syncEvent
 local resetAt = 0
@@ -70,9 +76,73 @@ local function refreshTracker()
 end
 
 local function refreshTimer()
-  if window and state then
-    window.timer:setText('New day in ' .. timeText(resetAt - os.time()))
+  if not window or not state then return end
+  local left = timeText(resetAt - os.time())
+  window.timer:setText(left)
+  if tab == 'tasks' then
+    window.board.empty.text:setText('New tasks in ' .. left)
   end
+end
+
+local function setCoins(widget)
+  widget:setItemId(GOLD_COIN)
+  widget:setItemCount(COIN_PILE)
+  widget:setShowCount(false)
+end
+
+-- Shortens a text that does not fit in its label; the tooltip has it whole.
+local function fitText(label, text, width)
+  label:setText(text)
+  while label:getTextSize().width > width and #text > 1 do
+    text = text:sub(1, -2)
+    label:setText(text .. '...')
+  end
+end
+
+-- The hunting place of the monster. A monster without a picture (a server with
+-- other tasks) stands on a plain floor.
+local function setScene(widget, offer, idle)
+  local file = SCENES .. tostring(offer.name):lower():gsub('[^a-z]', '')
+  if g_resources.fileExists(file .. '.png') then
+    local width = widget:getWidth()
+    local x = idle and SCENE_WIDTH or math.floor((SCENE_WIDTH - width) / 2)
+    widget.picture:setImageSource(file)
+    widget.picture:setImageClip({x = x, y = 0, width = width, height = SCENE_HEIGHT})
+  else
+    widget.creature:setOutfit(outfitOf(offer.look))
+    widget.creature:setVisible(true)
+    if idle then widget.creature:setOpacity(0.4) end
+  end
+end
+
+local function showEmpty(title, text)
+  local empty = window.board.empty
+  empty:setVisible(title ~= nil)
+  empty.title:setText(title or '')
+  empty.text:setText(text or '')
+end
+
+local function addPanel(style, parent, x)
+  local widget = g_ui.createWidget(style, parent)
+  widget:addAnchor(AnchorTop, 'parent', AnchorTop)
+  widget:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+  widget:setMarginLeft(x)
+  return widget
+end
+
+local function addOffer(parent, offer, slot, x, width)
+  local panel = addPanel('TaskOffer', parent, x)
+  panel:setWidth(width)
+  setScene(panel, offer)
+  panel.kills:setText('x' .. tostring(offer.kills))
+  panel.name:setText(tostring(offer.name))
+  panel.xp:setText(formatNumber(offer.xp) .. ' xp')
+  setCoins(panel.coin)
+  panel.gold:setText(formatNumber(offer.gold))
+  panel.coin:setPhantom(false)
+  panel.coin:setTooltip('Paid on the last kill.')
+  panel.action.onClick = function() send({a = 'take', slot = slot}) end
+  return panel
 end
 
 local function refreshTasks()
@@ -80,84 +150,105 @@ local function refreshTasks()
   board.tasks:destroyChildren()
   local offers = type(state.offers) == 'table' and state.offers or {}
   local active = tonumber(state.active) or 0
-  for slot, offer in ipairs(offers) do
-    local poster = g_ui.createWidget('TaskPoster', board.tasks)
-    poster:setMarginLeft(POSTER_X + (slot - 1) * POSTER_STEP)
-    poster:setMarginTop(POSTER_Y)
-    poster:addAnchor(AnchorTop, 'parent', AnchorTop)
-    poster:addAnchor(AnchorLeft, 'parent', AnchorLeft)
-    poster.creature:setOutfit(outfitOf(offer.look))
-    poster.name:setText(tostring(offer.name) .. '  x' .. tostring(offer.kills))
-    poster.coin:setItemId(GOLD_COIN)
-    poster.gold:setText(formatNumber(offer.gold))
-    poster.xp:setText('XP ' .. formatNumber(offer.xp))
-    poster:setTooltip(string.format('Kill %s x %s\nReward: %s gold and %s experience,\npaid on the last kill.',
-      tostring(offer.kills), tostring(offer.name), formatNumber(offer.gold), formatNumber(offer.xp)))
-    if slot == active then
-      local kills, total = tonumber(state.kills) or 0, math.max(1, tonumber(offer.kills) or 1)
-      poster.bar:setVisible(true)
-      poster.bar:setPercent(math.floor(kills * 100 / total))
-      poster.bar:setText(kills .. ' / ' .. total)
-      poster.action:setText('Drop')
-      poster.action:setTooltip('Gives up this task. The progress is lost.')
-      poster.action.onClick = function() send({a = 'drop'}) end
-    elseif active > 0 then
-      poster:setOpacity(0.55)
-      poster.action:setVisible(false)
-    else
-      poster.action.onClick = function() send({a = 'take', slot = slot}) end
+  if offers[active] then
+    -- The task in progress opens wide, the others wait in grey beside it.
+    local offer = offers[active]
+    local kills, total = tonumber(state.kills) or 0, math.max(1, tonumber(offer.kills) or 1)
+    local panel = addOffer(board.tasks, offer, active, 0, SCENE_WIDTH)
+    panel.kills:setText(tostring(kills))
+    panel.total:setText('/ ' .. total)
+    panel.bar:setVisible(true)
+    local fill = math.floor((SCENE_WIDTH - 20) * math.min(1, kills / total))
+    panel.bar.fill:setVisible(fill > 0)
+    panel.bar.fill:setWidth(math.max(1, fill))
+    panel.action:setText('Drop')
+    panel.action:setTooltip('Gives up this task. The progress is lost.')
+    panel.action.onClick = function() send({a = 'drop'}) end
+    local x = SCENE_WIDTH + GAP
+    for slot, other in ipairs(offers) do
+      if slot ~= active then
+        local idle = addPanel('TaskIdle', board.tasks, x)
+        setScene(idle, other, true)
+        idle.kills:setText('x' .. tostring(other.kills))
+        fitText(idle.name, tostring(other.name), IDLE_WIDTH - 4)
+        idle:setTooltip(tostring(other.name))
+        x = x + IDLE_WIDTH + GAP
+      end
+    end
+  else
+    for slot, offer in ipairs(offers) do
+      addOffer(board.tasks, offer, slot, (slot - 1) * (OFFER_WIDTH + GAP), OFFER_WIDTH)
     end
   end
 
   local done, limit = tonumber(state.done) or 0, tonumber(state.limit) or 3
   if #offers == 0 then
-    board.empty:setText(done >= limit and 'All tasks of today are done.\nNew tasks come with the new day.' or 'No tasks for now.')
+    showEmpty(done .. ' / ' .. limit)
   else
-    board.empty:setText('')
+    showEmpty()
   end
-  window.status:setText('Tasks today')
+  window.status:setVisible(false)
   for index = 1, 3 do
     local pip = window['pip' .. index]
     pip:setVisible(index <= limit)
-    pip:setBackgroundColor(index <= done and DONE_COLOR or TODO_COLOR)
+    pip:setOn(index <= done)
+    pip:setTooltip(string.format('Tasks today: %d of %d', done, limit))
   end
   window.chest:setVisible(true)
   window.chest:setItemId(CHEST)
   window.chest:setTooltip(string.format('Daily bonus: finish %d tasks in one day\nand receive a random ring or amulet.', limit))
   window.timer:setVisible(true)
+  window.timer:setTooltip('Time left until the new day.')
+  for _, id in ipairs({'previousButton', 'page', 'nextButton'}) do window[id]:setVisible(false) end
   local maxLevel = tonumber(state.max) or 0
-  window.range:setText(string.format('%s tasks, level %s', tostring(state.range or ''),
-    maxLevel > 0 and (tostring(state.min) .. ' to ' .. maxLevel) or (tostring(state.min) .. '+')))
+  window.range:setText(string.format('%s %s', tostring(state.range or ''),
+    maxLevel > 0 and (tostring(state.min) .. '-' .. maxLevel) or (tostring(state.min) .. '+')))
   refreshTimer()
 end
 
 local function refreshWanted()
   local board = window.board
-  board.wanted:destroyChildren()
+  board.wanted.list:destroyChildren()
   local list = wanted and type(wanted.list) == 'table' and wanted.list or {}
-  for index, entry in ipairs(list) do
-    local card = g_ui.createWidget('WantedCard', board.wanted)
-    card:setMarginLeft(CARD_X + ((index - 1) % 3) * CARD_STEP_X)
-    card:setMarginTop(CARD_Y + math.floor((index - 1) / 3) * CARD_STEP_Y)
-    card:addAnchor(AnchorTop, 'parent', AnchorTop)
-    card:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+  local pages = math.max(1, math.ceil(#list / WANTED_PER_PAGE))
+  wantedPage = math.max(1, math.min(wantedPage, pages))
+  for column = 1, WANTED_PER_PAGE do
+    local entry = list[(wantedPage - 1) * WANTED_PER_PAGE + column]
+    if not entry then break end
+    local card = addPanel('WantedPlayer', board.wanted.list, (column - 1) * WANTED_WIDTH)
+    local online = tonumber(entry.online) == 1
     card.creature:setOutfit(outfitOf(entry.look))
-    card.name:setText(tostring(entry.name))
-    card.level:setText('Level ' .. tostring(entry.level) .. (tonumber(entry.online) == 1 and ', online' or ''))
-    card.coin:setItemId(GOLD_COIN)
+    fitText(card.name, tostring(entry.name), WANTED_WIDTH - 6)
+    card.name:setColor(online and ONLINE_COLOR or OFFLINE_COLOR)
+    card.level:setText('Level ' .. tostring(entry.level))
+    setCoins(card.coin)
     card.gold:setText(formatNumber(entry.gold))
-    card:setTooltip(string.format('%s\nBounty: %s gold\nKill this player to receive it in your backpack.',
-      tostring(entry.name), formatNumber(entry.gold)))
+    card.divider:setVisible(column < WANTED_PER_PAGE)
+    card:setTooltip(string.format('%s (%s)\nBounty: %s gold\nKill this player to receive it in your backpack.',
+      tostring(entry.name), online and 'online' or 'offline', formatNumber(entry.gold)))
   end
-  board.empty:setText(wanted and #list == 0 and 'Nobody is wanted right now.' or '')
+  if wanted and #list == 0 then
+    showEmpty('0', 'Nobody is wanted right now.')
+  else
+    showEmpty()
+  end
   local mine = wanted and tonumber(wanted.mine) or 0
+  window.status:setVisible(true)
   window.status:setText(mine > 0 and ('Bounty on your head: ' .. formatNumber(mine) .. ' gold')
-    or 'Kill a wanted player to receive the bounty.')
+    or string.format('Unjustified kill: %s gold x level on your head', formatNumber(wanted and wanted.perLevel or 100)))
   for index = 1, 3 do window['pip' .. index]:setVisible(false) end
   window.chest:setVisible(false)
   window.timer:setVisible(false)
-  window.range:setText(string.format('An unjustified kill costs %s gold per level',
-    formatNumber(wanted and wanted.perLevel or 100)))
+  window.range:setText('')
+  for _, id in ipairs({'previousButton', 'page', 'nextButton'}) do window[id]:setVisible(pages > 1) end
+  window.page:setText(wantedPage .. ' / ' .. pages)
+  window.previousButton:setEnabled(wantedPage > 1)
+  window.nextButton:setEnabled(wantedPage < pages)
+end
+
+function turnPage(step)
+  wantedPage = wantedPage + step
+  if window and tab == 'wanted' then refreshWanted() end
 end
 
 local function refresh()
@@ -175,6 +266,7 @@ end
 
 function setTab(name)
   tab = name
+  wantedPage = 1
   if name == 'wanted' then send({a = 'wanted'}) end
   refresh()
 end

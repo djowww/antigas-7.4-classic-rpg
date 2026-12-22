@@ -158,7 +158,7 @@ function refreshVisiblePreviews()
     local id = child:getId()
     local catalog = string.split(id, ".")[1]
     local name = string.split(id, ".")[2]
-    local show = catalog == currentCategory and name:find(filterText)
+    local show = catalog == currentCategory and name:find(filterText, 1, true)
     child:setVisible(show)
   end
 end

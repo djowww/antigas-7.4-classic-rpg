@@ -245,6 +245,9 @@ bool Party::removeInvite(Player& player, bool removeFromPlayer/* = true*/)
 
 	leader->sendCreatureShield(&player);
 	player.sendCreatureShield(leader);
+	for (Player* member : memberList) {
+		member->sendCreatureShield(&player);
+	}
 
 	if (removeFromPlayer) {
 		player.removePartyInvitation(this);

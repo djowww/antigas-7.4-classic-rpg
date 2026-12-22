@@ -318,14 +318,6 @@ function EnterGame.fillAccount(account, password)
   enterGame:getChildById('accountPasswordTextEdit'):setText(password)
 end
 
-function EnterGame.firstShow()
-  --EnterGame.show()
-
-  local account = g_crypt.decrypt(g_settings.get('account'))
-  local password = g_crypt.decrypt(g_settings.get('password'))
-  local host = g_settings.get('host')
-end
-
 function EnterGame.terminate()
   if not enterGame then return end
   g_keyboard.unbindKeyDown('Ctrl+G')
