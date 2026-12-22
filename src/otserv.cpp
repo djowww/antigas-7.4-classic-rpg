@@ -22,6 +22,7 @@
 #include "server.h"
 
 #include "game.h"
+#include "networkguard.h"
 #include "npcambient.h"
 
 #ifndef _WIN32
@@ -114,6 +115,14 @@ void scheduleQueueMetricsLog()
 {
 	g_scheduler.addEvent(createSchedulerTask(60000, []() {
 		logQueueMetrics();
+	}));
+}
+
+void scheduleNetworkGuardCheck()
+{
+	g_scheduler.addEvent(createSchedulerTask(NetworkGuard::CHECK_INTERVAL, []() {
+		NetworkGuard::getInstance().check();
+		scheduleNetworkGuardCheck();
 	}));
 }
 }
@@ -329,6 +338,13 @@ void mainLoader(int, char*[], ServiceManager* services)
 	std::cout << ">> Initializing gamestate" << std::endl;
 	g_game.setGameState(GAME_STATE_INIT);
 
+	NetworkGuard::Settings guardSettings;
+	guardSettings.connectionBurst = g_config.getNumber(ConfigManager::CONNECTION_BURST_PER_IP);
+	guardSettings.connectionsPerSecond = g_config.getNumber(ConfigManager::CONNECTIONS_PER_SECOND_PER_IP);
+	guardSettings.newRequestsPerSecond = g_config.getNumber(ConfigManager::NEW_REQUESTS_PER_SECOND);
+	NetworkGuard::getInstance().configure(guardSettings);
+	NetworkGuard::getInstance().loadKnownAddresses();
+
 	// Game client protocols
 	services->add<ProtocolGame>(g_config.getNumber(ConfigManager::GAME_PORT));
 	services->add<ProtocolLogin>(g_config.getNumber(ConfigManager::LOGIN_PORT));
@@ -365,6 +381,7 @@ void mainLoader(int, char*[], ServiceManager* services)
 
 	g_game.start(services);
 	scheduleQueueMetricsLog();
+	scheduleNetworkGuardCheck();
 	g_game.setGameState(GAME_STATE_NORMAL);
 	g_loaderSignal.notify_all();
 }

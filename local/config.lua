@@ -27,6 +27,14 @@ maxPlayers = 2000
 -- 0 selects maxPlayers + 256 (or 4096 when maxPlayers is unlimited).
 maxConnections = 0
 maxConnectionsPerIP = 128
+-- Flood protection (docs/systems.md, "Network guard"). An address may open
+-- connectionBurstPerIP connections at once and gets connectionsPerSecondPerIP
+-- back each second. Addresses where nobody logged in lately share
+-- newRequestsPerSecond, and at most maxWaitingConnections may be silent.
+connectionBurstPerIP = 40
+connectionsPerSecondPerIP = 3
+newRequestsPerSecond = 300
+maxWaitingConnections = 512
 motd = "Local test server. Test account: 2 / 2 (Samples). Gamemaster on Antigas (GOD): 1 / 1"
 onePlayerOnlinePerAccount = true
 allowClones = false

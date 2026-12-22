@@ -80,6 +80,24 @@ class ConnectionAdmission
 			return true;
 		}
 
+		bool isFull() const
+		{
+			std::lock_guard<std::mutex> lockClass(mutex);
+			return activeConnections >= maxConnections;
+		}
+
+		std::size_t getActiveConnections() const
+		{
+			std::lock_guard<std::mutex> lockClass(mutex);
+			return activeConnections;
+		}
+
+		std::size_t getMaxConnections() const
+		{
+			std::lock_guard<std::mutex> lockClass(mutex);
+			return maxConnections;
+		}
+
 		void setLimits(std::size_t newMaxConnections, std::size_t newMaxConnectionsPerIP)
 		{
 			std::lock_guard<std::mutex> lockClass(mutex);
