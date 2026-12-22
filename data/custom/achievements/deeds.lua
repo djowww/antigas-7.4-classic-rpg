@@ -45,7 +45,7 @@ D.list = {
 	{key = 'wayfarer', name = 'Wayfarer', targets = {9}, rewards = {'xp'}},
 	{key = 'oldSalt', name = 'Old Salt', targets = {8}, rewards = {'trophy'}},
 	{key = 'rookie', name = 'Rookie No More', targets = {1}, rewards = {'trophy'}},
-	{key = 'treasure', name = 'Treasure Seeker', targets = {1, 5, 10}, rewards = {'xp', 'xp', 'xp'}},
+	{key = 'treasure', name = 'Treasure Seeker', targets = {1, 5, 9}, rewards = {'xp', 'xp', 'xp'}},
 	{key = 'bookworm', name = 'Bookworm', targets = {25, 100}, rewards = {'xp', {'xp', kit = 5092, name = 'a bookcase kit'}}},
 	{key = 'naturalist', name = 'Naturalist', targets = {10, 50, 90}, rewards = {'xp', 'xp', 'xp'}},
 	{key = 'demonbane', name = 'Demonbane', targets = {1}, rewards = {'trophy'}},

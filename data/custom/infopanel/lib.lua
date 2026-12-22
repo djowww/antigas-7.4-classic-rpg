@@ -120,6 +120,10 @@ function I.onExtendedOpcode(player, opcode, buffer)
 		send(player, {action = "pz", seconds = I.pzSeconds(player)})
 		return
 	end
+	if action == "emote" then
+		-- Saved even when the answer below has to wait: the click must not be lost.
+		player:setStorageValue(I.EMOTE_STORAGE, param == "1" and 1 or 0)
+	end
 	-- The rest reads the database or builds lists: once a second at most.
 	local guid, now = player:getGuid(), os.time()
 	if I.lastRequest[guid] and now - I.lastRequest[guid] < 1 then
@@ -133,10 +137,7 @@ function I.onExtendedOpcode(player, opcode, buffer)
 			if time < now - 120 then I.lastRequest[id] = nil end
 		end
 	end
-	if action == "info" then
-		send(player, I.info(player))
-	elseif action == "emote" then
-		player:setStorageValue(I.EMOTE_STORAGE, param == "1" and 1 or 0)
+	if action == "info" or action == "emote" then
 		send(player, I.info(player))
 	elseif action == "deaths" and param ~= "" then
 		I.deaths(player, param)

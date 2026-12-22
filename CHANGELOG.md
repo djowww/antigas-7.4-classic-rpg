@@ -7,6 +7,8 @@ The changes of each work day, newest first. Player news also appears on the [sit
 ### 2026-12-22
 
 - **Map fixes:** Captain Bluebear, in Thais, stands on the deck again instead of on the railing; the tree of key 5010, near Venore, can be reached; the mail sign no longer lists Port Hope; a black hole under Edron was closed, and the last remains of Banuta, Dark Cathedral and Tiquanda were removed.
+- **Code sweep, server:** the guild chat closes for whoever leaves or is removed from the guild (it could still be read until logout). Characters with long names (21 to 25 letters) work with exiva, exura sio, the VIP list and the commands. A monster keeps taking fire, energy and poison damage when no player is near. Treasure Seeker asks for 1, 5 and 9 exploration chests, since the map now has 9. The Bounty Hunter board no longer lists deleted characters, the online bonus goes on after a dropped connection, searching the Market with accents works, and guild donations, founding and disbanding never lose gold if the database fails.
+- **Code sweep, client (v158):** Ctrl+H opens the Help channel again, the battle sign counter of the Info window no longer reaches zero while the fight goes on, and "Allow VIPs" in the ignore list options is kept after closing the game.
 - **Local package without Docker (arrives with the release local-test-v4):** the server, the database and the client in one zip for Windows; open `Antigas.exe` and the server starts and the game opens by itself. It is also the **Antigas Console**, the server panel: console, players online, accounts and characters, backups, messages, restarts and world settings, in English and Portuguese. The Map Editor and the Item Editor come with it.
 
 ### 2026-12-21

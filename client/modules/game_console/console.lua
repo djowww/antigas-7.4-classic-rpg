@@ -61,7 +61,7 @@ ChannelEventFormats = {
 
 MAX_HISTORY = 500
 MAX_LINES = 100
-HELP_CHANNEL = 9
+HELP_CHANNEL = 7 -- data/chatchannels/chatchannels.xml
 
 consolePanel = nil
 consoleContentPanel = nil
@@ -425,11 +425,7 @@ function setTextEditText(text)
 end
 
 function openHelp()
-  local helpChannel = 9
-  if g_game.getClientVersion() <= 810 then
-    helpChannel = 8
-  end
-  g_game.joinChannel(helpChannel)
+  g_game.joinChannel(HELP_CHANNEL)
 end
 
 function openPlayerReportRuleViolationWindow()
@@ -791,7 +787,7 @@ function processChannelTabMenu(tab, mousePos, mouseButton)
   local worldName = g_game.getWorldName()
   local characterName = g_game.getCharacterName()
   channelName = tab:getText()
-  if tab ~= defaultTab or tab ~= serverTab then
+  if tab ~= defaultTab and tab ~= serverTab then
     menu:addOption(tr('Close'), function() removeTab(channelName) end)
     --menu:addOption(tr('Show Server Messages'), function() --[[TODO]] end)
     menu:addSeparator()
@@ -1335,6 +1331,7 @@ function saveCommunicationSettings()
   g_settings.set('UseWhiteList', communicationSettings.useWhiteList)
   g_settings.set('IgnorePrivateMessages', communicationSettings.privateMessages)
   g_settings.set('IgnoreYelling', communicationSettings.yelling)
+  g_settings.set('AllowVIPs', communicationSettings.allowVIPs)
   g_settings.setNode('IgnorePlayers', tmpIgnoreList)
   g_settings.setNode('WhitelistedPlayers', tmpWhiteList)
 end
