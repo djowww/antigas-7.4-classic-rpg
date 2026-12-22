@@ -324,7 +324,7 @@ HelpTutor.topics = {
 		},
 	},
 	{
-		keys = {"quest", "questlog", "quest log", "missao", "missoes", "mision", "misiones", "annihilator", "anihi", "poi", "pits of inferno", "demon helmet quest", "addon quest", "que misiones"},
+		keys = {"quest", "questlog", "quest log", "missao", "missoes", "mision", "misiones", "annihilator", "anihi", "demon helmet quest", "addon quest", "que misiones"},
 		weak = {"mission", "journal"},
 		help = "the Quest Log (Ctrl+J) follows what you have discovered.",
 		pm = {

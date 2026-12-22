@@ -31,6 +31,21 @@ extern Game g_game;
 extern Monsters g_monsters;
 extern Spells* g_spells;
 
+namespace {
+
+// With needLearnSpells off nobody pays an NPC for a spell that already works.
+bool knowsSpell(const Player* player, const std::string& name)
+{
+	if (player->hasLearnedInstantSpell(name)) {
+		return true;
+	}
+
+	const InstantSpell* spell = g_spells->getInstantSpellByName(name);
+	return spell && !spell->isLearnable();
+}
+
+}
+
 BehaviourDatabase::BehaviourDatabase(Npc * _npc) : npc(_npc) {
 	topic = 0;
 	data = -1;
@@ -73,6 +88,7 @@ bool BehaviourDatabase::loadBehaviour(ScriptReader& script)
 	NpcBehaviour* behaviour = new NpcBehaviour();
 
 	if (!loadConditions(script, behaviour)) {
+		delete behaviour;
 		return false;
 	}
 
@@ -888,7 +904,7 @@ bool BehaviourDatabase::checkCondition(const NpcBehaviourCondition* condition, P
 		break;
 	}
 	case BEHAVIOUR_TYPE_SPELLKNOWN: {
-		if (!player->hasLearnedInstantSpell(string)) {
+		if (!knowsSpell(player, string)) {
 			return false;
 		}
 
@@ -1466,7 +1482,7 @@ int32_t BehaviourDatabase::evaluate(NpcBehaviourNode* node, Player* player, cons
 	case BEHAVIOUR_TYPE_BALANCE:
 		return player->getBankBalance();
 	case BEHAVIOUR_TYPE_SPELLKNOWN: {
-		if (player->hasLearnedInstantSpell(string)) {
+		if (knowsSpell(player, string)) {
 			return true;
 		}
 
@@ -1641,7 +1657,7 @@ void BehaviourDatabase::queueCustomer(uint32_t playerId, const std::string& mess
 {
 	std::lock_guard<std::recursive_mutex> lock(mutex);
 
-	for (NpcQueueEntry entry : queueList) {
+	for (const NpcQueueEntry& entry : queueList) {
 		if (entry.playerId == playerId) {
 			return;
 		}

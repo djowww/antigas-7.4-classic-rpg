@@ -1,9 +1,8 @@
--- A small speech balloon is shown beside every NPC. Clicking it greets the NPC.
+-- A small speech balloon is shown beside every NPC in sight. Clicking it greets the NPC.
 -- The balloon uses the skull slot of the client (NPCs never have a skull),
--- which is drawn together with the names: on top of the map, never hidden by
--- walls or items, unscaled and following the NPC while it walks. The image has
--- transparent padding on the left so the balloon sits to the right of the
--- head, below the name line.
+-- which is drawn together with the names: on top of the map, unscaled and
+-- following the NPC while it walks. The image has transparent padding on the
+-- left so the balloon sits to the right of the head, below the name line.
 local ICON_PATH = '/modules/game_npcballoon/balloon'
 -- Visible balloon in screen pixels, relative to the point where the client
 -- draws the creature information (centre of the sprite, just above it).
@@ -17,6 +16,7 @@ local TALK_RANGE = 3
 local GREETING = 'hi'
 -- Skull id without a stock image, so only the balloon texture is drawn.
 local BALLOON_SKULL = 7
+local SCAN_MS = 150
 
 local STEP = {
   [North] = {x = 0, y = -1}, [East] = {x = 1, y = 0}, [South] = {x = 0, y = 1}, [West] = {x = -1, y = 0},
@@ -30,23 +30,34 @@ local function isNpc(creature)
   return creature and creature.isNpc and creature:isNpc()
 end
 
-local function addBalloon(creature)
-  if not isNpc(creature) then return end
-  if creature:getSkull() ~= BALLOON_SKULL then
-    creature:setSkull(BALLOON_SKULL)
-  end
+-- The client draws the skull slot above the whole map, so a balloon is only
+-- given to an NPC the player can really see: on the same floor, with no roof or
+-- upper floor drawn over it and no wall in between. Counters do not block sight.
+local function isInSight(creature)
+  local player = g_game.getLocalPlayer()
+  local pos, camera = creature:getPosition(), player and player:getPosition()
+  if not pos or not camera or pos.z ~= camera.z then return false end
+  local view = modules.game_wiki
+  return view.spotVisible(pos, view.firstVisibleFloor(camera)) and g_map.isSightClear(camera, pos)
+end
+
+local function updateBalloon(creature)
   local id = creature:getId()
-  if balloons[id] ~= creature then
-    creature:setSkullTexture(ICON_PATH)
-    balloons[id] = creature
+  if not isInSight(creature) then
+    balloons[id] = nil
+    if creature:getSkull() ~= SkullNone then creature:setSkull(SkullNone) end
+    return
   end
+  if balloons[id] == creature and creature:getSkull() == BALLOON_SKULL then return end
+  balloons[id] = creature
+  creature:setSkull(BALLOON_SKULL)
+  creature:setSkullTexture(ICON_PATH)
 end
 
 -- The server may describe a known NPC again, which resets its skull.
 local function onSkullChange(creature, skull)
-  if skull ~= BALLOON_SKULL and isNpc(creature) then
-    balloons[creature:getId()] = nil
-    addBalloon(creature)
+  if isNpc(creature) and skull ~= (balloons[creature:getId()] == creature and BALLOON_SKULL or SkullNone) then
+    updateBalloon(creature)
   end
 end
 
@@ -62,7 +73,7 @@ local function scan()
   local seen = {}
   for _, creature in ipairs(g_map.getSpectators(pos, true)) do
     if isNpc(creature) then
-      addBalloon(creature)
+      updateBalloon(creature)
       seen[creature:getId()] = true
     end
   end
@@ -71,20 +82,21 @@ local function scan()
   end
 end
 
--- onAppear alone misses NPCs already known at login or re-sent by the server,
--- so the creatures in view are also checked twice a second.
+-- Walking, doors and roofs change what is in sight, so the NPCs in view are
+-- checked by a short timer. A new NPC waits for it: when it appears, the floors
+-- above it may not have arrived yet.
 function init()
-  connect(Creature, {onAppear = addBalloon, onSkullChange = onSkullChange})
-  connect(g_game, {onGameStart = scan, onGameEnd = clear})
-  scanEvent = cycleEvent(function() if g_game.isOnline() then scan() end end, 500)
+  connect(Creature, {onSkullChange = onSkullChange})
+  connect(g_game, {onGameEnd = clear})
+  scanEvent = cycleEvent(function() if g_game.isOnline() then scan() end end, SCAN_MS)
   if g_game.isOnline() then scan() end
 end
 
 function terminate()
   removeEvent(scanEvent)
   scanEvent = nil
-  disconnect(Creature, {onAppear = addBalloon, onSkullChange = onSkullChange})
-  disconnect(g_game, {onGameStart = scan, onGameEnd = clear})
+  disconnect(Creature, {onSkullChange = onSkullChange})
+  disconnect(g_game, {onGameEnd = clear})
   for _, creature in pairs(balloons) do
     pcall(function() creature:setSkull(SkullNone) end)
   end

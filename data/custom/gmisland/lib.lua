@@ -2,20 +2,26 @@
 -- the original game) far to the east of the map, out of reach of the players.
 -- Under it, a Hunting hall (floor 9) with one teleport for each hunting place
 -- of the Hunting Guide and a Quest hall (floor 10) with one teleport for each
--- quest chest. The island and its forcefields are in data/world/map.otbm; the
+-- quest chest. Each teleport has a sign: the monster and the place in the
+-- Hunting hall, the reward and the place in the Quest hall. The client module
+-- game_gmisland writes labels.lua over the signs (opcode 147), so nobody has to
+-- look at them one by one. The island and its forcefields are in data/world/map.otbm; the
 -- forcefields carry movement id 9100 and teleports.lua says where each goes.
 -- Only staff (group with access) can use them; /gmisland takes staff there.
 
 GmIsland = {
 	MOVEMENT_ID = 9100,
+	OPCODE = 147,
+	LABELS_PER_MESSAGE = 60,
 	ARRIVAL = Position(33617, 31315, 7),
 	HUNT_HALL = Position(33582, 31281, 9),
 	QUEST_HALL = Position(33582, 31281, 10),
 	-- island and halls; nobody without access may stay here
-	AREA = {fromX = 33570, fromY = 31270, toX = 33660, toY = 31350, fromZ = 5, toZ = 10},
+	AREA = {fromX = 33570, fromY = 31270, toX = 33660, toY = 31375, fromZ = 5, toZ = 10},
 }
 
 GmIsland.teleports = dofile('data/custom/gmisland/teleports.lua')
+GmIsland.labels = dofile('data/custom/gmisland/labels.lua')
 
 function GmIsland.isStaff(player)
 	return player:getGroup():getAccess()
@@ -61,11 +67,28 @@ function GmIsland.onStepIn(creature, item, position, fromPosition)
 	GmIsland.send(player, Position(rule.to.x, rule.to.y, rule.to.z), rule.name)
 end
 
+-- The client asks for the texts of the signs once after the login ("sync").
+-- Only staff gets them.
+function GmIsland.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= GmIsland.OPCODE or buffer ~= 'sync' or not GmIsland.isStaff(player) then
+		return
+	end
+	local labels, size = GmIsland.labels, GmIsland.LABELS_PER_MESSAGE
+	for first = 1, #labels, size do
+		local part = {}
+		for index = first, math.min(first + size - 1, #labels) do
+			part[#part + 1] = labels[index]
+		end
+		player:sendExtendedOpcode(GmIsland.OPCODE, json.encode(part))
+	end
+end
+
 -- Staff always logs in on GM Island. A player without access never stays on
 -- the island (summoned by staff, saved there, a position changed in the
 -- database...).
 function GmIsland.onLogin(player)
 	if GmIsland.isStaff(player) then
+		player:registerEvent("GmIslandLabels")
 		if not GmIsland.inArea(player:getPosition()) then
 			player:teleportTo(GmIsland.ARRIVAL, true)
 		end

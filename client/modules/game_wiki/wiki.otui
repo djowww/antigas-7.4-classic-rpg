@@ -341,147 +341,174 @@ WikiTradeRow < UIWidget
     color: #CFCFCF
     phantom: true
 
-WikiHuntRow < UIWidget
-  height: 38
-  background-color: alpha
-  focusable: false
+WikiHuntText < Label
+  height: 14
+  phantom: true
 
-  $hover:
-    background-color: #FFFFFF14
-
-  $on:
-    background-color: #606060
-
-  WikiInset
-    id: frame
-    size: 34 34
-    anchors.left: parent.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-left: 4
-    phantom: true
-
-    UICreature
-      id: creature
-      size: 32 32
-      anchors.centerIn: parent
-      old-scaling: true
-      outfit-center: true
-      animate: false
-      phantom: true
+// One hunting place: the spot of the map where the creature lives, over a plate with the numbers.
+WikiHuntCard < UIWidget
+  width: 232
+  background-color: #141415
+  border: 1 #0A0A0A
+  visible: false
 
   UIWidget
-    id: xpIcon
-    size: 12 12
+    id: picture
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 232 232
+    background-color: #2A2A2C
+    image-smooth: false
+
+  UICreature
+    id: creature
+    anchors.centerIn: picture
+    size: 64 64
+    old-scaling: true
+    outfit-center: true
+    animate: false
+    phantom: true
+    visible: false
+
+  UIWidget
+    id: line
+    anchors.top: picture.bottom
+    anchors.left: parent.left
     anchors.right: parent.right
-    anchors.verticalCenter: parent.verticalCenter
-    margin-right: 6
-    image-source: /images/ui/icons-for-wiki
-    image-clip: 0 24 12 12
+    height: 1
+    background-color: #060606
     phantom: true
 
   Label
     id: xp
-    anchors.right: xpIcon.left
-    anchors.verticalCenter: parent.verticalCenter
-    margin-right: 4
-    width: 44
-    text-align: right
-    color: #CFCFCF
-    phantom: true
-
-  Label
-    id: name
-    anchors.top: parent.top
-    anchors.left: frame.right
-    anchors.right: xp.left
-    margin-top: 5
-    margin-left: 7
+    anchors.top: line.bottom
+    anchors.left: parent.left
+    margin-top: 2
+    margin-left: 10
+    font: taskboard-3x
     color: #FFFFFF
+    text-auto-resize: true
     phantom: true
 
   UIWidget
-    id: riskIcon
-    size: 11 11
-    anchors.top: name.bottom
-    anchors.left: name.left
-    margin-top: 3
-    phantom: true
-
-  Label
-    id: level
-    anchors.left: riskIcon.right
-    anchors.right: xp.left
-    anchors.verticalCenter: riskIcon.verticalCenter
-    margin-left: 4
-    color: #929292
-    phantom: true
-
-WikiHuntStat < UIWidget
-  size: 101 42
-  background-color: #1F1F1F
-  border: 1 #444444
-
-  Label
-    id: value
-    anchors.top: parent.top
+    id: xpIcon
+    anchors.top: line.bottom
     anchors.left: parent.left
-    anchors.right: parent.right
-    margin-top: 6
-    text-align: center
-    color: #FFFFFF
+    margin-top: 45
+    margin-left: 10
+    size: 12 12
+    image-source: /images/ui/icons-for-wiki
+    image-clip: 0 24 12 12
     phantom: true
 
-  Label
-    id: label
-    anchors.bottom: parent.bottom
-    anchors.left: parent.left
-    anchors.right: parent.right
-    margin-bottom: 5
-    text-align: center
-    color: #929292
-    phantom: true
+  WikiHuntText
+    id: perKill
+    anchors.verticalCenter: xpIcon.verticalCenter
+    anchors.left: xpIcon.right
+    margin-left: 5
+    text: per kill
+    text-auto-resize: true
+    color: #A0A0A0
 
-WikiHuntNeighbour < UIWidget
-  height: 37
-  focusable: false
-
-  $hover:
-    background-color: #FFFFFF14
-
-  WikiInset
-    id: frame
-    size: 34 34
-    anchors.left: parent.left
-    anchors.top: parent.top
-    phantom: true
-
-    UICreature
-      id: creature
-      size: 32 32
-      anchors.centerIn: parent
-      old-scaling: true
-      outfit-center: true
-      animate: false
-      phantom: true
-
-  Label
+  WikiHuntText
     id: name
-    anchors.top: parent.top
-    anchors.left: frame.right
+    anchors.top: line.bottom
     anchors.right: parent.right
-    margin-top: 3
-    margin-left: 7
+    margin-top: 8
+    margin-right: 10
+    text-auto-resize: true
     color: #FFFFFF
+
+  WikiHuntText
+    id: level
+    anchors.top: name.bottom
+    anchors.right: name.right
+    margin-top: 3
+    text-auto-resize: true
+    color: #A0A0A0
+
+  Label
+    id: risk
+    phantom: false
+    anchors.verticalCenter: xpIcon.verticalCenter
+    anchors.right: name.right
+    height: 14
+    text-auto-resize: true
+
+  UIWidget
+    id: riskIcon
+    anchors.verticalCenter: risk.verticalCenter
+    anchors.right: risk.left
+    margin-right: 5
+    size: 11 11
+    phantom: true
+
+  WikiHuntText
+    id: place
+    anchors.top: xpIcon.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 10 8 0 10
+    height: 28
+    text-align: topLeft
+    color: #A0A0A0
+
+  Label
+    id: kills
+    phantom: false
+    anchors.top: place.bottom
+    anchors.left: place.left
+    margin-top: 4
+    height: 14
+    text-auto-resize: true
+    color: #DFDFDF
+
+  UIWidget
+    id: divider
+    anchors.bottom: route.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin: 0 10 9 10
+    height: 1
+    background-color: #333333
+    phantom: true
+
+  UIItem
+    id: coin
+    anchors.verticalCenter: route.verticalCenter
+    anchors.left: parent.left
+    margin-left: 4
+    size: 32 32
+    virtual: true
     phantom: true
 
   Label
-    id: count
-    anchors.top: name.bottom
-    anchors.left: name.left
+    id: gold
+    phantom: false
+    anchors.verticalCenter: route.verticalCenter
+    anchors.left: coin.right
+    margin-left: 2
+    text-auto-resize: true
+    color: #E2C476
+    tooltip: Average gold of one kill, coins plus loot sold to NPCs.
+
+  Button
+    id: route
+    anchors.bottom: parent.bottom
     anchors.right: parent.right
-    margin-top: 2
-    color: #929292
-    phantom: true
+    margin-bottom: 10
+    margin-right: 10
+    size: 94 20
+    text: Show the way
+
+  Button
+    id: map
+    anchors.top: route.top
+    anchors.right: route.left
+    margin-right: 4
+    size: 46 20
+    text: Map
+    tooltip: Center the minimap on this place.
 
 MainWindow
   id: wikiWindow
@@ -539,6 +566,71 @@ MainWindow
     anchors.right: parent.right
     anchors.bottom: parent.bottom
     @onClick: modules.game_wiki.hide()
+
+  Panel
+    id: huntOrder
+    anchors.left: parent.left
+    anchors.verticalCenter: buttonClose.verticalCenter
+    size: 236 20
+    visible: false
+
+    WikiChoice
+      id: sort_xp
+      anchors.top: parent.top
+      anchors.left: parent.left
+      width: 72
+      text: Best XP
+      @onClick: modules.game_wiki.setHuntSort('xp')
+
+    WikiChoice
+      id: sort_gold
+      anchors.top: parent.top
+      anchors.left: prev.right
+      margin-left: 4
+      width: 72
+      text: Most gold
+      @onClick: modules.game_wiki.setHuntSort('gold')
+
+    WikiChoice
+      id: sort_safe
+      anchors.top: parent.top
+      anchors.left: prev.right
+      margin-left: 4
+      width: 72
+      text: Safest
+      @onClick: modules.game_wiki.setHuntSort('safe')
+
+  Panel
+    id: huntPages
+    anchors.right: buttonClose.left
+    anchors.verticalCenter: buttonClose.verticalCenter
+    margin-right: 10
+    size: 106 20
+    visible: false
+
+    Button
+      id: huntPrevious
+      anchors.top: parent.top
+      anchors.left: parent.left
+      size: 22 20
+      text: <
+      @onClick: modules.game_wiki.turnHuntPage(-1)
+
+    Label
+      id: huntPage
+      anchors.left: huntPrevious.right
+      anchors.right: huntNext.left
+      anchors.verticalCenter: parent.verticalCenter
+      text-align: center
+      color: #FFFFFF
+
+    Button
+      id: huntNext
+      anchors.top: parent.top
+      anchors.right: parent.right
+      size: 22 20
+      text: >
+      @onClick: modules.game_wiki.turnHuntPage(1)
 
   Label
     id: status
@@ -1179,196 +1271,40 @@ MainWindow
       tooltip: Use the vocation and level of the character you are playing.
       @onClick: modules.game_wiki.useMyCharacter()
 
-    WikiInset
-      id: huntFrame
+    WikiHuntCard
+      id: huntCard1
       anchors.top: voc_K.bottom
       anchors.left: parent.left
       anchors.bottom: parent.bottom
       margin-top: 8
-      width: 250
 
-      ScrollablePanel
-        id: huntList
-        anchors.fill: parent
-        margin: 1 14 1 1
-        vertical-scrollbar: huntScroll
-        layout:
-          type: verticalBox
+    WikiHuntCard
+      id: huntCard2
+      anchors.top: huntCard1.top
+      anchors.left: huntCard1.right
+      anchors.bottom: parent.bottom
+      margin-left: 6
 
-      VerticalScrollBar
-        id: huntScroll
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.right: parent.right
-        margin: 1
-        pixels-scroll: true
-        step: 38
+    WikiHuntCard
+      id: huntCard3
+      anchors.top: huntCard1.top
+      anchors.left: huntCard2.right
+      anchors.bottom: parent.bottom
+      margin-left: 6
 
-    FlatPanel
-      id: huntDetail
-      anchors.top: huntFrame.top
-      anchors.left: huntFrame.right
+    Label
+      id: huntEmpty
+      anchors.top: huntCard1.top
+      anchors.left: parent.left
       anchors.right: parent.right
       anchors.bottom: parent.bottom
-      margin-left: 8
-      padding: 10
-
-      Label
-        id: huntEmpty
-        anchors.fill: parent
-        text: No hunt fits this choice. Try another level, or switch between solo and party.
-        text-wrap: true
-        text-align: center
-        color: #929292
-        visible: false
-        phantom: true
-
-      Panel
-        id: huntSheet
-        anchors.fill: parent
-
-        WikiInset
-          id: huntPreviewFrame
-          size: 72 72
-          anchors.top: parent.top
-          anchors.left: parent.left
-
-          UICreature
-            id: huntPreview
-            size: 64 64
-            anchors.centerIn: parent
-            old-scaling: true
-            outfit-center: true
-            animate: false
-            phantom: true
-
-        Label
-          id: huntName
-          anchors.top: parent.top
-          anchors.left: huntPreviewFrame.right
-          anchors.right: parent.right
-          margin-top: 4
-          margin-left: 10
-          height: 14
-          color: #FFFFFF
-
-        Label
-          id: huntPlace
-          anchors.top: huntName.bottom
-          anchors.left: huntName.left
-          anchors.right: parent.right
-          margin-top: 4
-          height: 14
-          color: #929292
-
-        UIWidget
-          id: huntRiskIcon
-          size: 11 11
-          anchors.top: huntPlace.bottom
-          anchors.left: huntName.left
-          margin-top: 9
-
-        Label
-          id: huntRisk
-          anchors.left: huntRiskIcon.right
-          anchors.right: parent.right
-          anchors.top: huntRiskIcon.top
-          margin-left: 5
-          margin-top: -2
-          height: 28
-          text-wrap: true
-          text-align: topLeft
-          color: #45D145
-
-        WikiHuntStat
-          id: huntStatLevel
-          anchors.top: huntPreviewFrame.bottom
-          anchors.left: parent.left
-          margin-top: 10
-          tooltip: Levels this place is worth hunting at.
-
-        WikiHuntStat
-          id: huntStatExp
-          anchors.top: prev.top
-          anchors.left: prev.right
-          margin-left: 8
-          tooltip: Experience of one kill of this creature.
-
-        WikiHuntStat
-          id: huntStatGold
-          anchors.top: prev.top
-          anchors.left: prev.right
-          margin-left: 8
-          tooltip: Average gold of one kill, coins plus loot sold to NPCs.
-
-        WikiHuntStat
-          id: huntStatSpawns
-          anchors.top: prev.top
-          anchors.left: prev.right
-          margin-left: 8
-          tooltip: How many of this creature live in this place.
-
-        Button
-          id: huntRoute
-          anchors.bottom: parent.bottom
-          anchors.left: parent.left
-          size: 258 20
-          text: How to get there
-          tooltip: Show a trail from the nearest temple to this place. Only you see it.
-
-        Button
-          id: huntShowMap
-          anchors.bottom: huntRoute.top
-          anchors.left: parent.left
-          margin-bottom: 4
-          size: 126 20
-          text: Show on map
-          tooltip: Center the minimap on this place.
-
-        Button
-          id: huntOpenBestiary
-          anchors.bottom: huntRoute.top
-          anchors.left: prev.right
-          margin-bottom: 4
-          margin-left: 6
-          size: 126 20
-          text: Open in Bestiary
-
-        WikiInset
-          id: huntMapFrame
-          anchors.top: huntStatLevel.bottom
-          anchors.left: parent.left
-          anchors.bottom: huntShowMap.top
-          margin-top: 10
-          margin-bottom: 8
-          width: 258
-
-          UIMinimap
-            id: huntSpotMap
-            anchors.fill: parent
-            margin: 1
-            draggable: true
-            focusable: false
-            autowalk: false
-            color: black
-
-        WikiHeading
-          id: huntNeighboursHeading
-          anchors.top: huntMapFrame.top
-          anchors.left: huntMapFrame.right
-          anchors.right: parent.right
-          margin-left: 12
-          text: Lives here
-
-        Panel
-          id: huntNeighbours
-          anchors.top: prev.bottom
-          anchors.left: prev.left
-          anchors.right: parent.right
-          anchors.bottom: parent.bottom
-          margin-top: 4
-          layout:
-            type: verticalBox
+      background-color: #141415
+      border: 1 #0A0A0A
+      text: No hunt fits this choice. Try another level, or switch between solo and party.
+      text-align: center
+      color: #A0A0A0
+      visible: false
+      phantom: true
 
   Panel
     id: housesPanel

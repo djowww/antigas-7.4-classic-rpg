@@ -19,7 +19,7 @@ Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds th
 | Food and regeneration in the Skills window | `regenstatus/` | `game_skills` | 131 |
 | Exploration chests | `exploration/` | `game_exploration` | 132 |
 | GM commands (`!commands`, `/ghost`) | `gmtools/` | `game_gmcommands` and `game_walking` | 134 and 133 |
-| GM Island (staff: `/gmisland`, teleports to every hunt and quest chest) | `gmisland/` and the island in `data/world/map.otbm` (x 33570-33660, y 31270-31350) | - | - |
+| GM Island (staff: `/gmisland`, teleports to every hunt and quest chest, each with a sign) | `gmisland/` and the island in `data/world/map.otbm` (x 33570-33660, y 31270-31375) | `game_gmisland` | 147 |
 | Bot detection | `botdetector/` | `game_humancheck` and `game_botinspect` | 138 and 135 |
 | Guardian (launcher session) | `guardian/` | `game_guardian` | 136 |
 | Houses | `houses/` | `game_houses` | 137 |
@@ -28,7 +28,7 @@ Each custom system lives in a folder `data/custom/<system>/`: `lib.lua` holds th
 | Tournament Camp and the training grounds of the towns | `camp/` | `game_camptraining` | 141 |
 | Daily rewards | `dailyrewards/` | `game_dailyrewards` | 142 |
 | Furniture kits | `furniture/` | `game_furniture` | 143 |
-| Guilds | `guilds/` and [`src/guild.cpp`](../src/guild.cpp) | `game_guilds` | 144 |
+| Guilds | `guilds/` and [`src/guild.cpp`](../src/guild.cpp) | `game_guilds` (window, 144) and `game_guildemblem` (emblem beside the name, 145) | 144 and 145 |
 | Loot, experience and supply analyzers | [`data/lib/core/analyzersLib.lua`](../data/lib/core/analyzersLib.lua) | `game_analyzers` and `game_lootstatistics`, from the base client (outside this repository) | 120 to 123 |
 
 Server-only systems, with no window of their own:
@@ -40,6 +40,7 @@ Server-only systems, with no window of their own:
 - `cityguards/`: the guards attack monsters inside the towns.
 - `citylights/`: the town lights turn on at dusk and stay on until dawn.
 - `charmanage/`: the **Rename** and **Delete** buttons of the character list. The client sends the request with the login packet (marker `ACM1` in [`src/protocollogin.cpp`](../src/protocollogin.cpp)); after the password check the login server calls the Lua function `onLoginCharacterAction` and answers with the new character list or the reason. The character has to be logged out. The first name change of an account is free (`freerename_<account id>` in `server_config`); after that each change uses up one **name change scroll** (5140, sold in the Store) kept by that character, in its inventory or a depot. A house owner, a guild leader or a character with open Market offers cannot be deleted. A deleted character keeps its row with `deletion` and `deleted` set, so staff can bring it back, but its name becomes `#<id> <name>` and is free again.
+- `networkguard/`: the `/netguard` command of the [network guard](#network-guard), the protection of the login and game ports against connection floods.
 - `helptutor/`: the **Antigas Tutor** answers the Help channel: it looks for known words in the message (English, Portuguese or Spanish) and answers the best topic with a short orange line in Help, addressed to the player, plus the full answer in a red private message. The answer comes in the language of the message (a lone game word like "boat" keeps the language the player used before; English when nothing tells it). The Portuguese and Spanish texts are in `translations.lua`, by the first key of each topic: change them together with the English text in `lib.lua`. They are saved in UTF-8 and sent in Latin-1, the encoding of the client. Longer sentences that ask nothing and report no problem are chat and get no answer, words also used in chat ("light", "level") count only in questions, and a trade offer is pointed to the Trade channel. "Where can I find" a creature or an item of the server is answered with the Hunting Guide or the Itempedia, and a word with one typing mistake is still understood. A topic answered in Help in the last 30 seconds gets a shorter line there, a question with no known word gets only a private list of topics (at most once every 10 minutes), and normal chat and thanks get no answer. Only players with the Help channel open are answered there. Players can also ask the tutor in private (one question every 10 seconds): `Game::playerSpeakTo` in [`src/game.cpp`](../src/game.cpp) hands private messages to names that are not players to the Lua function `onPrivateToNonPlayer`, and `Game::playerOpenPrivateChannel` accepts `HELP_TUTOR_NAME`, so "Message to" opens the conversation. Help has a cooldown of 1 minute per character, with the notice in the language of the player; tutors and staff are exempt, and the tutor answers them only when they clearly ask something (a question mark, a question word at the start or a single word), so it stays quiet when they answer a player.
 - `books/`: counts the books read for the Bookworm achievement.
 - `maptiles/`: teleports and storage marks of map tiles, by movement id.
@@ -142,6 +143,7 @@ The shield icon of the icon bar (next to Achievements) opens the **Guilds** wind
 - **Levels:** level N to N+1 costs N x 100,000 XP, up to level 40. A guild starts with 10 member slots and each level opens 2 more.
 - **Passive bonuses,** one every 4 levels, for every member: 4 regeneration +5%, 8 capacity +5%, 12 experience +2%, 16 food lasts 10% longer, 20 5% less loss on death, 24 skill and magic level training +3%, 28 +3% gold in monster loot, 32 experience +4%, 36 +5 speed, 40 golden crest frame and regeneration +10%.
 - **No skull between members:** attacking or killing a member of the same guild gives no skull and no unjustified kill. The damage is dealt as usual.
+- **Emblem beside the name:** everyone sees a small banner next to the characters of a guild, gold for the viewer's own guild and silver for the others; the Leader's is larger, purple and crowned. The server decides it in `Player::getGuildEmblem` and sends it with each new creature; later changes go through opcode 145. The party shields use the same place: yellow for the leader, blue for the members, half white for an invitation and grey for players of another party.
 - The **Fief** tab is reserved for the future capture of towns.
 
 References: [`guilds/lib.lua`](../data/custom/guilds/lib.lua), `Guild::setLevel` in [`src/guild.cpp`](../src/guild.cpp) and `Player::isAttackJustified` in [`src/player.cpp`](../src/player.cpp).
@@ -164,17 +166,21 @@ The panel highlights goals that are close and rewards that are pending. When a g
 
 The deeds of halls IV to XII (`deeds.lua`, 108 of one tier each) only give the trophy. Most read what other systems already keep (Bestiary kills, quest and chest storages, the raid bits, the counters of halls II and III); their account record is `achdeedb_<account id>` in `server_config`, apart from the record of halls II and III because the column holds 256 characters. Clients send `rooms = 12` to receive them; older clients only get halls I to III.
 
-References: [`achievements/lib.lua`](../data/custom/achievements/lib.lua) and [`achievements/creature.lua`](../data/custom/achievements/creature.lua).
+Every completed achievement gives a title (`titles.lua`). The player wears one, or none, chosen in **Title** in the Trophy Hall; the choice is kept per character in storage 17811 and shows on look, after the name. A title is the name of the achievement, or the `title` of the deed when the name does not read as a title. The client sends `setTitle` with the id of the achievement, and the server only accepts completed ones.
+
+References: [`achievements/lib.lua`](../data/custom/achievements/lib.lua), [`achievements/titles.lua`](../data/custom/achievements/titles.lua) and [`achievements/creature.lua`](../data/custom/achievements/creature.lua).
 
 ## Bestiary
 
 The Bestiary keeps kill counters per monster and character. The data is kept on the server and sent to the client to show the catalog and the progress. Monsters summoned by players do not count.
 
+The catalog lists only creatures with enough spawns on the map: one that needs more than 100 hours of nonstop hunting for the 1,000 kills stays out, like the Black Knight, and so do bosses and creatures that only come in raids.
+
 Each completed Bestiary entry gives a permanent bonus of **0.2% experience**. The server controls the counters and the total of completed entries.
 
 In the client, the Bestiary is a tab of the **Game Wiki** (Wiki button of the inventory), next to the Itempedia and the Hunting Guide. The data of these tabs is generated from the server files by a maintainer script (outside the repository): locations from `spawns.xml`, the monsters' loot, item attributes from `items.otb`/`items.xml` and what the NPCs buy and sell. It is generated again after changes to spawns, monsters, items or NPCs.
 
-The Hunting Guide sheet has a **How to get there** button: a trail from the nearest temple to the place, drawn only by the player's own client (`client/modules/game_wiki/huntroute.lua`). Gold steps are attached to the map tiles around the player, the minimap (`gamelib/ui/uiminimap.lua`, `updateRouteFlags`) shows dots along the way and a ring around each stair, hole, ladder, rope spot, lever or travel NPC, and a message says what to do there (for a boat: whom to talk to, the word to say and the price). The routes are in `client/modules/game_wiki/data/routes.lua`, made by a maintainer script (outside the repository) that searches the server map with the same floor changes as `floorchange.lua`, `teleporters.lua` and the rope, shovel and pick scripts, plus the travel NPCs; it runs again after map, NPC or Hunting Guide changes. Places only opened by a quest or puzzle get a trail up to where the way is blocked, or none.
+The Hunting Guide shows three places at a time, each with a picture of the map where the creature lives (`client/data/images/huntguide/<x>-<y>-<z>.png`, drawn by a maintainer script from `map.otbm` and `spawns.xml`; a place without a picture shows the creature on a dark background). The **Show the way** button draws a trail from the nearest temple to the place, drawn only by the player's own client (`client/modules/game_wiki/huntroute.lua`). Gold steps are attached to the map tiles around the player, the minimap (`gamelib/ui/uiminimap.lua`, `updateRouteFlags`) shows dots along the way and a ring around each stair, hole, ladder, rope spot, lever or travel NPC, and a message says what to do there (for a boat: whom to talk to, the word to say and the price). The routes are in `client/modules/game_wiki/data/routes.lua`, made by a maintainer script (outside the repository) that searches the server map with the same floor changes as `floorchange.lua`, `teleporters.lua` and the rope, shovel and pick scripts, plus the travel NPCs; it runs again after map, NPC or Hunting Guide changes. Places only opened by a quest or puzzle get a trail up to where the way is blocked, or none.
 
 References: [`bestiary/lib.lua`](../data/custom/bestiary/lib.lua) and [`bestiary/creature.lua`](../data/custom/bestiary/creature.lua).
 
@@ -255,6 +261,8 @@ References: [`disconnect/lib.lua`](../data/custom/disconnect/lib.lua) and `Playe
 
 The [combat formulas](combat-formulas.md) describe the calculations of the core and where they plug in. Spell scripts and monster definitions can set their own values.
 
+With `needLearnSpells = true` in `config.lua` (the default) a character casts a spell only after learning it from an NPC (`TeachSpell` in `data/npc`, saved in `player_spells`). With `false` everyone casts the spells of their vocation, and the NPCs answer that the spell is already known. The magic level is asked in both cases. The name of a spell in `spells.xml` must be the one the NPCs use.
+
 The Tusker systems (NPCs, tasks and the `!tasks` command), the old bounty hunter by command (`!hunt`; the Bounty Hunter tab of the task board is another system), the custom automatic collection of empty vials (`!vial`) and the legacy critical damage chance were removed. Using vials as usual and the NPC dialogs to buy, use or sell vials are still available.
 
 [`src/tasks.cpp`](../src/tasks.cpp) implements the server's internal task queues and does not depend on the NPC task system.
@@ -276,4 +284,21 @@ Kept on purpose, even though nothing uses them today:
 
 - The TFS Lua API methods (`Player`, `Item`, `Creature`...) that no script calls: they are the toolbox for new scripts.
 - The GM-only monsters (Apocalypse, Ferumbras, Infernatil, Morgaroth, Gamemaster, Mimic), with no spawn on the map, for events.
+- The Windows package without Docker (`local/windows/`): server panel, patch and scripts that build `tfs.exe` and the zip of the local release. The panel talks to the running server through the table `panel_commands` of the local database, read by `data/custom/panel/globalevent.lua`, which the panel itself installs in the package; `Game.reloadScripts()` exists for its Reload scripts button.
 - The local package with Docker (`local/compose.yaml`, `local/Tibia74-Local.exe` and the `.dockerignore` in the root, which also serves the VPS builds), used by the test release.
+
+## Network guard
+
+The server protects its own ports against floods of connections, logins and status queries. Only new connections are limited: nobody who is already playing is disconnected.
+
+- **Allowance per address:** an address may open 40 connections at once and gets 3 back each second. A wrong password or a packet that no client sends costs 4 more. An address that is refused 60 times without a pause is blocked for 1 minute, then 2, 4, 8 and at most 16.
+- **Known addresses:** an address where somebody logged in with the right password in the last 30 days (read from `players.lastip` at startup) is never blocked, only slowed down, because several players may share it.
+- **Shared allowance of the others:** the addresses the server does not know share 300 logins and queries per second. During an attack by many computers this allowance runs out, while the players keep logging in. Someone logging in for the first time may have to try again.
+- **Silent connections:** a client has 10 seconds to send its first packet, of 4 KB at most. At most 512 connections of unknown addresses may be silent; past that, or when the server is full, the oldest one is closed to make room.
+- **Staff:** when more than 100 connections are refused in 5 seconds the console and the staff online are told, and again when it ends. `/netguard` shows the numbers.
+
+The limits are in `config.lua` (`connectionBurstPerIP`, `connectionsPerSecondPerIP`, `newRequestsPerSecond`, `maxWaitingConnections` and `maxConnectionsPerIP`). The server has to see the real address of the players: behind a proxy that hides it, everybody counts as one address.
+
+This does not stop an attack that fills the network link or the connection table of the machine: that traffic has to be dropped before it reaches the server, by the firewall or by the hosting provider.
+
+References: [`src/networkguard.cpp`](../src/networkguard.cpp), [`src/connection.cpp`](../src/connection.cpp) and [`networkguard/talkaction.lua`](../data/custom/networkguard/talkaction.lua).

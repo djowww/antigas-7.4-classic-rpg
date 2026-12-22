@@ -280,7 +280,9 @@ local function sendOffers(player,data,mine)
  local side=integer(data.side,0,1)
  if side then clauses[#clauses+1]="o.side="..side end
  local search=type(data.search)=="string" and data.search:sub(1,48) or ""
- if search~="" then clauses[#clauses+1]="LOCATE("..db.escapeString(search)..",o.item_name)>0" end
+ -- Item names are plain ASCII and the database refuses the client's Latin-1 accents.
+ if search:find("[\128-\255]") then clauses[#clauses+1]="1=0"
+ elseif search~="" then clauses[#clauses+1]="LOCATE("..db.escapeString(search)..",o.item_name)>0" end
  local page=pageOf(data)
  local offers=rows("SELECT o.id,o.owner_guid AS owner,p.name AS ownerName,o.side,o.item_id AS itemId,o.item_subtype AS subtype,o.item_name AS name,o.category,o.remaining AS amount,o.unit_price AS price,o.currency_id AS currency FROM market_offers o JOIN players p ON p.id=o.owner_guid WHERE "..table.concat(clauses," AND ").." ORDER BY o.item_name,o.currency_id,o.side,o.unit_price,o.id LIMIT "..(PAGE_SIZE+1).." OFFSET "..((page-1)*PAGE_SIZE),offerFields)
  local hasNext=#offers>PAGE_SIZE

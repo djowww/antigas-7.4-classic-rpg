@@ -78,6 +78,18 @@ local audioButton
 
 EXTRAS_PANEL_ENABLED = false
 
+-- Common monitor refresh rates. 0 = no limit.
+local FRAME_RATES = { 30, 60, 75, 100, 120, 144, 165, 240, 360, 0 }
+
+-- Values saved by the old slider (10 to 200, 201 = max) go to the next rate of the list.
+local function normalizeFrameRate(value)
+	if value <= 0 or value == 201 then return 0 end
+	for _, rate in ipairs(FRAME_RATES) do
+		if rate >= value then return rate end
+	end
+	return 0
+end
+
 -- A luz do jogo (dia/noite, cavernas, tochas, utevo lux) vem do servidor e
 -- faz parte da gameplay: o jogador nao pode desligar as luzes nem subir a
 -- luz ambiente minima para deixar tudo claro.
@@ -149,6 +161,13 @@ function init()
 	
 	graphicsPanel = g_ui.loadUI('graphics')
 	optionsTabBar:addTab(tr('Graphics'), graphicsPanel, '/images/optionstab/option_button')
+	local frameRateBox = graphicsPanel:getChildById('frameRateLimit')
+	for _, rate in ipairs(FRAME_RATES) do
+		frameRateBox:addOption(rate == 0 and tr('Unlimited') or tr('%d FPS', rate), rate)
+	end
+	frameRateBox.onOptionChange = function(widget, text, rate)
+		setOption('backgroundFrameRate', rate)
+	end
 	if CLASIC_TIBIA then
 		graphicsPanel:recursiveGetChildById("ambientLight"):hide() 
 		graphicsPanel:recursiveGetChildById("ambientLightLabel"):hide()
@@ -311,11 +330,16 @@ function setOption(key, value, force)
 		force = true
 	end
 
+	if key == 'backgroundFrameRate' then
+		value = normalizeFrameRate(value)
+	end
+
 	if not force and options[key] == value then return end
 	local gameMapPanel = modules.game_interface.getMapPanel()
 
 	if key == 'vsync' then
 		g_window.setVerticalSync(value)
+		graphicsPanel:getChildById('frameRateLimitLabel'):setText(value and tr('FPS limit (vertical sync is on)') or tr('FPS limit'))
 	elseif key == 'showFps' then
 		modules.game_interface.setFpsVisible(value)
 	elseif key == 'showPing' then
@@ -348,10 +372,8 @@ function setOption(key, value, force)
 		
 		audioPanel:getChildById('botSoundVolumeLabel'):setText(tr('Bot sound volume: %d', value)) 		
 	elseif key == 'backgroundFrameRate' then
-		local text, v = value, value
-		if value <= 0 or value >= 201 then text = 'max' v = 0 end
-		graphicsPanel:getChildById('backgroundFrameRateLabel'):setText(tr('Game framerate limit: %s', text))
-		g_app.setMaxFps(v)
+		graphicsPanel:getChildById('frameRateLimit'):setCurrentOptionByData(value, true)
+		g_app.setMaxFps(value)
 	elseif key == 'enableLights' then
 		enforceGameLight()
 		graphicsPanel:getChildById('ambientLight'):setEnabled(false)

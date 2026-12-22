@@ -205,9 +205,7 @@ class Player final : public Creature, public Cylinder
 		const GuildRank* getGuildRank() const {
 			return guildRank;
 		}
-		void setGuildRank(const GuildRank* newGuildRank) {
-			guildRank = newGuildRank;
-		}
+		void setGuildRank(const GuildRank* newGuildRank);
 
 
 		const std::string& getGuildNick() const {
@@ -255,6 +253,7 @@ class Player final : public Creature, public Cylinder
 			return party;
 		}
 		PartyShields_t getPartyShield(const Player* player) const;
+		GuildEmblems_t getGuildEmblem(const Player* player) const;
 		bool isInviting(const Player* player) const;
 		bool isPartner(const Player* player) const;
 		void sendPlayerPartyIcons(Player* player);
@@ -438,9 +437,6 @@ class Player final : public Creature, public Cylinder
 		}
 		void setItemAbility(slots_t slot, bool enabled) {
 			inventoryAbilities[slot] = enabled;
-		}
-		bool isItemRarityEnabled(slots_t slot) const {
-			return itemRarityItems[slot] != nullptr;
 		}
 		void equipItemRarity(slots_t slot, const Item* item);
 		void deEquipItemRarity(slots_t slot, const Item* item);
@@ -741,6 +737,11 @@ class Player final : public Creature, public Cylinder
 				client->sendCreatureLight(creature);
 			}
 		}
+		void sendGuildEmblem(const Player* player) {
+			if (client) {
+				client->sendGuildEmblem(player);
+			}
+		}
 		void sendCreatureShield(const Creature* creature) {
 			if (client) {
 				client->sendCreatureShield(creature);
@@ -881,11 +882,6 @@ class Player final : public Creature, public Cylinder
 		void sendTextWindow(Item* item, uint16_t maxlen, bool canWrite) const {
 			if (client) {
 				client->sendTextWindow(windowTextId, item, maxlen, canWrite);
-			}
-		}
-		void sendTextWindow(uint32_t itemId, const std::string& text) const {
-			if (client) {
-				client->sendTextWindow(windowTextId, itemId, text);
 			}
 		}
 		void sendToChannel(const Creature* creature, SpeakClasses type, const std::string& text, uint16_t channelId) const {
@@ -1161,8 +1157,6 @@ class Player final : public Creature, public Cylinder
 		int32_t MessageBufferCount = 0;
 		int32_t premiumDays = 0;
         uint8_t legacyLearningCredits = 0;
-		int32_t bloodHitCount = 0;
-		int32_t shieldBlockCount = 0;
 		int32_t idleTime = 0;
 		uint16_t maxWriteLen = 0;
 

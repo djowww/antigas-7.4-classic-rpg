@@ -9,7 +9,7 @@ local hunts = dofile('/modules/game_wiki/data/hunts.lua')
 local BESTIARY_OPCODE = 124
 local BESTIARY_MAX_KILLS = 1000
 local MAX_ITEM_ROWS = 120
-local MAX_HUNT_NEIGHBOURS = 5
+local HUNTS_PER_PAGE = 3
 local HUNT_MIN_CREATURES = 4
 local MAP_FLAG_ICON = 9
 local TABS = {'bestiary', 'itempedia', 'hunting', 'houses'}
@@ -29,8 +29,9 @@ local itemCategory = 'All'
 local huntVocation, huntLevel, huntMode = 'K', 20, 'solo'
 local huntFromCharacter = false
 local huntStatus = ''
-local selectedHunt -- name of the creature whose place is open
-local huntRows = {}
+local huntSort, huntPage = 'xp', 1
+local huntFit = {} -- the places that fit the choice, in the chosen order
+local huntCards = {} -- the place each card of the page shows
 local houseStatus = ''
 local bestiaryProgress = {}
 local bestiaryCompletedCount = 0
@@ -110,7 +111,7 @@ function showOnMap(x, y, z, description)
 	local flag = minimap:getFlag(pos)
 	mapFlag = flag and flag.temporary and flag or nil
 	if wikiWindow then
-		child('status'):setText('Shown on the minimap: ' .. description .. '. Use Centre on the minimap to go back.')
+		child('status'):setText('Shown on the minimap: ' .. description .. (activeTab == 'hunting' and '.' or '. Use Centre on the minimap to go back.'))
 	end
 end
 
@@ -395,10 +396,6 @@ function openMonster(index)
 	end
 end
 
-function openMonsterByName(name)
-	if monsterByName[name] then openMonster(monsterByName[name]) end
-end
-
 -- Itempedia -------------------------------------------------------------
 
 local itemRows = {}
@@ -430,6 +427,8 @@ local function showItem(index)
 			setCreaturePreview(row.creature, monsters[target].look, 32)
 			row:setTooltip('Open ' .. drop[1] .. ' in the Bestiary.')
 			row.onClick = function() openMonster(target) end
+		elseif drop[3] then -- a boss, which has no Bestiary page
+			setCreaturePreview(row.creature, drop[3], 32)
 		end
 		row.name:setText(drop[1])
 		row.info:setText(RARITY[drop[2]] or '')
@@ -492,10 +491,6 @@ function openItem(index)
 	showItem(index)
 end
 
-function openItemByName(name)
-	if itemByName[name] then openItem(itemByName[name]) end
-end
-
 -- Hunting Guide ---------------------------------------------------------
 
 local RISK = {
@@ -504,6 +499,8 @@ local RISK = {
 	{text = 'Dangerous', color = '#E06060', skull = 'red'},
 }
 local SKULL_IMG = '/images/game/skulls/skull_'
+local HUNT_IMG = '/images/huntguide/' -- <x>-<y>-<z>.png of the place
+local GOLD_COIN = 3031
 
 local function huntBand(hunt)
 	if huntMode == 'party' then return hunt.party end
@@ -536,28 +533,29 @@ local function huntRiskText(entry)
 	return text
 end
 
--- "How to get there": the trail of huntroute.lua, from the nearest temple.
-local routeHunt -- the place the route button of the sheet stands for
+-- "Show the way": the trail of huntroute.lua, from the nearest temple.
 local routeFlag -- the "route starts here" mark on the minimap, gone with the route
+local toggleRoute
 
-function updateRouteButton(hunt)
-	hunt = hunt or routeHunt
-	routeHunt = hunt
-	if not wikiWindow or not hunt then return end
-	local button = child('huntRoute')
-	local data = HuntRoute.find(hunt)
-	button:setEnabled(data ~= nil)
-	if not data then
-		button:setText('How to get there')
-		button:setTooltip('No road leads here: a quest or a puzzle opens the way.')
-	elseif HuntRoute.isActive(hunt) then
-		button:setText('Stop the route')
-		button:setTooltip('Hide the trail to this place.')
-	else
-		button:setText('How to get there')
-		button:setTooltip(string.format('Show a trail from the %s temple to this place. Only you see it.', data.from))
+local function updateRouteButtons()
+	if not wikiWindow then return end
+	for index, hunt in pairs(huntCards) do
+		local button = child('huntCard' .. index).route
+		local data = HuntRoute.find(hunt)
+		-- Dimmed, not disabled: a disabled button shows no tooltip.
+		button:setOpacity(data and 1 or 0.5)
+		if not data then
+			button:setText('No road')
+			button:setTooltip('No road leads here: a quest or a puzzle opens the way.')
+		elseif HuntRoute.isActive(hunt) then
+			button:setText('Stop route')
+			button:setTooltip('Hide the trail to this place.')
+		else
+			button:setText('Show the way')
+			button:setTooltip(string.format('Show a trail from the %s temple to this place. Only you see it.', data.from))
+		end
+		button.onClick = function() toggleRoute(hunt) end
 	end
-	button.onClick = function() toggleRoute(hunt) end
 end
 
 function toggleRoute(hunt)
@@ -566,7 +564,11 @@ function toggleRoute(hunt)
 		huntStatus = 'Route hidden.'
 	else
 		local route = HuntRoute.start(hunt)
-		if not route then return end
+		if not route then
+			huntStatus = 'A quest or a puzzle opens the way here.'
+			updateStatus()
+			return
+		end
 		local minimap = modules.game_minimap and modules.game_minimap.minimapWidget
 		if minimap then
 			removeMapFlag()
@@ -575,95 +577,76 @@ function toggleRoute(hunt)
 			mapFlag = flag and flag.temporary and flag or nil
 			routeFlag = mapFlag
 		end
-		huntStatus = string.format('Follow the gold trail from the %s temple to the %s hunt.%s', route.from, hunt.name,
-			route.partial and ' It ends where a quest blocks the way.' or '')
+		huntStatus = string.format(route.partial and 'Gold trail from %s, up to the quest.' or 'Gold trail from the %s temple.', route.from)
 	end
-	updateRouteButton(hunt)
+	updateRouteButtons()
 	updateStatus()
 end
 
--- The sheet of one place: numbers, the spot on a small map and who lives there.
-local function showHunt(entry)
-	child('huntSheet'):setVisible(entry ~= nil)
-	child('huntEmpty'):setVisible(entry == nil)
-	selectedHunt = entry and entry.hunt.name or nil
-	for _, row in ipairs(huntRows) do row:setOn(row.huntName == selectedHunt) end
-	if not entry then return end
-	local hunt, band = entry.hunt, huntBand(entry.hunt)
-	local target = monsterByName[hunt.name]
-	if target then child('huntPreview'):setOutfit(monsters[target].look) end
-	child('huntName'):setText(hunt.name)
-	child('huntPlace'):setText(huntPlace(hunt))
-	local risk = RISK[entry.risk]
-	child('huntRiskIcon'):setImageSource(SKULL_IMG .. risk.skull)
-	child('huntRisk'):setText(huntRiskText(entry))
-	child('huntRisk'):setColor(risk.color)
-
-	local function stat(id, value, label)
-		local widget = child(id)
-		widget.value:setText(value)
-		widget.label:setText(label)
-	end
-	stat('huntStatLevel', band[1] .. ' - ' .. band[2], 'level')
-	stat('huntStatExp', formatNumber(hunt.exp), 'xp per kill')
-	stat('huntStatGold', formatNumber(hunt.gp or 0), 'gp per kill')
-	stat('huntStatSpawns', 'x' .. (hunt.n or 0), 'spawns here')
-
-	local pos = {x = hunt.x, y = hunt.y, z = hunt.z}
-	local map = child('huntSpotMap')
-	map:setZoom(1)
-	map:setCameraPosition(pos)
-	map:setCrossPosition(pos)
-
-	local dangerLevel = {}
-	for _, danger in ipairs(hunt.danger or {}) do dangerLevel[danger[1]] = danger[2] end
-	local list = child('huntNeighbours')
-	list:destroyChildren()
-	-- Strong neighbours are always listed, even when too few of them live
-	-- here to make the list of the place.
-	local listed, strangers = {}, {}
-	for index, creature in ipairs(hunt.mon) do
-		if index <= MAX_HUNT_NEIGHBOURS then listed[creature[1]] = true end
-	end
-	for _, danger in ipairs(hunt.danger or {}) do
-		if not listed[danger[1]] and #strangers < 2 then strangers[#strangers + 1] = danger[1] end
-	end
-	local shown = {}
-	for index, creature in ipairs(hunt.mon) do
-		if index <= MAX_HUNT_NEIGHBOURS + 1 - #strangers and index <= MAX_HUNT_NEIGHBOURS then shown[#shown + 1] = creature end
-	end
-	for _, name in ipairs(strangers) do shown[#shown + 1] = {name} end
-	for _, creature in ipairs(shown) do
-		local name, count = creature[1], creature[2]
-		local row = g_ui.createWidget('WikiHuntNeighbour', list)
-		local neighbour = monsterByName[name]
-		if neighbour then
-			setCreaturePreview(row.frame.creature, monsters[neighbour].look, 32)
-			row:setTooltip('Open ' .. name .. ' in the Bestiary.')
-			row.onClick = function() openMonster(neighbour) end
-		end
-		row.name:setText(name)
-		if dangerLevel[name] then
-			row.name:setColor(RISK[3].color)
-			row.count:setText((count and ('x' .. count .. '   ') or '') .. 'Lv ' .. dangerLevel[name] .. '+')
-			row.count:setColor(RISK[3].color)
-		else
-			row.count:setText('x' .. count)
-		end
-	end
-
-	child('huntShowMap').onClick = function() showOnMap(hunt.x, hunt.y, hunt.z, hunt.name .. ' hunt') end
-	updateRouteButton(hunt)
-	local open = child('huntOpenBestiary')
-	open:setEnabled(target ~= nil)
-	open.onClick = function() if target then openMonster(target) end end
+-- Kills of the creature that take a character through the whole level.
+local function killsToLevel(exp)
+	return math.ceil(50 * (huntLevel * huntLevel - 3 * huntLevel + 4) / math.max(1, exp))
 end
+
+local function showHuntCard(index, entry)
+	local card = child('huntCard' .. index)
+	card:setVisible(entry ~= nil)
+	huntCards[index] = entry and entry.hunt or nil
+	if not entry then return end
+	local hunt, band, risk = entry.hunt, huntBand(entry.hunt), RISK[entry.risk]
+	local target = monsterByName[hunt.name]
+
+	local scene = string.format('%s%d-%d-%d', HUNT_IMG, hunt.x, hunt.y, hunt.z)
+	local drawn = g_resources.fileExists(scene .. '.png')
+	card.picture:setImageSource(drawn and scene or '')
+	card.creature:setVisible(not drawn and target ~= nil)
+	if not drawn and target then card.creature:setOutfit(monsters[target].look) end
+	local lines = {'Lives here:'}
+	for _, creature in ipairs(hunt.mon) do lines[#lines + 1] = string.format('%dx %s', creature[2], creature[1]) end
+	if target then lines[#lines + 1] = 'Click to open ' .. hunt.name .. ' in the Bestiary.' end
+	card.picture:setTooltip(table.concat(lines, '\n'))
+	card.picture.onClick = function() if target then openMonster(target) end end
+
+	card.xp:setText(formatNumber(hunt.exp))
+	card.name:setText(hunt.name)
+	card.level:setText('Lv ' .. band[1] .. '-' .. band[2])
+	card.risk:setText(risk.text)
+	card.risk:setColor(risk.color)
+	card.risk:setTooltip(huntRiskText(entry))
+	card.riskIcon:setImageSource(SKULL_IMG .. risk.skull)
+	card.place:setText((huntPlace(hunt):gsub(', ', ',\n', 1)))
+	card.kills:setText(string.format('%s kills to level %d', formatNumber(killsToLevel(hunt.exp)), huntLevel + 1))
+	card.kills:setTooltip(string.format('From the start of level %d, without any experience bonus.', huntLevel))
+	card.coin:setItemId(GOLD_COIN)
+	card.coin:setItemCount(100)
+	card.coin:setShowCount(false)
+	card.gold:setText(formatNumber(hunt.gp or 0))
+	card.map.onClick = function() showOnMap(hunt.x, hunt.y, hunt.z, hunt.name .. ' hunt') end
+end
+
+local function showHuntPage()
+	local pages = math.max(1, math.ceil(#huntFit / HUNTS_PER_PAGE))
+	huntPage = math.max(1, math.min(pages, huntPage))
+	for index = 1, HUNTS_PER_PAGE do showHuntCard(index, huntFit[(huntPage - 1) * HUNTS_PER_PAGE + index]) end
+	child('huntEmpty'):setVisible(#huntFit == 0)
+	child('huntPage'):setText(huntPage .. ' / ' .. pages)
+	child('huntPrevious'):setEnabled(huntPage > 1)
+	child('huntNext'):setEnabled(huntPage < pages)
+	updateRouteButtons()
+end
+
+local HUNT_ORDER = {
+	xp = function(a, b) return a.score > b.score end,
+	gold = function(a, b) return (a.hunt.gp or 0) > (b.hunt.gp or 0) end,
+	safe = function(a, b) return a.risk < b.risk end,
+}
 
 local function refreshHunts()
 	if not wikiWindow or not built then return end
 	for _, vocation in ipairs(VOCATIONS) do child('voc_' .. vocation):setOn(huntVocation == vocation) end
 	child('mode_solo'):setOn(huntMode == 'solo')
 	child('mode_party'):setOn(huntMode == 'party')
+	for order in pairs(HUNT_ORDER) do child('sort_' .. order):setOn(huntSort == order) end
 	child('levelLabel'):setText('Level ' .. huntLevel)
 
 	-- One place per creature: the one where most of them live.
@@ -677,46 +660,40 @@ local function refreshHunts()
 			if not current or (hunt.n or 0) > (current.n or 0) then best[hunt.name] = hunt end
 		end
 	end
-	local fit = {}
+	huntFit = {}
 	for _, name in ipairs(order) do
 		local hunt = best[name]
 		local risk, names = huntRisk(hunt, huntBand(hunt))
 		local score = hunt.exp * (risk == 3 and 0.5 or (risk == 2 and 0.85 or 1))
 		if (hunt.n or 0) < HUNT_MIN_CREATURES then score = score * 0.4 end
-		fit[#fit + 1] = {hunt = hunt, risk = risk, danger = names, score = score}
+		huntFit[#huntFit + 1] = {hunt = hunt, risk = risk, danger = names, score = score}
 	end
-	table.sort(fit, function(a, b) if a.score ~= b.score then return a.score > b.score end return a.hunt.name < b.hunt.name end)
-
-	local list = child('huntList')
-	list:destroyChildren()
-	huntRows = {}
-	local chosen
-	for _, entry in ipairs(fit) do
-		local hunt, band = entry.hunt, huntBand(entry.hunt)
-		local row = g_ui.createWidget('WikiHuntRow', list)
-		row.huntName = hunt.name
-		local target = monsterByName[hunt.name]
-		if target then setCreaturePreview(row.frame.creature, monsters[target].look, 32) end
-		row.name:setText(hunt.name)
-		row.level:setText('Lv ' .. band[1] .. '-' .. band[2])
-		row.riskIcon:setImageSource(SKULL_IMG .. RISK[entry.risk].skull)
-		row.xp:setText(formatNumber(hunt.exp))
-		row:setTooltip(huntPlace(hunt) .. '\n' .. huntRiskText(entry))
-		row.onClick = function() showHunt(entry) end
-		huntRows[#huntRows + 1] = row
-		if hunt.name == selectedHunt then chosen = entry end
-	end
-	showHunt(chosen or fit[1])
-	huntStatus = #fit == 0 and 'No hunt for this choice.'
-		or string.format('%d hunts for a level %d %s, best first. One place per creature.', #fit, huntLevel,
+	local before = HUNT_ORDER[huntSort]
+	table.sort(huntFit, function(a, b)
+		if before(a, b) then return true elseif before(b, a) then return false end
+		if a.score ~= b.score then return a.score > b.score end
+		return a.hunt.name < b.hunt.name
+	end)
+	showHuntPage()
+	huntStatus = #huntFit == 0 and 'No hunt for this choice.'
+		or string.format(#huntFit == 1 and '%d hunt for a level %d %s' or '%d hunts for a level %d %s', #huntFit, huntLevel,
 			huntMode == 'party' and 'party' or VOCATION_NAME[huntVocation])
 	if activeTab == 'hunting' then updateStatus() end
 end
 
 local function resetHunts()
-	selectedHunt = nil
+	huntPage = 1
 	refreshHunts()
-	if wikiWindow and built then child('huntScroll'):setValue(0) end
+end
+
+function setHuntSort(order)
+	huntSort = order
+	resetHunts()
+end
+
+function turnHuntPage(step)
+	huntPage = huntPage + step
+	showHuntPage()
 end
 
 function setHuntVocation(vocation)
@@ -963,6 +940,12 @@ function setTab(tab)
 		child('tab_' .. name):setOn(name == tab)
 		child(name .. 'Panel'):setVisible(name == tab)
 	end
+	-- The Hunting Guide has its order and pages on the line of the status.
+	local hunting = tab == 'hunting'
+	child('huntOrder'):setVisible(hunting)
+	child('huntPages'):setVisible(hunting)
+	child('status'):setMarginLeft(hunting and 236 or 0)
+	child('status'):setMarginRight(hunting and 122 or 10)
 	if tab == 'houses' then refreshHouseList(false) end
 	if tab == 'hunting' and not huntFromCharacter then
 		huntFromCharacter = true
@@ -1033,7 +1016,7 @@ local function onGameEnd()
 	bestiaryCompletedCount = 0
 	activeFilter = 'all'
 	huntFromCharacter = false
-	selectedHunt = nil
+	huntPage = 1
 	selectedHouse, houseTownIds = nil, {}
 	-- The minimap widget outlives the session: a flag left there could never
 	-- be removed by the wiki again and would show to the next character.
@@ -1089,14 +1072,12 @@ function init()
 	if map.onAddAutomapFlag then
 		disconnect(g_game, {onAddAutomapFlag = map.onAddAutomapFlag, onRemoveAutomapFlag = map.onRemoveAutomapFlag})
 	end
-	for _, id in ipairs({'houseSpotMap', 'huntSpotMap'}) do
-		map = child(id)
-		map.autowalk = false
-		map.guideFlags = nil
-		map.onMouseRelease = function() return true end
-		if map.onAddAutomapFlag then
-			disconnect(g_game, {onAddAutomapFlag = map.onAddAutomapFlag, onRemoveAutomapFlag = map.onRemoveAutomapFlag})
-		end
+	map = child('houseSpotMap')
+	map.autowalk = false
+	map.guideFlags = nil
+	map.onMouseRelease = function() return true end
+	if map.onAddAutomapFlag then
+		disconnect(g_game, {onAddAutomapFlag = map.onAddAutomapFlag, onRemoveAutomapFlag = map.onRemoveAutomapFlag})
 	end
 
 	HuntRoute.onStop = function()
@@ -1104,7 +1085,7 @@ function init()
 		-- sheet or on the minimap menu); a mark of "Show on map" stays.
 		if routeFlag and mapFlag == routeFlag then removeMapFlag() end
 		routeFlag = nil
-		updateRouteButton()
+		updateRouteButtons()
 	end
 	connect(g_game, {onGameStart = onGameStart, onGameEnd = onGameEnd})
 	connect(rootWidget, {onGeometryChange = resizeWiki})

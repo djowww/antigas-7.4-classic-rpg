@@ -40,6 +40,7 @@
 	<talkaction words="/storagevalue" separator=" " script="storagevalue.lua" permission="access" usage="/storagevalue key, value" help="Sets a storage value on your own character." />
 	<talkaction words="/globalboost" separator=" " script="data/custom/globalboost/talkaction.lua" permission="access" minaccounttype="god" usage="/globalboost exp|skill|magic, percent, hours" help="Boosts a rate for every player for some hours." />
 	<talkaction words="/drops" separator=" " script="data/custom/disconnect/talkaction.lua" permission="access" minaccounttype="gamemaster" usage="/drops [name]" help="Deaths without connection and what the disconnect protection decided." />
+	<talkaction words="/netguard" script="data/custom/networkguard/talkaction.lua" permission="access" minaccounttype="gamemaster" usage="/netguard" help="Shows the connections of the server and what the flood protection refused." />
 	<!-- bot detector: alerts only (data/custom/botdetector/lib.lua) -->
 	<talkaction words="/suspects" script="data/custom/botdetector/talkaction.lua" permission="access" minaccounttype="gamemaster" usage="/suspects" help="Lists the players the bot detector flagged." />
 	<talkaction words="/botinfo" separator=" " script="data/custom/botdetector/talkaction.lua" permission="access" minaccounttype="gamemaster" usage="/botinfo name" help="Shows the bot detector data of a player." />

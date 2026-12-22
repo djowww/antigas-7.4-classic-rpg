@@ -22,6 +22,7 @@
 #include "iomap.h"
 
 #include "bed.h"
+#include "house.h"
 
 /*
 	OTBM_ROOTV1
@@ -46,6 +47,18 @@
 	|
 	|--- OTBM_ITEM_DEF (not implemented)
 */
+
+// Doors and beds also remember the id they have in the map, so that a house only
+// stores the ones that were changed (IOMapSerialize::saveTile).
+static void markMapItem(Item* item)
+{
+	item->setLoadedFromMap(true);
+	if (Door* door = item->getDoor()) {
+		door->setMapId(door->getID());
+	} else if (BedItem* bed = item->getBed()) {
+		bed->setMapId(bed->getID());
+	}
+}
 
 Tile* IOMap::createTile(Item*& ground, Item* item, uint16_t x, uint16_t y, uint8_t z)
 {
@@ -339,7 +352,7 @@ bool IOMap::loadMap(Map* map, const std::string& identifier)
 								if (tile) {
 									tile->internalAddThing(item);
 									item->startDecaying();
-									item->setLoadedFromMap(true);
+									markMapItem(item);
 								} else if (item->isGroundTile()) {
 									delete ground_item;
 									ground_item = item;
@@ -347,7 +360,7 @@ bool IOMap::loadMap(Map* map, const std::string& identifier)
 									tile = createTile(ground_item, item, x, y, z);
 									tile->internalAddThing(item);
 									item->startDecaying();
-									item->setLoadedFromMap(true);
+									markMapItem(item);
 								}
 							}
 							break;
@@ -415,7 +428,7 @@ bool IOMap::loadMap(Map* map, const std::string& identifier)
 						if (tile) {
 							tile->internalAddThing(item);
 							item->startDecaying();
-							item->setLoadedFromMap(true);
+							markMapItem(item);
 						} else if (item->isGroundTile()) {
 							delete ground_item;
 							ground_item = item;
@@ -423,7 +436,7 @@ bool IOMap::loadMap(Map* map, const std::string& identifier)
 							tile = createTile(ground_item, item, x, y, z);
 							tile->internalAddThing(item);
 							item->startDecaying();
-							item->setLoadedFromMap(true);
+							markMapItem(item);
 						}
 					}
 

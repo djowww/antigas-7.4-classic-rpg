@@ -1,0 +1,200 @@
+diff --git a/src/botdetector.cpp b/src/botdetector.cpp
+index e710f60..e874f2c 100644
+--- a/src/botdetector.cpp
++++ b/src/botdetector.cpp
+@@ -197,17 +197,17 @@ void pushRing(lua_State* L, const BotDetector::Ring& ring)
+ 	std::sort(sorted.begin(), sorted.end());
+ 	const double median = sorted[sorted.size() / 2];
+ 	const double tolerance = std::max(25.0, median * 0.03);
+-	size_t near = 0;
++	size_t nearCount = 0;
+ 	for (double v : values) {
+ 		if (std::abs(v - median) <= tolerance) {
+-			++near;
++			++nearCount;
+ 		}
+ 	}
+ 
+ 	setField(L, "mean", mean);
+ 	setField(L, "sd", std::sqrt(variance));
+ 	setField(L, "median", median);
+-	setField(L, "near", static_cast<double>(near) / values.size());
++	setField(L, "near", static_cast<double>(nearCount) / values.size());
+ }
+ 
+ const char* const categoryNames[BotDetector::CAT_COUNT] = {
+diff --git a/src/connection.cpp b/src/connection.cpp
+index 555e660..82c08c1 100644
+--- a/src/connection.cpp
++++ b/src/connection.cpp
+@@ -32,7 +32,7 @@
+ 
+ extern ConfigManager g_config;
+ 
+-Connection_ptr ConnectionManager::createConnection(boost::asio::io_service& io_service, ConstServicePort_ptr servicePort)
++Connection_ptr ConnectionManager::createConnection(boost::asio::io_context& io_service, ConstServicePort_ptr servicePort)
+ {
+ 	std::lock_guard<std::mutex> lockClass(connectionManagerLock);
+ 
+@@ -346,7 +346,7 @@ uint32_t Connection::getIP()
+ 		return 0;
+ 	}
+ 
+-	return htonl(endpoint.address().to_v4().to_ulong());
++	return htonl(endpoint.address().to_v4().to_uint());
+ }
+ 
+ void Connection::onWriteOperation(const boost::system::error_code& error)
+diff --git a/src/connection.h b/src/connection.h
+index 2a7e20e..514d2ee 100644
+--- a/src/connection.h
++++ b/src/connection.h
+@@ -46,7 +46,7 @@ class ConnectionManager
+ 			return instance;
+ 		}
+ 
+-		Connection_ptr createConnection(boost::asio::io_service& io_service, ConstServicePort_ptr servicePort);
++		Connection_ptr createConnection(boost::asio::io_context& io_service, ConstServicePort_ptr servicePort);
+ 		bool tryAdmitConnection(const Connection_ptr& connection, uint32_t remoteIP);
+ 		void configureAdmission(std::size_t maxConnections, std::size_t maxConnectionsPerIP);
+ 		void releaseConnection(const Connection_ptr& connection);
+@@ -77,7 +77,7 @@ class Connection : public std::enable_shared_from_this<Connection>
+ 
+ 		enum { FORCE_CLOSE = true };
+ 
+-		Connection(boost::asio::io_service& io_service,
++		Connection(boost::asio::io_context& io_service,
+ 		           ConstServicePort_ptr service_port) :
+ 			readTimer(io_service),
+ 			writeTimer(io_service),
+diff --git a/src/otserv.cpp b/src/otserv.cpp
+--- a/src/otserv.cpp
++++ b/src/otserv.cpp
+@@ -19,6 +19,8 @@
+ 
+ #include "otpch.h"
+ 
++#include <atomic>
++
+ #include "server.h"
+ 
+ #include "game.h"
+@@ -137,6 +139,14 @@
+ 
+ int main(int argc, char* argv[])
+ {
++#ifdef _WIN32
++	// The Windows package opens the server from its panel, which starts the database first.
++	if (!std::getenv("ANTIGAS_PANEL")) {
++		MessageBoxA(nullptr, "Open the server with Antigas.exe, in the main folder of the package.", "Antigas 7.4 Server", MB_OK | MB_ICONINFORMATION);
++		return 1;
++	}
++#endif
++
+ 	// Setup bad allocation handler
+ 	std::set_new_handler(badAllocationHandler);
+ 
+@@ -161,15 +171,19 @@
+ 	if (serviceManager.is_running()) {
+ 		std::cout << ">> " << g_config.getString(ConfigManager::SERVER_NAME) << " Server Online!" << std::endl << std::endl;
+ #ifdef _WIN32
++		// Ctrl+C or closing the console: kick players and save before exiting.
++		// Windows kills the process ~5 s after a close event, so wait here
++		// while the dispatcher runs the normal shutdown (which saves).
+ 		SetConsoleCtrlHandler([](DWORD) -> BOOL {
+-			g_dispatcher.addTask(createTask([]() {
+-				g_scheduler.stop();
+-				g_databaseTasks.stop();
+-				g_dispatcher.addTaskAndStop(createTask(
+-					std::bind(&Game::shutdown, &g_game)
+-				));
+-			}));
+-			ExitThread(0);
++			static std::atomic<bool> requested{false};
++			if (!requested.exchange(true)) {
++				std::cout << ">> Saving and shutting down..." << std::endl;
++				g_dispatcher.addTask(createTask([]() {
++					g_game.setGameState(GAME_STATE_SHUTDOWN);
++				}));
++			}
++			Sleep(4500);
++			return TRUE;
+ 		}, 1);
+ #endif
+ 		serviceManager.run();
+diff --git a/src/server.cpp b/src/server.cpp
+index 3d57b7a..049ec3c 100644
+--- a/src/server.cpp
++++ b/src/server.cpp
+@@ -83,7 +83,7 @@ void ServiceManager::stop()
+ 	acceptors.clear();
+ 
+ 	try {
+-		io_service.post([this, ports]() {
++		boost::asio::post(io_service, [this, ports]() {
+ 			for (const auto& servicePort : ports) {
+ 				servicePort->onStopServer();
+ 			}
+@@ -233,7 +233,7 @@ void ServicePort::open(uint16_t port)
+ 	try {
+ 		if (g_config.getBoolean(ConfigManager::BIND_ONLY_GLOBAL_ADDRESS)) {
+ 			acceptor.reset(new boost::asio::ip::tcp::acceptor(io_service, boost::asio::ip::tcp::endpoint(
+-			            boost::asio::ip::address(boost::asio::ip::address_v4::from_string(g_config.getString(ConfigManager::IP))), serverPort)));
++			            boost::asio::ip::address(boost::asio::ip::make_address_v4(g_config.getString(ConfigManager::IP))), serverPort)));
+ 		} else {
+ 			acceptor.reset(new boost::asio::ip::tcp::acceptor(io_service, boost::asio::ip::tcp::endpoint(
+ 			            boost::asio::ip::address(boost::asio::ip::address_v4(INADDR_ANY)), serverPort)));
+diff --git a/src/server.h b/src/server.h
+index 301ecda..74d9c0d 100644
+--- a/src/server.h
++++ b/src/server.h
+@@ -61,7 +61,7 @@ class Service final : public ServiceBase
+ class ServicePort : public std::enable_shared_from_this<ServicePort>
+ {
+ 	public:
+-		explicit ServicePort(boost::asio::io_service& io_service) : io_service(io_service) {}
++		explicit ServicePort(boost::asio::io_context& io_service) : io_service(io_service) {}
+ 		~ServicePort();
+ 
+ 		// non-copyable
+@@ -83,7 +83,7 @@ class ServicePort : public std::enable_shared_from_this<ServicePort>
+ 	protected:
+ 		void accept();
+ 
+-		boost::asio::io_service& io_service;
++		boost::asio::io_context& io_service;
+ 		std::unique_ptr<boost::asio::ip::tcp::acceptor> acceptor;
+ 		std::vector<Service_ptr> services;
+ 
+@@ -116,7 +116,7 @@ class ServiceManager
+ 
+ 		std::unordered_map<uint16_t, ServicePort_ptr> acceptors;
+ 
+-		boost::asio::io_service io_service;
++		boost::asio::io_context io_service;
+ #ifndef _WIN32
+ 		// Register before worker threads start; callbacks run on the network loop.
+ 		boost::asio::signal_set shutdownSignals { io_service, SIGTERM, SIGINT };
+diff --git a/src/protocollogin.cpp b/src/protocollogin.cpp
+--- a/src/protocollogin.cpp
++++ b/src/protocollogin.cpp
+@@ -271,10 +271,18 @@
+ 	output->addByte(0x64);
+ 
+ 	output->addByte(size);
++	uint32_t worldAddress = inet_addr(g_config.getString(ConfigManager::IP).c_str());
++#ifdef _WIN32
++	// Windows package open to friends: many routers refuse the public address from inside,
++	// so who plays on the same computer enters through it.
++	if ((getIP() & 0xFF) == 127) {
++		worldAddress = inet_addr("127.0.0.1");
++	}
++#endif
+ 	for (uint8_t i = 0; i < size; i++) {
+ 		output->addString(account.characters[i]);
+ 		output->addString(g_config.getString(ConfigManager::SERVER_NAME));
+-		output->add<uint32_t>(inet_addr(g_config.getString(ConfigManager::IP).c_str()));
++		output->add<uint32_t>(worldAddress);
+ 		output->add<uint16_t>(g_config.getNumber(ConfigManager::GAME_PORT));
+ 	}
+ 

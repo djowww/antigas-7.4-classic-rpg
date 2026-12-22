@@ -121,8 +121,12 @@ function UICreatureButton:updateEmblem()
   self.emblemId = emblemId
 
   if emblemId ~= EmblemNone then
-    self.emblemWidget:setWidth(self.emblemWidget:getHeight())
+    -- The emblems are 11x11; the leader's is taller, so the list has a smaller one.
+    self.emblemWidget:setSize({width = 11, height = 11})
     local imagePath = getEmblemImagePath(emblemId)
+    if imagePath and (emblemId == EmblemMemberLeader or emblemId == EmblemOtherLeader) then
+      imagePath = imagePath .. '_small'
+    end
     self.emblemWidget:setImageSource(imagePath)
     self.emblemWidget:setMarginLeft(5)
     self.labelWidget:setMarginLeft(5)

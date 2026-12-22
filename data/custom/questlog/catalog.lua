@@ -279,22 +279,6 @@ return json.decode([=[
     "complete": []
   },
   {
-    "id": "chest-2003",
-    "name": "Amulet Of Loss - Thais",
-    "region": "Near Thais",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "amulet of loss",
-    "steps": [
-      {
-        "key": 2003,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
     "id": "chest-267",
     "name": "Ancient Helmet - Adornment",
     "region": "Near Ankrahmun",
@@ -1152,22 +1136,6 @@ return json.decode([=[
     "steps": [
       {
         "key": 88,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-2002",
-    "name": "Crystal Coin - Thais",
-    "region": "Near Thais",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "30 x crystal coin",
-    "steps": [
-      {
-        "key": 2002,
         "target": 1,
         "name": "Completion registered by the server"
       }
@@ -2048,22 +2016,6 @@ return json.decode([=[
     "steps": [
       {
         "key": 99,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-2000",
-    "name": "Magic Longsword - Thais",
-    "region": "Near Thais",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate. These alternatives share one completion record; they are not separate rewards to claim.",
-    "rewards": "magic longsword / thunder hammer / blessed shield / great axe",
-    "steps": [
-      {
-        "key": 2000,
         "target": 1,
         "name": "Completion registered by the server"
       }
@@ -3040,22 +2992,6 @@ return json.decode([=[
     "steps": [
       {
         "key": 145,
-        "target": 1,
-        "name": "Completion registered by the server"
-      }
-    ],
-    "complete": []
-  },
-  {
-    "id": "chest-2001",
-    "name": "Soft Boots - Thais",
-    "region": "Near Thais",
-    "kind": "chest",
-    "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "soft boots",
-    "steps": [
-      {
-        "key": 2001,
         "target": 1,
         "name": "Completion registered by the server"
       }

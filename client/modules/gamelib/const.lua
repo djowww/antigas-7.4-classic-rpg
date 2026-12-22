@@ -30,6 +30,8 @@ EmblemRed = 2
 EmblemBlue = 3
 EmblemMember = 4
 EmblemOther = 5
+EmblemMemberLeader = 6
+EmblemOtherLeader = 7
 
 VipIconFirst = 0
 VipIconLast = 10

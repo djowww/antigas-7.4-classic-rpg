@@ -281,7 +281,6 @@ class ConditionDamage final : public Condition
 			ticks = std::numeric_limits<int32_t>::max();
 			endTime = std::numeric_limits<int64_t>::max();
 		}
-		int32_t getLegacyReserve() const { return legacyReserve; }
 
 		//serialization
 		void serialize(PropWriteStream& propWriteStream) final;
@@ -292,7 +291,6 @@ class ConditionDamage final : public Condition
 		int32_t minDamage = 0;
 		int32_t startDamage = 0;
 		int32_t periodDamage = 0;
-		int32_t periodDamageTick = 0;
 		int32_t tickInterval = 2000;
 		int32_t legacyReserve = 0;
 		int32_t legacyElapsed = 0;
