@@ -9,7 +9,7 @@
 
 An open-source MMORPG server inspired by Tibia 7.4, with systems of its own. This repository holds the C++ core, the Lua scripts, the project's client modules (OTClient, OpenGL only), the map and item editors and a localhost environment for development and testing.
 
-**Antigas** is the name of the server, of the client and of the in-game currency (Antigas Coins). Official site: [tibia74.tech](https://tibia74.tech/).
+**Antigas** is the name of the server and of the client. Official site: [tibia74.tech](https://tibia74.tech/).
 
 ## Play now
 
