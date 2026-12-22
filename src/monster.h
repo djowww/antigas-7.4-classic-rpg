@@ -188,7 +188,6 @@ class Monster final : public Creature
 		MonsterType* mType;
 		Spawn* spawn = nullptr;
 
-		int64_t lifetime = 0;
 		int64_t lastMeleeAttack = 0;
 		int64_t nextDanceStepRound = 0;
 
@@ -278,7 +277,6 @@ class Monster final : public Creature
 		}
 
 		friend class LuaScriptInterface;
-		friend class AreaSpawnEvent;
 };
 
 #endif

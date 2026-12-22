@@ -799,11 +799,7 @@ void Monster::onThink(uint32_t interval)
 			return;
 		}
 	}
-/*if (!isInSpawnRange(position) || (lifetime > 0 && (OTSYS_TIME() >= lifetime))) {
-		// Despawn creatures if they are out of their spawn zone
-		g_game.removeCreature(this);
-		g_game.addMagicEffect(getPosition(), CONST_ME_POFF);
-	} else {*/
+	// Lured monsters do not vanish far from their spawn: that rule only came with 7.5.
 	updateIdleStatus();
 
 	if (!isIdle) {
