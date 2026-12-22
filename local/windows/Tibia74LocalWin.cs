@@ -169,7 +169,9 @@ static class Program
             listen.Start();
             app.SessionEnding += (s, e) => panel.WindowsEnding();
             app.DispatcherUnhandledException += (s, e) => { panel.Crash(e.Exception); e.Handled = true; };
-            return app.Run(panel.Window);
+            int code = app.Run(panel.Window);
+            panel.Leave();
+            return code;
         }
     }
 }
@@ -692,11 +694,14 @@ class Panel
             BeginStop(close);
             return;
         }
-        ShowWindow();
-        Dialog(T("Stop the server and close?"), T("The server is running. It will kick the players, save everything and stop, and then this window closes."),
-            T("Save, stop and close"), T("Keep it running"), () => { closing = true; BeginStop(close); });
+        // Only after this event: showing a window that is closing is an error in WPF, and an error here closes it for good.
+        UI(() =>
+        {
+            ShowWindow();
+            Dialog(T("Stop the server and close?"), T("The server is running. It will kick the players, save everything and stop, and then this window closes."),
+                T("Save, stop and close"), T("Keep it running"), () => { closing = true; BeginStop(close); });
+        });
     }
-
 
     // A backup or an edit in progress ends first, and turns off the database it used.
     void CloseWhenDone()
@@ -722,6 +727,16 @@ class Panel
             busy = false;
         }
         ShutdownBlockReasonDestroy(handle);
+    }
+
+    // The window is gone. If an error closed it with the server on, the server still saves and stops: never left running without a panel.
+    public void Leave()
+    {
+        if (state == State.Stopped && !busy && dbJobs == 0) return;
+        closing = true; stopWanted = true;
+        Say("warn", T("The panel closed with the server on. Saving and stopping it..."));
+        for (int i = 0; i < 600 && (busy || dbJobs > 0); i++) Thread.Sleep(100);
+        if (state != State.Stopped) { try { StopAll(); } catch (Exception error) { Say("err", error.Message); } }
     }
 
     public void Crash(Exception error)
@@ -2464,7 +2479,7 @@ end
         timer.Start();
     }
 
-    // Files obeyed: start, restart, stop, quit, shoot (a PNG of every page), lines (fed to the
+    // Files obeyed: start, restart, stop, quit, close (the X of the window), shoot (a PNG of every page), lines (fed to the
     // console as server output), set (name=value per line, for any control), click (names of
     // buttons, one per line), select (list=index), dialog (presses OK) and command (name|param).
     void SelfTestTick()
@@ -2527,6 +2542,7 @@ end
             }
         if (Take("dialog") && overlay.Visibility == Visibility.Visible) dlgOk.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
         if (Take("shoot")) Shoot();
+        if (Take("close")) UI(() => Window.Close());
         if (Take("quit")) BeginStop(() => { allowClose = true; Window.Close(); });
     }
 

@@ -295,6 +295,7 @@ static class Text
         P("min", "min");
         P("The server is online.", "O servidor está online.");
         P("Closing the panel as soon as the work in progress ends.", "Fechando o painel assim que o trabalho em andamento terminar.");
+        P("The panel closed with the server on. Saving and stopping it...", "O painel fechou com o servidor ligado. Salvando e parando o servidor...");
         P("Friends can connect, and accounts 1 (GOD) and 2 still have the passwords everyone knows. Change them in Accounts.", "Amigos podem conectar, e as contas 1 (GOD) e 2 ainda têm as senhas que todo mundo conhece. Troque-as em Contas.");
         P("Use only letters without accents, numbers and signs in the password: the game cannot send the others.", "Use na senha só letras sem acento, números e sinais: o jogo não consegue enviar os outros.");
         P("config.lua was changed outside the panel, so the form was read again. Check it and press Save if you change anything.", "O config.lua foi alterado fora do painel, então o formulário foi lido de novo. Confira e aperte Salvar se mudar algo.");
