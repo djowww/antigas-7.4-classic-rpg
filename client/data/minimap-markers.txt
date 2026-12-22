@@ -1336,7 +1336,7 @@
 32665,32208,7,15,Descida
 32356,32209,7,6,Comida: Frodo
 32680,32209,7,14,Subida
-32310,32210,7,9,Viagem: Captain Bluebear
+32312,32210,7,9,Viagem: Captain Bluebear
 32911,32210,7,15,Descida
 32648,32211,7,15,Descida
 32649,32211,7,14,Subida
