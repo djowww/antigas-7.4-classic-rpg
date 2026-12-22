@@ -152,6 +152,19 @@ static bool isKitFurniture(const Item* item)
 	return item->getActionId() == FURNITURE_PIECE_ACTIONID || House::furnitureKitOf(item) != 0;
 }
 
+// A door or bed that is still as the map has it does not need to be stored: a stored
+// one would undo any later change of the map at that place.
+static bool isUnchangedMapItem(const Item* item)
+{
+	if (const Door* door = item->getDoor()) {
+		return door->getMapId() == door->getID();
+	}
+	if (const BedItem* bed = item->getBed()) {
+		return bed->getMapId() == bed->getID() && bed->getSleeper() == 0;
+	}
+	return false;
+}
+
 // A bed registers its sleeper while its attributes are read (BedItem::readAttr). An item
 // that is thrown away again (a failed read, the content of a retired container) must not
 // stay in the sleepers map: the sleeper's next login would wake up a deleted bed.
@@ -377,6 +390,8 @@ void IOMapSerialize::saveTile(PropWriteStream& stream, const Tile* tile, bool fu
 				continue;
 			}
 		} else if (!(it.moveable || item->getDoor() || (item->getContainer() && !item->getContainer()->empty()) || it.canWriteText || item->getBed() || isKitFurniture(item))) {
+			continue;
+		} else if (!furnitureOnly && !isKitFurniture(item) && isUnchangedMapItem(item)) {
 			continue;
 		}
 

@@ -52,7 +52,7 @@ function getStoredBounties()
 		return BountyCache.rows
 	end
 	local rows = {}
-	local resultId = db.storeQuery("SELECT `p`.`name`, `p`.`level`, `p`.`looktype`, `p`.`lookhead`, `p`.`lookbody`, `p`.`looklegs`, `p`.`lookfeet`, `s`.`value` FROM `player_storage` `s` JOIN `players` `p` ON `p`.`id` = `s`.`player_id` WHERE `s`.`key` = " .. BOUNTY_STORAGE .. " AND `s`.`value` > 0 ORDER BY `s`.`value` DESC LIMIT " .. BOUNTY_CACHE_ROWS)
+	local resultId = db.storeQuery("SELECT `p`.`name`, `p`.`level`, `p`.`looktype`, `p`.`lookhead`, `p`.`lookbody`, `p`.`looklegs`, `p`.`lookfeet`, `s`.`value` FROM `player_storage` `s` JOIN `players` `p` ON `p`.`id` = `s`.`player_id` WHERE `s`.`key` = " .. BOUNTY_STORAGE .. " AND `s`.`value` > 0 AND `p`.`deletion` = 0 ORDER BY `s`.`value` DESC LIMIT " .. BOUNTY_CACHE_ROWS)
 	if resultId then
 		repeat
 			rows[#rows + 1] = {

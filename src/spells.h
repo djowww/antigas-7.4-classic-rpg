@@ -150,9 +150,8 @@ class Spell : public BaseSpell
 		}
 
 		virtual bool isInstant() const = 0;
-		bool isLearnable() const {
-			return learnable;
-		}
+		bool isLearnable() const;
+		bool isKnownBy(const Player* player) const;
 
 		static ReturnValue CreateIllusion(Creature* creature, const Outfit_t& outfit, int32_t time);
 		static ReturnValue CreateIllusion(Creature* creature, const std::string& name, int32_t time);

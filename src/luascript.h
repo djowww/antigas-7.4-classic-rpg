@@ -539,6 +539,7 @@ class LuaScriptInterface
 		static int luaGameCreateTile(lua_State* L);
 
 		static int luaGameStartRaid(lua_State* L);
+		static int luaGameReloadScripts(lua_State* L);
 
 		// Variant
 		static int luaVariantCreate(lua_State* L);
@@ -1224,7 +1225,6 @@ class LuaEnvironment : public LuaScriptInterface
 		LuaEnvironment& operator=(const LuaEnvironment&) = delete;
 
 		bool initState();
-		bool reInitState();
 		bool closeState();
 
 		LuaScriptInterface* getTestInterface();

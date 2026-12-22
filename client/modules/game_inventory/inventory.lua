@@ -456,10 +456,6 @@ chaseModeButton = nil
 standModeButton = nil
 
 safeFightButton = nil
-whiteDoveBox = nil
-whiteHandBox = nil
-yellowHandBox = nil
-redFistBox = nil
 fightModeRadioGroup = nil
 inventoryMinimized = false
 local updatingCombat = false
@@ -487,10 +483,6 @@ function init()
   standModeBox = inventoryWindow:recursiveGetChildById('standModeBox')
   safeFightButton = inventoryWindow:recursiveGetChildById('safeFightBox')
 
-  whiteDoveBox = inventoryWindow:recursiveGetChildById('whiteDoveBox')
-  whiteHandBox = inventoryWindow:recursiveGetChildById('whiteHandBox')
-  yellowHandBox = inventoryWindow:recursiveGetChildById('yellowHandBox')
-  redFistBox = inventoryWindow:recursiveGetChildById('redFistBox')
   
   logoutButton = inventoryWindow:recursiveGetChildById('logoutButton')
   
@@ -812,13 +804,6 @@ function onFreeCapacityChange(player, freeCapacity)
   capLabel:setTooltip(tr('Free capacity: %s', text))
 end
 
-function hideLabels()
-  local removeHeight = math.max(capLabel:getMarginRect().height, soulLabel:getMarginRect().height)
-  capLabel:setOn(false)
-  soulLabel:setOn(false)
-  inventoryWindow:setHeight(math.max(inventoryWindow.minimizedHeight, inventoryWindow:getHeight() - removeHeight))
-end
-
 function onSoulChange(localPlayer, soul)
   if soul > 0 then
     soulLabel:setText(tr(""))
@@ -850,40 +835,6 @@ end
 
 function onSetSafeFight(self, checked)
   if not updatingCombat then g_game.setSafeFight(not checked) end
-end
-
-function onSetPVPMode(self, selectedPVPButton)
-  if selectedPVPButton == nil then
-    return
-  end
-
-  local buttonId = selectedPVPButton:getId()
-  local pvpMode = PVPWhiteDove
-  if buttonId == 'whiteDoveBox' then
-    pvpMode = PVPWhiteDove
-  elseif buttonId == 'whiteHandBox' then
-    pvpMode = PVPWhiteHand
-  elseif buttonId == 'yellowHandBox' then
-    pvpMode = PVPYellowHand
-  elseif buttonId == 'redFistBox' then
-    pvpMode = PVPRedFist
-  end
-
-  g_game.setPVPMode(pvpMode)
-end
-
-function getPVPBoxByMode(mode)
-  local widget = nil
-  if mode == PVPWhiteDove then
-    widget = whiteDoveBox
-  elseif mode == PVPWhiteHand then
-    widget = whiteHandBox
-  elseif mode == PVPYellowHand then
-    widget = yellowHandBox
-  elseif mode == PVPRedFist then
-    widget = redFistBox
-  end
-  return widget
 end
 
 -- function updateCreatureSkull(creature, skullId)

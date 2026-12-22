@@ -64,8 +64,8 @@ bool Spawns::loadFromXml(const std::string& filename)
 			radius = -1;
 		}
 
-		spawnList.emplace_front(centerPos, radius);
-		Spawn& spawn = spawnList.front();
+		// One Spawn per monster name: in 7.7 each race of a place has its own clock.
+		std::map<std::string, Spawn*> spawnsByName;
 
 		for (auto childNode : spawnNode.children()) {
 			if (strcasecmp(childNode.name(), "monster") == 0) {
@@ -90,7 +90,12 @@ bool Spawns::loadFromXml(const std::string& filename)
 				);
 				uint32_t interval = pugi::cast<uint32_t>(childNode.attribute("spawntime").value()) * 1000;
 				if (interval > MINSPAWN_INTERVAL) {
-					spawn.addMonster(nameAttribute.as_string(), pos, dir, interval);
+					Spawn*& spawn = spawnsByName[asLowerCaseString(nameAttribute.as_string())];
+					if (!spawn) {
+						spawnList.emplace_front(centerPos, radius);
+						spawn = &spawnList.front();
+					}
+					spawn->addMonster(nameAttribute.as_string(), pos, dir, interval);
 				} else {
 					std::cout << "[Warning - Spawns::loadFromXml] " << nameAttribute.as_string() << ' ' << pos << " spawntime can not be less than " << MINSPAWN_INTERVAL / 1000 << " seconds." << std::endl;
 				}
@@ -225,7 +230,6 @@ bool Spawn::spawnMonster(uint32_t spawnId, MonsterType* mType, const Position& p
 	monster->incrementReferenceCounter();
 
 	spawnedMap.insert(spawned_pair(spawnId, monster));
-	spawnMap[spawnId].lastSpawn = OTSYS_TIME();
 	return true;
 }
 
@@ -251,10 +255,12 @@ static uint32_t respawnPercent()
 	return static_cast<uint32_t>(percent);
 }
 
+// Clock of the 7.7 server: it starts when a monster dies, runs for half to all of
+// the respawn time and brings back one monster, then starts again while any is missing.
 uint32_t Spawn::getInterval() const
 {
 	uint32_t newInterval = static_cast<uint32_t>(static_cast<uint64_t>(interval) * respawnPercent() / 100);
-	return normal_random(newInterval / 2, newInterval);
+	return uniform_random(newInterval / 2, newInterval);
 }
 
 void Spawn::startup()
@@ -275,25 +281,18 @@ void Spawn::checkSpawn(uint64_t generation)
 
 	cleanup();
 
-	uint32_t spawnCount = 0;
+	const int32_t maxSpawns = std::max<int32_t>(1, g_config.getNumber(ConfigManager::RATE_SPAWN));
+	int32_t spawnCount = 0;
 
-	for (auto& it : spawnMap) {
+	for (const auto& it : spawnMap) {
 		uint32_t spawnId = it.first;
-		if (spawnedMap.find(spawnId) != spawnedMap.end()) {
+		const spawnBlock_t& sb = it.second;
+		if (spawnedMap.find(spawnId) != spawnedMap.end() || findPlayer(sb.pos)) {
 			continue;
 		}
 
-		spawnBlock_t& sb = it.second;
-		if (OTSYS_TIME() >= sb.lastSpawn + static_cast<int64_t>(sb.interval) * respawnPercent() / 100) {
-			if (findPlayer(sb.pos)) {
-				sb.lastSpawn = OTSYS_TIME();
-				continue;
-			}
-
-			spawnMonster(spawnId, sb.mType, sb.pos, sb.direction);
-			if (++spawnCount >= static_cast<uint32_t>(g_config.getNumber(ConfigManager::RATE_SPAWN))) {
-				break;
-			}
+		if (spawnMonster(spawnId, sb.mType, sb.pos, sb.direction) && ++spawnCount >= maxSpawns) {
+			break;
 		}
 	}
 
@@ -306,13 +305,8 @@ void Spawn::cleanup()
 {
 	auto it = spawnedMap.begin();
 	while (it != spawnedMap.end()) {
-		uint32_t spawnId = it->first;
 		Monster* monster = it->second;
 		if (monster->isRemoved()) {
-			if (spawnId != 0) {
-				spawnMap[spawnId].lastSpawn = OTSYS_TIME();
-			}
-
 			monster->decrementReferenceCounter();
 			it = spawnedMap.erase(it);
 		} else {
@@ -335,8 +329,6 @@ bool Spawn::addMonster(const std::string& name, const Position& pos, Direction d
 	sb.mType = mType;
 	sb.pos = pos;
 	sb.direction = dir;
-	sb.interval = interval;
-	sb.lastSpawn = 0;
 
 	uint32_t spawnId = spawnMap.size() + 1;
 	spawnMap[spawnId] = sb;
@@ -347,13 +339,9 @@ void Spawn::removeMonster(Monster* monster)
 {
 	for (auto it = spawnedMap.begin(), end = spawnedMap.end(); it != end; ++it) {
 		if (it->second == monster) {
-			// The monster left its spawn alive (it was convinced): its place counts the
-			// respawn time from now. Nothing else starts the check, since it never dies
-			// as a monster of this spawn, and the place stayed empty until the restart.
-			if (it->first != 0) {
-				spawnMap[it->first].lastSpawn = OTSYS_TIME();
-			}
-
+			// The monster left its spawn alive (it was convinced). Nothing else starts the
+			// clock, since it never dies as a monster of this spawn, and the place would
+			// stay empty until the restart.
 			monster->decrementReferenceCounter();
 			spawnedMap.erase(it);
 			startSpawnCheck();

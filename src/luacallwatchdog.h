@@ -24,7 +24,7 @@ public:
 		if (functionIndex > 0 && lua_isfunction(state, functionIndex)) {
 			lua_pushvalue(state, functionIndex);
 			if (lua_getinfo(state, ">S", &debug)) {
-				std::snprintf(source, sizeof(source), "%s", debug.short_src);
+				std::memcpy(source, debug.short_src, sizeof(source));
 				line = debug.linedefined;
 			}
 		}

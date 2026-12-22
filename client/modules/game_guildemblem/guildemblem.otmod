@@ -1,0 +1,11 @@
+Module
+  name: game_guildemblem
+  description: Keeps the guild emblem beside the names up to date
+  author: Antigas
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1003
+  dependencies: [ game_interface ]
+  scripts: [ guildemblem ]
+  @onLoad: init()
+  @onUnload: terminate()

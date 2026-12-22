@@ -20,7 +20,9 @@
 #ifndef FS_CONNECTION_H_FC8E1B4392D24D27A2F129D8B93A6348
 #define FS_CONNECTION_H_FC8E1B4392D24D27A2F129D8B93A6348
 
+#include <list>
 #include <unordered_set>
+#include <vector>
 
 #include "connectionadmission.h"
 #include "networkmessage.h"
@@ -52,12 +54,33 @@ class ConnectionManager
 		void releaseConnection(const Connection_ptr& connection);
 		void closeAll();
 
+		// The first packet arrived: the connection no longer waits for the client.
+		void onFirstPacket(const Connection_ptr& connection);
+		// Closes the oldest connections that sent nothing yet.
+		void closeWaiting(std::size_t count);
+		void configureWaiting(std::size_t maxWaiting);
+
+		struct Usage {
+			std::size_t open;
+			std::size_t limit;
+			std::size_t waiting;
+		};
+		Usage getUsage();
+
 	protected:
 		ConnectionManager() = default;
+
+		void stopWaiting(const Connection_ptr& connection);
+		void rejectAll(const std::vector<Connection_ptr>& rejected);
 
 		std::unordered_set<Connection_ptr> connections;
 		std::mutex connectionManagerLock;
 		ConnectionAdmission connectionAdmission;
+
+		// Admitted connections that sent nothing yet, oldest first. The ones of
+		// known addresses are not listed and are never closed to make room.
+		std::list<Connection_ptr> waiting;
+		std::size_t maxWaiting = 512;
 };
 
 class Connection : public std::enable_shared_from_this<Connection>
@@ -69,6 +92,9 @@ class Connection : public std::enable_shared_from_this<Connection>
 
 		enum { write_timeout = 30 };
 		enum { read_timeout = 30 };
+		enum { first_packet_timeout = 10 };
+		// Every client starts with a login, status or Guardian packet, well below this.
+		enum { MAX_FIRST_PACKET_LENGTH = 4096 };
 
 		enum ConnectionState_t {
 			CONNECTION_STATE_OPEN,
@@ -94,6 +120,8 @@ class Connection : public std::enable_shared_from_this<Connection>
 		friend struct LoginGateCoreTestAccess;
 
 		void close(bool force = false);
+		// Closes at once and without the TIME_WAIT state, for connections refused in a flood.
+		void reject();
 		// Used by protocols that require server to send first
 		void accept(Protocol_ptr protocol);
 		void accept();
@@ -140,6 +168,8 @@ class Connection : public std::enable_shared_from_this<Connection>
 		bool receivedFirst;
 		bool writeInProgress = false;
 		bool admitted = false;
+		bool isWaiting = false;
+		std::list<Connection_ptr>::iterator waitingPosition;
 		uint32_t remoteIP = 0;
 };
 

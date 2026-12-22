@@ -1,0 +1,8 @@
+Font
+  name: taskboard-3x
+  texture: taskboard-3x_cp1252
+  height: 48
+  glyph-size: 48 48
+  y-offset: -6
+  spacing: -3 -9
+  space-width: 12

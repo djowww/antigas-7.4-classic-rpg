@@ -225,6 +225,15 @@ enum PartyShields_t : uint8_t {
 	SHIELD_GRAY = 11,
 };
 
+// Emblem beside the name of a guild member, as each viewer sees it.
+enum GuildEmblems_t : uint8_t {
+	GUILDEMBLEM_NONE = 0,
+	GUILDEMBLEM_MEMBER = 4, // guild of the viewer
+	GUILDEMBLEM_OTHER = 5, // any other guild
+	GUILDEMBLEM_MEMBER_LEADER = 6,
+	GUILDEMBLEM_OTHER_LEADER = 7,
+};
+
 enum item_t : uint16_t {
 	ITEM_FIREFIELD_PVP_FULL = 2118,
 	ITEM_FIREFIELD_PVP_MEDIUM = 1488,

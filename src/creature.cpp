@@ -107,17 +107,6 @@ int64_t Creature::getTimeSinceLastMove() const
 	return std::numeric_limits<int64_t>::max();
 }
 
-int32_t Creature::getWalkDelay(Direction dir) const
-{
-	if (lastStep == 0) {
-		return 0;
-	}
-
-	int64_t ct = OTSYS_TIME();
-	int64_t stepDuration = getStepDuration(dir);
-	return stepDuration - (ct - lastStep);
-}
-
 int32_t Creature::getWalkDelay() const
 {
 	//Used for auto-walking
@@ -1302,15 +1291,6 @@ bool Creature::isImmune(ConditionType_t type) const
 bool Creature::isSuppress(ConditionType_t type) const
 {
 	return hasBitSet(static_cast<uint32_t>(type), getConditionSuppressions());
-}
-
-int64_t Creature::getStepDuration(Direction dir) const
-{
-	int64_t stepDuration = getStepDuration();
-	if ((dir & DIRECTION_DIAGONAL_MASK) != 0) {
-		stepDuration *= 3;
-	}
-	return stepDuration;
 }
 
 int64_t Creature::getStepDuration(bool forAnimation) const

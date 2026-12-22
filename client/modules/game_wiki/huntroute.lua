@@ -152,7 +152,8 @@ local function limitsView(tile, freeView)
   return first:isOnBottom() and (freeView or typeFlag(first, 'blockProjectile'))
 end
 
-local function firstVisibleFloor(camera)
+-- Also used by game_npcballoon.
+function firstVisibleFloor(camera)
   local first = camera.z > 7 and math.max(camera.z - 2, 8) or 0
   for ix = -1, 1 do
     for iy = -1, 1 do
@@ -174,7 +175,7 @@ local function firstVisibleFloor(camera)
   return first
 end
 
-local function spotVisible(position, firstFloor)
+function spotVisible(position, firstFloor)
 	-- Whatever is drawn on a shown floor above, at the spot drawn over this
 	-- tile (a ground, a roof edge or a wall), hides the step.
 	local pos = {x = position.x, y = position.y, z = position.z}

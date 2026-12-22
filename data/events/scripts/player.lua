@@ -2,7 +2,11 @@ local DISABLE_CONTAINER_WEIGHT = 0 -- 0 = ENABLE CONTAINER WEIGHT CHECK | 1 = DI
 local CONTAINER_WEIGHT = 1000000 -- 1000000 = 10k = 10000.00 oz | this function is only for containers, item below the weight determined here can be moved inside the container, for others items look game.cpp at the src
 
 function Player:onLook(thing, position, distance)
-	local description = "You see " .. thing:getDescription(distance)
+	local description = thing:getDescription(distance)
+	if thing:isCreature() and thing:isPlayer() then
+		description = AntigasTitles.describe(thing, description, distance)
+	end
+	description = "You see " .. description
 	if self:getGroup():getAccess() then
 		if thing:isItem() then
 			description = string.format("%s\nItem ID: %d", description, thing:getId())
@@ -59,7 +63,11 @@ function Player:onLook(thing, position, distance)
 end
 
 function Player:onLookInBattleList(creature, distance)
-	local description = "You see " .. creature:getDescription(distance)
+	local description = creature:getDescription(distance)
+	if creature:isPlayer() then
+		description = AntigasTitles.describe(creature, description, distance)
+	end
+	description = "You see " .. description
 	if self:getGroup():getAccess() then
 		local str = "%s\nHealth: %d / %d"
 		if creature:isPlayer() and creature:getMaxMana() > 0 then

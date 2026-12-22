@@ -380,11 +380,6 @@ I train distance fighters and sell their equipment.
 Scarabs are quick and their shells are hard as steel. Beware.
 night: Arrows fly true at night, if your eyes are good.
 
-[demongrd]
-...
-Turn back, mortal. This place is not for you.
-night: The darkness feeds what lies below.
-
 [demonskeleton]
 *rattle* *rattle*
 Your bones will join mine soon enough.
