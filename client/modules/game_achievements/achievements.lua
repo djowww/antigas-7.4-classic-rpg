@@ -244,6 +244,8 @@ local roomCount = 1
 
 local hall = {scale=0, lights={}, glows={}, items={}, frames={}, dots={}, spots={}, trophies={}}
 local selected, userSelected = nil, false
+-- Rows shown in the list of titles, to rebuild it only when something changed.
+local titleSignature
 
 -- Track shown on pedestal `index` (1-12) of the current room.
 local function trackAt(index) return (room - 1) * PEDESTALS + index end
@@ -257,12 +259,12 @@ local function syncPlayerBarSelection()
   end
 end
 
-local function send(action)
+local function send(action, id)
   if not g_game.isOnline() or not g_game.getFeature(GameExtendedOpcode) then return false end
   local protocol = g_game.getProtocolGame()
   if not protocol then return false end
   -- deeds and rooms: this client shows rooms II to XII, so the server may send them.
-  protocol:sendExtendedOpcode(OPCODE, json.encode({action = action, deeds = true, rooms = #ROOMS}))
+  protocol:sendExtendedOpcode(OPCODE, json.encode({action = action, id = id, deeds = true, rooms = #ROOMS}))
   return true
 end
 
@@ -376,6 +378,12 @@ local function buildHall(scale)
   -- The room buttons sit at the top of the big room; in the small one the
   -- bonuses take that space, so they go on the lower wall, over the doorway.
   window.rooms:setMarginTop(big and 8 or HALL_HEIGHT - 26)
+  -- The title goes under the rank; in the small room, on the lower wall.
+  window.titleButton:setMarginTop(big and 42 or HALL_HEIGHT - 26)
+  window.titleButton:setWidth(big and 240 or 224)
+  window.message:setMarginTop(big and 66 or 42)
+  window.titlePanel:setMarginTop(big and 66 or 42)
+  window.titlePanel:setHeight(big and 380 or HALL_HEIGHT - 72)
   for column, id in ipairs({'speed', 'attack', 'pvp', 'death', 'xp'}) do
     window.bonuses[id].icon:setImageClip({x=(column - 1) * 32, y=0, width=32, height=32})
   end
@@ -474,7 +482,8 @@ local function renderPlaque(index, state)
     box.caption:setColor(tier <= state.done and '#8fbf7a' or (tier == state.done + 1 and '#DDD8C6' or '#8f8e84'))
     if entry and tier == state.done + 1 then status = commas(entry.target - entry.progress) .. ' to go' end
     local trophy = track.items[math.min(tier, #track.items)]
-    box:setTooltip(entry and string.format('%s\nTrophy: %s\nReward: %s\n%s', track.title(entry.target), trophy, rewardText(entry), status)
+    local wear = entry and entry.wear and '\nTitle: ' .. entry.wear or ''
+    box:setTooltip(entry and string.format('%s\nTrophy: %s\nReward: %s%s\n%s', track.title(entry.target), trophy, rewardText(entry), wear, status)
       or ('Trophy: ' .. trophy))
   end
 end
@@ -511,6 +520,75 @@ function renderBonuses(b)
     end
   end
   window.bonuses:setWidth(math.max(1, width + math.max(0, shown - 1) * 2))
+end
+
+-- ------------------------------------------------------------ titles
+
+-- Titles of the completed achievements, in alphabetical order, and how many exist.
+local function earnedTitles()
+  local goals, list, total = {}, {}, 0
+  for _, track in ipairs(tracks) do
+    for tier = 1, 5 do goals[track.prefix .. tier] = track end
+  end
+  for _, entry in ipairs(current and current.entries or {}) do
+    if entry.wear then
+      total = total + 1
+      if entry.completed then
+        local track = goals[entry.id]
+        list[#list + 1] = {id=entry.id, text=entry.wear, tip=track and track.title(entry.target) or entry.title}
+      end
+    end
+  end
+  table.sort(list, function(a, b) return a.text < b.text end)
+  return list, total
+end
+
+local function addTitleRow(id, text, tip)
+  local row = g_ui.createWidget('HallTitle', window.titlePanel.list)
+  row:setText(text)
+  row:setTooltip(tip)
+  row:setOn(id == current.chosenTitle)
+  row.onClick = function() chooseTitle(id) end
+end
+
+local function renderTitles()
+  -- Servers from before the titles do not send them.
+  local list, total = earnedTitles()
+  window.titleButton:setVisible(total > 0)
+  if total == 0 then
+    window.titlePanel:setVisible(false)
+    titleSignature = nil
+    return
+  end
+  local worn, ids = 'none', {current.chosenTitle}
+  for _, title in ipairs(list) do
+    if title.id == current.chosenTitle then worn = title.text end
+    ids[#ids + 1] = title.id
+  end
+  window.titleButton:setText('Title: ' .. worn)
+  window.titlePanel.count:setText(#list .. ' / ' .. total)
+  local signature = table.concat(ids, ' ')
+  if signature == titleSignature then return end
+  titleSignature = signature
+  window.titlePanel.list:destroyChildren()
+  addTitleRow('', 'No title', 'Others see only your name, level and vocation.')
+  for _, title in ipairs(list) do addTitleRow(title.id, title.text, title.tip) end
+end
+
+function toggleTitles()
+  window.titlePanel:setVisible(not window.titlePanel:isVisible())
+  if window.titlePanel:isVisible() then window.titlePanel:raise() end
+end
+
+-- '' takes the title off. The server answers with the title it kept.
+function chooseTitle(id)
+  window.titlePanel:setVisible(false)
+  if current and id ~= current.chosenTitle then send('setTitle', id) end
+end
+
+-- Escape closes the list of titles first, then the window.
+function escape()
+  if window.titlePanel:isVisible() then window.titlePanel:setVisible(false) else hide() end
 end
 
 function render()
@@ -565,6 +643,7 @@ function render()
     end
   end
   renderPlaque(selected, states[selected])
+  renderTitles()
   local b = current and current.bonuses
   if b then renderBonuses(b) end
   window.bonuses:setVisible(b ~= nil)
@@ -579,6 +658,7 @@ local function validEntry(entry)
   for _, key in ipairs({'id', 'title', 'category', 'reward'}) do
     if type(entry[key]) ~= 'string' or #entry[key] > 200 then return false end
   end
+  if entry.wear ~= nil and (type(entry.wear) ~= 'string' or #entry.wear > 60) then return false end
   return type(entry.completed) == 'boolean' and (entry.ready == nil or type(entry.ready) == 'boolean') and type(entry.progress) == 'number'
     and type(entry.target) == 'number' and entry.target > 0 and entry.target <= 2147483647
     and entry.progress >= 0 and entry.progress <= entry.target
@@ -611,7 +691,8 @@ local function acceptProgress(payload)
       entries[#entries + 1] = entry
     end
   end
-  current = {entries=entries, bonuses=payload.bonuses}
+  current = {entries=entries, bonuses=payload.bonuses,
+    chosenTitle=type(payload.chosenTitle) == 'string' and payload.chosenTitle or ''}
   incoming = nil
   cancel(timeoutEvent); timeoutEvent=nil
   render()
@@ -624,6 +705,11 @@ local function onOpcode(protocol, opcode, buffer)
   local ok, payload = pcall(json.decode, buffer)
   if not ok or type(payload) ~= 'table' then return end
   if payload.action == 'progress' then acceptProgress(payload)
+  elseif payload.action == 'title' then
+    if current and type(payload.id) == 'string' then
+      current.chosenTitle = payload.id
+      renderTitles()
+    end
   elseif payload.action == 'seen' then updateUnread(0) end
 end
 
@@ -677,7 +763,10 @@ end
 
 function hide()
   cancel(refreshEvent); refreshEvent=nil
-  if window then window:hide() end
+  if window then
+    window.titlePanel:setVisible(false)
+    window:hide()
+  end
 end
 
 function toggle()
@@ -722,5 +811,6 @@ function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE)
   if window then window:destroy() end
   window=nil
+  titleSignature=nil
   hall={scale=0, lights={}, glows={}, items={}, frames={}, dots={}, spots={}, trophies={}}
 end

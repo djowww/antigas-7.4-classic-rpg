@@ -69,6 +69,8 @@ dofile('data/custom/guilds/lib.lua')
 
 -- Achievements of rooms II and III of the Trophy Hall (travel, quests, houses, tasks...).
 dofile('data/custom/achievements/deeds.lua')
+-- Titles of the achievements: one can be worn and shows on look.
+dofile('data/custom/achievements/titles.lua')
 
 -- GM Island (staff only): teleports to every hunting place and quest chest.
 dofile('data/custom/gmisland/lib.lua')

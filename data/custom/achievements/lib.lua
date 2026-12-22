@@ -16,6 +16,7 @@ AntigasAchievements = {
 		UNREAD = 17808,
 		ACCOUNT_XP_REMAINDER = 17809,
 		LEGACY_SEEDED = 17810,
+		TITLE = 17811, -- title shown on look (titles.lua), 0 = none
 		LEVEL_REWARD_BASE = 17820,
 		SKILL_REWARD_BASE = 17840
 	},
@@ -100,9 +101,11 @@ local function unlockedTier(value, milestones)
 	return tier
 end
 
-local function notifyCompletion(player, title, reward)
+-- entryId is the id of the milestone in the client catalog ('steps_1').
+local function notifyCompletion(player, title, reward, entryId)
 	player:setStorageValue(A.STORAGE.UNREAD, storage(player, A.STORAGE.UNREAD) + 1)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format('Achievement completed: %s. Reward: %s.', title, reward))
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format('Achievement completed: %s. Reward: %s.%s', title, reward,
+		AntigasTitles and AntigasTitles.earnedText(entryId) or ''))
 end
 
 -- Storage name of each counter. Walking calls this on every step, so the name
@@ -121,19 +124,20 @@ local function addCounterReward(player, counterKey, newValue, oldValue)
 	local oldTier, newTier = unlockedTier(oldValue, milestones), unlockedTier(newValue, milestones)
 	for tier = oldTier + 1, newTier do
 		local bonus = milestones[tier][2]
+		local entryId = counterKey .. '_' .. tier
 		if counterKey == 'steps' then
 			player:setStorageValue(A.STORAGE.SPEED, storage(player, A.STORAGE.SPEED) + bonus)
 			player:changeSpeed(bonus)
-			notifyCompletion(player, string.format('%s steps while hunting', milestones[tier][1]), string.format('+%d speed', bonus))
+			notifyCompletion(player, string.format('%s steps while hunting', milestones[tier][1]), string.format('+%d speed', bonus), entryId)
 		elseif counterKey == 'monsterKills' then
 			player:setStorageValue(A.STORAGE.ATTACK_PERCENT, storage(player, A.STORAGE.ATTACK_PERCENT) + bonus)
-			notifyCompletion(player, string.format('%s monster kills', milestones[tier][1]), string.format('+%d%% direct physical and magic damage', bonus))
+			notifyCompletion(player, string.format('%s monster kills', milestones[tier][1]), string.format('+%d%% direct physical and magic damage', bonus), entryId)
 		elseif counterKey == 'deaths' then
 			player:setStorageValue(A.STORAGE.DEATH_REDUCTION_PERCENT, storage(player, A.STORAGE.DEATH_REDUCTION_PERCENT) + bonus)
-			notifyCompletion(player, string.format('%s deaths', milestones[tier][1]), string.format('%d%% less death penalty loss', bonus))
+			notifyCompletion(player, string.format('%s deaths', milestones[tier][1]), string.format('%d%% less death penalty loss', bonus), entryId)
 		elseif counterKey == 'pvpKills' then
 			player:setStorageValue(A.STORAGE.PVP_DAMAGE_PERCENT, storage(player, A.STORAGE.PVP_DAMAGE_PERCENT) + bonus)
-			notifyCompletion(player, string.format('%s PvP kills', milestones[tier][1]), string.format('+%d%% PvP damage', bonus))
+			notifyCompletion(player, string.format('%s PvP kills', milestones[tier][1]), string.format('+%d%% PvP damage', bonus), entryId)
 		end
 	end
 	return newTier > oldTier
@@ -221,7 +225,7 @@ local function checkAdvanceRewards(player, skill, newLevel)
 		if newLevel >= threshold and not slotDone(record, slot) then
 			if #record < slot then record = record .. string.rep('0', slot - #record) end
 			record = record:sub(1, slot - 1) .. '1' .. record:sub(slot + 1)
-			completed[#completed + 1] = threshold
+			completed[#completed + 1] = index
 		end
 	end
 	if #completed == 0 then return false end
@@ -229,12 +233,23 @@ local function checkAdvanceRewards(player, skill, newLevel)
 	accountRecords[accountId] = record
 	db.query(string.format("INSERT INTO `server_config` (`config`, `value`) VALUES (%s, %s) ON DUPLICATE KEY UPDATE `value` = %s",
 		db.escapeString(accountKey(accountId)), db.escapeString(record), db.escapeString(record)))
-	for _, threshold in ipairs(completed) do
+	for _, index in ipairs(completed) do
+		local threshold = milestones[index]
 		local title = skill == SKILL_LEVEL and string.format('Level %d', threshold)
 			or string.format('%s level %d', skillNames[skill], threshold)
-		notifyCompletion(player, title, rewardLabel())
+		notifyCompletion(player, title, rewardLabel(),
+			skill == SKILL_LEVEL and 'level_' .. index or 'skill_' .. skill .. '_' .. index)
 	end
 	return true
+end
+
+-- Whether a milestone of room I is completed. group is a counter ('steps'),
+-- SKILL_LEVEL or a skill.
+function A.isMilestoneDone(player, group, index)
+	if A.COUNTER_MILESTONES[group] then
+		return storage(player, A.STORAGE[counterStorageName[group]]) >= A.COUNTER_MILESTONES[group][index][1]
+	end
+	return slotDone(accountRecord(player) or '', milestoneSlot(group, index))
 end
 
 function A.grantPendingRewards(player)
@@ -290,12 +305,14 @@ function A.sendProgress(player)
 	if AntigasDeeds and rooms then
 		for _, entry in ipairs(AntigasDeeds.entries(player, rooms)) do milestones[#milestones + 1] = entry end
 	end
+	if AntigasTitles then AntigasTitles.addToEntries(milestones) end
 	-- NetworkMessage.addString rejects strings above 8192 bytes. A complete
 	-- catalog exceeds that limit, so send bounded pages from one snapshot.
 	progressSnapshotId = progressSnapshotId % 2147483647 + 1
 	local pages = math.ceil(#milestones / A.ENTRIES_PER_PAGE)
 	local packets = {}
 	local unread = storage(player, A.STORAGE.UNREAD)
+	local chosenTitle = AntigasTitles and AntigasTitles.chosenId(player) or nil
 	local bonuses = {speed=stepsSpeed(storage(player,A.STORAGE.STEPS)), attack=storage(player,A.STORAGE.ATTACK_PERCENT),
 		pvp=storage(player,A.STORAGE.PVP_DAMAGE_PERCENT), deathReduction=storage(player,A.STORAGE.DEATH_REDUCTION_PERCENT),
 		accountExperience=accountExperienceUnits(player) / 100}
@@ -306,7 +323,7 @@ function A.sendProgress(player)
 			entries[#entries + 1] = milestones[index]
 		end
 		local encoded = json.encode({action='progress', snapshotId=progressSnapshotId, page=page, pages=pages,
-			entries=entries, unread=unread, bonuses=bonuses})
+			entries=entries, unread=unread, bonuses=bonuses, chosenTitle=chosenTitle})
 		-- Validate every page before sending any, preventing a partial snapshot
 		-- or malformed opcode packet if a future catalog change grows a page.
 		if #encoded > A.MAX_PACKET_BYTES then
@@ -397,6 +414,8 @@ function A.onExtendedOpcode(player, opcode, buffer)
 		end
 		if request.action == 'claimRewards' then A.grantPendingRewards(player) end
 		A.sendProgress(player)
+	elseif request.action == 'setTitle' then
+		if AntigasTitles then AntigasTitles.onRequest(player, request.id) end
 	elseif request.action == 'markSeen' then
 		if storage(player, A.STORAGE.UNREAD) > 0 then player:setStorageValue(A.STORAGE.UNREAD, 0) end
 		player:sendExtendedOpcode(A.OPCODE, json.encode({action='seen'}))
@@ -439,6 +458,7 @@ end
 
 function A.onLogout(player)
 	if AntigasDeeds then AntigasDeeds.onLogout(player) end
+	if AntigasTitles then AntigasTitles.onLogout(player) end
 	huntingUntil[player:getGuid()] = nil
 	A.deedClients[player:getGuid()] = nil
 	loginIp[player:getGuid()] = nil
