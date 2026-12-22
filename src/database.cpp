@@ -195,28 +195,50 @@ DBResult_ptr Database::storeQuery(const std::string& query, bool* success, bool 
 	}
 }
 
-// Characters outside the Basic Multilingual Plane (emoji: 4 bytes in UTF-8)
-// cannot exist in the utf8mb3 tables, and comparing one with a column failed
-// the query with "Illegal mix of collations". They become '?', which matches
-// no name, so a search for one just finds nothing.
-static bool replaceFourByteCharacters(const std::string& input, std::string& output)
+// The utf8mb3 tables hold no characters outside the Basic Multilingual Plane
+// (emoji: 4 bytes in UTF-8), and the client sends accents as Latin-1, which is
+// not valid UTF-8. Comparing either with a column failed the query with
+// "Illegal mix of collations" and storing it was refused. They become '?',
+// which matches no name, so a search for one just finds nothing.
+static bool replaceUnsupportedCharacters(const std::string& input, std::string& output)
 {
-	const auto continuation = [&input](std::size_t i) {
-		return (static_cast<uint8_t>(input[i]) & 0xC0) == 0x80;
+	const auto byteAt = [&input](std::size_t i) {
+		return i < input.size() ? static_cast<uint8_t>(input[i]) : uint8_t{0};
+	};
+	const auto continuation = [&byteAt](std::size_t i) {
+		return (byteAt(i) & 0xC0) == 0x80;
 	};
 	bool replaced = false;
-	for (std::size_t i = 0; i < input.size(); ++i) {
-		const auto byte = static_cast<uint8_t>(input[i]);
-		if (byte >= 0xF0 && byte <= 0xF4 && i + 3 < input.size() && continuation(i + 1) && continuation(i + 2) && continuation(i + 3)) {
-			if (!replaced) {
-				output.assign(input, 0, i);
-				replaced = true;
+	std::size_t i = 0;
+	while (i < input.size()) {
+		const uint8_t byte = byteAt(i);
+		std::size_t length = 1;
+		bool supported = byte < 0x80;
+		if (byte >= 0xC2 && byte <= 0xDF && continuation(i + 1)) {
+			length = 2;
+			supported = true;
+		} else if (byte >= 0xE0 && byte <= 0xEF && continuation(i + 1) && continuation(i + 2)) {
+			// Neither overlong nor a UTF-16 surrogate.
+			const bool valid = (byte != 0xE0 || byteAt(i + 1) >= 0xA0) && (byte != 0xED || byteAt(i + 1) < 0xA0);
+			if (valid) {
+				length = 3;
+				supported = true;
 			}
-			output.push_back('?');
-			i += 3;
-		} else if (replaced) {
-			output.push_back(input[i]);
+		} else if (byte >= 0xF0 && byte <= 0xF4 && continuation(i + 1) && continuation(i + 2) && continuation(i + 3)) {
+			length = 4;
 		}
+		if (!supported && !replaced) {
+			output.assign(input, 0, i);
+			replaced = true;
+		}
+		if (replaced) {
+			if (supported) {
+				output.append(input, i, length);
+			} else {
+				output.push_back('?');
+			}
+		}
+		i += length;
 	}
 	return replaced;
 }
@@ -226,7 +248,7 @@ bool Database::escapeString(const std::string& s, std::string& escaped) const
 	std::lock_guard<std::recursive_mutex> lock(databaseLock);
 	std::string aliasedInput;
 	const std::string* input = &s;
-	if (replaceFourByteCharacters(s, aliasedInput)) {
+	if (replaceUnsupportedCharacters(s, aliasedInput)) {
 		input = &aliasedInput;
 	} else if (&s == &escaped) {
 		aliasedInput = s;

@@ -18,8 +18,14 @@ local function grantOnlineBonus(playerId, token)
     end
 
     local player = Player(playerId)
-    if not player or player:getIp() == 0 then
+    if not player then
         events[playerId] = nil
+        return
+    end
+    if player:getIp() == 0 then
+        -- The connection dropped in a fight and the character is still there.
+        -- Coming back does not run onLogin: start another hour, without the bonus.
+        token.eventId = addEvent(grantOnlineBonus, rewardInterval, playerId, token)
         return
     end
 

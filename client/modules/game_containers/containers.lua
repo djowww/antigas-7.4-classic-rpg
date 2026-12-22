@@ -1,5 +1,3 @@
-local gameStart = 0
-
 local function itemRarity()
   return modules.game_inventory and modules.game_inventory.AntigasItemRarity
 end
@@ -41,10 +39,6 @@ function clean()
   for containerid,container in pairs(g_game.getContainers()) do
     destroy(container)
   end
-end
-
-function markStart()
-  gameStart = g_clock.millis()
 end
 
 function destroy(container)
@@ -110,11 +104,6 @@ function onContainerOpen(container, previousContainer)
     previousContainer.itemsPanel = nil
   else
     containerWindow = g_ui.createWidget('ContainerWindow', modules.game_interface.getRightPanel())
-  end
-  
-  containerWindow:setId('container' .. container:getId())
-  if gameStart + 1000 < g_clock.millis() then
-    --containerWindow:clearSettings()
   end
   
   containerWindow:setId('container' .. container:getId())
@@ -213,36 +202,21 @@ function onContainerUpdateItem(container, slot, item, oldItem)
   end
 end
 
+-- A right click between two slots counts as a click on the closest item.
 function onContainerMousePress(widget, mousePos, mouseButton)
- if mouseButton ~= MouseRightButton then return end
- 
-   local getLeftTopSlot = rootWidget:recursiveGetChildByPos({x = mousePos.x-2, y = mousePos.y+2})
-   local getLeftDownSlot = rootWidget:recursiveGetChildByPos({x = mousePos.x-2, y = mousePos.y-2})
-   local getRightDownSlot = rootWidget:recursiveGetChildByPos({x = mousePos.x+2, y = mousePos.y-2})
-   local getRightTopSlot = rootWidget:recursiveGetChildByPos({x = mousePos.x+2, y = mousePos.y+2})
-   local WindowContents = rootWidget:recursiveGetChildByPos(mousePos)
-   
-   if WindowContents:getStyleName() == "ContainerWindow" then
-      if getLeftTopSlot:getStyleName() == "Item" then
-	     local item = getLeftTopSlot:getItem()
-	     if item then
-			modules.game_interface.processMouseAction(getLeftTopSlot:getPosition(), mouseButton, nil, item, item, nil, nil)
-		 end
-	  elseif getLeftDownSlot:getStyleName() == "Item" then
-	     local item = getLeftDownSlot:getItem()
-	     if item then
-			modules.game_interface.processMouseAction(getLeftDownSlot:getPosition(), mouseButton, nil, item, item, nil, nil)
-		 end
-	  elseif getRightDownSlot:getStyleName() == "Item" then
-	     local item = getRightDownSlot:getItem()
-	     if item then
-			modules.game_interface.processMouseAction(getRightDownSlot:getPosition(), mouseButton, nil, item, item, nil, nil)
-		 end
-	  elseif getRightTopSlot:getStyleName() == "Item" then
-	     local item = getRightTopSlot:getItem()
-	     if item then
-			modules.game_interface.processMouseAction(getRightTopSlot:getPosition(), mouseButton, nil, item, item, nil, nil)
-		 end
-	  end
-   end
+  if mouseButton ~= MouseRightButton then return end
+
+  local clicked = rootWidget:recursiveGetChildByPos(mousePos)
+  if not clicked or clicked:getStyleName() ~= "ContainerWindow" then return end
+
+  for _, offset in ipairs({{-2, 2}, {-2, -2}, {2, -2}, {2, 2}}) do
+    local slot = rootWidget:recursiveGetChildByPos({x = mousePos.x + offset[1], y = mousePos.y + offset[2]})
+    if slot and slot:getStyleName() == "Item" then
+      local item = slot:getItem()
+      if item then
+        modules.game_interface.processMouseAction(slot:getPosition(), mouseButton, nil, item, item, nil, nil)
+      end
+      return
+    end
+  end
 end

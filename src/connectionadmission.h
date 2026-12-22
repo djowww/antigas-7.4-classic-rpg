@@ -94,19 +94,6 @@ class ConnectionAdmission
 			connectionsByIP.clear();
 		}
 
-		std::size_t getActiveConnections() const
-		{
-			std::lock_guard<std::mutex> lockClass(mutex);
-			return activeConnections;
-		}
-
-		std::size_t getConnectionsForIP(uint32_t ip) const
-		{
-			std::lock_guard<std::mutex> lockClass(mutex);
-			auto found = connectionsByIP.find(ip);
-			return found == connectionsByIP.end() ? 0 : found->second;
-		}
-
 	private:
 		mutable std::mutex mutex;
 		std::unordered_map<uint32_t, std::size_t> connectionsByIP;

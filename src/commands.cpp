@@ -264,6 +264,22 @@ void Commands::reloadInfo(Player& player, const std::string& param)
 	lua_gc(g_luaEnvironment.getLuaState(), LUA_GCCOLLECT, 0);
 }
 
+// Global events, items and config.lua stay out: they hold state made at startup.
+void reloadScripts()
+{
+	g_actions->reload();
+	g_moveEvents->reload();
+	g_talkActions->reload();
+	g_creatureEvents->reload();
+	g_spells->reload();
+	g_monsters.reload();
+	g_weapons->reload();
+	g_weapons->loadDefaults();
+	Npcs::reload();
+	lua_gc(g_luaEnvironment.getLuaState(), LUA_GCCOLLECT, 0);
+	std::cout << ">> Scripts reloaded." << std::endl;
+}
+
 void Commands::sellHouse(Player& player, const std::string& param)
 {
 	Player* tradePartner = g_game.getPlayerByName(param);

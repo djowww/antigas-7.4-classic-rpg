@@ -71,12 +71,6 @@ class ConnectionAttemptLimiter
 			return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count());
 		}
 
-		std::size_t getTrackedCount() const
-		{
-			std::lock_guard<std::mutex> lockClass(mutex);
-			return indexByIP.size();
-		}
-
 		std::size_t getCapacity() const
 		{
 			return capacity;

@@ -439,9 +439,6 @@ class Player final : public Creature, public Cylinder
 		void setItemAbility(slots_t slot, bool enabled) {
 			inventoryAbilities[slot] = enabled;
 		}
-		bool isItemRarityEnabled(slots_t slot) const {
-			return itemRarityItems[slot] != nullptr;
-		}
 		void equipItemRarity(slots_t slot, const Item* item);
 		void deEquipItemRarity(slots_t slot, const Item* item);
 		void refreshItemRarityBonuses();
@@ -883,11 +880,6 @@ class Player final : public Creature, public Cylinder
 				client->sendTextWindow(windowTextId, item, maxlen, canWrite);
 			}
 		}
-		void sendTextWindow(uint32_t itemId, const std::string& text) const {
-			if (client) {
-				client->sendTextWindow(windowTextId, itemId, text);
-			}
-		}
 		void sendToChannel(const Creature* creature, SpeakClasses type, const std::string& text, uint16_t channelId) const {
 			if (client) {
 				client->sendToChannel(creature, type, text, channelId);
@@ -1161,8 +1153,6 @@ class Player final : public Creature, public Cylinder
 		int32_t MessageBufferCount = 0;
 		int32_t premiumDays = 0;
         uint8_t legacyLearningCredits = 0;
-		int32_t bloodHitCount = 0;
-		int32_t shieldBlockCount = 0;
 		int32_t idleTime = 0;
 		uint16_t maxWriteLen = 0;
 

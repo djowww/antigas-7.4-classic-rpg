@@ -92,14 +92,16 @@ The full history is in the [CHANGELOG](CHANGELOG.md) (entries up to December 18,
 
 ## Try it on your computer
 
-Download the [local package for Windows](https://github.com/djowww/antigas-7.4-classic-rpg/releases/tag/local-test-v3), extract it and open **Tibia74-Local.exe**, with Docker Desktop installed. The package includes the client; when you use the repository instead, open `local/Tibia74-Local.exe`, which downloads the client and checks it by SHA-256. The starter's code is in [`local/launcher/Tibia74Local.cs`](local/launcher/Tibia74Local.cs).
+Download **Antigas-v4-Windows.zip** from the [local release](https://github.com/djowww/antigas-7.4-classic-rpg/releases/tag/local-test-v4), extract it and open **Antigas.exe**: the server starts and the game opens by itself. It brings the server, the database and the client ready to run: no Docker, nothing to install and nothing to compile. Antigas.exe is also the server panel (Antigas Console): in English and Portuguese, it shows the console, who is online and the last errors; it also edits accounts and characters, makes and restores backups, sends messages and restarts with a warning, lets friends connect and changes the world name, rates and ports. The Map Editor and the Item Editor come in the same package (`Editors\Map Editor.exe`).
+
+With the repository, or on Linux, the same server runs with Docker: on Windows open `local/Tibia74-Local.exe` with Docker Desktop installed, and it downloads the client and checks it by SHA-256.
 
 | Account | Password | Character |
 | --- | --- | --- |
 | `2` | `2` | `Sample Rookgaard` (level 1), `Sample Knight`/`Paladin`/`Sorcerer`/`Druid` (level 8), `Sample Elite Knight`/`Royal Paladin`/`Master Sorcerer`/`Elder Druid` (level 20) |
 | `1` | `1` | `Gamemaster on Antigas` (GOD, for testing) |
 
-Server and client use **127.0.0.1**, ports **7171/7172**. Database and keys are prepared automatically, with no production data. The first start compiles the server and can take several minutes; it needs internet. Closing the game stops the local server without erasing progress.
+Server and client use **127.0.0.1**, ports **7171/7172**. Database and keys are prepared automatically, with no production data. Without Docker, the server runs until you press Stop or close the panel; with Docker, closing the game stops it. Neither erases progress. With Docker, the first start compiles the server, takes several minutes and needs internet.
 
 See the [local environment guide](local/README.md) for requirements, persistence and troubleshooting. You do not need to set up the website or payments to play locally.
 
@@ -113,11 +115,12 @@ See the [local environment guide](local/README.md) for requirements, persistence
 | `data/` | Base 7.4 Lua scripts, NPCs, monsters, items, XML definitions and map. |
 | `data/custom/` | The project's own systems, one folder each (`market/`, `taskboard/`, `achievements/`...) with its `lib.lua` and the scripts the XML files register. |
 | `client/` | Modules, layouts, images and styles of the project's client, and the borderless window helper (`client/window`). Not a full OTClient distribution. |
+| `local/windows/` | Windows package without Docker: server panel, Windows build of the server and the script that makes the zip. |
 | `local/` | Localhost environment with Docker: `compose.yaml`, empty database (`schema.sql`, Market tables included), test accounts, the server configuration (`config.lua`) and the client starter (`Tibia74-Local.exe`). |
 | `tools/editors/` | Antigas Map Editor (Remere's Map Editor 3.7 patched for this server) and Item Editor, see [editors](docs/dev-tools.md). |
 | `docs/` | Build, systems and component guides, contribution guide and license notices. |
 
-The server uses MySQL/MariaDB. The local environment includes a demo database and Docker Compose setup; the full client is distributed in the local release. The website, the production launcher and the private services of tibia74.tech (portal and payments) are not part of this repository. See [building and configuration](docs/building.md) and [client](docs/client-and-web.md).
+The server uses MySQL/MariaDB. The local environment includes a demo database, a Windows package without Docker and a Docker Compose setup; the full client is distributed in the local release. The website, the production launcher and the private services of tibia74.tech (portal and payments) are not part of this repository. See [building and configuration](docs/building.md) and [client](docs/client-and-web.md).
 
 ### Map and item editors
 

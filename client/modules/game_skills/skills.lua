@@ -61,7 +61,7 @@ function terminate()
     onGameEnd = offline
   })
   ProtocolGame.unregisterExtendedOpcode(REGEN_OPCODE)
-  if regenEvent then regenEvent:cancel() regenEvent = nil end
+  offline()
 
   modules.game_playerbars.unbindPanel('skills')
   skillsWindow:destroy()
@@ -118,12 +118,6 @@ function setSkillColor(id, value)
   local skill = skillsWindow:recursiveGetChildById(id)
   local widget = skill:getChildById('value')
   widget:setColor(value)
-end
-
-function setSkillTooltip(id, value)
-  local skill = skillsWindow:recursiveGetChildById(id)
-  local widget = skill:getChildById('value')
-  widget:setTooltip(value)
 end
 
 -- fill color of each bar, kept so the bar can be emptied at 0%
