@@ -2137,10 +2137,6 @@ return {
 			{"Banshee", 60},
 			{"Lich", 60},
 		}},
-	{name = "Demon Skeleton", area = "South of Venore, floor -6", x = 32872, y = 32353, z = 13, exp = 240, gp = 19, n = 37, K = {24, 53}, P = {24, 53}, S = {24, 53}, D = {24, 53}, party = {18, 69}, mon = {
-			{"Demon Skeleton", 37},
-			{"Ghoul", 33},
-		}},
 	{name = "Demon Skeleton", area = "South-east of Ab'Dendriel, floor -7", x = 32788, y = 31688, z = 14, exp = 240, gp = 31, n = 5, K = {24, 53}, P = {24, 53}, S = {24, 53}, D = {24, 53}, party = {18, 69}, mon = {
 			{"Ghoul", 6},
 			{"Demon Skeleton", 5},
@@ -2162,15 +2158,11 @@ return {
 		}, danger = {
 			{"Giant Spider", 48},
 		}},
-	{name = "Demon Skeleton", area = "South-west of Venore, floor -3", x = 32783, y = 32358, z = 10, exp = 240, gp = 18, n = 63, K = {24, 53}, P = {24, 53}, S = {24, 53}, D = {24, 53}, party = {18, 69}, mon = {
-			{"Demon Skeleton", 63},
-			{"Ghoul", 20},
-			{"Slime", 12},
-			{"Mummy", 10},
-			{"Scorpion", 9},
-		}, danger = {
-			{"Giant Spider", 48},
-			{"Dragon Lord", 94},
+	{name = "Demon Skeleton", area = "South-west of Venore, floor -3", x = 32783, y = 32358, z = 10, exp = 240, gp = 12, n = 23, K = {24, 53}, P = {24, 53}, S = {24, 53}, D = {24, 53}, party = {18, 69}, mon = {
+			{"Demon Skeleton", 23},
+			{"Slime", 10},
+			{"Scorpion", 3},
+			{"Beholder", 1},
 		}},
 	{name = "Demon Skeleton", area = "West of Carlin, floor -3", x = 32177, y = 31777, z = 10, exp = 240, gp = 15, n = 14, K = {24, 53}, P = {24, 53}, S = {24, 53}, D = {24, 53}, party = {18, 69}, mon = {
 			{"Ghoul", 27},
@@ -2487,11 +2479,6 @@ return {
 			{"Demon Skeleton", 3},
 			{"Mummy", 3},
 		}},
-	{name = "Giant Spider", area = "South of Venore, floor -8", x = 32852, y = 32346, z = 15, exp = 900, gp = 82, n = 11, K = {48, 94}, P = {48, 94}, S = {48, 94}, D = {48, 94}, party = {36, 122}, mon = {
-			{"Giant Spider", 11},
-			{"Ghoul", 4},
-			{"Demon Skeleton", 2},
-		}},
 	{name = "Banshee", area = "South-east of Darashia, floor -8", x = 33289, y = 32585, z = 15, exp = 900, gp = 22, n = 4, K = {60, 106}, P = {48, 94}, S = {48, 94}, D = {48, 94}, party = {36, 122}, mon = {
 			{"Ghost", 7},
 			{"Demon Skeleton", 6},
@@ -2521,12 +2508,6 @@ return {
 			{"Snake", 3},
 			{"Giant Spider", 3},
 		}},
-	{name = "Giant Spider", area = "South-west of Venore, floor -7", x = 32766, y = 32291, z = 14, exp = 900, gp = 56, n = 6, K = {48, 94}, P = {48, 94}, S = {48, 94}, D = {48, 94}, party = {36, 122}, mon = {
-			{"Giant Spider", 6},
-			{"Demon Skeleton", 4},
-			{"Slime", 2},
-			{"Fire Devil", 2},
-		}},
 	{name = "Banshee", area = "West of Isle of Solitude, floor -7", x = 32235, y = 31944, z = 14, exp = 900, gp = 19, n = 8, K = {60, 106}, P = {48, 94}, S = {48, 94}, D = {48, 94}, party = {36, 122}, mon = {
 			{"Ghost", 21},
 			{"Demon Skeleton", 14},
@@ -2547,17 +2528,6 @@ return {
 			{"Orc Shaman", 1},
 			{"Wild Warrior", 1},
 		}},
-	{name = "Black Knight", area = "South-west of Venore, floor -8", x = 32778, y = 32242, z = 15, exp = 1600, gp = 296, n = 9, K = {84, 141}, P = {64, 121}, S = {64, 121}, D = {64, 121}, party = {48, 157}, mon = {
-			{"Witch", 10},
-			{"Black Knight", 9},
-		}},
-	{name = "Dragon Lord", area = "South of Venore, floor -8", x = 32884, y = 32278, z = 15, exp = 2100, gp = 39, n = 9, K = {94, 158}, P = {74, 138}, S = {74, 138}, D = {74, 138}, party = {56, 179}, mon = {
-			{"Fire Devil", 23},
-			{"Demon Skeleton", 10},
-			{"Ghoul", 10},
-			{"Dragon Lord", 9},
-			{"Giant Spider", 3},
-		}},
 	{name = "Dragon Lord", area = "South-west of Darashia, floor +2", x = 33089, y = 32586, z = 5, exp = 2100, gp = 115, n = 4, K = {94, 158}, P = {74, 138}, S = {74, 138}, D = {74, 138}, party = {56, 179}, mon = {
 			{"Dragon Lord", 4},
 			{"Dragon", 4},
@@ -2567,14 +2537,12 @@ return {
 			{"Dragon Lord", 3},
 			{"Skeleton", 1},
 		}},
-	{name = "Dragon Lord", area = "South-west of Venore, floor -5", x = 32787, y = 32340, z = 12, exp = 2100, gp = 90, n = 54, K = {94, 158}, P = {74, 138}, S = {74, 138}, D = {74, 138}, party = {56, 179}, mon = {
-			{"Dragon Lord", 54},
-			{"Demon Skeleton", 18},
-			{"Dragon", 18},
-			{"Scorpion", 8},
-			{"Giant Spider", 4},
+	{name = "Dragon Lord", area = "South-west of Venore, floor -2", x = 32878, y = 32156, z = 9, exp = 2100, gp = 91, n = 3, K = {94, 158}, P = {74, 138}, S = {74, 138}, D = {74, 138}, party = {56, 179}, mon = {
+			{"Dragon", 6},
+			{"Dragon Lord", 3},
+			{"Scorpion", 2},
 		}},
-	{name = "Behemoth", area = "North of Edron, floor -7", x = 33258, y = 31665, z = 14, exp = 2500, gp = 139, n = 3, K = {100, 168}, P = {80, 148}, S = {80, 148}, D = {80, 148}, party = {60, 192}, mon = {
+	{name = "Behemoth", area = "North of Edron, floor -7", x = 33258, y = 31665, z = 14, exp = 2500, gp = 140, n = 3, K = {100, 168}, P = {80, 148}, S = {80, 148}, D = {80, 148}, party = {60, 192}, mon = {
 			{"Hunter", 3},
 			{"Behemoth", 3},
 			{"Demon Skeleton", 2},
@@ -2594,7 +2562,7 @@ return {
 			{"Stone Golem", 5},
 			{"Elf Arcanist", 1},
 		}},
-	{name = "Demon", area = "North-east of Edron, floor -7", x = 33319, y = 31591, z = 14, exp = 6000, gp = 241, n = 8, K = {146, 246}, P = {126, 226}, S = {126, 226}, D = {126, 226}, party = {94, 294}, mon = {
+	{name = "Demon", area = "North-east of Edron, floor -7", x = 33319, y = 31591, z = 14, exp = 6000, gp = 244, n = 8, K = {146, 246}, P = {126, 226}, S = {126, 226}, D = {126, 226}, party = {94, 294}, mon = {
 			{"Demon", 8},
 			{"Banshee", 8},
 			{"Fire Elemental", 4},
