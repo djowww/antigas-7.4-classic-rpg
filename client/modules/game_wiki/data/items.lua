@@ -250,7 +250,11 @@ return {
 			{"Weight", "68.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Demon Skeleton", 2},
 			{"Dwarf Guard", 2},
 		}, npc = {
@@ -588,7 +592,11 @@ return {
 				2,
 				{type = 201, head = 0, body = 0, legs = 0, feet = 0},
 			},
-			{"Black Knight", 1},
+			{
+				"Black Knight",
+				1,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Necromancer", 1},
 			{
 				"Necropharus",
@@ -738,7 +746,11 @@ return {
 			{"Weight", "38.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Giant Spider", 3},
 			{"Orc Warlord", 3},
 			{
@@ -855,7 +867,11 @@ return {
 			{"Weight", "4.00 oz"},
 		}, drops = {
 			{"Amazon", 4},
-			{"Black Knight", 4},
+			{
+				"Black Knight",
+				4,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 		}, npc = {
 			{"sells", "Imalas", "Carlin", 3, 1},
 			{"sells", "Maryza", "Kazordoon", 3, 1},
@@ -1567,7 +1583,11 @@ return {
 			{"Quest", "Reward"},
 		}, drops = {
 			{"Behemoth", 2},
-			{"Black Knight", 2},
+			{
+				"Black Knight",
+				2,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Gargoyle", 1},
 		}, npc = {
 			{"sells", "Alesar", "Darashia", 1500, 1},
@@ -1579,7 +1599,11 @@ return {
 			{"Weight", "46.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 2},
+			{
+				"Black Knight",
+				2,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Orc Warlord", 2},
 			{"Cyclops", 1},
 			{
@@ -1832,7 +1856,11 @@ return {
 			{"Weight", "67.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 1},
+			{
+				"Black Knight",
+				1,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 		}, npc = {}},
 	{id = 3085, name = "Dragon Necklace", cat = "Jewelry", lines = {
 			{"Type", "Amulet"},
@@ -2218,7 +2246,11 @@ return {
 			{"Banshee", 4},
 			{"Behemoth", 4},
 			{"Beholder", 4},
-			{"Black Knight", 4},
+			{
+				"Black Knight",
+				4,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Blue Djinn", 4},
 			{"Bonebeast", 4},
 			{"Bug", 4},
@@ -2629,7 +2661,11 @@ return {
 			{"Weight", "90.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Orc Berserker", 3},
 			{"Cyclops", 1},
 		}, npc = {
@@ -2930,7 +2966,11 @@ return {
 			{"Weight", "120.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 2},
+			{
+				"Black Knight",
+				2,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Giant Spider", 1},
 			{
 				"The Old Widow",
@@ -2954,7 +2994,11 @@ return {
 				3,
 				{type = 84, head = 0, body = 0, legs = 0, feet = 0},
 			},
-			{"Black Knight", 2},
+			{
+				"Black Knight",
+				2,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 2000, 1},
 		}},
@@ -2963,7 +3007,11 @@ return {
 			{"Armor", "8"},
 			{"Weight", "70.00 oz"},
 		}, drops = {
-			{"Black Knight", 2},
+			{
+				"Black Knight",
+				2,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Giant Spider", 1},
 			{
 				"The Old Widow",
@@ -3772,7 +3820,11 @@ return {
 	{id = 2995, name = "Piggy Bank", cat = "Other", lines = {
 			{"Weight", "7.50 oz"},
 		}, drops = {
-			{"Black Knight", 2},
+			{
+				"Black Knight",
+				2,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Hero", 2},
 			{"Priestess", 2},
 			{"Warlock", 1},
@@ -3807,7 +3859,11 @@ return {
 				{type = 208, head = 0, body = 0, legs = 0, feet = 0},
 			},
 			{"Ancient Scarab", 3},
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Bonebeast", 3},
 			{"Giant Spider", 3},
 			{"Orc Warlord", 3},
@@ -4291,7 +4347,11 @@ return {
 			{"Weight", "18.00 oz"},
 		}, drops = {
 			{"Hero", 4},
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Troll", 3},
 		}, npc = {
 			{"sells", "Ahmet", "Ankrahmun", 50, 1},
@@ -4397,7 +4457,11 @@ return {
 			{"Type", "Amulet"},
 			{"Weight", "5.70 oz"},
 		}, drops = {
-			{"Black Knight", 1},
+			{
+				"Black Knight",
+				1,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 		}, npc = {
 			{"sells", "Briasol", "Ab'Dendriel", 3560, 1},
 			{"sells", "Carina", "Venore", 3560, 1},
@@ -5143,7 +5207,11 @@ return {
 			{"Range", "7"},
 			{"Weight", "20.00 oz"},
 		}, drops = {
-			{"Black Knight", 4},
+			{
+				"Black Knight",
+				4,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Frost Troll", 4},
 			{"Orc Spearman", 4},
 			{"Troll", 4},
@@ -5310,7 +5378,11 @@ return {
 			{"Weight", "46.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Giant Spider", 3},
 			{
 				"The Old Widow",
@@ -5729,7 +5801,11 @@ return {
 				4,
 				{type = 201, head = 0, body = 0, legs = 0, feet = 0},
 			},
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Elder Beholder", 3},
 			{"Behemoth", 2},
 			{"Beholder", 2},
@@ -5863,7 +5939,11 @@ return {
 			{"Weight", "68.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
-			{"Black Knight", 3},
+			{
+				"Black Knight",
+				3,
+				{type = 131, head = 95, body = 95, legs = 95, feet = 95},
+			},
 			{"Orc Leader", 1},
 		}, npc = {
 			{"buys", "Alesar", "Darashia", 5000, 1},
