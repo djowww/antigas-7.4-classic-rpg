@@ -345,7 +345,7 @@ int32_t normal_random(int32_t minNumber, int32_t maxNumber)
 
 	int32_t increment;
 	const int32_t diff = maxNumber - minNumber;
-	const float v = normalRand(getRandomGenerator());
+	const double v = normalRand(getRandomGenerator());
 	if (v < 0.0) {
 		increment = diff / 2;
 	} else if (v > 1.0) {
