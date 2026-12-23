@@ -113,7 +113,7 @@ D.addBook2({
 	{key = 'slayBehemoth', name = 'Behemoth Hunter', kind = 'slay', arg = 'Behemoth', target = 100},
 	{key = 'slayHydra', name = 'Flame Queller', kind = 'slay', arg = 'Fire Elemental', target = 100},
 	{key = 'slayWarlock', name = 'Warlock Bane', kind = 'slay', arg = 'Warlock', target = 50},
-	{key = 'slayBlackKnight', name = 'Black Knight\'s End', title = 'Black Knight Slayer', kind = 'slay', arg = 'Black Knight', target = 50},
+	{key = 'slayBlackKnight', name = 'Efreet Bane', kind = 'slay', arg = 'Efreet', target = 100},
 	{key = 'slayHero', name = 'Hero Hunter', kind = 'slay', arg = 'Hero', target = 200},
 	{key = 'slayLich', name = 'Lich Bane', kind = 'slay', arg = 'Lich', target = 100},
 	{key = 'slaySerpentSpawn', name = 'Priestess Bane', kind = 'slay', arg = 'Priestess', target = 100},

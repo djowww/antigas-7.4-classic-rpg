@@ -134,7 +134,7 @@ local deeds = {
   deed('slayBehemoth', 'Behemoth Hunter', count('Behemoth: %s kills in the Bestiary'), {'Behemoth Trophy'}),
   deed('slayHydra', 'Flame Queller', count('Fire Elemental: %s kills in the Bestiary'), {'Fire Mushroom'}),
   deed('slayWarlock', 'Warlock Bane', count('Warlock: %s kills in the Bestiary'), {'Mind Stone'}),
-  deed('slayBlackKnight', 'Black Knight\'s End', count('Black Knight: %s kills'), {'Dark Helmet'}),
+  deed('slayBlackKnight', 'Efreet Bane', count('Efreet: %s kills in the Bestiary'), {'Small Oil Lamp'}),
   deed('slayHero', 'Hero Hunter', count('Hero: %s kills in the Bestiary'), {'Crown Shield'}),
   deed('slayLich', 'Lich Bane', count('Lich: %s kills in the Bestiary'), {'Blue Robe'}),
   deed('slaySerpentSpawn', 'Priestess Bane', count('Priestess: %s kills in the Bestiary'), {'Talon'}),

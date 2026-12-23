@@ -80,13 +80,14 @@ TaskBoard = {
 		{name = "Lich", kills = 25, ranges = {3, 4}},
 		{name = "Banshee", kills = 25, ranges = {4}},
 		{name = "Hero", kills = 30, ranges = {4}},
-		{name = "Black Knight", kills = 15, ranges = {4}},
+		{name = "Black Knight", kills = 15, ranges = {}}, -- a single one is left on the map: no longer offered, the line keeps its index
 		{name = "Dragon Lord", kills = 30, ranges = {4}},
 		{name = "Behemoth", kills = 30, ranges = {4}},
 		{name = "Warlock", kills = 20, ranges = {4}},
 		{name = "Hydra", kills = 30, ranges = {}}, -- not in the 7.4 map: never offered, the line keeps its index
 		{name = "Serpent Spawn", kills = 25, ranges = {}}, -- not in the 7.4 map: never offered, the line keeps its index
 		{name = "Demon", kills = 15, ranges = {4}},
+		{name = "Efreet", kills = 40, ranges = {4}},
 	},
 	-- Bonus of the third task of the day, per level range: {item id, weight}.
 	bonus = {
