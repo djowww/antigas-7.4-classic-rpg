@@ -230,7 +230,7 @@ uint8_t getLiquidColor(uint8_t type)
 
 std::string pluralizeString(std::string str)
 {
-	if (str == "meat") return "meat";
+	if (str == "meat" || str == "fish") return str;
 
 	int n = str.length();
 	char ch = str[n - 1];
@@ -241,7 +241,7 @@ std::string pluralizeString(std::string str)
 		str2 = str.substr(0, n - 1) + "ies";
 	else if (ch == 'o' || ch == 's' || ch == 'x')
 		str2 = str + "es";
-	else if (ch == 'h'&& ch2 == 'c')
+	else if (ch == 'h' && (ch2 == 'c' || ch2 == 's'))
 		str2 = str + "es";
 	else if (ch == 'f')
 		str2 = str.substr(0, n - 1) + "ves";

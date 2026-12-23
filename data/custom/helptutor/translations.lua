@@ -212,7 +212,7 @@ HelpTutor.translations = {
 		["achievement"] = {
 			help = "as conquistas ficam no Trophy Hall e dão troféus, móveis ou experiência para a conta.",
 			pm = {
-				"As conquistas aparecem no Trophy Hall, com três salas. Cada uma é completada uma vez por conta e dá um troféu, um kit de móvel ou +0,1% de experiência para a conta toda.",
+				"As conquistas aparecem no Trophy Hall, com doze salas. Cada uma é completada uma vez por conta e dá um troféu, um kit de móvel ou +0,1% de experiência para a conta toda.",
 				"Marcas de level e skill também contam. Mortes ou vendas entre personagens da mesma conexão não contam.",
 			},
 		},
@@ -618,7 +618,7 @@ HelpTutor.translations = {
 		["achievement"] = {
 			help = "los logros están en el Trophy Hall y dan trofeos, muebles o experiencia para la cuenta.",
 			pm = {
-				"Los logros aparecen en el Trophy Hall, con tres salas. Cada uno se completa una vez por cuenta y da un trofeo, un kit de mueble o +0,1% de experiencia para toda la cuenta.",
+				"Los logros aparecen en el Trophy Hall, con doce salas. Cada uno se completa una vez por cuenta y da un trofeo, un kit de mueble o +0,1% de experiencia para toda la cuenta.",
 				"Las marcas de level y skill también cuentan. Las muertes o ventas entre personajes de la misma conexión no cuentan.",
 			},
 		},

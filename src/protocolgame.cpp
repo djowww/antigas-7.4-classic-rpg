@@ -228,6 +228,8 @@ void ProtocolGame::connect(uint32_t playerId, OperatingSystem_t operatingSystem)
 	if (isConnectionExpired()) {
 		//ProtocolGame::release() has been called at this point and the Connection object
 		//no longer exists, so we return to prevent leakage of the Player.
+		//The flag must go too, or the player could never log out.
+		foundPlayer->isConnecting = false;
 		return;
 	}
 
@@ -357,7 +359,7 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 		}
 
 		std::ostringstream ss;
-		ss << "Your IP has been banned until " << formatDateShort(banInfo.expiresAt) << " by " << banInfo.bannedBy << ".\n\nReason specified:\n" << banInfo.reason;
+		ss << "Your IP has been " << (banInfo.expiresAt > 0 ? "banned until " + formatDateShort(banInfo.expiresAt) : std::string("permanently banned")) << " by " << banInfo.bannedBy << ".\n\nReason specified:\n" << banInfo.reason;
 		disconnectClient(ss.str());
 		return;
 	}
@@ -1505,7 +1507,7 @@ void ProtocolGame::sendPrivateMessage(const Player* speaker, SpeakClasses type, 
 		if (speaker) {
 			msg.addString(speaker->getName());
 		} else {
-			msg.add<uint32_t>(0x00);
+			msg.addString(std::string());
 		}
 	}
 
@@ -2197,7 +2199,7 @@ void ProtocolGame::AddPlayerSkills(NetworkMessage& msg)
 	msg.addByte(0xA1);
 
 	for (uint8_t i = SKILL_FIRST; i <= SKILL_LAST; ++i) {
-		msg.addByte(std::min<int32_t>(player->getSkillLevel(i), std::numeric_limits<uint16_t>::max()));
+		msg.addByte(std::min<int32_t>(player->getSkillLevel(i), std::numeric_limits<uint8_t>::max()));
 		msg.addByte(player->getSkillPercent(i));
 	}
 }

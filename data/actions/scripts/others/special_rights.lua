@@ -11,7 +11,7 @@ function onUse(player, item, fromPosition, target, toPosition)
 			item:decay()
 			doRelocate(item:getPosition(),item:getPosition():moveRel(0, 0, 1))
 		elseif item:getId() == 606 or item:getId() == 608 then
-			item:transform(607, 1)
+			item:transform(item:getId() + 1, 1)
 			item:decay()
 			doRelocate(item:getPosition(), item:getPosition():moveRel(0, 0, 1))
 		elseif item:getId() == 614 then

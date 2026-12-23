@@ -104,6 +104,7 @@ function onSay(player, words, param)
 	end
 	if resultId ~= false then
 		result.free(resultId)
+		player:sendCancelMessage("This IP address is already banned.")
 		return false
 	end
 

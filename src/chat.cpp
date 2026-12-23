@@ -292,6 +292,11 @@ bool Chat::load()
 		}
 
 		removedChannels.remove(channel.id);
+		// A reload keeps the players that already have the channel open.
+		auto previous = normalChannels.find(channel.id);
+		if (previous != normalChannels.end()) {
+			channel.users = previous->second.users;
+		}
 		normalChannels[channel.id] = channel;
 	}
 

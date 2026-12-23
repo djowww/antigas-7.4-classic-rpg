@@ -81,7 +81,6 @@ void ScriptEnvironment::resetEnv()
 	interface = nullptr;
 	curNpc = nullptr;
 	localMap.clear();
-	tempResults.clear();
 
 	auto pair = tempItems.equal_range(this);
 	auto it = pair.first;

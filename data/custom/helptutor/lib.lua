@@ -310,7 +310,7 @@ HelpTutor.topics = {
 		keys = {"achievement", "trophy", "trophies", "conquista", "logro", "trofeu", "trofeus", "trofeo"},
 		help = "achievements are in the Trophy Hall and give trophies, furniture or account experience.",
 		pm = {
-			"Achievements show in the Trophy Hall, with three rooms. Each one completes once per account and gives a trophy, a furniture kit or +0.1% experience for the whole account.",
+			"Achievements show in the Trophy Hall, with twelve rooms. Each one completes once per account and gives a trophy, a furniture kit or +0.1% experience for the whole account.",
 			"Level and skill marks count too. Kills or sales between characters of the same connection do not count.",
 		},
 	},

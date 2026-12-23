@@ -585,21 +585,25 @@ end
 
 -- ------------------------------------------------------------ rooms IV to XII
 
+-- Position of each raid in the saved mask (bit 0 first). Never reorder or remove a
+-- name, even if the raid leaves raids.xml: add new raids at the end.
+local RAID_ORDER = {
+	'abdendrielbadgers', 'abdendrielwolfattack', 'ankrahmunscarabinvasion', 'carlintowerorcs',
+	'cavesgrorlam0', 'cavesgrorlam1', 'cavesgrorlam2', 'cavesgrorlam3', 'cavesgrorlam4',
+	'cavesgrorlam5', 'cormayadwarfattack', 'darashiaundeadinvasion', 'darashiawaspplague',
+	'dracoriadieingdragons', 'drefianecromancer', 'edronorshabaal', 'edronskunks', 'foldayetis',
+	'horses', 'halloweenhare', 'kazordoonhornedfox', 'kazordoonspiderplague', 'mintwalinminogeneral',
+	'mistisledruid', 'necropolisbeholder', 'northroadoutlaws', 'orcbp', 'cyclops', 'pohdemodras',
+	'pohwidow', 'rookgaardrats', 'shadowthorndharalion', 'stonehomeghoulattack', 'thaiscaverats',
+	'thaislighthouseorcs', 'thaisorcinvasion',
+}
+
 local raidBits
 local function raidBit(name)
 	if not raidBits then
 		raidBits = {}
-		local file = io.open('data/raids/raids.xml', 'r')
-		if file then
-			local text = file:read('*a')
-			file:close()
-			local index = 0
-			for raidName in text:gmatch('<raid%s+name="([^"]+)"') do
-				if not raidBits[raidName:lower()] and index < 62 then
-					raidBits[raidName:lower()] = index
-					index = index + 1
-				end
-			end
+		for index, raidName in ipairs(RAID_ORDER) do
+			raidBits[raidName] = index - 1
 		end
 	end
 	return raidBits[name:lower()]

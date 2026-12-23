@@ -107,6 +107,9 @@ class ScriptEnvironment
 		ScriptEnvironment& operator=(const ScriptEnvironment&) = delete;
 
 		void resetEnv();
+		static void clearResults() {
+			tempResults.clear();
+		}
 
 		void setScriptId(int32_t scriptId, LuaScriptInterface* scriptInterface) {
 			this->scriptId = scriptId;
@@ -234,6 +237,11 @@ class LuaScriptInterface
 				return;
 			}
 			scriptEnv[index].resetEnv();
+			if (index == 0) {
+				// Query results are shared: an event started by a script must
+				// not free the results that script is still reading.
+				ScriptEnvironment::clearResults();
+			}
 		}
 
 		static void reportError(const char* function, const std::string& error_desc, bool stack_trace = false);

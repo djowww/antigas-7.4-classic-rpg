@@ -1282,6 +1282,10 @@ ReturnValue Game::internalAddItem(Cylinder* toCylinder, Item* item, int32_t inde
 					ReleaseItem(remainderItem);
 					remainderCount = count;
 				}
+
+				//the amount is now in toItem and remainderItem, item will be destroyed
+				item->onRemoved();
+				ReleaseItem(item);
 			} else {
 				toCylinder->addThing(index, item);
 
@@ -3847,12 +3851,16 @@ bool Game::combatBlockHit(CombatDamage& damage, Creature* attacker, Creature* ta
 
 	BlockType_t primaryBlockType;
 	if (damage.type != COMBAT_NONE) {
+		// A field rune only puts the field down: there is no hit to block.
+		const bool noHit = field && damage.value == 0;
 		damage.value = -damage.value;
 		primaryBlockType = target->blockHit(attacker, damage.type, damage.value, checkDefense, checkArmor, field);
 		if (blockResult) *blockResult = primaryBlockType;
 
 		damage.value = -damage.value;
-		sendBlockEffect(primaryBlockType, damage.type, target->getPosition());
+		if (!noHit) {
+			sendBlockEffect(primaryBlockType, damage.type, target->getPosition());
+		}
 	} else {
 		primaryBlockType = BLOCK_NONE;
 	}

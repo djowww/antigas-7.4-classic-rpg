@@ -12,6 +12,8 @@ function onStartup()
 	-- above or by hand): the offers close and the deliveries nobody can collect go.
 	db.asyncQuery("UPDATE `market_offers` SET `status` = 2 WHERE `status` = 1 AND `owner_guid` NOT IN (SELECT `id` FROM `players`)")
 	db.asyncQuery("DELETE FROM `market_claims` WHERE `player_guid` NOT IN (SELECT `id` FROM `players`)")
+	-- Answers kept so that a repeated Market request is not paid twice; nobody repeats an old one.
+	db.asyncQuery("DELETE FROM `market_requests` WHERE `created_at` < NOW() - INTERVAL 30 DAY")
 	db.asyncQuery("DELETE FROM `ip_bans` WHERE `expires_at` != 0 AND `expires_at` <= " .. os.time())
 
 	-- Move expired bans to ban history

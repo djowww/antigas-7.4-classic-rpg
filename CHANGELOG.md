@@ -4,6 +4,14 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ## On the official server
 
+### 2026-12-23
+
+- **Monsters paralyze again:** the paralysis of the Mummy, Vampire, Lich, Banshee, Warlock, Hydra, Carniphila, Ancient Scarab and Dworc Voodoomaster showed its effect and never took hold, because the server treated it as a hit stopped by the armor. A healing spell removes it, as before.
+- **Silver seal of the daily rewards:** once ready it stays ready for the day, even if a new level moves the character to a range that asks for more experience.
+- **`exani tera`:** it uses the same landing rule as the rope, so nobody ends up on top of a rock or barrel, and it no longer spends mana when there is no room above.
+- **Stackable loot:** a drop that is rolled always gives at least one item. Six drops could never fall, like the small ruby of the Amazon and the small diamond of the Valkyrie, and gems and other items that fall one at a time came about half as often as set.
+- **Full sweep of the server:** a character whose login was interrupted could stay online without being able to log out; a query result read by a script could be lost when that script started another event; coins and other stacks split between two piles left memory behind; reloading the channels no longer drops who has them open; field runes no longer show the armor spark on whoever is on the tile; the raids of the achievements keep their place when a raid leaves the list; `/ban` works again on an account whose old ban has expired, and permanent IP bans no longer show a date of 1970.
+
 ### 2026-12-22
 
 - **New task board (client v159):** each hunting task shows the place of the map where the monster lives, the task in progress opens wide with the kills and a progress bar, and the Bounty Hunter tab lines up the wanted players with their outfits. Tasks, rewards and bounties stay the same.

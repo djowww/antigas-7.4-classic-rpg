@@ -209,7 +209,7 @@ std::vector<Item*> MonsterType::createLootItem(const LootBlock& lootBlock)
 
 	uint32_t randvalue = Monsters::getLootRandom();
 	uint32_t extraMoney = g_config.getNumber(ConfigManager::MONEY_RATE);
-	uint32_t countMax = lootBlock.countmax + 1;
+	uint32_t countMax = std::max<uint32_t>(1, lootBlock.countmax);
 
 	// Noite de caca: chance de loot 25% maior.
 	uint64_t lootThreshold = static_cast<uint64_t>(g_config.getNumber(ConfigManager::RATE_LOOT)) * lootBlock.chance;
@@ -223,7 +223,8 @@ std::vector<Item*> MonsterType::createLootItem(const LootBlock& lootBlock)
 				countMax *= extraMoney;
 			}
 
-			itemCount = randvalue % countMax;
+			// A drop that was rolled always gives at least one item.
+			itemCount = 1 + randvalue % std::max<uint32_t>(1, countMax);
 		} else {
 			itemCount = 1;
 		}

@@ -193,6 +193,8 @@ function D.hasClaimable(player)
 	return false
 end
 
+local XP_DONE = 999999999
+
 function D.onGainExperience(player, experience)
 	if experience <= 0 then
 		return
@@ -203,8 +205,10 @@ function D.onGainExperience(player, experience)
 	if before >= goal then
 		return
 	end
-	player:setStorageValue(S.XP, math.min(goal, before + experience))
-	if before + experience >= goal then
+	local done = before + experience >= goal
+	-- Once ready the seal stays ready today, even if a new level raises the goal.
+	player:setStorageValue(S.XP, done and XP_DONE or before + experience)
+	if done then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Silver seal ready: claim it at a reward board in any depot.")
 		D.state(player, false) -- an open reward window shows the seal at once
 	end

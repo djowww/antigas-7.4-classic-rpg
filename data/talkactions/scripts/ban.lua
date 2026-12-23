@@ -102,6 +102,14 @@ function onSay(player, words, param)
         return false
     end
 
+    -- An expired ban is only moved to the history when the account logs in.
+    local expired = "`account_id` = " .. accountId .. " AND `expires_at` != 0 AND `expires_at` <= " .. os.time()
+    if not db.query("INSERT INTO `account_ban_history` (`account_id`, `reason`, `banned_at`, `expired_at`, `banned_by`) SELECT `account_id`, `reason`, `banned_at`, `expires_at`, `banned_by` FROM `account_bans` WHERE " .. expired)
+            or not db.query("DELETE FROM `account_bans` WHERE " .. expired) then
+        player:sendCancelMessage("Could not clean up the expired ban. Please try again later.")
+        return false
+    end
+
     local resultId, querySucceeded = db.storeQueryChecked("SELECT 1 FROM `account_bans` WHERE `account_id` = " .. accountId)
     if not querySucceeded then
         player:sendCancelMessage("Could not query the ban database. Please try again later.")
@@ -109,6 +117,7 @@ function onSay(player, words, param)
     end
     if resultId ~= false then
         result.free(resultId)
+        player:sendCancelMessage("This account is already banned.")
         return false
     end
 
