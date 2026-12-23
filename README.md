@@ -39,7 +39,7 @@ The client updates itself when it opens and checks the signature of each release
 - **Item rarity:** five tiers with small bonuses (1% to 5% health, mana or resistance, +1 to +3 skill, attack or defense, +1 to +5 speed, with a cap per character), a colored aura behind the slot, a small glint over rare items on the ground and a **Loot** channel colored by rarity.
 - **NPC shop and speech:** a shop window behind the NPC's counter; what you buy goes straight into your backpacks, and NPCs talk on their own (rumors and quest hints).
 - **Market and Store:** buy and sell offers in Gold and Antigas Coins, and a three-column Store that sells only utilities, backpacks, toys and house items for points, nothing that gives an edge. Both only open inside a protection zone.
-- **Bestiary diary and Game Wiki:** creatures you never killed show as shadows named "???"; their page opens in stages (1, 100, 500 and 1,000 kills) and a completed creature gives +0.2% experience. The in-client book also has the Itempedia, a Hunting Guide with a list and a detail page for each hunt, and Houses.
+- **Bestiary diary and Game Wiki:** creatures you never killed show as shadows named "???"; their page opens in stages (1, 100, 500 and 1,000 kills) and a completed creature gives +0.2% experience. The in-client book also has the Itempedia, a Hunting Guide with a picture of the place of each hunt, and Houses.
 - **Full minimap:** shops, boats, carpets and depots of every town are already marked.
 - **Exploration chests** and a **quest journal.**
 
@@ -67,7 +67,7 @@ Taken with the project's client on the test server (December 2026).
 | ![Rarity aura in the inventory slots](https://tibia74.tech/readme/24-rarity-aura.gif) | ![NPCs talking on their own](https://tibia74.tech/readme/25-npc-speech.gif) |
 | ![Day and night with the city lights](https://tibia74.tech/readme/26-day-night.gif) | ![Skills window with the skill bars](https://tibia74.tech/readme/06-skill-bars.gif) |
 | ![Widescreen hunt with the Loot channel colored by rarity](https://tibia74.tech/readme/01-widescreen-hunt.jpg) | ![Market with buy and sell offers](https://tibia74.tech/readme/05-market.jpg) |
-| ![Game Wiki: Hunting Guide with the list of hunts and the detail page](https://tibia74.tech/readme/12-wiki-hunting-guide.jpg) | ![Game Wiki: Itempedia with attributes, droppers and NPCs](https://tibia74.tech/readme/11-wiki-itempedia.jpg) |
+| ![Game Wiki: Hunting Guide](https://tibia74.tech/readme/12-wiki-hunting-guide.jpg) | ![Game Wiki: Itempedia with attributes, droppers and NPCs](https://tibia74.tech/readme/11-wiki-itempedia.jpg) |
 | ![Trophy Hall, room I of the achievements](https://tibia74.tech/readme/02-trophy-hall.jpg) | |
 
 </details>
@@ -80,7 +80,7 @@ In **Antigas v4**, since local-test-v3 (December 8 to 22):
 - **Map with 7.4 content only:** Port Hope, Tiquanda, Banuta and the Dark Cathedral are gone, and the map was compared with one recorded in the 7.4 era.
 - **Guilds** window, **Antigas Tutor** in the Help channel and **disconnect protection.**
 - **Trophy Hall** with twelve rooms: 24 and then 108 new achievements.
-- **Hunting Guide** as a list and a page for each hunt, with **How to get there**, and the **Bestiary diary** with undiscovered creatures as shadows.
+- **Hunting Guide** as cards with a picture of the place of each hunt, with **Show the way**, and the **Bestiary diary** with undiscovered creatures as shadows.
 - **Rename and delete characters** in the character list, and Create Account inside the client.
 - **The client updates itself** and has its own protection against bots, macros and screen capture.
 - **No bank, as in 7.4:** Market, tasks, bounties and houses use the coins in your backpack and the depot.
