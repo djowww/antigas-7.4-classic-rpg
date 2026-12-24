@@ -79,6 +79,5 @@ BUSY,Topic=70,"yes",CountMoney>=Price -> "Thank you. Here it is.", DeleteMoney, 
 BUSY,Topic=70,"yes"                   -> "Sorry, you do not have enough gold."
 BUSY,Topic=70                         -> "Maybe you will buy it another time."
 
-#@"gen-t-runes-prem-s.ndb"
 
 }

@@ -269,7 +269,6 @@ class ProtocolGame final : public Protocol
 
 		friend class Player;
 		friend class GroundRarity;
-		friend struct ViewportCoreTestAccess;
 
 		// Helpers so we don't need to bind every time
 		// Packet-driven tasks are dispatched only if parsing stayed within the declared body.

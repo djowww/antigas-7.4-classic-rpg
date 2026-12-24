@@ -38,7 +38,6 @@ class ServiceManager;
 class Creature;
 class Monster;
 class Npc;
-class CombatInfo;
 
 enum stackPosType_t {
 	STACKPOS_MOVE,

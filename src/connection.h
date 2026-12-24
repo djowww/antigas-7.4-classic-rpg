@@ -117,7 +117,6 @@ class Connection : public std::enable_shared_from_this<Connection>
 		~Connection();
 
 		friend class ConnectionManager;
-		friend struct LoginGateCoreTestAccess;
 
 		void close(bool force = false);
 		// Closes at once and without the TIME_WAIT state, for connections refused in a flood.

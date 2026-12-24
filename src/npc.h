@@ -159,7 +159,6 @@ class Npc final : public Creature
 
 		friend class Npcs;
 		friend class BehaviourDatabase;
-		friend struct NpcInitializationTestAccess;
 };
 
 #endif
