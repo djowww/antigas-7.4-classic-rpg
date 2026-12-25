@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<monster name="Wild Warrior" nameDescription="a wild warrior" race="blood" experience="60" speed="190" manacost="420" legacyreference="1" legacyfistskill="46">
+<monster name="Wild Warrior" nameDescription="a wild warrior" race="blood" experience="55" speed="190" manacost="420" legacyreference="1" legacyfistskill="46">
 	<health now="135" max="135" />
 	<look type="131" head="38" body="38" legs="38" feet="38" corpse="4240" />
 	<targetchange interval="1000" chance="0" />

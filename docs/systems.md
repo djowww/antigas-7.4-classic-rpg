@@ -226,7 +226,7 @@ References: [`exploration/lib.lua`](../data/custom/exploration/lib.lua), [`explo
 
 ## Light and torches
 
-The game light is always on in the client, as in 7.4: the options to turn the lights off and to change the ambient light are locked, so dark places stay dark. To make up for it, lit torches last twice as long as the original ones.
+The game light is always on in the client, as in 7.4: the options to turn the lights off and to change the ambient light are locked, so dark places stay dark. A torch burns for 20 minutes, as in 7.4: 10 minutes at full light and 5 in each of the two weaker stages.
 
 The client's Lua terminal (Ctrl+T) only opens for staff accounts.
 

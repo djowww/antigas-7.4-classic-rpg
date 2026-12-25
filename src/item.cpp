@@ -1171,7 +1171,9 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 			s << " and";
 		}
 
-		s << " for level " << it.runeMagLevel;
+		if (it.runeMagLevel > 0) {
+			s << " for level " << it.runeMagLevel;
+		}
 		s << ". It's an \"" << it.runeSpellName << "\"-spell (" << charges << "x). ";
 	} else if (it.isDoor() && item) {
 		if (item->hasAttribute(ITEM_ATTRIBUTE_DOORLEVEL)) {
@@ -1398,14 +1400,10 @@ std::string Item::getWeightDescription(const ItemType& it, uint32_t weight, uint
 		ss << "It weighs ";
 	}
 
-	if (weight < 10) {
-		ss << "0.0" << weight;
-	} else if (weight < 100) {
-		ss << "0." << weight;
-	} else {
-		std::string weightString = std::to_string(weight);
-		weightString.insert(weightString.end() - 2, '.');
-		ss << weightString;
+	// 7.4 shows tenths of an ounce ("8.0 oz."); hundredths only if there are any.
+	ss << weight / 100 << '.' << (weight / 10) % 10;
+	if (weight % 10 != 0) {
+		ss << weight % 10;
 	}
 
 	ss << " oz.";

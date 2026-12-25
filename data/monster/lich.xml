@@ -56,7 +56,7 @@
 		<voice sentence="You will endure agony beyond thy death!" />
 		<voice sentence="Come to me my children!" />
 		<voice sentence="Pain sweet pain!" />
-		<voice sentence="Thy living flesh offends me!" />
+		<voice sentence="Thy living flesh ofends me!" />
 	</voices>
 	<loot>
 		<item id="3027" countmax="1" chance="50" />

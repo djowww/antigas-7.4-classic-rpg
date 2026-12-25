@@ -7,9 +7,9 @@ Home = [32127,31660,7]
 Radius = 1
 
 Behaviour = {
-ADDRESS,"hello$",male,!   -> "Ahoi, young man %N and welcome to the Nordic Tibia Ferries."
+ADDRESS,"hello$",male,!   -> "Ahoi, young man %N. Looking for a passage on my ship?"
 ADDRESS,"hi$",male,!      -> *
-ADDRESS,"hello$",female,! -> "Ahoi, young lady %N and welcome to the Nordic Tibia Ferries."
+ADDRESS,"hello$",female,! -> "Ahoi, young lady %N. Looking for a passage on my ship?"
 ADDRESS,"hi$",female,!    -> *
 ADDRESS,!                 -> Idle
 BUSY,"hello$",!           -> "One moment please, %N.", Queue

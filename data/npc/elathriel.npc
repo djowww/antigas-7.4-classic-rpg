@@ -69,14 +69,14 @@ Topic=1                         -> "Believe me, it's better for you that way."
 "spell"         -> "I teach the spells 'Light Magic Missile', 'Heavy Magic Missile', 'Fireball', 'Great Fireball', 'Fire Bomb', and 'Explosion'."
 
 Druid,"light","missile"      -> String="Light Magic Missile", Price=500,  "Do you want to buy the spell 'Light Magic Missile' for %P gold?", Topic=3
-Druid,"heavy","missile"      -> String="Heavy Magic Missile", Price=1500,  "Do you want to buy the spell 'Heavy Magic Missile' for %P gold?", Topic=3
+Druid,"heavy","missile"      -> String="Heavy Magic Missile", Price=600,  "Do you want to buy the spell 'Heavy Magic Missile' for %P gold?", Topic=3
 Druid,"fireball"             -> String="Fireball", Price=800,  "Do you want to buy the spell 'Fireball' for %P gold?", Topic=3
 Druid,"great","fireball"     -> String="Great Fireball", Price=1200, "Do you want to buy the spell 'Great Fireball' for %P gold?", Topic=3
 Druid,"fire","bomb"          -> String="Firebomb", Price=1500, "Do you want to buy the spell 'Fire Bomb' for %P gold?", Topic=3
 Druid,"explosion"            -> String="Explosion", Price=1800, "Do you want to buy the spell 'Explosion' for %P gold?", Topic=3
 
 Paladin,"light","missile"    -> String="Light Magic Missile", Price=500,  "Do you want to buy the spell 'Light Magic Missile' for %P gold?", Topic=3
-Paladin,"heavy","missile"    -> String="Heavy Magic Missile", Price=1500,  "Do you want to buy the spell 'Heavy Magic Missile' for %P gold?", Topic=3
+Paladin,"heavy","missile"    -> String="Heavy Magic Missile", Price=600,  "Do you want to buy the spell 'Heavy Magic Missile' for %P gold?", Topic=3
 Paladin,"fireball"           -> String="Fireball", Price=800,  "Do you want to buy the spell 'Fireball' for %P gold?", Topic=3
 
 "light","missile"  -> "I'm sorry, but this spell is only for druids and paladins."
@@ -87,7 +87,7 @@ Paladin,"fireball"           -> String="Fireball", Price=800,  "Do you want to b
 "explosion"        -> *
 
 Topic=3,"yes",SpellKnown(String)=1        -> "You already know that spell."
-Topic=3,"yes",Level<SpellLevel(String)    -> Amount=SpellLevel(String), "You need to advance to level %A to learn this spell."
+Topic=3,"yes",MagicLevel<SpellLevel(String)    -> Amount=SpellLevel(String), "You need to advance to magic level %A to learn this spell."
 Topic=3,"yes",CountMoney<Price            -> "You do not have enough gold to pay my services."
 Topic=3,"yes"                             -> "From now on you can cast this spell.", DeleteMoney, EffectOpp(13), TeachSpell(String)
 Topic=3                                   -> "I thought so."

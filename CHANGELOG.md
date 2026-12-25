@@ -4,6 +4,19 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ## On the official server
 
+### 2026-12-25
+
+- **Values measured in 7.4 recordings:** 918 recordings of the original servers (December 2004 to August 2005) were read packet by packet, and what differed here now follows them:
+  - **Mana regeneration:** 1 mana every 6 seconds for sorcerers and druids (4 when promoted), 8 for paladins (6) and 12 for knights (12). It was about four times faster.
+  - **Runes and ammunition per spell:** half of before for most, as in 7.4: 1 sudden death, 2 great fireballs, 3 explosions, 5 heavy magic missiles, 1 ultimate healing, 15 arrows, 10 bolts, 1 power bolt. Rune spells no longer ask for soul points, which came with 7.5.
+  - **Mana costs:** `exura vita` 80, ultimate healing rune 100, `exeta res` 90, `exevo gran mas pox` 600 and `exori` 4 times the level.
+  - **Durations:** `utani hur` 66 seconds, `utani gran hur` 44, `utevo lux` 8 minutes, `utevo gran lux` 17, `utevo vis lux` 33; a torch burns for 20 minutes.
+  - **Mana fluid:** 25 to 75 mana.
+  - **Promotion** costs 20,000 gold and the heavy magic missile spell 600.
+  - **Thrown weapons:** spear 30, throwing star 25, throwing knife 30, small stone 20.
+  - **Details:** effects of the heavy magic missile and the burst arrow, experience of the Dwarf Guard and the Wild Warrior, coconuts from the Demon, the wooden wand of the Paradox Tower, no hidden protection in the magic plate armor, spell teachers that speak in magic levels and ask for them when they sell a spell (it was the character level), names and looks of items, weights with one decimal, system messages and the date of the last visit at login.
+- **The Orc King and Markwin are back:** without them the last missions of the blue and green djinns and the letter of the Postman Quest could not be finished, and Haroun, Nah'Bob, Alesar and Yaman never traded with anyone.
+
 ### 2026-12-23
 
 - **Monsters paralyze again:** the paralysis of the Mummy, Vampire, Lich, Banshee, Warlock, Hydra, Carniphila, Ancient Scarab and Dworc Voodoomaster showed its effect and never took hold, because the server treated it as a hit stopped by the armor. A healing spell removes it, as before.

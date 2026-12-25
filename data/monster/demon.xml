@@ -50,6 +50,7 @@
 	</summons>
 	<voices interval="5000" chance="10">
 		<voice sentence="MUHAHAHAHA!" yell="1" />
+		<voice sentence="MWA HA HA HA HA!" yell="1" />
 		<voice sentence="I SMELL FEEEEEAAAR!" yell="1" />
 		<voice sentence="CHAMEK ATH UTHUL ARAK!" yell="1" />
 		<voice sentence="Your resistance is futile!" />
@@ -64,8 +65,8 @@
 		<!-- a double axe -->
 		<item id="3320" countmax="1" chance="40" />
 		<!-- a fire axe -->
-		<item id="3731" countmax="6" chance="200" />
-		<!-- a fire mushroom -->
+		<item id="3589" countmax="6" chance="200" />
+		<!-- a coconut -->
 		<item id="3281" countmax="1" chance="20" />
 		<!-- a giant sword -->
 		<item id="3031" countmax="100" chance="700" />

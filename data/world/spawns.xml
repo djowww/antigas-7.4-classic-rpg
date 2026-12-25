@@ -33335,4 +33335,10 @@
 	<spawn centerx="32666" centery="31666" centerz="15" radius="1">
 		<monster name="demon skeleton" x="0" y="0" z="15" spawntime="999" />
 	</spawn>
+	<spawn centerx="32983" centery="31728" centerz="9" radius="3">
+		<npc name="orcking" x="0" y="0" z="9" spawntime="60" direction="2" />
+	</spawn>
+	<spawn centerx="32418" centery="32147" centerz="15" radius="4">
+		<npc name="markwin" x="0" y="0" z="15" spawntime="60" direction="2" />
+	</spawn>
 </spawns>

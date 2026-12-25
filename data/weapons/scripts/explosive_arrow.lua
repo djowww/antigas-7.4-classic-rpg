@@ -6,7 +6,7 @@ local area = createCombatArea({
 
 local combat = Combat()
 combat:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
-combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_EXPLOSIONAREA)
+combat:setParameter(COMBAT_PARAM_EFFECT, CONST_ME_FIREAREA)
 combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_BURSTARROW)
 --setCombatParam(combat, COMBAT_PARAM_BLOCKSHIELD, true)
 combat:setParameter(COMBAT_PARAM_BLOCKARMOR, true)

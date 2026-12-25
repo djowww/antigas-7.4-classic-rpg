@@ -435,6 +435,11 @@ bool Spell::configureSpell(const pugi::xml_node& node)
 		manaPercent = pugi::cast<uint32_t>(attr.value());
 	}
 
+	// 7.4 exori: the cost grows with the character level instead of the mana pool.
+	if ((attr = node.attribute("manaperlevel"))) {
+		manaPerLevel = pugi::cast<uint32_t>(attr.value());
+	}
+
 	if ((attr = node.attribute("soul"))) {
 		soul = pugi::cast<uint32_t>(attr.value());
 	}
@@ -803,6 +808,10 @@ uint32_t Spell::getManaCost(const Player* player) const
 {
 	if (mana != 0) {
 		return mana;
+	}
+
+	if (manaPerLevel != 0) {
+		return player->getLevel() * manaPerLevel;
 	}
 
 	if (manaPercent != 0) {

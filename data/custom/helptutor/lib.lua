@@ -53,9 +53,9 @@ HelpTutor.topics = {
 	},
 	{
 		keys = {"promotion", "promovo", "promote", "promoted", "promocao", "promover", "promocion", "king", "rei", "queen", "elite knight", "royal paladin", "master sorcerer", "elder druid", "promotar", "promovido", "promueve", "promociona"},
-		help = "a king promotes you from level 20 for 10,000 gold.",
+		help = "a king promotes you from level 20 for 20,000 gold.",
 		pm = {
-			"Promotion needs level 20 and 10,000 gold carried with you. Say hi and then promotion to King Tibianus (Thais), Queen Eloise (Carlin), Emperor Kruzak (Kazordoon) or Ishebad (Ankrahmun).",
+			"Promotion needs level 20 and 20,000 gold carried with you. Say hi and then promotion to King Tibianus (Thais), Queen Eloise (Carlin), Emperor Kruzak (Kazordoon) or Ishebad (Ankrahmun).",
 			"Being promoted also lowers what you lose in a death.",
 		},
 	},
@@ -392,7 +392,7 @@ HelpTutor.topics = {
 		weak = {"light", "luz", "claro"},
 		help = "light is always the game's own: bring torches or a light spell.",
 		pm = {
-			"Light is always the game's own, as in 7.4, so caves are dark. Bring torches (they last twice as long here) or use a light spell. Town lights stay on from dusk to dawn.",
+			"Light is always the game's own, as in 7.4, so caves are dark. Bring torches or use a light spell. Town lights stay on from dusk to dawn.",
 		},
 	},
 	{

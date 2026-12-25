@@ -20,9 +20,9 @@ HelpTutor.translations = {
 			},
 		},
 		["promotion"] = {
-			help = "um rei promove você a partir do level 20 por 10.000 gold.",
+			help = "um rei promove você a partir do level 20 por 20.000 gold.",
 			pm = {
-				"A promotion pede level 20 e 10.000 gold com você. Diga hi e depois promotion para King Tibianus (Thais), Queen Eloise (Carlin), Emperor Kruzak (Kazordoon) ou Ishebad (Ankrahmun).",
+				"A promotion pede level 20 e 20.000 gold com você. Diga hi e depois promotion para King Tibianus (Thais), Queen Eloise (Carlin), Emperor Kruzak (Kazordoon) ou Ishebad (Ankrahmun).",
 				"Com a promotion você também perde menos ao morrer.",
 			},
 		},
@@ -271,7 +271,7 @@ HelpTutor.translations = {
 		["dark"] = {
 			help = "a luz é sempre a do próprio jogo: leve tochas ou use uma magia de luz.",
 			pm = {
-				"A luz é sempre a do próprio jogo, como no 7.4, então as cavernas são escuras. Leve tochas (aqui duram o dobro) ou use uma magia de luz. As luzes das cidades ficam acesas do anoitecer ao amanhecer.",
+				"A luz é sempre a do próprio jogo, como no 7.4, então as cavernas são escuras. Leve tochas ou use uma magia de luz. As luzes das cidades ficam acesas do anoitecer ao amanhecer.",
 			},
 		},
 		["shared exp"] = {
@@ -426,9 +426,9 @@ HelpTutor.translations = {
 			},
 		},
 		["promotion"] = {
-			help = "un rey te promueve desde el level 20 por 10.000 gold.",
+			help = "un rey te promueve desde el level 20 por 20.000 gold.",
 			pm = {
-				"La promotion pide level 20 y 10.000 gold contigo. Di hi y luego promotion a King Tibianus (Thais), Queen Eloise (Carlin), Emperor Kruzak (Kazordoon) o Ishebad (Ankrahmun).",
+				"La promotion pide level 20 y 20.000 gold contigo. Di hi y luego promotion a King Tibianus (Thais), Queen Eloise (Carlin), Emperor Kruzak (Kazordoon) o Ishebad (Ankrahmun).",
 				"Con la promotion también pierdes menos al morir.",
 			},
 		},
@@ -677,7 +677,7 @@ HelpTutor.translations = {
 		["dark"] = {
 			help = "la luz es siempre la del propio juego: lleva antorchas o usa un hechizo de luz.",
 			pm = {
-				"La luz es siempre la del propio juego, como en 7.4, así que las cuevas son oscuras. Lleva antorchas (aquí duran el doble) o usa un hechizo de luz. Las luces de las ciudades quedan encendidas del anochecer al amanecer.",
+				"La luz es siempre la del propio juego, como en 7.4, así que las cuevas son oscuras. Lleva antorchas o usa un hechizo de luz. Las luces de las ciudades quedan encendidas del anochecer al amanecer.",
 			},
 		},
 		["shared exp"] = {

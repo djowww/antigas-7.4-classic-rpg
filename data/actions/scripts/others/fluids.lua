@@ -74,7 +74,7 @@ function onUse(player, item, fromPosition, target, toPosition)
 			elseif fluid == FLUID_SLIME then
 				player:addCondition(poison)
 			elseif fluid == FLUID_MANAFLUID then
-				player:addMana(math.random(50, 150))
+				player:addMana(math.random(25, 75))
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 			elseif fluid == FLUID_LIFEFLUID then
 				if player:getHealth() > 0 then

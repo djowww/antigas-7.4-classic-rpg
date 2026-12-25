@@ -1270,6 +1270,12 @@ return {
 			{"buys", "Hardek", "Thais", 1, 1},
 			{"buys", "Shanar", "Ab'Dendriel", 1, 1},
 		}},
+	{id = 3589, name = "Coconut", cat = "Food", lines = {
+			{"Nutrition", "18"},
+			{"Weight", "4.80 oz"},
+		}, drops = {
+			{"Demon", 4},
+		}, npc = {}},
 	{id = 3292, name = "Combat Knife", cat = "Weapons", lines = {
 			{"Type", "Sword, one-handed"},
 			{"Attack", "8"},
@@ -2071,9 +2077,7 @@ return {
 	{id = 3731, name = "Fire Mushroom", cat = "Food", lines = {
 			{"Nutrition", "36"},
 			{"Weight", "0.10 oz"},
-		}, drops = {
-			{"Demon", 4},
-		}, npc = {}},
+		}, drops = {}, npc = {}},
 	{id = 3280, name = "Fire Sword", cat = "Weapons", desc = "The blade is a magic flame", lines = {
 			{"Type", "Sword, one-handed"},
 			{"Attack", "35"},
@@ -2577,7 +2581,7 @@ return {
 			{"sells", "Vera", "Carlin", 25, 1},
 			{"sells", "Yoem", "Edron", 25, 1},
 		}},
-	{id = 3072, name = "Green Spellwand", cat = "Other", lines = {
+	{id = 3072, name = "Green Spell Wand", cat = "Other", lines = {
 			{"Weight", "23.00 oz"},
 		}, drops = {
 			{"Orc Shaman", 2},
@@ -3342,10 +3346,9 @@ return {
 			{"sells", "Haroun", "Darashia", 120, 1},
 			{"buys", "Haroun", "Darashia", 35, 1},
 		}},
-	{id = 3366, name = "Magic Plate Armor", cat = "Armor", desc = "An enchanted gem glows on the plate armor +2% protection physical", lines = {
+	{id = 3366, name = "Magic Plate Armor", cat = "Armor", desc = "An enchanted gem glows on the plate armor", lines = {
 			{"Type", "Armor"},
 			{"Armor", "17"},
-			{"Protection", "physical 2%"},
 			{"Weight", "85.00 oz"},
 		}, drops = {
 			{
@@ -3400,7 +3403,7 @@ return {
 			{"sells", "Topsy", "Thais", 100, 1},
 			{"sells", "Xodet", "Thais", 100, 1},
 		}},
-	{id = 3414, name = "Mastermind Shield", cat = "Shields", desc = "It's an enchanted shield", lines = {
+	{id = 3414, name = "Mastermind Shield", cat = "Shields", desc = "It is an enchanted shield", lines = {
 			{"Defense", "37"},
 			{"Weight", "57.00 oz"},
 		}, drops = {
@@ -5131,7 +5134,7 @@ return {
 			{"buys", "Tezila", "Kazordoon", 250, 1},
 		}},
 	{id = 1781, name = "Small Stone", cat = "Distance", lines = {
-			{"Attack", "5"},
+			{"Attack", "20"},
 			{"Range", "7"},
 			{"Weight", "3.60 oz"},
 			{"Quest", "Reward"},
@@ -5203,7 +5206,7 @@ return {
 			{"Weight", "1.20 oz"},
 		}, drops = {}, npc = {}},
 	{id = 3277, name = "Spear", cat = "Distance", lines = {
-			{"Attack", "25"},
+			{"Attack", "30"},
 			{"Range", "7"},
 			{"Weight", "20.00 oz"},
 		}, drops = {
@@ -5651,9 +5654,9 @@ return {
 			{"buys", "Rachel", "Carlin", 320, 1},
 		}},
 	{id = 3298, name = "Throwing Knife", cat = "Distance", lines = {
-			{"Attack", "25"},
+			{"Attack", "30"},
 			{"Range", "7"},
-			{"Weight", "5.00 oz"},
+			{"Weight", "2.10 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
 			{"Orc Leader", 3},
@@ -5668,9 +5671,9 @@ return {
 			{"sells", "Uzgod", "Kazordoon", 25, 1},
 		}},
 	{id = 3287, name = "Throwing Star", cat = "Distance", lines = {
-			{"Attack", "35"},
+			{"Attack", "25"},
 			{"Range", "7"},
-			{"Weight", "2.00 oz"},
+			{"Weight", "1.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {
 			{"Orc Warlord", 4},
@@ -6142,7 +6145,7 @@ return {
 			{"sells", "Chephan", "Venore", 5, 1},
 		}},
 	{id = 3065, name = "Wooden Wand", cat = "Other", lines = {
-			{"Weight", "26.05 oz"},
+			{"Weight", "26.50 oz"},
 		}, drops = {
 			{"Beholder", 1},
 		}, npc = {}},
@@ -6188,7 +6191,7 @@ return {
 			{"sells", "Vera", "Carlin", 25, 1},
 			{"sells", "Yoem", "Edron", 25, 1},
 		}},
-	{id = 3073, name = "Yellow Spellwand", cat = "Other", lines = {
+	{id = 3073, name = "Yellow Spell Wand", cat = "Other", lines = {
 			{"Weight", "23.00 oz"},
 			{"Quest", "Reward"},
 		}, drops = {

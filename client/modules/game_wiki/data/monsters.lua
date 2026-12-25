@@ -329,7 +329,7 @@ return {monsters = {
 				{x = 33063, y = 31623, z = 15, n = 1, area = "North-west of Edron, floor -8"},
 			}, loot = {
 				{id = 3275, name = "Double Axe", r = 4, max = 1},
-				{id = 3731, name = "Fire Mushroom", r = 4, max = 6},
+				{id = 3589, name = "Coconut", r = 4, max = 6},
 				{id = 3031, name = "Gold Coin", r = 4, max = 400},
 				{id = 3032, name = "Small Emerald", r = 3, max = 1},
 				{id = 3356, name = "Devil Helmet", r = 2, max = 1},
@@ -497,7 +497,7 @@ return {monsters = {
 				{id = 3029, name = "Small Sapphire", r = 1, max = 1},
 				{id = 3059, name = "Spellbook", r = 1, max = 1},
 			}},
-		{name = "Dwarf Guard", health = 245, experience = 165, manacost = 650, summon = true, convince = true, speed = 206, armor = 15, look = {type = 70, head = 0, body = 0, legs = 0, feet = 0}, total = 334, places = 15, spots = {
+		{name = "Dwarf Guard", health = 245, experience = 170, manacost = 650, summon = true, convince = true, speed = 206, armor = 15, look = {type = 70, head = 0, body = 0, legs = 0, feet = 0}, total = 334, places = 15, spots = {
 				{x = 32499, y = 31915, z = 12, n = 168, area = "West of Kazordoon, floor -5"},
 				{x = 32496, y = 31994, z = 13, n = 59, area = "South-west of Kazordoon, floor -6"},
 				{x = 32598, y = 31925, z = 15, n = 33, area = "Kazordoon, floor -8"},
@@ -625,7 +625,7 @@ return {monsters = {
 				{id = 3289, name = "Staff", r = 3, max = 1},
 				{id = 3082, name = "Elven Amulet", r = 2, max = 1},
 				{id = 3061, name = "Life Crystal", r = 2, max = 1},
-				{id = 3073, name = "Yellow Spellwand", r = 2, max = 1},
+				{id = 3073, name = "Yellow Spell Wand", r = 2, max = 1},
 				{id = 3037, name = "Yellow Gem", r = 1, max = 1},
 			}},
 		{name = "Elf Scout", health = 160, experience = 75, manacost = 360, summon = true, convince = true, speed = 220, armor = 7, look = {type = 64, head = 0, body = 0, legs = 0, feet = 0}, total = 88, places = 10, spots = {
@@ -1110,7 +1110,7 @@ return {monsters = {
 				{id = 3359, name = "Brass Armor", r = 2, max = 1},
 				{id = 3558, name = "Chain Legs", r = 2, max = 1},
 				{id = 3292, name = "Combat Knife", r = 2, max = 1},
-				{id = 3073, name = "Yellow Spellwand", r = 1, max = 1},
+				{id = 3073, name = "Yellow Spell Wand", r = 1, max = 1},
 			}},
 		{name = "Monk", health = 240, experience = 200, manacost = 600, summon = true, convince = false, speed = 240, armor = 25, look = {type = 57, head = 0, body = 0, legs = 0, feet = 0}, total = 65, places = 9, spots = {
 				{x = 33154, y = 31624, z = 14, n = 29, area = "North of Edron, floor -7"},
@@ -1306,7 +1306,7 @@ return {monsters = {
 				{id = 3277, name = "Spear", r = 3, max = 1},
 				{id = 3289, name = "Staff", r = 3, max = 1},
 				{id = 2839, name = "Book", r = 2, max = 1},
-				{id = 3072, name = "Green Spellwand", r = 2, max = 1},
+				{id = 3072, name = "Green Spell Wand", r = 2, max = 1},
 			}},
 		{name = "Orc Spearman", health = 105, experience = 38, manacost = 310, summon = true, convince = true, speed = 176, armor = 6, look = {type = 50, head = 0, body = 0, legs = 0, feet = 0}, total = 257, places = 31, spots = {
 				{x = 32910, y = 31751, z = 7, n = 48, area = "South-east of Ab'Dendriel"},
@@ -1842,7 +1842,7 @@ return {monsters = {
 				{x = 32782, y = 32278, z = 7, n = 7, area = "South-west of Venore"},
 				{x = 32742, y = 31972, z = 11, n = 6, area = "South-east of Kazordoon, floor -4"},
 			}, loot = {}},
-		{name = "Wild Warrior", health = 135, experience = 60, manacost = 420, summon = true, convince = true, speed = 190, armor = 9, look = {type = 131, head = 38, body = 38, legs = 38, feet = 38}, total = 77, places = 13, spots = {
+		{name = "Wild Warrior", health = 135, experience = 55, manacost = 420, summon = true, convince = true, speed = 190, armor = 9, look = {type = 131, head = 38, body = 38, legs = 38, feet = 38}, total = 77, places = 13, spots = {
 				{x = 33144, y = 31603, z = 13, n = 26, area = "North of Edron, floor -6"},
 				{x = 32624, y = 32288, z = 7, n = 10, area = "East of Thais"},
 				{x = 32645, y = 32292, z = 7, n = 8, area = "East of Thais"},

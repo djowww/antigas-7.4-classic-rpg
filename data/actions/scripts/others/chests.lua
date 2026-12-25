@@ -47,7 +47,7 @@ function onUse(player, item, fromPosition, target, toPosition)
 			term = "they are"
 		end
 		
-		player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("You have found %s. Weighing %d.%02d oz %s too heavy.", rewardName, rewardWeight / 100, rewardWeight % 100, term))
+		player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("You have found %s. Weighing %d.%d oz %s too heavy.", rewardName, math.floor(rewardWeight / 100), math.floor(rewardWeight / 10) % 10, term))
 		return true
 	end
 	 

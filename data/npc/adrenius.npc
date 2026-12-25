@@ -38,7 +38,7 @@ VANISH,!                 -> "Leave me, I am used to it anyways..."
 "gharonk"                -> "Hmmmm... I don't know much about it."
 "offer"                  -> "I can offer you religion and mysticism."
 "library"                -> "I heard of the library, but I never was very interested in it."
-"netlios"                -> "This fool! His book is nothing but a hoax! At least I believe that. Or did you find an answer for my questions?", Topic=1
+"netlios"                -> "This fool! His book is nothing than a hoax! At least I believe that. Or did you find an answer for my questions?", Topic=1
 
 Topic=1,"yes" -> Price=500, "By the way, I would like a donation for my temple. Are %P gold ok?", Topic=2
 Topic=1,"no"  -> "Oh. So once again I am proved right."

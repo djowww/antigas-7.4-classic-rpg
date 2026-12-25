@@ -1,3 +1,17 @@
+-- The 7.4 servers told the last visit in German time, "14. Dec 2004 20:15:30 CET".
+-- Worked out here because %Z depends on the system: Windows spells the zone out.
+local function formatLastVisit(timestamp)
+	local utc = os.date("!*t", timestamp)
+	-- Summer time runs from the last Sunday of March to the last Sunday of
+	-- October, both at 01:00 UTC.
+	local summer = utc.month > 3 and utc.month < 10
+	if utc.month == 3 or utc.month == 10 then
+		local lastSundayPassed = utc.day - (utc.wday - 1) >= 25 and (utc.wday > 1 or utc.hour >= 1)
+		summer = lastSundayPassed == (utc.month == 3)
+	end
+	return os.date("!%d. %b %Y %H:%M:%S ", timestamp + (summer and 7200 or 3600)) .. (summer and "CEST" or "CET")
+end
+
 function onLogin(player)
 	local loginStr = "Welcome to Antigas 7.4\nOfficial client: Antigas 7.4 - https://tibia74.tech/?jogar=1#download"
 	if player:getLastLoginSaved() <= 0 then
@@ -8,6 +22,9 @@ function onLogin(player)
 		player:openChannel(7)
 	end
 	player:sendTextMessage(MESSAGE_STATUS_DEFAULT, loginStr)
+	if player:getLastLoginSaved() > 0 then
+		player:sendTextMessage(MESSAGE_STATUS_DEFAULT, "Your last visit in Tibia: " .. formatLastVisit(player:getLastLoginSaved()) .. ".")
+	end
 	player:openChannel(10)
 
 	local completedBestiaries, migrated = AntigasBestiary.migrateCompletedCount(player)

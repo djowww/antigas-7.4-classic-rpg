@@ -860,7 +860,7 @@ const char* getReturnMessage(ReturnValue value)
 {
 	switch (value) {
 		case RETURNVALUE_DESTINATIONOUTOFREACH:
-			return "Destination is out of reach.";
+			return "Destination is out of range.";
 
 		case RETURNVALUE_NOTMOVEABLE:
 			return "You cannot move this object.";
@@ -869,7 +869,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "Drop the double-handed object first.";
 
 		case RETURNVALUE_BOTHHANDSNEEDTOBEFREE:
-			return "Both hands need to be free.";
+			return "Both hands have to be free.";
 
 		case RETURNVALUE_CANNOTBEDRESSED:
 			return "You cannot dress this object there.";
@@ -893,7 +893,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "First go upstairs.";
 
 		case RETURNVALUE_NOTENOUGHCAPACITY:
-			return "This object is too heavy for you to carry.";
+			return "This object is too heavy.";
 
 		case RETURNVALUE_CONTAINERNOTENOUGHROOM:
 			return "You cannot put more objects in this container.";
@@ -933,7 +933,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "A player with this name is not online.";
 
 		case RETURNVALUE_NOTREQUIREDLEVELTOUSERUNE:
-			return "You do not have the required magic level to use this rune.";
+			return "Your magic level is too low.";
 
 		case RETURNVALUE_YOUAREALREADYTRADING:
 			return "You are already trading.";
@@ -954,7 +954,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "You do not have enough level.";
 
 		case RETURNVALUE_NOTENOUGHMAGICLEVEL:
-			return "You do not have enough magic level.";
+			return "Your magic level is too low.";
 
 		case RETURNVALUE_NOTENOUGHMANA:
 			return "You do not have enough mana.";
@@ -978,7 +978,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "This action is not permitted in a protection zone.";
 
 		case RETURNVALUE_YOUMAYNOTATTACKTHISPLAYER:
-			return "You may not attack this player.";
+			return "You may not attack this person.";
 
 		case RETURNVALUE_YOUMAYNOTATTACKTHISCREATURE:
 			return "You may not attack this creature.";
@@ -999,7 +999,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "You need a premium account.";
 
 		case RETURNVALUE_YOUNEEDTOLEARNTHISSPELL:
-			return "You need to learn this spell first.";
+			return "You must learn this spell first.";
 
 		case RETURNVALUE_YOURVOCATIONCANNOTUSETHISSPELL:
 			return "Your vocation cannot use this spell.";
@@ -1020,7 +1020,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "You can not logout here.";
 
 		case RETURNVALUE_YOUNEEDAMAGICITEMTOCASTSPELL:
-			return "You need a magic item to cast this spell.";
+			return "A magic item is necessary to cast this spell.";
 
 		case RETURNVALUE_CANNOTCONJUREITEMHERE:
 			return "You cannot conjure items here.";
@@ -1029,7 +1029,7 @@ const char* getReturnMessage(ReturnValue value)
 			return "You need to split your spears first.";
 
 		case RETURNVALUE_NAMEISTOOAMBIGIOUS:
-			return "Name is too ambigious.";
+			return "Playername is ambiguous.";
 
 		case RETURNVALUE_NOPARTYMEMBERSINRANGE:
 			return "No party members in range.";

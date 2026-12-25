@@ -170,6 +170,7 @@ class Spell : public BaseSpell
 
 		uint32_t mana = 0;
 		uint32_t manaPercent = 0;
+		uint32_t manaPerLevel = 0;
 		uint32_t soul = 0;
 		uint32_t cooldown = 0;
 		uint32_t level = 0;

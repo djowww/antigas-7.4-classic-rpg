@@ -3410,7 +3410,7 @@
 		<attribute key="weapontype" value="distance" />
 		<attribute key="weight" value="360" />
 		<attribute key="range" value="7" />
-		<attribute key="attack" value="5" />
+		<attribute key="attack" value="20" />
 		<attribute key="defense" value="0" />
 		<attribute key="missileeffect" value="10" />
 	</item>
@@ -7291,7 +7291,7 @@
 		<attribute key="changetarget" value="2920" />
 		<attribute key="weight" value="500" />
 		<attribute key="decayto" value="2923" />
-		<attribute key="duration" value="1200" />
+		<attribute key="duration" value="600" />
 	</item>
 	<item id="2922" article="a" name="torch">
 		<attribute key="changeuse" value="1" />
@@ -7304,7 +7304,7 @@
 		<attribute key="changetarget" value="2922" />
 		<attribute key="weight" value="450" />
 		<attribute key="decayto" value="2925" />
-		<attribute key="duration" value="600" />
+		<attribute key="duration" value="300" />
 	</item>
 	<item id="2924" article="a" name="torch">
 		<attribute key="changeuse" value="1" />
@@ -7317,7 +7317,7 @@
 		<attribute key="changetarget" value="2924" />
 		<attribute key="weight" value="400" />
 		<attribute key="decayto" value="2926" />
-		<attribute key="duration" value="600" />
+		<attribute key="duration" value="300" />
 	</item>
 	<item id="2926" article="a" name="burnt down torch">
 		<attribute key="weight" value="350" />
@@ -7918,7 +7918,7 @@
 	</item>
 	<item id="3064" name="the orb of nature" />
 	<item id="3065" article="a" name="wooden wand">
-		<attribute key="weight" value="2605" />
+		<attribute key="weight" value="2650" />
 	</item>
 	<item id="3066" article="a" name="golden wand">
 		<attribute key="weight" value="4300" />
@@ -7932,22 +7932,22 @@
 	<item id="3069" article="a" name="wand of might">
 		<attribute key="weight" value="2900" />
 	</item>
-	<item id="3070" article="a" name="conjure wand">
-		<attribute key="weight" value="1905" />
+	<item id="3070" article="a" name="conjurer wand">
+		<attribute key="weight" value="1950" />
 	</item>
 	<item id="3071" article="a" name="ritual wand">
 		<attribute key="weight" value="2700" />
 	</item>
-	<item id="3072" article="a" name="green spellwand">
+	<item id="3072" article="a" name="green spell wand">
 		<attribute key="weight" value="2300" />
 	</item>
-	<item id="3073" article="a" name="yellow spellwand">
+	<item id="3073" article="a" name="yellow spell wand">
 		<attribute key="weight" value="2300" />
 	</item>
-	<item id="3074" article="a" name="blue spellwand">
+	<item id="3074" article="a" name="blue spell wand">
 		<attribute key="weight" value="1900" />
 	</item>
-	<item id="3075" article="a" name="red spellwand">
+	<item id="3075" article="a" name="red spell wand">
 		<attribute key="weight" value="2300" />
 	</item>
 	<item id="3076" article="a" name="crystal ball">
@@ -8596,7 +8596,7 @@
 	<item id="3212" article="a" name="monks diary">
 		<attribute key="weight" value="1300" />
 	</item>
-	<item id="3213" article="an" name="annihilationbear">
+	<item id="3213" article="an" name="annihilation bear">
 		<attribute key="description" value="I braved the Annihilator and all I got is this lousy teddy bear" />
 		<attribute key="weight" value="4300" />
 	</item>
@@ -8631,7 +8631,7 @@
 	</item>
 	<item id="3221" name="Santa's Mailbox" />
 	<item id="3222" article="a" name="helmet ornament">
-		<attribute key="description" value="This item seems to be a single part of a bigger object" />
+		<attribute key="description" value="This items seems to be a single part of a bigger object" />
 		<attribute key="weight" value="160" />
 	</item>
 	<item id="3223" article="a" name="gem holder">
@@ -8910,7 +8910,7 @@
 		<attribute key="weapontype" value="distance" />
 		<attribute key="weight" value="2000" />
 		<attribute key="range" value="7" />
-		<attribute key="attack" value="25" />
+		<attribute key="attack" value="30" />
 		<attribute key="defense" value="0" />
 		<attribute key="missileeffect" value="1" />
 	</item>
@@ -8979,9 +8979,9 @@
 	</item>
 	<item id="3287" article="a" name="throwing star">
 		<attribute key="weapontype" value="distance" />
-		<attribute key="weight" value="200" />
+		<attribute key="weight" value="100" />
 		<attribute key="range" value="7" />
-		<attribute key="attack" value="35" />
+		<attribute key="attack" value="25" />
 		<attribute key="defense" value="0" />
 		<attribute key="missileeffect" value="8" />
 	</item>
@@ -9052,9 +9052,9 @@
 	</item>
 	<item id="3298" article="a" name="throwing knife">
 		<attribute key="weapontype" value="distance" />
-		<attribute key="weight" value="500" />
+		<attribute key="weight" value="210" />
 		<attribute key="range" value="7" />
-		<attribute key="attack" value="25" />
+		<attribute key="attack" value="30" />
 		<attribute key="defense" value="0" />
 		<attribute key="missileeffect" value="9" />
 	</item>
@@ -9479,10 +9479,9 @@
 		<attribute key="armor" value="12" />
 	</item>
 	<item id="3366" article="a" name="magic plate armor">
-		<attribute key="description" value="An enchanted gem glows on the plate armor +2% protection physical" />
+		<attribute key="description" value="An enchanted gem glows on the plate armor" />
 		<attribute key="weight" value="8500" />
 		<attribute key="slottype" value="body" />
-		<attribute key="absorbphysical" value="2" />
 		<attribute key="armor" value="17" />
 	</item>
 	<item id="3367" article="a" name="viking helmet">
@@ -9738,7 +9737,7 @@
 		<attribute key="defense" value="23" />
 	</item>
 	<item id="3414" article="a" name="mastermind shield">
-		<attribute key="description" value="It's an enchanted shield" />
+		<attribute key="description" value="It is an enchanted shield" />
 		<attribute key="weapontype" value="shield" />
 		<attribute key="weight" value="5700" />
 		<attribute key="defense" value="37" />

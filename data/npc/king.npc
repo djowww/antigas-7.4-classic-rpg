@@ -85,11 +85,11 @@ VANISH,!                       -> "What a lack of manners!"
 "chester"        -> "A very competent person. A little nervous but very competent."
 "tbi$"           -> "This organisation is important in holding our enemies in check. Its headquarter is located in the bastion in the northwall."
 
-"promot"                         -> Price=10000, "Do you want to be promoted in your vocation for %P gold?", Topic=4
+"promot"                         -> Price=20000, "Do you want to be promoted in your vocation for %P gold?", Topic=4
 Topic=4,"yes",Promoted,!         -> "You are already promoted."
 Topic=4,"yes",Level<20,!         -> "You need to be at least level 20 in order to be promoted."
 Topic=4,"yes",CountMoney<Price,! -> "You do not have enough money."
-Topic=4,"yes",Premium            -> "Congratulations! You are now promoted. Visit the sage Eremo for new spells.", Promote, DeleteMoney
+Topic=4,"yes",Premium            -> "Congratulations! Now you are now promoted. Visit the sage Eremo for new spells.", Promote, DeleteMoney
 Topic=4,"yes"                    -> "You need a premium account in order to promote."
 Topic=4                          -> "Ok, then not."
 "eremo"                          -> "It is said that he lives on a small island near Edron. Maybe the people there know more about him."

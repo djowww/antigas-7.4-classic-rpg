@@ -2268,7 +2268,7 @@ return json.decode([=[
     "region": "Near Carlin",
     "kind": "chest",
     "description": "Map quest reward. The original server records completion only; travel and combat are not recorded. Region is approximate.",
-    "rewards": "yellow spellwand",
+    "rewards": "wooden wand",
     "steps": [
       {
         "key": 41,

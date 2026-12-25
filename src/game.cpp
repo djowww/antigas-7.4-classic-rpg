@@ -4018,7 +4018,7 @@ bool Game::combatChangeHealth(Creature* attacker, Creature* target, CombatDamage
 					} else if (targetPlayer == attackerPlayer) {
 						ss << "You lose " << damageString << " mana due to your own attack.";
 					} else {
-						ss << "You lose " << damageString << " mana due to an attack by " << attacker->getNameDescription() << '.';
+						ss << "You lose " << damageString << " mana blocking an attack by " << attacker->getNameDescription() << '.';
 					}
 					targetPlayer->sendTextMessage(MESSAGE_EVENT_DEFAULT, ss.str());
 				}
@@ -4155,7 +4155,7 @@ bool Game::combatChangeMana(Creature* attacker, Creature* target, int32_t manaCh
 			} else if (targetPlayer == attackerPlayer) {
 				ss << "You lose " << damageString << " mana due to your own attack.";
 			} else {
-				ss << "You lose " << damageString << " mana due to an attack by " << attacker->getNameDescription() << '.';
+				ss << "You lose " << damageString << " mana blocking an attack by " << attacker->getNameDescription() << '.';
 			}
 			targetPlayer->sendTextMessage(MESSAGE_EVENT_DEFAULT, ss.str());
 		}

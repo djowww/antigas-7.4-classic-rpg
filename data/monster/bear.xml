@@ -25,6 +25,7 @@
 	<voices interval="5000" chance="10">
 		<voice sentence="Grrrr" />
 		<voice sentence="Groar" />
+		<voice sentence="Brrrr" />
 	</voices>
 	<loot>
 		<item id="3582" countmax="2" chance="400" />

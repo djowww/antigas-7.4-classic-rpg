@@ -37,7 +37,7 @@ VANISH,!           -> "... Good... Bye"
 "druid"           -> "... Ask Smiley..."
 "spellbook"       -> "... You buy book... store spells... other counter..."
 "rune"            -> "... Runes... mighty stones... other counter..."
-Sorcerer,"spell"  -> "... Spells... rune spells... instant spells... what you want? ... Or for which level?", Topic=2
+Sorcerer,"spell"  -> "... Spells... rune spells... instant spells... what you want? ... Or for which magic level?", Topic=2
 "spell"           -> "... Only sorcerers..."
 
 Topic=2,"rune","spell"        -> "... Attack rune spells ...  support rune spells ... Which...?"
@@ -72,7 +72,7 @@ Sorcerer,"intense","healing"     -> String="Intense Healing", Price=350,  "... Y
 Sorcerer,"poison","field"        -> String="Poison Field", Price=300,  "... You want 'Poison Field' for %P gold?", Topic=3
 Sorcerer,"great","light"         -> String="Great Light", Price=500,  "... You want 'Great Light' for %P gold?", Topic=3
 Sorcerer,"fire","field"          -> String="Fire Field", Price=500,  "... You want 'Fire Field' for %P gold?", Topic=3
-Sorcerer,"heavy","missile"       -> String="Heavy Magic Missile", Price=1500,  "... You want 'Heavy Magic Missile' for %P gold?", Topic=3
+Sorcerer,"heavy","missile"       -> String="Heavy Magic Missile", Price=600,  "... You want 'Heavy Magic Missile' for %P gold?", Topic=3
 Sorcerer,"magic","shield"        -> String="Magic Shield", Price=450,  "... You want 'Magic Shield' for %P gold?", Topic=3
 Sorcerer,"fireball"              -> String="Fireball", Price=800,  "... You want 'Fireball' for %P gold?", Topic=3
 Sorcerer,"energy","field"        -> String="Energy Field", Price=700,  "... You want 'Energy Field' for %P gold?", Topic=3
@@ -94,32 +94,32 @@ Sorcerer,"energy","wave"         -> String="Energy Wave", Price=2500, "... You w
 Sorcerer,"sudden","death"        -> String="Sudden Death", Price=3000, "... You want 'Sudden Death' for %P gold?", Topic=3
 
 
-Topic=2,"8$"  -> "... For level 8 ... 'Find Person' and 'Light'.", Topic=2
-Topic=2,"9$"  -> "... For level 9 ... 'Light Healing'.", Topic=2
-Topic=2,"10$" -> "... For level 10 ... 'Antidote'.", Topic=2
-Topic=2,"11$" -> "... For level 11 ... 'Intense Healing'.", Topic=2
-Topic=2,"13$" -> "... For level 13 ... 'Great Light'.", Topic=2
-Topic=2,"14$" -> "... For level 14 ... 'Poison Field' and 'Magic Shield'.", Topic=2
-Topic=2,"15$" -> "... For level 15 ... 'Fire Field' and 'Light Magic Missile'.", Topic=2
-Topic=2,"17$" -> "... For level 17 ... 'Fireball' and 'Destroy Field'.", Topic=2
-Topic=2,"18$" -> "... For level 18 ... 'Energy Field' and 'Fire Wave'.", Topic=2
-Topic=2,"20$" -> "... For level 20 ... 'Ultimate Healing'.", Topic=2
-Topic=2,"23$" -> "... For level 23 ... 'Great Fireball', 'Energy Beam' and 'Creature Illusion'.", Topic=2
-Topic=2,"25$" -> "... For level 25 ... 'Summon Creature' and 'Heavy Magic Missile'.", Topic=2
-Topic=2,"27$" -> "... For level 27 ... 'Firebomb'.", Topic=2
-Topic=2,"29$" -> "... For level 29 ... 'Poison Wall' and 'Great Energy Beam'.", Topic=2
-Topic=2,"31$" -> "... For level 31 ... 'Explosion'.", Topic=2
-Topic=2,"33$" -> "... For level 33 ... 'Fire Wall'.", Topic=2
-Topic=2,"35$" -> "... For level 35 ... 'Invisible'.", Topic=2
-Topic=2,"38$" -> "... For level 38 ... 'Energy Wave'.", Topic=2
-Topic=2,"41$" -> "... For level 41 ... 'Energy Wall'.", Topic=2
-Topic=2,"45$" -> "... For level 45 ... 'Sudden Death'.", Topic=2
+Topic=2,"0$"  -> "... For magic level 0... 'Find Person' and 'Light'.", Topic=2
+Topic=2,"1$"  -> "... For magic level 1... 'Light Healing' and 'Light Magic Missile'.", Topic=2
+Topic=2,"2$"  -> "... For magic level 2... 'Antidote', 'Intense Healing', and 'Poison Field'.", Topic=2
+Topic=2,"3$"  -> "... For magic level 3... 'Great Light', 'Fire Field', and 'Heavy Magic Missile'.", Topic=2
+Topic=2,"4$"  -> "... For magic level 4... 'Magic Shield'.", Topic=2
+Topic=2,"5$"  -> "... For magic level 5... 'Fireball' and 'Energy Field'.", Topic=2
+Topic=2,"6$"  -> "... For magic level 6... 'Destroy Field'.", Topic=2
+Topic=2,"7$"  -> "... For magic level 7... 'Fire Wave'.", Topic=2
+Topic=2,"8$"  -> "... For magic level 8... 'Ultimate Healing'.", Topic=2
+Topic=2,"9$"  -> "... For magic level 9... 'Great Fireball' and 'Firebomb'.", Topic=2
+Topic=2,"10$" -> "... For magic level 10... 'Energy Beam' and 'Creature Illusion'.", Topic=2
+Topic=2,"11$" -> "... For magic level 11... 'Poison Wall'.", Topic=2
+Topic=2,"12$" -> "... For magic level 12... 'Explosion'.", Topic=2
+Topic=2,"13$" -> "... For magic level 13... 'Fire Wall'.", Topic=2
+Topic=2,"14$" -> "... For magic level 14... 'Great Energy Beam'.", Topic=2
+Topic=2,"15$" -> "... For magic level 15... 'Invisible'.", Topic=2
+Topic=2,"16$" -> "... For magic level 16... 'Summon Creature'.", Topic=2
+Topic=2,"18$" -> "... For magic level 18... 'Energy Wall'.", Topic=2
+Topic=2,"20$" -> "... For magic level 20... 'Energy Wave'.", Topic=2
+Topic=2,"25$" -> "... For magic level 25... 'Sudden Death'.", Topic=2
 
-Topic=2       -> "... No spells for this level ... but for many ... from 8 to 45.", Topic=2
+Topic=2       -> "... No spells for that level...", Topic=2
 
 
 Topic=3,"yes",SpellKnown(String)=1        -> "... You already know..."
-Topic=3,"yes",Level<SpellLevel(String) -> Amount=SpellLevel(String), "... not level %A..."
+Topic=3,"yes",MagicLevel<SpellLevel(String) -> Amount=SpellLevel(String), "... not magic level %A..."
 Topic=3,"yes",CountMoney<Price            -> "... More money."
 Topic=3,"yes"                             -> "... Here...", DeleteMoney, EffectOpp(13), TeachSpell(String)
 Topic=3                                   -> "... Then not."
