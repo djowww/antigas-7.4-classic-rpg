@@ -249,7 +249,7 @@
 
 	<!-- Attack Rune Spells -->
 	<rune name="Poison Field" id="3172" allowfaruse="1" charges="3" lvl="2" script="runes/poison field.lua" />
-	<rune name="Poison Bomb" id="3173" allowfaruse="1" charges="2" lvl="4" script="runes/poison bomb.lua" />
+	<rune name="Poison Bomb" id="3173" allowfaruse="1" charges="3" lvl="4" script="runes/poison bomb.lua" />
 	<rune name="Poison Wall" id="3176" allowfaruse="1" charges="4" lvl="5" script="runes/poison wall.lua" />
 	<rune name="Fire Field" id="3188" allowfaruse="1" charges="3" lvl="1" script="runes/fire field.lua" />
 	<rune name="Firebomb" id="3192" allowfaruse="1" charges="2" lvl="5" script="runes/firebomb.lua" />
@@ -257,8 +257,8 @@
 	<rune name="Energy Field" id="3164" allowfaruse="1" charges="3" lvl="3" script="runes/energy field.lua" />
 	<rune name="Energybomb" id="3149" allowfaruse="1" charges="2" lvl="10" script="runes/energybomb.lua" />
 	<rune name="Energy Wall" id="3166" allowfaruse="1" charges="4" lvl="9" script="runes/energy wall.lua" />
-	<rune name="Soulfire" id="3195" allowfaruse="1" charges="2" maglv="7" needtarget="1" blocktype="solid" script="runes/soulfire.lua" />
-	<rune name="Envenom" id="3179" allowfaruse="1" charges="1" lvl="4" needtarget="1" blocktype="solid" script="runes/envenom.lua" />
+	<rune name="Soulfire" id="3195" allowfaruse="1" charges="3" maglv="7" needtarget="1" blocktype="solid" script="runes/soulfire.lua" />
+	<rune name="Envenom" id="3179" allowfaruse="1" charges="3" lvl="4" needtarget="1" blocktype="solid" script="runes/envenom.lua" />
 	<rune name="Fireball" id="3189" allowfaruse="1" charges="3" lvl="2" needtarget="0" script="runes/fireball.lua" />
 	<rune name="Great Fireball" id="3191" allowfaruse="1" charges="2" lvl="4" script="runes/great fireball.lua" />
 	<rune name="Light Magic Missile" id="3174" allowfaruse="1" charges="5" lvl="0" needtarget="1" script="runes/light magic missile.lua" />
@@ -274,10 +274,10 @@
 	<rune name="Ultimate Healing Rune" id="3150" allowfaruse="1" charges="3" lvl="0" maglv="4" aggressive="0" needtarget="1" script="runes/ultimate healing.lua" />
 	
 	<!-- Support Rune Spells -->
-	<rune name="Animate Dead" id="3203" allowfaruse="1" charges="1" lvl="4" script="runes/animate dead.lua" />
+	<rune name="Animate Dead" id="3203" allowfaruse="1" charges="2" lvl="4" script="runes/animate dead.lua" />
 	<rune name="Disintegrate" id="3197" allowfaruse="0" charges="3" lvl="4" blocking="false" range="1" script="runes/disintegrate.lua" />
 	<rune name="Destroy Field" id="3148" allowfaruse="1" charges="3" lvl="3" aggressive="0" range="5" script="runes/destroy field.lua" />
-	<rune name="Chameleon" id="3178" allowfaruse="1" charges="1" lvl="4" aggressive="0" selftarget="1" blocktype="solid" function="chameleon" />
+	<rune name="Chameleon" id="3178" allowfaruse="1" charges="3" lvl="4" aggressive="0" selftarget="1" blocktype="solid" function="chameleon" />
 	<rune name="Magic Wall" id="3180" allowfaruse="1" charges="4" lvl="9" blocktype="all" script="runes/magic wall.lua" />
 	
 

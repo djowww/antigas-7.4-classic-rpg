@@ -1,7 +1,8 @@
 -- Market v2: inventory, offers and deliveries commit together. No bank (7.4):
 -- gold is paid with carried coins and sales are collected as coins in the depot.
 local OPCODE, GOLD, PLATINUM, CRYSTAL, ANTIGAS = 202,3031,3035,3043,5130
-local MAX_AMOUNT, MAX_TOTAL, MAX_SAFE, PAGE_SIZE, MAX_INVENTORY_SCAN = 10000,100000000,9007199254740991,30,10000
+local MAX_AMOUNT, MAX_TOTAL, PAGE_SIZE, MAX_INVENTORY_SCAN = 10000,100000000,30,10000
+local BLANK_RUNE, UNKNOWN_RUNE = 3147, "spell rune"
 local types, canonical, catalog, limits = {},{},nil,{}
 local lastLimitCleanup = 0
 local CATEGORIES = {
@@ -30,7 +31,7 @@ local function message(player,text,requestId,ok)
  send(player,"message",{text=text,requestId=requestId,ok=ok or false})
 end
 local function category(t)
- if t:isRune() then return "runes" end
+ if t:isRune() or t:getId()==BLANK_RUNE then return "runes" end
  local weapon=t:getWeaponType()
  if weapon==WEAPON_SHIELD then return "shields" end
  if weapon==WEAPON_AMMO then return "ammunition" end
@@ -44,14 +45,35 @@ local function category(t)
  if has(SLOTP_ARMOR) or t:getArmor()>0 then return "armor" end
  return t:isStackable() and "supplies" or "other"
 end
+-- items.xml calls every rune "spell rune", like the 7.4 item list, so by name they
+-- were all duplicates and the Runes category stayed empty. Here each rune takes
+-- the name of the spell that makes it.
+local runeNames
+local function runeName(id)
+ if not runeNames then
+  runeNames={[BLANK_RUNE]="blank rune"}
+  local file=io.open("data/spells/spells.xml","r")
+  if file then
+   for line in file:lines() do
+    local name,made=line:match('<conjure name="([^"]+)".-conjureId="(%d+)".-function="conjureRune"')
+    if name then
+     name=name:lower():gsub("%s+rune$","")
+     runeNames[tonumber(made)]=name.." rune"
+    end
+   end
+   file:close()
+  end
+ end
+ return runeNames[id]
+end
 local function marketType(id)
  id=integer(id,100,6000)
  if not id or id==GOLD or id==PLATINUM or id==CRYSTAL then return nil end
  if ItemType(id):isRetired() then types[id]=false;return nil end
  if types[id]~=nil then return types[id] or nil end
  local t=ItemType(id)
- local name=t:getName()
- if not name or name=="" or not t:isMovable() or t:isContainer() or t:isDoor()
+ local name=runeName(id) or t:getName()
+ if not name or name=="" or name==UNKNOWN_RUNE or not t:isMovable() or t:isContainer() or t:isDoor()
   or t:isMagicField() or t:isSplash() or t:isFluidContainer() then types[id]=false;return nil end
  local subtype=not t:isStackable() and t:getCharges()>0 and t:getCharges() or -1
  types[id]={id=id,name=name,category=category(t),subtype=subtype,stackable=t:isStackable()}

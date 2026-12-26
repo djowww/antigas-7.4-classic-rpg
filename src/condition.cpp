@@ -1175,11 +1175,6 @@ bool ConditionSpeed::startCondition(Creature* creature)
 	return true;
 }
 
-bool ConditionSpeed::executeCondition(Creature* creature, int32_t interval)
-{
-	return Condition::executeCondition(creature, interval);
-}
-
 void ConditionSpeed::endCondition(Creature* creature)
 {
 	g_game.changeSpeed(creature, -speedDelta);
@@ -1284,11 +1279,6 @@ bool ConditionOutfit::startCondition(Creature* creature)
 
 	g_game.internalCreatureChangeOutfit(creature, outfit);
 	return true;
-}
-
-bool ConditionOutfit::executeCondition(Creature* creature, int32_t interval)
-{
-	return Condition::executeCondition(creature, interval);
 }
 
 void ConditionOutfit::endCondition(Creature* creature)

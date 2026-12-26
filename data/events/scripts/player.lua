@@ -125,7 +125,7 @@ function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, 
 
 	-- No move parcel very heavy
 	if DISABLE_CONTAINER_WEIGHT == 0 and ItemType(item:getId()):isContainer() and item:getWeight() > CONTAINER_WEIGHT then
-		self:sendCancelMessage("Your cannot move this item too heavy.")
+		self:sendCancelMessage("You cannot move this item, it is too heavy.")
 		return false
 	end
 	
@@ -194,10 +194,6 @@ function Player:onTurn(direction)
     return true
 end
 
-local soulCondition = Condition(CONDITION_SOUL, CONDITIONID_DEFAULT)
-soulCondition:setTicks(4 * 60 * 1000)
-soulCondition:setParameter(CONDITION_PARAM_SOULGAIN, 1)
-
 local function getExpForLevel(level)
 	level = level - 1
 	return ((50 * level * level * level) - (150 * level * level) + (400 * level)) / 3
@@ -205,11 +201,6 @@ end
 
 function Player:onGainExperience(source, exp, rawExp)
  -- Numerical awards follow the audited server; custom progress/UI is retained.
- local vocation = self:getVocation()
- if source and not source:isPlayer() and self:getSoul() < vocation:getMaxSoul() and exp >= self:getLevel() then
-  soulCondition:setParameter(CONDITION_PARAM_SOULTICKS, vocation:getSoulGainTicks() * 1000)
-  self:addCondition(soulCondition)
- end
  -- Online bonus, completed bestiaries and account achievements add their percentage to monster kills.
  if source and not source:isPlayer() then
   exp = self:applyHuntRules(exp, source)

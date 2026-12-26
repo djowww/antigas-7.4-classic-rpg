@@ -381,7 +381,7 @@ HelpTutor.translations = {
 			help = "as lojas de armas vendem spears, arrows e bolts; spears nunca quebram aqui.",
 			pm = {
 				"As lojas de armas e arcos das cidades vendem spears, arrows e bolts. Spears e throwing stars nunca quebram, como no 7.4: pegue do chão.",
-				"Bows usam arrows e crossbows usam bolts. Paladins também podem fazer 20 arrows com exevo con (magic level 2).",
+				"Bows usam arrows e crossbows usam bolts. Paladins também podem fazer 15 arrows com exevo con (magic level 2).",
 			},
 		},
 		["summon"] = {
@@ -391,9 +391,9 @@ HelpTutor.translations = {
 			},
 		},
 		["soul"] = {
-			help = "soul points quase não importam aqui: quase nenhuma magia usa.",
+			help = "aqui não há soul points, como no 7.4: runa gasta só mana.",
 			pm = {
-				"Quase nenhuma magia usa soul points aqui: só as runas intense healing e ultimate healing custam 1. Eles voltam sozinhos com o tempo.",
+				"Nenhuma magia ou runa pede soul points aqui: eles só chegaram no Tibia 7.5. Para fazer uma runa você precisa da magia, da mana e de uma blank rune.",
 			},
 		},
 		["trade"] = {
@@ -787,7 +787,7 @@ HelpTutor.translations = {
 			help = "las tiendas de armas venden spears, arrows y bolts; las spears nunca se rompen aquí.",
 			pm = {
 				"Las tiendas de armas y arcos de las ciudades venden spears, arrows y bolts. Las spears y throwing stars nunca se rompen, como en 7.4: recógelas del suelo.",
-				"Los bows usan arrows y los crossbows usan bolts. Los paladins también pueden hacer 20 arrows con exevo con (magic level 2).",
+				"Los bows usan arrows y los crossbows usan bolts. Los paladins también pueden hacer 15 arrows con exevo con (magic level 2).",
 			},
 		},
 		["summon"] = {
@@ -797,9 +797,9 @@ HelpTutor.translations = {
 			},
 		},
 		["soul"] = {
-			help = "los soul points casi no importan aquí: casi ningún hechizo los usa.",
+			help = "aquí no hay soul points, como en 7.4: las runas solo gastan mana.",
 			pm = {
-				"Casi ningún hechizo usa soul points aquí: solo las runas intense healing y ultimate healing cuestan 1. Vuelven solos con el tiempo.",
+				"Ningún hechizo ni runa pide soul points aquí: solo llegaron con Tibia 7.5. Para hacer una runa necesitas el hechizo, el mana y una blank rune.",
 			},
 		},
 		["trade"] = {

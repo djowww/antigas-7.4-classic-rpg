@@ -321,7 +321,6 @@ class ConditionSpeed final : public Condition
 			Condition(id, type, ticks, subId), speedDelta(changeSpeed) {}
 
 		bool startCondition(Creature* creature) final;
-		bool executeCondition(Creature* creature, int32_t interval) final;
 		void endCondition(Creature* creature) final;
 		void addCondition(Creature* creature, const Condition* condition) final;
 		uint32_t getIcons() const final;
@@ -357,7 +356,6 @@ class ConditionOutfit final : public Condition
 			Condition(id, type, ticks, subId) {}
 
 		bool startCondition(Creature* creature) final;
-		bool executeCondition(Creature* creature, int32_t interval) final;
 		void endCondition(Creature* creature) final;
 		void addCondition(Creature* creature, const Condition* condition) final;
 

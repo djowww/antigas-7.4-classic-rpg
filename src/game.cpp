@@ -4140,6 +4140,9 @@ bool Game::combatChangeMana(Creature* attacker, Creature* target, int32_t manaCh
 		}
 
 		manaLoss = std::min<int32_t>(target->getMana(), manaLoss);
+		if (manaLoss <= 0) {
+			return true; // no mana left to take: no message and no "0" over the target
+		}
 		target->drainMana(attacker, manaLoss);
 
 		std::string damageString = std::to_string(manaLoss);

@@ -24,7 +24,6 @@
 #include "chat.h"
 #include "creature.h"
 #include "tasks.h"
-#include "walkmatrix.h"
 #include "mapviewport.h"
 #include <cstddef>
 #include <set>
@@ -262,8 +261,6 @@ class ProtocolGame final : public Protocol
 		int64_t lastMapRangeChange = 0;
 		
 		void parseNewWalking(NetworkMessage& msg);
-		void checkPredictiveWalking(const Position& pos);
-		void sendPredictiveCancel(const Position& pos, int value);
 		void sendWalkId();
 		void sendNewCancelWalk();
 
@@ -322,7 +319,6 @@ class ProtocolGame final : public Protocol
         void parseNewPing(NetworkMessage& msg);
 		void sendNewPing(uint32_t pingId);
 		uint32_t walkId = 0;
-		WalkMatrix walkMatrix;
 };
 
 #endif

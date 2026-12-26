@@ -529,7 +529,7 @@ HelpTutor.topics = {
 		help = "weapon shops sell spears, arrows and bolts; spears never break here.",
 		pm = {
 			"Weapon and bow shops of the towns sell spears, arrows and bolts. Spears and throwing stars never break, as in 7.4: pick them up from the floor.",
-			"Bows shoot arrows and crossbows shoot bolts. Paladins can also make 20 arrows with exevo con (magic level 2).",
+			"Bows shoot arrows and crossbows shoot bolts. Paladins can also make 15 arrows with exevo con (magic level 2).",
 		},
 	},
 	{
@@ -541,9 +541,9 @@ HelpTutor.topics = {
 	},
 	{
 		keys = {"soul", "serve soul", "soul point", "ganho soul"},
-		help = "soul points hardly matter here: almost no spell uses them.",
+		help = "there are no soul points here, as in 7.4: runes cost only mana.",
 		pm = {
-			"Almost no spell uses soul points here: only the intense and ultimate healing runes cost 1. They come back by themselves with time.",
+			"No spell or rune asks for soul points here: they only came with Tibia 7.5. To make a rune you need the spell, the mana and a blank rune.",
 		},
 	},
 }

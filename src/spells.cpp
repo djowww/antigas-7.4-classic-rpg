@@ -383,37 +383,6 @@ bool Spell::configureSpell(const pugi::xml_node& node)
 
 	name = nameAttribute.as_string();
 
-	/*static const char* reservedList[] = {
-		"melee",
-		"physical",
-		"poison",
-		"fire",
-		"energy",
-		"drown",
-		"lifedrain",
-		"manadrain",
-		"healing",
-		"speed",
-		"outfit",
-		"invisible",
-		"drunk",
-		"firefield",
-		"poisonfield",
-		"energyfield",
-		"firecondition",
-		"poisoncondition",
-		"energycondition",
-	};
-
-	//static size_t size = sizeof(reservedList) / sizeof(const char*);
-	//for (size_t i = 0; i < size; ++i) {
-	for (const char* reserved : reservedList) {
-		if (strcasecmp(reserved, name.c_str()) == 0) {
-			std::cout << "[Error - Spell::configureSpell] Spell is using a reserved name: " << reserved << std::endl;
-			return false;
-		}
-	}*/
-
 	pugi::xml_attribute attr;
 	if ((attr = node.attribute("spellid"))) {
 		spellId = pugi::cast<uint16_t>(attr.value());

@@ -1100,11 +1100,6 @@ void Monster::onThinkYell(uint32_t interval)
 	}
 }
 
-void Monster::onWalk()
-{
-	Creature::onWalk();
-}
-
 bool Monster::pushItem(Item* item)
 {
 	const Position& centerPos = item->getPosition();

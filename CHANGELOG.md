@@ -4,6 +4,12 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ## On the official server
 
+### 2026-12-26
+
+- **Runes in the Market:** they can be bought and sold, each with the name of its spell. The Runes category was always empty, because the item list calls every rune "spell rune" and the Market hides repeated names.
+- **Rune charges:** poison bomb, soulfire and chameleon runes hold 3 charges, envenom 3 and animate dead 2, the same number the spells make.
+- **Details:** the arrow that goes back to the bag above no longer disappears when a page of a container empties, a mana drain on someone without mana no longer writes "You lose 0 mana", and the tutor gives the current answers about arrows and soul points.
+
 ### 2026-12-25
 
 - **Values measured in 7.4 recordings:** 918 recordings of the original servers (December 2004 to August 2005) were read packet by packet, and what differed here now follows them:

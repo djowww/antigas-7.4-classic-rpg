@@ -1695,8 +1695,6 @@ void ProtocolGame::sendAddTileItem(const Position& pos, const Item* item, uint32
 	}
 	msg.addItem(item);
 	writeToOutputBuffer(msg);
-	
-	checkPredictiveWalking(pos);
 	GroundRarity::updateTile(*player, pos);
 }
 
@@ -1712,8 +1710,6 @@ void ProtocolGame::sendUpdateTileItem(const Position& pos, uint32_t stackpos, co
 	msg.addByte(stackpos);
 	msg.addItem(item);
 	writeToOutputBuffer(msg);
-	
-	checkPredictiveWalking(pos);
 	GroundRarity::updateTile(*player, pos);
 }
 
@@ -1779,7 +1775,6 @@ void ProtocolGame::sendAddCreature(const Creature* creature, const Position& pos
 			sendMagicEffect(pos, CONST_ME_TELEPORT);
 		}
 
-		checkPredictiveWalking(pos);
 		GroundRarity::updateTile(*player, pos);
 		return;
 	}
@@ -1916,8 +1911,6 @@ void ProtocolGame::sendMoveCreature(const Creature* creature, const Position& ne
 				msg.add<uint16_t>(creature->getStepDuration(true));
 			}
 			writeToOutputBuffer(msg);
-			checkPredictiveWalking(oldPos);
-			checkPredictiveWalking(newPos);
 		}
 	} else if (canSee(oldPos)) {
 		sendRemoveTileThing(oldPos, oldStackPos);
@@ -2482,7 +2475,7 @@ void ProtocolGame::sendFeatures()
 void ProtocolGame::parseNewWalking(NetworkMessage& msg)
 {
 	uint32_t playerWalkId = msg.get<uint32_t>();
-	int32_t predictiveWalkId = msg.get<int32_t>(); // extension for proxy system, currently not used
+	msg.get<int32_t>(); // predictive walk id, an extension of the proxy system that is not used
 	Position playerPosition = msg.getPosition(); // local player position before moving, including prewalk
 	uint8_t flags = msg.getByte(); // 0x01 - prewalk, 0x02 - autowalk
 
@@ -2497,16 +2490,8 @@ void ProtocolGame::parseNewWalking(NetworkMessage& msg)
 	const std::size_t trackedPathBytes = path.size() * sizeof(Direction);
 
 	auto self(getThis());
-	g_dispatcher.addTask(createTask([self, playerWalkId, predictiveWalkId, playerId, playerPosition, flags, path] {
+	g_dispatcher.addTask(createTask([self, playerWalkId, playerId, playerPosition, flags, path] {
 		if (path.empty()) {
-			return;
-		}
-
-		bool preWalk = flags & 0x01;
-		Position destination = getNextPosition(*(path.begin()), playerPosition);
-		if (preWalk && predictiveWalkId < self->walkMatrix.get(destination)) {
-			self->walkId += 1;
-			self->sendWalkId();
 			return;
 		}
 
@@ -2517,29 +2502,6 @@ void ProtocolGame::parseNewWalking(NetworkMessage& msg)
 
 		g_game.playerNewWalk(playerId, playerPosition, flags, path);
 	}, trackedPathBytes));
-}
-
-void ProtocolGame::checkPredictiveWalking(const Position& pos)
-{
-	if (!otclientV8)
-		return;
-
-	if (walkMatrix.inRange(pos) && !g_game.map.canWalkTo(*player, pos)) {
-		int newValue = walkMatrix.update(pos);
-		sendPredictiveCancel(pos, newValue);
-	}
-}
-
-void ProtocolGame::sendPredictiveCancel(const Position& pos, int value)
-{
-	if (!otclientV8)
-		return;
-
-	NetworkMessage msg;
-	msg.addByte(0x46);
-	msg.addPosition(pos);
-	msg.addByte(player->getDirection());
-	writeToOutputBuffer(msg);
 }
 
 void ProtocolGame::sendWalkId()
