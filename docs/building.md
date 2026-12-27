@@ -1,16 +1,16 @@
 # Building and configuring the server
 
-The server uses CMake 3.16 or later, C++11, Boost system/filesystem, LuaJIT, PugiXML, GMP, threads and the MySQL/MariaDB client library. [CMakeLists.txt](../CMakeLists.txt) defines the build.
+The server uses CMake 3.16 or later, a C++17 compiler, Boost 1.66 or later (Asio and Filesystem), LuaJIT, PugiXML, GMP, threads and the MySQL/MariaDB client library. [CMakeLists.txt](../CMakeLists.txt) defines the build.
 
 ## Ubuntu Linux
 
-From the root of the repository, install the dependencies (Ubuntu 22.04 or 24.04) and build:
+From the root of the repository, install the dependencies (Ubuntu 22.04, 24.04 or 26.04) and build:
 
 ```sh
 sudo apt-get update
 sudo apt-get install --no-install-recommends -y \
   build-essential cmake pkg-config \
-  libboost-system-dev libboost-filesystem-dev \
+  libboost-dev libboost-filesystem-dev \
   libluajit-5.1-dev luajit libpugixml-dev \
   libmariadb-dev libmariadb-dev-compat libgmp-dev
 

@@ -267,20 +267,7 @@ The Tusker systems (NPCs, tasks and the `!tasks` command), the old bounty hunter
 
 [`src/tasks.cpp`](../src/tasks.cpp) implements the server's internal task queues and does not depend on the NPC task system.
 
-## Removed on December 18, 2026
-
-A sweep crossed what the server loads (XML, `dofile`, C++, database and client) with what exists in the repository. What nothing used was removed:
-
-- **Mounts:** 7.4 has none. `mounts.xml`, `src/mounts.*` and the mounting code were removed. The client protocol still asks for the field, so the server always sends "no mount".
-- **Modal windows** (`ModalWindow`): no script opened one. The offline training of the Tournament Camp uses its own window on opcode 141.
-- **Guild wars:** no command or table used them. Guilds stay.
-- **Shared experience:** the server already did not split experience (see [compatibility](classic-74-compatibility.md)); the menu option, which only changed the icon, and the code were removed.
-- **Ice spells:** Ice Strike, Avalanche Rune and Icicle Rune were turned off (they are from Tibia 8.1).
-- **`data/sql/`:** the old Market migrations. The four tables and the index are already in `local/schema.sql`.
-- **Database:** `local/schema.sql` no longer creates the `lookmount`, `ridingmount`, `offlinetraining_time`, `offlinetraining_skill` and `online_time` columns of `players`, nor the `guild_invites`, `guild_wars` and `guildwar_kills` tables. An existing database does not need any change.
-- **Dead code:** 24 old Lua functions no script called (`doCreateItem`, `doPlayerAddItem`, `getWorldLight`, `saveServer`...), about 30 C++ functions without a caller, `data/lib/core/teleport.lua`, `Player:conjureItem`, `weatherConfig` and an unused client image.
-
-Kept on purpose, even though nothing uses them today:
+## Not used today, kept on purpose
 
 - The TFS Lua API methods (`Player`, `Item`, `Creature`...) that no script calls: they are the toolbox for new scripts.
 - The GM-only monsters (Apocalypse, Ferumbras, Infernatil, Morgaroth, Gamemaster, Mimic), with no spawn on the map, for events.
@@ -292,7 +279,8 @@ Kept on purpose, even though nothing uses them today:
 The server protects its own ports against floods of connections, logins and status queries. Only new connections are limited: nobody who is already playing is disconnected.
 
 - **Allowance per address:** an address may open 40 connections at once and gets 3 back each second. A wrong password or a packet that no client sends costs 4 more. An address that is refused 60 times without a pause is blocked for 1 minute, then 2, 4, 8 and at most 16.
-- **Known addresses:** an address where somebody logged in with the right password in the last 30 days (read from `players.lastip` at startup) is never blocked, only slowed down, because several players may share it.
+- **Known addresses:** an address where somebody logged in with the right password in the last 30 days (read from `players.lastip` at startup) is never blocked for opening too many connections, only slowed down, because several players may share it.
+- **Wrong passwords:** after 10 wrong passwords for the same account an address waits 15 minutes before it may try that account again, and after 30 on any accounts it waits 15 minutes for all of them. This also holds for known addresses. The owner of the account, on another address, logs in as usual, and nobody already playing is disconnected.
 - **Shared allowance of the others:** the addresses the server does not know share 300 logins and queries per second. During an attack by many computers this allowance runs out, while the players keep logging in. Someone logging in for the first time may have to try again.
 - **Silent connections:** a client has 10 seconds to send its first packet, of 4 KB at most. At most 512 connections of unknown addresses may be silent; past that, or when the server is full, the oldest one is closed to make room.
 - **Staff:** when more than 100 connections are refused in 5 seconds the console and the staff online are told, and again when it ends. `/netguard` shows the numbers.
@@ -301,4 +289,4 @@ The limits are in `config.lua` (`connectionBurstPerIP`, `connectionsPerSecondPer
 
 This does not stop an attack that fills the network link or the connection table of the machine: that traffic has to be dropped before it reaches the server, by the firewall or by the hosting provider.
 
-References: [`src/networkguard.cpp`](../src/networkguard.cpp), [`src/connection.cpp`](../src/connection.cpp) and [`networkguard/talkaction.lua`](../data/custom/networkguard/talkaction.lua).
+References: [`src/networkguard.cpp`](../src/networkguard.cpp), [`src/authentication.cpp`](../src/authentication.cpp), [`src/connection.cpp`](../src/connection.cpp) and [`networkguard/talkaction.lua`](../data/custom/networkguard/talkaction.lua).

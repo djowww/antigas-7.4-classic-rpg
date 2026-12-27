@@ -67,6 +67,8 @@ be started on Linux with `docker compose up -d --build --wait` in this folder.
   test environment. Do not use this profile to host a public server.
 - RSA: a new pair per installation, kept in the `local-keys` volume; only the public
   part is copied to the client. The key of the public server is never used.
+- Logs: `data/logs` (GM commands) and `data/reports` (disconnects, bot detector, reports of the players)
+  are kept in the `local-logs` and `local-reports` volumes, so an update of the server does not delete them.
 - Progress: kept in the `local-db` volume. When you close the game, Tibia74-Local.exe
   stops the services without deleting the data. Restarting the computer does not delete these volumes either.
 

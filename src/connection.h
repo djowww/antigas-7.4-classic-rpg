@@ -48,7 +48,7 @@ class ConnectionManager
 			return instance;
 		}
 
-		Connection_ptr createConnection(boost::asio::io_service& io_service, ConstServicePort_ptr servicePort);
+		Connection_ptr createConnection(boost::asio::io_context& io_service, ConstServicePort_ptr servicePort);
 		bool tryAdmitConnection(const Connection_ptr& connection, uint32_t remoteIP);
 		void configureAdmission(std::size_t maxConnections, std::size_t maxConnectionsPerIP);
 		void releaseConnection(const Connection_ptr& connection);
@@ -103,7 +103,7 @@ class Connection : public std::enable_shared_from_this<Connection>
 
 		enum { FORCE_CLOSE = true };
 
-		Connection(boost::asio::io_service& io_service,
+		Connection(boost::asio::io_context& io_service,
 		           ConstServicePort_ptr service_port) :
 			readTimer(io_service),
 			writeTimer(io_service),

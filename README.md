@@ -131,14 +131,14 @@ The server uses MySQL/MariaDB. The local environment includes a demo database, a
 
 ### Build the server
 
-On Linux, with CMake 3.16+, a C++11 compiler and the dependencies installed:
+On Linux, with CMake 3.16+, a C++17 compiler and the dependencies installed:
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel
 ```
 
-Dependencies include Boost System/Filesystem, LuaJIT, PugiXML, GMP and the MySQL/MariaDB client library. The [build guide](docs/building.md) lists the requirements and the configuration needed to run the server.
+Dependencies include Boost (Asio and Filesystem), LuaJIT, PugiXML, GMP and the MySQL/MariaDB client library. The [build guide](docs/building.md) lists the requirements and the configuration needed to run the server.
 
 ## Contributing
 

@@ -40,6 +40,7 @@
 #include <vector>
 
 #include <boost/asio.hpp>
+#include <boost/asio/deadline_timer.hpp> // boost/asio.hpp leaves it out since Boost 1.87
 
 #include <pugixml.hpp>
 #include "simd.h"

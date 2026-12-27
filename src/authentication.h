@@ -19,6 +19,8 @@
 #include <list>
 #include <map>
 #include <mutex>
+#include <string>
+#include <unordered_map>
 
 inline bool isValidAccountTypeValue(int64_t value)
 {
@@ -115,5 +117,41 @@ class AccountAuthenticationFailureLimiter
 };
 
 AccountAuthenticationFailureLimiter& getAccountAuthenticationFailureLimiter();
+
+// Stops password guessing. An address that gets the password of an account wrong
+// too often waits before it may try that account again; one that gets too many
+// wrong in all, on any account, waits for every account. The owner, who plays
+// from another address, is never locked out.
+class WrongPasswordGuard
+{
+	public:
+		typedef std::chrono::steady_clock Clock;
+
+		static constexpr uint32_t MAX_FAILURES_PER_ACCOUNT = 10;
+		static constexpr uint32_t MAX_FAILURES_PER_ADDRESS = 30;
+		static constexpr uint32_t WINDOW_MINUTES = 15;
+
+		static WrongPasswordGuard& getInstance();
+
+		// Minutes left before this address may try the account, 0 when it may.
+		uint32_t getWait(uint32_t ip, uint32_t accountNumber, Clock::time_point now = Clock::now());
+		void onResult(uint32_t ip, uint32_t accountNumber, AuthenticationStatus status, Clock::time_point now = Clock::now());
+
+		static std::string getMessage(uint32_t minutes);
+
+	private:
+		struct Entry {
+			uint32_t failures = 0;
+			// The failures are forgotten, or the wait ends, at this time.
+			Clock::time_point expiresAt;
+		};
+
+		uint32_t getEntryWait(uint64_t key, uint32_t limit, Clock::time_point now) const;
+		bool addFailure(uint64_t key, uint32_t limit, Clock::time_point now);
+
+		mutable std::mutex mutex;
+		// Address in the high half and account in the low one; account 0 counts the whole address.
+		std::unordered_map<uint64_t, Entry> entries;
+};
 
 #endif

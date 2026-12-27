@@ -30,6 +30,9 @@ services:
       - "127.0.0.1:7172:7172"
     volumes:
       - local-keys:/local-state
+      # GM command log, disconnect and bot detector logs, reports of the players.
+      - local-logs:/opt/server/data/logs
+      - local-reports:/opt/server/data/reports
     environment:
       ANTIGAS_RSA_KEY_FILE: /local-state/rsa.txt
     stop_grace_period: 90s
@@ -42,3 +45,5 @@ services:
 volumes:
   local-db:
   local-keys:
+  local-logs:
+  local-reports:

@@ -5,8 +5,6 @@ The server reads the items from two files in the standard OpenTibia format, the 
 - `data/items/items.otb`: binary file with the group of each item (ground, container, weapon...), the map flags (blocks movement, blocks missiles, pickupable, stackable, always on top, hangs on a wall...), the ground speed, the light and the draw order. The server id is the same as the client id (the server refuses the file if they differ). Version 3.3, the same one recorded in the header of `map.otbm`.
 - `data/items/items.xml`: name, article, description and every game attribute (weight, attack, defense, armor, slot, capacity, decay, fire/energy/poison fields, skill bonuses, protections, beds, disguises...).
 
-Until December 2, 2026 everything was in `data/items/items.srv`. The switch kept the 5,275 items with the same ids and attributes: the new server loads exactly the same values, field by field, as the old loader.
-
 ## Editing
 
 - **Map flags, group, light and speed:** ItemEditor opening `items.otb` (with the `Tibia.dat`/`Tibia.spr` of the 7.72 client).

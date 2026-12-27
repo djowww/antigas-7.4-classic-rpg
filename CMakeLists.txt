@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(tfs LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -11,7 +11,7 @@ pkg_check_modules(PUGIXML REQUIRED IMPORTED_TARGET pugixml)
 pkg_check_modules(MYSQL REQUIRED IMPORTED_TARGET mysqlclient)
 pkg_check_modules(GMP REQUIRED IMPORTED_TARGET gmp)
 find_package(Threads REQUIRED)
-find_package(Boost 1.53 REQUIRED COMPONENTS system filesystem)
+find_package(Boost 1.66 REQUIRED COMPONENTS filesystem)
 
 include(src/CMakeLists.txt)
 list(REMOVE_ITEM tfs_SRC "${CMAKE_CURRENT_SOURCE_DIR}/src/otserv.cpp")

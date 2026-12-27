@@ -85,7 +85,7 @@ function UIMiniWindow:lock(dontSave)
     lockButton:setOn(true)
   end
   self:setDraggable(false)
-  if not dontsave then
+  if not dontSave then
     self:setSettings({locked = true})
   end
 
@@ -98,7 +98,7 @@ function UIMiniWindow:unlock(dontSave)
     lockButton:setOn(false)
   end
   self:setDraggable(true)
-  if not dontsave then
+  if not dontSave then
     self:setSettings({locked = false})
   end
   signalcall(self.onLockChange, self)

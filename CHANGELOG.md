@@ -4,6 +4,12 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ## On the official server
 
+### 2026-12-27
+
+- **Password guessing:** after 10 wrong passwords for an account, that connection waits 15 minutes before it may try the account again, and after 30 on any accounts it waits for all of them. The owner of the account, on another connection, is not affected.
+- **Server build:** it compiles on Ubuntu 26.04 and with the current Boost, with the same network code on Linux and Windows.
+- **Local server with Docker:** the GM command log and the reports are no longer lost when the server is updated.
+
 ### 2026-12-26
 
 - **Runes in the Market:** they can be bought and sold, each with the name of its spell. The Runes category was always empty, because the item list calls every rune "spell rune" and the Market hides repeated names.

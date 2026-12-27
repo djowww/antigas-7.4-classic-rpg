@@ -449,7 +449,7 @@ function setOption(key, value, force)
 			elseif widget:getStyle().__class == 'UIScrollBar' then
 				widget:setValue(value)
 			elseif widget:getStyle().__class == 'UIComboBox' then
-				if valur ~= nil or value < 1 then 
+				if value < 1 then
 					value = 1
 				end
 			

@@ -385,8 +385,15 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 		disconnectClient(message);
 	};
 
+	const uint32_t wait = WrongPasswordGuard::getInstance().getWait(getIP(), accountNumber);
+	if (wait != 0) {
+		disconnectClient(WrongPasswordGuard::getMessage(wait));
+		return;
+	}
+
 	AuthenticationResult gameAuthentication = IOLoginData::gameworldAuthentication(accountNumber, password, characterName);
 	const auto gameFailureDelay = getAccountAuthenticationFailureLimiter().processResult(accountNumber, gameAuthentication.status);
+	WrongPasswordGuard::getInstance().onResult(getIP(), accountNumber, gameAuthentication.status);
 	if (gameAuthentication.status != AuthenticationStatus::Success) {
 		if (gameAuthentication.status == AuthenticationStatus::InvalidCredentials) {
 			NetworkGuard::getInstance().onBadRequest(getIP());

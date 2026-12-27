@@ -181,3 +181,102 @@ AccountAuthenticationFailureLimiter& getAccountAuthenticationFailureLimiter()
 	static AccountAuthenticationFailureLimiter limiter;
 	return limiter;
 }
+
+constexpr uint32_t WrongPasswordGuard::MAX_FAILURES_PER_ACCOUNT;
+constexpr uint32_t WrongPasswordGuard::MAX_FAILURES_PER_ADDRESS;
+constexpr uint32_t WrongPasswordGuard::WINDOW_MINUTES;
+
+namespace {
+const std::size_t MAX_GUARD_ENTRIES = 65536;
+
+uint64_t guardKey(uint32_t ip, uint32_t accountNumber)
+{
+	return static_cast<uint64_t>(ip) << 32 | accountNumber;
+}
+}
+
+WrongPasswordGuard& WrongPasswordGuard::getInstance()
+{
+	static WrongPasswordGuard guard;
+	return guard;
+}
+
+uint32_t WrongPasswordGuard::getEntryWait(uint64_t key, uint32_t limit, Clock::time_point now) const
+{
+	const auto it = entries.find(key);
+	if (it == entries.end() || it->second.failures < limit || it->second.expiresAt <= now) {
+		return 0;
+	}
+	const auto seconds = std::chrono::duration_cast<std::chrono::seconds>(it->second.expiresAt - now).count();
+	return static_cast<uint32_t>(seconds / 60) + 1;
+}
+
+uint32_t WrongPasswordGuard::getWait(uint32_t ip, uint32_t accountNumber, Clock::time_point now)
+{
+	std::lock_guard<std::mutex> lock(mutex);
+	return std::max(getEntryWait(guardKey(ip, accountNumber), MAX_FAILURES_PER_ACCOUNT, now),
+	                getEntryWait(guardKey(ip, 0), MAX_FAILURES_PER_ADDRESS, now));
+}
+
+bool WrongPasswordGuard::addFailure(uint64_t key, uint32_t limit, Clock::time_point now)
+{
+	auto it = entries.find(key);
+	if (it == entries.end()) {
+		if (entries.size() >= MAX_GUARD_ENTRIES) {
+			for (auto entry = entries.begin(); entry != entries.end();) {
+				if (entry->second.expiresAt <= now) {
+					entry = entries.erase(entry);
+				} else {
+					++entry;
+				}
+			}
+			if (entries.size() >= MAX_GUARD_ENTRIES) {
+				entries.erase(entries.begin());
+			}
+		}
+		it = entries.emplace(key, Entry()).first;
+	}
+
+	Entry& entry = it->second;
+	if (entry.expiresAt <= now) {
+		entry.failures = 0;
+		entry.expiresAt = now + std::chrono::minutes(WINDOW_MINUTES);
+	}
+	if (++entry.failures != limit) {
+		return false;
+	}
+	entry.expiresAt = now + std::chrono::minutes(WINDOW_MINUTES);
+	return true;
+}
+
+void WrongPasswordGuard::onResult(uint32_t ip, uint32_t accountNumber, AuthenticationStatus status, Clock::time_point now)
+{
+	if (ip == 0) {
+		return;
+	}
+
+	std::lock_guard<std::mutex> lock(mutex);
+	if (status == AuthenticationStatus::Success) {
+		// Only this account: a login of their own must not give a guesser a clean slate.
+		if (accountNumber != 0) {
+			entries.erase(guardKey(ip, accountNumber));
+		}
+		return;
+	}
+	if (status != AuthenticationStatus::InvalidCredentials) {
+		return;
+	}
+
+	const bool accountLimit = accountNumber != 0 && addFailure(guardKey(ip, accountNumber), MAX_FAILURES_PER_ACCOUNT, now);
+	const bool addressLimit = addFailure(guardKey(ip, 0), MAX_FAILURES_PER_ADDRESS, now);
+	if (addressLimit) {
+		std::cout << "[Login] " << convertIPToString(ip) << " typed " << MAX_FAILURES_PER_ADDRESS << " wrong passwords and waits " << WINDOW_MINUTES << " minutes." << std::endl;
+	} else if (accountLimit) {
+		std::cout << "[Login] " << convertIPToString(ip) << " typed " << MAX_FAILURES_PER_ACCOUNT << " wrong passwords for one account and waits " << WINDOW_MINUTES << " minutes." << std::endl;
+	}
+}
+
+std::string WrongPasswordGuard::getMessage(uint32_t minutes)
+{
+	return "Too many wrong passwords. Please try again in " + std::to_string(minutes) + (minutes == 1 ? " minute." : " minutes.");
+}

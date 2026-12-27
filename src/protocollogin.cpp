@@ -166,9 +166,16 @@ void ProtocolLogin::characterAction(uint32_t accountNumber, const std::string& p
 
 	// Same password check (and failure delay) as the character list; the list
 	// that follows checks it again and is what the client shows.
+	const uint32_t wait = WrongPasswordGuard::getInstance().getWait(getIP(), accountNumber);
+	if (wait != 0) {
+		disconnectClient(WrongPasswordGuard::getMessage(wait));
+		return;
+	}
+
 	AuthenticationResult authentication = IOLoginData::loginserverAuthentication(accountNumber, password);
 	const auto failureDelay = getAccountAuthenticationFailureLimiter().processResult(accountNumber, authentication.status);
 	reportAuthentication(getIP(), authentication.status);
+	WrongPasswordGuard::getInstance().onResult(getIP(), accountNumber, authentication.status);
 	if (authentication.status != AuthenticationStatus::Success) {
 		const std::string message = authenticationFailureMessage(authentication.status);
 		if (failureDelay.count() > 0) {
@@ -207,9 +214,16 @@ void ProtocolLogin::getCharacterList(uint32_t accountNumber, const std::string& 
 		return;
 	}
 
+	const uint32_t wait = WrongPasswordGuard::getInstance().getWait(getIP(), accountNumber);
+	if (wait != 0) {
+		disconnectClient(WrongPasswordGuard::getMessage(wait));
+		return;
+	}
+
 	AuthenticationResult authentication = IOLoginData::loginserverAuthentication(accountNumber, password);
 	const auto failureDelay = getAccountAuthenticationFailureLimiter().processResult(accountNumber, authentication.status);
 	reportAuthentication(getIP(), authentication.status);
+	WrongPasswordGuard::getInstance().onResult(getIP(), accountNumber, authentication.status);
 	if (authentication.status != AuthenticationStatus::Success) {
 		const std::string message = authenticationFailureMessage(authentication.status);
 		if (failureDelay.count() > 0) {
