@@ -221,6 +221,16 @@ ReturnValue Actions::canUseFar(const Creature* creature, const Position& toPos, 
 	return RETURNVALUE_NOERROR;
 }
 
+bool Actions::canHandleHouseItem(const Player* player, const Item* item)
+{
+	if (!g_config.getBoolean(ConfigManager::ONLY_INVITED_CAN_MOVE_HOUSE_ITEMS)) {
+		return true;
+	}
+
+	const HouseTile* houseTile = dynamic_cast<const HouseTile*>(item->getTile());
+	return !houseTile || houseTile->getHouse()->isInvited(player);
+}
+
 Action* Actions::getAction(const Item* item)
 {
 	if (item->hasAttribute(ITEM_ATTRIBUTE_ACTIONID)) {
@@ -350,14 +360,9 @@ bool Actions::useItem(Player* player, const Position& pos, uint8_t index, Item* 
 	player->setNextAction(OTSYS_TIME() + g_config.getNumber(ConfigManager::ACTIONS_DELAY_INTERVAL));
 	//player->stopWalk();
 	
-	if (g_config.getBoolean(ConfigManager::ONLY_INVITED_CAN_MOVE_HOUSE_ITEMS)) {
-		if (HouseTile* houseTile = dynamic_cast<HouseTile*>(item->getTile())) {
-			House* house = houseTile->getHouse();
-			if (house && !house->isInvited(player)) {
-				player->sendCancelMessage(RETURNVALUE_PLAYERISNOTINVITED);
-				return false;
-			}
-		}
+	if (!canHandleHouseItem(player, item)) {
+		player->sendCancelMessage(RETURNVALUE_PLAYERISNOTINVITED);
+		return false;
 	}
 
 	HuntSupplyUse supply(player, item);
@@ -381,6 +386,16 @@ bool Actions::useItemEx(Player* player, const Position& fromPos, const Position&
 		return false;
 	}
 	
+	// From the street nobody drinks, empties or breaks what lies in a house.
+	// Runes only need the tile, and the ground itself may still get a puddle.
+	const Thing* aimed = action->getTarget(player, creature, toPos, toStackPos);
+	const Item* aimedItem = aimed ? aimed->getItem() : nullptr;
+	const bool needsInvite = aimedItem && !aimedItem->isGroundTile() && !dynamic_cast<RuneSpell*>(action);
+	if (!canHandleHouseItem(player, item) || (needsInvite && !canHandleHouseItem(player, aimedItem))) {
+		player->sendCancelMessage(RETURNVALUE_PLAYERISNOTINVITED);
+		return false;
+	}
+
 	bool canUseItemEvent = g_events->eventPlayerOnUseItem(player, item, action->getTarget(player, creature, toPos, toStackPos));
 	if (!canUseItemEvent) {
 		return false;

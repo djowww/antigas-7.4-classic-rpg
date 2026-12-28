@@ -6,7 +6,9 @@ function onDeath(player, corpse, killer, mostDamageKiller, unjustified, mostDama
 	local bounty = player:getBounty()
 	-- One IP: a character on the same connection as the wanted one cannot
 	-- collect (no farming with a second account or a bot); the bounty stays.
-	local sameIp = hunter and hunter ~= player and hunter:getIp() ~= 0 and hunter:getIp() == player:getIp()
+	-- The login IP counts, so closing the client of the wanted one changes nothing.
+	local hunterIp = hunter and hunter ~= player and AntigasAchievements.knownIp(hunter) or 0
+	local sameIp = hunterIp ~= 0 and hunterIp == AntigasAchievements.knownIp(player)
 	if bounty > 0 and sameIp then
 		hunter:sendTextMessage(MESSAGE_STATUS_WARNING, string.format("The bounty on %s cannot be collected by a character on the same connection. It stays on the head.", player:getName()))
 	elseif bounty > 0 and hunter and hunter ~= player then

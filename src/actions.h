@@ -88,6 +88,10 @@ class Actions final : public BaseEvents
 		ReturnValue canUseFar(const Creature* creature, const Position& toPos, bool checkLineOfSight, bool checkFloor);
 		bool allowsFarUse(const Item* item);
 
+		// False for an item on the floor of a house the player is not invited to
+		// (onlyInvitedCanMoveHouseItems).
+		static bool canHandleHouseItem(const Player* player, const Item* item);
+
 	protected:
 		ReturnValue internalUseItem(Player* player, const Position& pos, uint8_t index, Item* item);
 

@@ -4,6 +4,11 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 ## On the official server
 
+### 2026-12-28
+
+- **House items:** someone who is not invited can no longer reach the items of a house from the street. Dragging was already refused, but "use with" on a distant target pulled the item into the thief's backpack, and it was possible to drink the fluids, break the furniture and turn it.
+- **Bounties on the same connection:** closing the client of the wanted character no longer lets another character of the same connection collect the reward.
+
 ### 2026-12-27
 
 - **Password guessing:** after 10 wrong passwords for an account, that connection waits 15 minutes before it may try the account again, and after 30 on any accounts it waits for all of them. The owner of the account, on another connection, is not affected.

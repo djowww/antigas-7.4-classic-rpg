@@ -68,6 +68,7 @@ local function knownIp(player)
 	end
 	return loginIp[guid] or 0
 end
+A.knownIp = knownIp -- also used by the bounties
 -- Rooms the client shows: 1 = rooms II and III (it asks with deeds = true),
 -- 2 = also rooms IV to XII (deeds = true and rooms = 12). Clients before v129
 -- refuse a catalog of more than 60 entries and the ones before v140 one of
