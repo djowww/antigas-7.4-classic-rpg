@@ -8,6 +8,8 @@ The changes of each work day, newest first. Player news also appears on the [sit
 
 - **House items:** someone who is not invited can no longer reach the items of a house from the street. Dragging was already refused, but "use with" on a distant target pulled the item into the thief's backpack, and it was possible to drink the fluids, break the furniture and turn it.
 - **Bounties on the same connection:** closing the client of the wanted character no longer lets another character of the same connection collect the reward.
+- **Offline training (client v166):** **Log out and train** no longer enters the game again by itself a few seconds later, which cut the training short when automatic reconnection was on.
+- **Battle list (client v166):** the crowned emblem of a guild Leader shows again.
 
 ### 2026-12-27
 

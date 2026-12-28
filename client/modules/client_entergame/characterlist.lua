@@ -199,6 +199,12 @@ function onLogout()
   lastLogout = g_clock.millis()
 end
 
+-- The player asked for a logout that the server does (offline training on the
+-- straw mats): it is not a lost connection, so do not enter the game again.
+function CharacterList.expectLogout()
+  lastLogout = g_clock.millis()
+end
+
 function scheduleAutoReconnect()
   if lastLogout + 2000 > g_clock.millis() then
     return

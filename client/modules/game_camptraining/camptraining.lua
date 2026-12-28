@@ -84,6 +84,7 @@ end
 
 function train()
   if not window or not window:isVisible() or not choice then return end
+  if CharacterList and CharacterList.expectLogout then CharacterList.expectLogout() end
   send('train|' .. choice)
 end
 
