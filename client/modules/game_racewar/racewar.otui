@@ -1,0 +1,87 @@
+RaceCard < UIWidget
+  size: 112 118
+  background-color: #00000066
+  border-width: 1
+  border-color: #6b5a3a
+  focusable: false
+
+  $hover:
+    background-color: #ffffff18
+    border-color: #c9a03c
+
+  $on:
+    background-color: #c9a03c33
+    border-color: #f0c860
+
+  UICreature
+    id: creature
+    size: 64 64
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 4
+    old-scaling: true
+    outfit-center: true
+    animate: true
+    phantom: true
+
+  Label
+    id: name
+    anchors.top: creature.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 2
+    text-auto-resize: true
+    font: verdana-11px-rounded
+    color: #f0c860
+    phantom: true
+
+  Label
+    id: stats
+    anchors.top: name.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 3
+    text-align: center
+    color: #b0b0b0
+    phantom: true
+
+RaceBarButton < Button
+  height: 20
+  width: 74
+  margin-left: 4
+
+MainWindow
+  id: raceWindow
+  !text: tr('Escolha sua raca')
+  size: 504 360
+  @onEscape: modules.game_racewar.hideRaces()
+
+  UIWidget
+    id: grid
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 248
+    layout:
+      type: grid
+      cell-size: 112 118
+      cell-spacing: 6
+      flow: true
+
+  Label
+    id: description
+    anchors.top: grid.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 30
+    text-wrap: true
+    color: #e8e8e8
+    text: Passe o mouse numa raca para ver como ela joga.
+
+  Button
+    id: closeButton
+    !text: tr('Fechar')
+    width: 70
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    @onClick: modules.game_racewar.hideRaces()

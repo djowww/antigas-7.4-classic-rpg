@@ -26,4 +26,7 @@
 	<globalevent name="CityGuards" interval="2000" script="data/custom/cityguards/globalevent.lua"/>
 	
 
+	<!-- Race war mode (data/custom/racewar) -->
+	<globalevent type="startup" name="RaceWarArenas" script="data/custom/racewar/globalevent.lua" />
+	<globalevent name="RaceWarQueue" interval="1000" script="data/custom/racewar/globalevent.lua" />
 </globalevents>

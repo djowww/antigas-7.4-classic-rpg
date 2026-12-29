@@ -74,3 +74,6 @@ dofile('data/custom/achievements/titles.lua')
 
 -- GM Island (staff only): teleports to every hunting place and quest chest.
 dofile('data/custom/gmisland/lib.lua')
+
+-- Race war mode (prototype): race selection, race lobbies and 3v3 lane matches.
+dofile('data/custom/racewar/lib.lua')

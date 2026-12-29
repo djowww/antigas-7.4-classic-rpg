@@ -176,4 +176,47 @@
 	<monster name="witch" file="witch.xml" />
 	<monster name="wolf" file="wolf.xml" />
 	<monster name="yeti" file="yeti.xml" />
+	<!-- racewar:begin (tools/racewar/gen_monsters.py) -->
+	<monster name="rw troll" file="racewar/troll.xml" />
+	<monster name="rw swamp troll" file="racewar/swamp_troll.xml" />
+	<monster name="rw frost troll" file="racewar/frost_troll.xml" />
+	<monster name="rw troll champion" file="racewar/troll_champion.xml" />
+	<monster name="rw orc" file="racewar/orc.xml" />
+	<monster name="rw orc spearman" file="racewar/orc_spearman.xml" />
+	<monster name="rw orc warrior" file="racewar/orc_warrior.xml" />
+	<monster name="rw orc shaman" file="racewar/orc_shaman.xml" />
+	<monster name="rw orc warlord" file="racewar/orc_warlord.xml" />
+	<monster name="rw rat" file="racewar/rat.xml" />
+	<monster name="rw cave rat" file="racewar/cave_rat.xml" />
+	<monster name="rw rat king" file="racewar/rat_king.xml" />
+	<monster name="rw goblin" file="racewar/goblin.xml" />
+	<monster name="rw goblin thrower" file="racewar/goblin_thrower.xml" />
+	<monster name="rw goblin chief" file="racewar/goblin_chief.xml" />
+	<monster name="rw minotaur" file="racewar/minotaur.xml" />
+	<monster name="rw minotaur archer" file="racewar/minotaur_archer.xml" />
+	<monster name="rw minotaur mage" file="racewar/minotaur_mage.xml" />
+	<monster name="rw minotaur guard" file="racewar/minotaur_guard.xml" />
+	<monster name="rw minotaur champion" file="racewar/minotaur_champion.xml" />
+	<monster name="rw dwarf" file="racewar/dwarf.xml" />
+	<monster name="rw dwarf soldier" file="racewar/dwarf_soldier.xml" />
+	<monster name="rw dwarf guard" file="racewar/dwarf_guard.xml" />
+	<monster name="rw dwarf geomancer" file="racewar/dwarf_geomancer.xml" />
+	<monster name="rw dwarf champion" file="racewar/dwarf_champion.xml" />
+	<monster name="rw elf" file="racewar/elf.xml" />
+	<monster name="rw elf scout" file="racewar/elf_scout.xml" />
+	<monster name="rw elf arcanist" file="racewar/elf_arcanist.xml" />
+	<monster name="rw elf champion" file="racewar/elf_champion.xml" />
+	<monster name="rw skeleton" file="racewar/skeleton.xml" />
+	<monster name="rw ghoul" file="racewar/ghoul.xml" />
+	<monster name="rw demon skeleton" file="racewar/demon_skeleton.xml" />
+	<monster name="rw bone lord" file="racewar/bone_lord.xml" />
+	<monster name="rw troll hall" file="racewar/troll_hall.xml" />
+	<monster name="rw orc hall" file="racewar/orc_hall.xml" />
+	<monster name="rw rat hall" file="racewar/rat_hall.xml" />
+	<monster name="rw goblin hall" file="racewar/goblin_hall.xml" />
+	<monster name="rw minotaur hall" file="racewar/minotaur_hall.xml" />
+	<monster name="rw dwarf hall" file="racewar/dwarf_hall.xml" />
+	<monster name="rw elf hall" file="racewar/elf_hall.xml" />
+	<monster name="rw undead hall" file="racewar/undead_hall.xml" />
+	<!-- racewar:end -->
 </monsters>

@@ -53,4 +53,10 @@
 	<event type="login" name="OnlineBonus" script="data/custom/onlinebonus/creature.lua" />
 	<event type="logout" name="OnlineBonusLogout" script="data/custom/onlinebonus/creature.lua" />
 	
+	<!-- Race war mode (data/custom/racewar) -->
+	<event type="login" name="RaceWarLogin" script="data/custom/racewar/creature.lua" />
+	<event type="logout" name="RaceWarLogout" script="data/custom/racewar/creature.lua" />
+	<event type="preparedeath" name="RaceWarDeath" script="data/custom/racewar/creature.lua" />
+	<event type="death" name="RaceWarUnitDeath" script="data/custom/racewar/creature.lua" />
+	<event type="extendedopcode" name="RaceWarOpcode" script="data/custom/racewar/creature.lua" />
 </creaturescripts>

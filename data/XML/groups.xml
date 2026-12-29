@@ -3,4 +3,6 @@
 	<group id="1" name="player" flags="0" maxdepotitems="0" maxvipentries="0" access="0" />
 	<group id="2" name="gamemaster" flags="412316860415" maxdepotitems="0" maxvipentries="0" access="1" />
 	<group id="3" name="god" flags="547608305658" maxdepotitems="0" maxvipentries="0" access="1" />
+	<!-- Race war mode (data/custom/racewar): monsters ignore the player (flag 256) and players cannot hit each other (flag 2). -->
+	<group id="4" name="racewar" flags="258" maxdepotitems="0" maxvipentries="0" access="0" />
 </groups>

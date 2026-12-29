@@ -1,0 +1,11 @@
+Module
+  name: game_racewar
+  description: Race war mode (prototype): race selection, lobby buttons and the 3v3 match panel
+  author: Antigas
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1010
+  dependencies: [ game_interface ]
+  scripts: [ racewar ]
+  @onLoad: init()
+  @onUnload: terminate()

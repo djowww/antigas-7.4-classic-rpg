@@ -17,6 +17,7 @@ Guides to get to know the project, build the server and understand its systems.
 - [Equipment rarity](item-rarity.md)
 - [Damage and defense formulas](combat-formulas.md)
 - [Documented compatibility with Tibia 7.4](classic-74-compatibility.md)
+- [Race war mode (local prototype, branch racewar-prototipo)](racewar.md)
 
 ## Tools
 
